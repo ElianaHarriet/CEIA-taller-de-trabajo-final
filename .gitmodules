@@ -2,3 +2,6 @@
 	path = CEIA-trabajo_final
 	url = git@github.com:ElianaHarriet/CEIA-trabajo_final.git
 	branch = main
+[submodule "Plantilla-para-memoria"]
+	path = Plantilla-para-memoria
+	url = https://github.com/TTFA-TTFB/Plantilla-para-memoria.git
