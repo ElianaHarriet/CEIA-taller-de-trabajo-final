@@ -1,0 +1,4 @@
+[submodule "CEIA-trabajo_final"]
+	path = CEIA-trabajo_final
+	url = git@github.com:ElianaHarriet/CEIA-trabajo_final.git
+	branch = main
