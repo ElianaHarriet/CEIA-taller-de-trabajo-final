@@ -1,0 +1,80 @@
+% Chapter 1
+
+\chapter{Introducción general}
+
+\label{Chapter1}
+\label{IntroGeneral}
+
+En el presente capítulo se introduce el contexto general en el que se enmarca el trabajo. Se presenta el bosque nativo del noroeste argentino como dominio de aplicación, se describe el problema de inventario de especies y la oportunidad que ofrece la tecnología LiDAR, y se justifica el uso de inteligencia artificial. Finalmente, se presenta el estado del arte y se enuncian los objetivos del trabajo.
+
+%----------------------------------------------------------------------------------------
+\section{Introducción general al tema}
+\label{sec:intro-tema}
+
+Los bosques nativos de la región de las Yungas, en el noroeste argentino, constituyen ecosistemas de alta biodiversidad que proveen servicios ecosistémicos esenciales como la regulación hídrica, la conservación de suelos y la captura de carbono. Su monitoreo resulta clave para las políticas de conservación y para la participación en mercados de carbono, que requieren estimaciones precisas de la estructura, la composición y la dinámica forestal.
+
+En los últimos años, la fotogrametría con drones y la tecnología LiDAR (\textit{Light Detection and Ranging}) se consolidaron como herramientas para caracterizar estos ecosistemas en tres dimensiones y con alta resolución espacial. Un sensor LiDAR emite pulsos láser y registra el tiempo de vuelo y la intensidad de cada retorno. El conjunto de retornos se organiza como una nube de puntos, en la que cada punto posee coordenadas tridimensionales $(x, y, z)$ y atributos como intensidad, número de retorno y, eventualmente, información espectral RGB. En términos operativos, un vuelo sobre aproximadamente 30 hectáreas genera entre 2 y 9 gigabytes de datos en formato LAS/LAZ, lo que ilustra la escala y la densidad de información con la que se trabaja.
+
+Desde 2021, el equipo técnico de la Estación Experimental de Cultivos Tropicales del INTA Yuto (Jujuy) desarrolla relevamientos en bosques nativos de Salta y Jujuy que superan las 300 hectáreas, combinando imágenes RGB adquiridas con drones y, más recientemente, nubes de puntos LiDAR. Estos datos, adquiridos con alta precisión y consistencia, constituyen la base empírica sobre la que se apoya el presente trabajo, realizado en colaboración entre el Laboratorio de Sistemas Embebidos (LSE) de la FIUBA y el INTA Yuto en el marco del programa de vinculación tecnológica del LSE.
+
+La figura \ref{fig:chm-copas} ilustra el tipo de producto que se deriva de una nube de puntos: un modelo de altura de dosel (CHM) con la delimitación de copas individuales. Este ejemplo permite visualizar, para un lector no experto en IA, cómo una nube de puntos se transforma en variables estructurales por árbol que luego alimentan los modelos de clasificación.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Figures/fig1_1_CHM_copas.png}
+    \caption{Ejemplo de modelo de altura de dosel (CHM) con delimitación de copas individuales. Datos prototipo UNJu — ilustrativo, con metodología idéntica a la aplicada en INTA Yuto.}
+    \label{fig:chm-copas}
+\end{figure}
+
+\textcolor{orange}{[Figura definitiva: ortofoto RGB de un tile de Yungas de INTA Yuto (500–1000 píxeles, con copas visibles) pendiente — solicitar a INTA Yuto para reemplazar la imagen ilustrativa interina.]}
+
+La figura \ref{fig:diagBloques} presenta el diagrama en bloques del sistema propuesto, que se detalla en los capítulos siguientes. El flujo principal (líneas sólidas) recorre la adquisición de datos, el preprocesamiento, la segmentación de árboles individuales, la extracción de rasgos estructurales, la clasificación taxonómica y la validación. Las líneas punteadas indican usos opcionales derivados de los rasgos, como el análisis de biomasa o el monitoreo temporal.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Figures/diagBloques.pdf}
+    \caption{Diagrama en bloques del pipeline integral propuesto. Líneas sólidas: flujo principal desde la adquisición hasta la validación. Líneas punteadas: ramificaciones opcionales y retroalimentación para ajustes.}
+    \label{fig:diagBloques}
+\end{figure}
+
+%----------------------------------------------------------------------------------------
+\section{Contexto y motivación}
+\label{sec:contexto-motivacion}
+
+La obtención de información detallada sobre la composición de especies en bosques nativos se realiza tradicionalmente mediante inventarios de campo. Este proceso requiere cuadrillas que recorren el terreno, identifican individuos y registran variables dasométricas. Si bien resulta preciso a escala de parcela, es laborioso, costoso y limita la frecuencia y la extensión espacial de los relevamientos. Esta limitación dificulta la generación de información habitual y a gran escala necesaria para prever avances de la frontera agrícola, detectar cambios en la estructura y la composición del bosque y sustentar decisiones de gestión forestal.
+
+Frente a esta limitación, el volumen de datos LiDAR disponible —con cientos de hectáreas relevadas y nubes de puntos que alcanzan el orden de los gigabytes— representa una oportunidad significativa. Las herramientas actualmente utilizadas por el INTA, basadas en los paquetes LiDAR y CloudStation de YellowScan, permiten clasificar puntos de suelo y vegetación, generar modelos digitales de terreno y superficie (DTM/DSM), normalizar alturas y segmentar árboles individuales de forma automatizada para extraer variables como altura, volumen y cobertura de copa. Sin embargo, no se dispone de una clasificación precisa y automática de especies a nivel de árbol individual.
+
+La inteligencia artificial resulta adecuada en este contexto porque permite procesar de forma escalable y reproducible grandes volúmenes de datos de alta dimensionalidad. A partir de rasgos estructurales por árbol —como altura, área y volumen de copa, densidad de puntos o descriptores geométricos—, es posible entrenar modelos que discriminen categorías taxonómicas sin la intervención manual exhaustiva que exige el inventario tradicional. De este modo, se busca automatizar una etapa que hoy constituye un cuello de botella.
+
+La motivación del trabajo es doble. Desde el punto de vista operativo, dotar al INTA Yuto de una herramienta automatizada permitiría relevar más bosque en menos tiempo, fundamentar mejor las decisiones de manejo y establecer una base de información comparable para el monitoreo continuo. Desde el punto de vista científico, el desarrollo aporta una línea de investigación en caracterización automatizada de bosques nativos del noroeste argentino y contribuye al monitoreo de biodiversidad y de stocks de carbono.
+
+%----------------------------------------------------------------------------------------
+\section{Estado del arte}
+\label{sec:estado-arte}
+
+\textcolor{orange}{[A completar más adelante — búsqueda bibliográfica en curso. En esta sección se revisarán trabajos previos de clasificación de especies arbóreas con LiDAR e IA (modelos clásicos RF/XGBoost/LightGBM sobre rasgos estructurales y redes profundas PointNet/PointNet++/DGCNN sobre nubes crudas), con tabla comparativa obligatoria modelo | dataset | métricas de performance. Para la entrega del 05/09 se incluirán 2 filas reales + resto en naranja. HU7/HU8 en curso.]}
+
+\textcolor{orange}{[Tabla 1.1 comparativa pendiente — se completará con 3–5 filas tras la búsqueda de papers LiDAR-bosque. Estructura propuesta: Autor (año) | Modelo | Dataset (bosque, ha, clases) | Métricas | Limitación relevante.]}
+
+\begin{table}[htbp]
+\centering
+\caption{Tabla comparativa de enfoques del estado del arte (estructura propuesta — contenido pendiente)}
+\label{tab:estado-arte}
+\begin{tabular}{l l l l l}
+\toprule
+\textcolor{orange}{Autor (año)} & \textcolor{orange}{Modelo} & \textcolor{orange}{Dataset} & \textcolor{orange}{Métricas} & \textcolor{orange}{Limitación} \\
+\midrule
+\textcolor{orange}{A completar} & \textcolor{orange}{A completar} & \textcolor{orange}{A completar} & \textcolor{orange}{A completar} & \textcolor{orange}{A completar} \\
+\textcolor{orange}{A completar} & \textcolor{orange}{A completar} & \textcolor{orange}{A completar} & \textcolor{orange}{A completar} & \textcolor{orange}{A completar} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%----------------------------------------------------------------------------------------
+\section{Objetivos del trabajo}
+\label{sec:objetivos}
+
+\textcolor{orange}{[A completar más adelante — objetivos concretos y verificables con métricas. Se enunciará qué se busca predecir/clasificar/generar y con qué métricas de evaluación se medirá el éxito. HU7/HU8 en curso; métricas provisorias macro-F1 $\geq$ 0,70 para grupo ecológico y $\geq$ 0,60 para especie (aspiracional), balanced accuracy y tolerancia de offset $\pm$0,10 m — valores borrador hasta reconfirmar n por clase con INTA.]}
+
+\textcolor{orange}{[En esta sección se explicará además el pasaje de familia (charter) a grupo ecológico (hu7-grupo-tuning): con $\sim$120 árboles y $\leq$6 familias, algunas clases quedan con $n<15$, lo que genera desbalance y F1 inestable en validación espacial intra-sitio; la agrupación ecológica balancea las clases y mantiene utilidad para INTA. El detalle taxonómico definitivo queda pendiente de validación con INTA.]}
