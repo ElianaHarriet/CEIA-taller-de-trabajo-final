@@ -22,11 +22,11 @@ La figura \ref{fig:chm-copas} ilustra el tipo de producto que se deriva de una n
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.85\textwidth]{Figures/fig1_1_CHM_copas.png}
-    \caption{Ejemplo de modelo de altura de dosel (CHM) con delimitación de copas individuales. Datos prototipo UNJu — ilustrativo, con metodología idéntica a la aplicada en INTA Yuto.}
+    \caption{Ejemplo de modelo de altura de dosel (CHM) con delimitación de copas individuales. Datos prototipo UNJu, ilustrativo, con metodología idéntica a la aplicada en INTA Yuto.}
     \label{fig:chm-copas}
 \end{figure}
 
-\textcolor{orange}{[Figura definitiva: ortofoto RGB de un tile de Yungas de INTA Yuto (500–1000 píxeles, con copas visibles) pendiente — solicitar a INTA Yuto para reemplazar la imagen ilustrativa interina.]}
+\textcolor{orange}{[Figura definitiva: ortofoto RGB de un tile de Yungas de INTA Yuto (500–1000 píxeles, con copas visibles) pendiente, solicitar a INTA Yuto para reemplazar la imagen ilustrativa interina.]}
 
 La figura \ref{fig:diagBloques} presenta el diagrama en bloques del sistema propuesto, que se detalla en los capítulos siguientes. El flujo principal (líneas sólidas) recorre la adquisición de datos, el preprocesamiento, la segmentación de árboles individuales, la extracción de rasgos estructurales, la clasificación taxonómica y la validación. Las líneas punteadas indican usos opcionales derivados de los rasgos, como el análisis de biomasa o el monitoreo temporal.
 
@@ -43,9 +43,9 @@ La figura \ref{fig:diagBloques} presenta el diagrama en bloques del sistema prop
 
 La obtención de información detallada sobre la composición de especies en bosques nativos se realiza tradicionalmente mediante inventarios de campo. Este proceso requiere cuadrillas que recorren el terreno, identifican individuos y registran variables dasométricas. Si bien resulta preciso a escala de parcela, es laborioso, costoso y limita la frecuencia y la extensión espacial de los relevamientos. Esta limitación dificulta la generación de información habitual y a gran escala necesaria para prever avances de la frontera agrícola, detectar cambios en la estructura y la composición del bosque y sustentar decisiones de gestión forestal.
 
-Frente a esta limitación, el volumen de datos LiDAR disponible —con cientos de hectáreas relevadas y nubes de puntos que alcanzan el orden de los gigabytes— representa una oportunidad significativa. Las herramientas actualmente utilizadas por el INTA, basadas en los paquetes LiDAR y CloudStation de YellowScan, permiten clasificar puntos de suelo y vegetación, generar modelos digitales de terreno y superficie (DTM/DSM), normalizar alturas y segmentar árboles individuales de forma automatizada para extraer variables como altura, volumen y cobertura de copa. Sin embargo, no se dispone de una clasificación precisa y automática de especies a nivel de árbol individual.
+Frente a esta limitación, el volumen de datos LiDAR disponible, con cientos de hectáreas relevadas y nubes de puntos que alcanzan el orden de los gigabytes, representa una oportunidad significativa. Las herramientas actualmente utilizadas por el INTA, basadas en los paquetes LiDAR y CloudStation de YellowScan, permiten clasificar puntos de suelo y vegetación, generar modelos digitales de terreno y superficie (DTM/DSM), normalizar alturas y segmentar árboles individuales de forma automatizada para extraer variables como altura, volumen y cobertura de copa. Sin embargo, no se dispone de una clasificación precisa y automática de especies a nivel de árbol individual.
 
-La inteligencia artificial resulta adecuada en este contexto porque permite procesar de forma escalable y reproducible grandes volúmenes de datos de alta dimensionalidad. A partir de rasgos estructurales por árbol —como altura, área y volumen de copa, densidad de puntos o descriptores geométricos—, es posible entrenar modelos que discriminen categorías taxonómicas sin la intervención manual exhaustiva que exige el inventario tradicional. De este modo, se busca automatizar una etapa que hoy constituye un cuello de botella.
+La inteligencia artificial resulta adecuada en este contexto porque permite procesar de forma escalable y reproducible grandes volúmenes de datos de alta dimensionalidad. A partir de rasgos estructurales por árbol, como altura, área y volumen de copa, densidad de puntos o descriptores geométricos, es posible entrenar modelos que discriminen categorías taxonómicas sin la intervención manual exhaustiva que exige el inventario tradicional. De este modo, se busca automatizar una etapa que hoy constituye un cuello de botella.
 
 La motivación del trabajo es doble. Desde el punto de vista operativo, dotar al INTA Yuto de una herramienta automatizada permitiría relevar más bosque en menos tiempo, fundamentar mejor las decisiones de manejo y establecer una base de información comparable para el monitoreo continuo. Desde el punto de vista científico, el desarrollo aporta una línea de investigación en caracterización automatizada de bosques nativos del noroeste argentino y contribuye al monitoreo de biodiversidad y de stocks de carbono.
 
@@ -53,18 +53,29 @@ La motivación del trabajo es doble. Desde el punto de vista operativo, dotar al
 \section{Estado del arte}
 \label{sec:estado-arte}
 
-\textcolor{orange}{[A completar más adelante — búsqueda bibliográfica en curso. En esta sección se revisarán trabajos previos de clasificación de especies arbóreas con LiDAR e IA (modelos clásicos RF/XGBoost/LightGBM sobre rasgos estructurales y redes profundas PointNet/PointNet++/DGCNN sobre nubes crudas), con tabla comparativa obligatoria modelo | dataset | métricas de performance. Para la entrega del 05/09 se incluirán 2 filas reales + resto en naranja. HU7/HU8 en curso.]}
+En esta sección se revisan trabajos previos de clasificación de especies arbóreas a partir de datos LiDAR e inteligencia artificial. Se consideran dos familias de enfoques presentes en el pipeline de la figura \ref{fig:diagBloques}: modelos clásicos entrenados sobre rasgos estructurales por árbol y redes profundas que operan directamente sobre la nube de puntos. La tabla \ref{tab:estado-arte} sintetiza la comparación según el esquema obligatorio modelo | dataset | métricas | limitación \citep{quan2023tree,fan2023pointnet}.
 
-\textcolor{orange}{[Tabla 1.1 comparativa pendiente — se completará con 3–5 filas tras la búsqueda de papers LiDAR-bosque. Estructura propuesta: Autor (año) | Modelo | Dataset (bosque, ha, clases) | Métricas | Limitación relevante.]}
+Quan et al. \citep{quan2023tree} estudian un bosque secundario natural templado con sistema UAV LiDAR e hiperespectral. Tras seleccionar rasgos por un enfoque híbrido de correlación y eliminación recursiva, evalúan un clasificador \textit{Random Forest}. Con solo LiDAR obtienen \textit{overall accuracy} (OA) de 60,0\,\%, con solo hiperespectral 64,8\,\% y con la fusión LiDAR+HSI 75,7\,\%. Los rasgos más influyentes son la intensidad media de retornos simples (LiDAR) y el índice \textit{Visible Atmospherically Resistant Index} en borde rojo (HSI), y demuestran robustez con densidades no inferiores a $\sim$5 pts/m$^2$ y resolución hiperespectral $\geq$0,3\,m. La limitación relevante es que solo LiDAR resulta insuficiente en bosque natural complejo y la ganancia depende de la fusión y de una selección de rasgos dependiente de la segmentación de copas, sin validación de transferibilidad entre sitios.
+
+Fan et al. \citep{fan2023pointnet} abordan la clasificación con \textit{PointNet++} sobre datos aéreos. Seleccionan 11 especies en humedales del estuario del río Minjiang y parque Sanjiangkou (Fuzhou), construyen conjuntos de entrenamiento y prueba tras preproceso y segmentación individual, y comparan remuestreo directo versus remuestreo mejorado (\textit{enhanced down-sampling}). Con el método \textit{multi-scale grouping} (MSG), 2048 puntos tras mejora y \textit{batch size} 16 alcanzan OA de 91,82\,\%. El remuestreo mejorado supera al directo y el método MSG supera al agrupamiento simple (SSG); el sobremuestreo degrada por sobreajuste. La limitación es la necesidad de un remuestreo uniforme a cardinalidad fija, la sensibilidad a la heterogeneidad de densidad entre ALS y TLS, y el requerimiento de cientos de individuos por clase para sostener esa performance, condición no comparable al escenario con clases con $n<15$.
+
+En conjunto, los enfoques clásicos muestran buen desempeño con pocos datos pero dependen críticamente de la calidad de la segmentación y de rasgos artesanales, mientras que los profundos sobre nube cruda elevan la OA por encima de 90\,\% cuando se dispone de datasets grandes y densos. Esta brecha motiva la evaluación intra-sitio con validación espacial y la agrupación en grupo ecológico propuesta en la sección \ref{sec:objetivos}.
+
+\textcolor{orange}{[Filas 3--5 de la tabla \ref{tab:estado-arte} a completar, búsqueda en curso. Se completará con 2--3 estudios adicionales de bosque nativo Yungas/NoA o similar, con métricas comparables y validación espacial. HU7/HU8 en curso.]}
 
 \begin{table}[htbp]
 \centering
-\caption{Tabla comparativa de enfoques del estado del arte (estructura propuesta — contenido pendiente)}
+\setlength{\tabcolsep}{2.5pt}
+\scriptsize
+\caption{Comparativa de enfoques del estado del arte para clasificación de especies con LiDAR.}
 \label{tab:estado-arte}
-\begin{tabular}{l l l l l}
+\begin{tabular}{p{2.0cm} p{2.6cm} p{2.9cm} p{2.4cm} p{2.9cm}}
 \toprule
-\textcolor{orange}{Autor (año)} & \textcolor{orange}{Modelo} & \textcolor{orange}{Dataset} & \textcolor{orange}{Métricas} & \textcolor{orange}{Limitación} \\
+\textbf{Autor (año)} & \textbf{Modelo} & \textbf{Dataset} & \textbf{Métricas} & \textbf{Limitación relevante} \\
 \midrule
+Quan et al. (2023) \citep{quan2023tree} & Random Forest sobre rasgos LiDAR+HSI & Bosque secundario natural (China, UAV LiDAR+HSI, $\geq$5 pts/m$^2$) & OA 60,0\,\% solo LiDAR; 75,7\,\% fusión & Solo LiDAR insuficiente; requiere fusión HSI; sin transferibilidad entre sitios \\
+Fan et al. (2023) \citep{fan2023pointnet} & PointNet++ MSG, 2048 pts, \textit{enhanced down-sampling} & 11 especies, \textit{airborne} LiDAR (Fuzhou, humedales) & OA 91,82\,\% & Requiere cardinalidad fija y mejora de nube; sensible a densidad; necesita \textit{n} grande por clase \\
+\textcolor{orange}{A completar} & \textcolor{orange}{A completar} & \textcolor{orange}{A completar} & \textcolor{orange}{A completar} & \textcolor{orange}{A completar} \\
 \textcolor{orange}{A completar} & \textcolor{orange}{A completar} & \textcolor{orange}{A completar} & \textcolor{orange}{A completar} & \textcolor{orange}{A completar} \\
 \textcolor{orange}{A completar} & \textcolor{orange}{A completar} & \textcolor{orange}{A completar} & \textcolor{orange}{A completar} & \textcolor{orange}{A completar} \\
 \bottomrule
@@ -75,6 +86,12 @@ La motivación del trabajo es doble. Desde el punto de vista operativo, dotar al
 \section{Objetivos del trabajo}
 \label{sec:objetivos}
 
-\textcolor{orange}{[A completar más adelante — objetivos concretos y verificables con métricas. Se enunciará qué se busca predecir/clasificar/generar y con qué métricas de evaluación se medirá el éxito. HU7/HU8 en curso; métricas provisorias macro-F1 $\geq$ 0,70 para grupo ecológico y $\geq$ 0,60 para especie (aspiracional), balanced accuracy y tolerancia de offset $\pm$0,10 m — valores borrador hasta reconfirmar n por clase con INTA.]}
+El objetivo general es desarrollar un pipeline integral basado en inteligencia artificial para segmentar árboles individuales y clasificar cada árbol en grupo ecológico, con aspiración a especie, a partir de nubes de puntos LiDAR adquiridas sobre bosques nativos de las Yungas, evaluado con validación espacial intra-sitio.
 
-\textcolor{orange}{[En esta sección se explicará además el pasaje de familia (charter) a grupo ecológico (hu7-grupo-tuning): con $\sim$120 árboles y $\leq$6 familias, algunas clases quedan con $n<15$, lo que genera desbalance y F1 inestable en validación espacial intra-sitio; la agrupación ecológica balancea las clases y mantiene utilidad para INTA. El detalle taxonómico definitivo queda pendiente de validación con INTA.]}
+Los objetivos específicos son: (i) implementar el preproceso que clasifique puntos de suelo y vegetación, genere DTM/DSM/nDSM y normalice alturas; (ii) segmentar árboles individuales y extraer rasgos estructurales por árbol (altura, área y volumen de copa, densidad y descriptores geométricos); (iii) entrenar y comparar clasificadores clásicos (Random Forest, XGBoost, LightGBM) sobre rasgos y modelos profundos sobre nube cruda (PointNet++) para grupo ecológico ($\leq$6 clases); (iv) validar con partición espacial por bloques (\textit{hold-out} espacial / \textit{k-fold} espacial) y reportar \textit{macro-F1} y \textit{balanced accuracy}, comparando con el estado del arte de la tabla \ref{tab:estado-arte}.
+
+\textcolor{orange}{[Métricas borrador hasta reconfirmar $n$ por clase con INTA: macro-F1 $\geq$0,70 para grupo ecológico y $\geq$0,60 para especie (aspiracional), \textit{balanced accuracy} y tolerancia de \textit{offset} $\pm$0,10\,m. Valores preliminares; HU7/HU8 en curso con validación intra-sitio. Se completará con el $n$ definitivo por clase.]}
+
+La taxonomía adoptada es grupo ecológico en lugar de familia (charter). Con $\sim$120 árboles georreferenciados y $\leq$6 familias, algunas clases quedan con $n<15$, lo que genera desbalance y F1 inestable en validación espacial intra-sitio. La agrupación ecológica balancea las clases y mantiene utilidad operativa para el INTA Yuto. El alcance ajustado es de un sitio de 200--300\,ha, alrededor de 120 árboles georreferenciados, hasta seis categorías de gran porte, una campaña LiDAR y sin análisis multitemporal, con validación espacial intra-sitio. El detalle taxonómico definitivo queda pendiente de validación con el INTA.
+
+\textcolor{orange}{[Definición de jurados y confirmación de $n$ por clase pendientes, se actualizará en próxima iteración.]}
