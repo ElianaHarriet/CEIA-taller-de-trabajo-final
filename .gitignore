@@ -35,3 +35,6 @@ Thumbs.db
 
 # Temp
 .tmp/
+# Hidden folders/files (dotfiles)
+.*/
+
