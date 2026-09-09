@@ -1,7 +1,7 @@
 \babel@toc {spanish}{}\relax 
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {1.1}{\ignorespaces Modelo de altura de dosel (CHM) con delimitación de copas individuales, derivado de la nube preliminar \texttt {IA LIDAR Data 001.las} (sitio Taller UNJu, 4,2 GB). La metodología de generación de DTM/DSM y CHM es idéntica a la aplicada en el sitio Yuto e ilustra cómo la nube de puntos se transforma en variables por árbol.}}{2}{figure.caption.7}%
-\contentsline {figure}{\numberline {1.2}{\ignorespaces Diagrama en bloques del pipeline integral propuesto. Líneas sólidas: flujo principal desde la adquisición hasta la validación. Líneas punteadas: ramificaciones opcionales y retroalimentación para ajustes.}}{3}{figure.caption.8}%
+\contentsline {figure}{\numberline {1.1}{\ignorespaces CHM con copas derivado de nube preliminar Taller UNJu (4,2 GB).}}{2}{figure.caption.7}%
+\contentsline {figure}{\numberline {1.2}{\ignorespaces Pipeline integral propuesto. Líneas sólidas: flujo principal; punteadas: usos opcionales.}}{3}{figure.caption.8}%
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {2.1}{\ignorespaces Distribución por especie (izquierda, 48 etiquetas de campo y 38 individuos con empalme) y por grupo ecológico con 38 individuos (derecha). El desbalance motiva la agrupación en grupo ecológico.}}{10}{figure.caption.12}%
 \addvspace {10\p@ }

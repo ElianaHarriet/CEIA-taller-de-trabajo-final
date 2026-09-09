@@ -353,6 +353,16 @@ Antes de considerar una sección terminada, verificar:
 - [ ] Terminología consistente en toda la sección
 - [ ] Referencias internas usan `\ref`, no números manuales
 - [ ] Fórmulas matemáticas con espaciado correcto (usar $+$ en lugar de + para operadores)
+- [ ] Sigla IA expandida la primera vez (inteligencia artificial (IA)), título sin sigla
+- [ ] Resumen limitado a proyecto + vínculo empresa + herramientas carrera
+- [ ] Formatos .las/.laz en regular, archivo literal con \texttt{}
+- [ ] "de manera" en lugar de "de forma"
+- [ ] Figuras en misma subsección, caption 2 líneas, ancho 0.85-0.92\textwidth
+- [ ] Sigla entre paréntesis inmediata al término (HSI)
+- [ ] Itálica solo para aclarar sigla en inglés, `batch_size` con \texttt{}
+- [ ] Sin conector "En conjunto," de relleno
+- [ ] Sin naranja en PDF entregado; pendientes en tracking interno
+- [ ] Tablas con texto a la izquierda y punto final por oración (usar $+$ en lugar de + para operadores)
 
 ---
 
@@ -372,6 +382,127 @@ Antes de considerar una sección terminada, verificar:
 
 ---
 
+## 13. Siglas y primera mención (IA)
+
+**Regla:** La primera vez que aparece una sigla, escribir el nombre completo seguido de la sigla entre paréntesis. En el título y en el resumen, evitar siglas; usar el nombre completo.
+
+**Ejemplos:**
+- ❌ Título: "Aplicaciones de IA a la segmentación..."
+- ✅ Título: "Aplicaciones de inteligencia artificial a la segmentación..."
+- ❌ "para un lector no experto en IA, cómo una nube..."
+- ✅ "para un lector no experto en inteligencia artificial (IA), cómo una nube..."
+
+**Nota portada:** En `portada.tex` el título debe ir sin siglas, con "inteligencia artificial" completo.
+
+---
+
+## 14. Estructura del resumen
+
+**Regla:** El resumen debe limitarse a: qué es el proyecto, si está ligado a una empresa/institución y qué herramientas de la carrera se utilizaron. Todos los detalles van en el cuerpo del trabajo.
+
+**Checklist resumen:**
+- [ ] Qué es el proyecto (1 párrafo)
+- [ ] Vínculo con empresa/institución (1 frase, ej. INTA Yuto + LSE FIUBA)
+- [ ] Herramientas de la carrera aplicadas (1 párrafo, ej. procesamiento de nubes, ML/DL, validación)
+- [ ] No incluir detalles de figuras, métricas finas ni metodología extensa
+
+---
+
+## 15. Formatos de archivo
+
+**Regla:** Los formatos y extensiones de archivo se escriben con tipografía normal (regular), sin `\texttt{}` ni cursiva, cuando se mencionan como formato genérico.
+
+**Ejemplos:**
+- ❌ formato \texttt{.las}/\texttt{.laz} o \textit{.las}
+- ✅ formato .las/.laz (regular, punto incluido)
+- ❌ archivo \texttt{IA LIDAR Data 001.las} en descripción general
+- ✅ archivo \texttt{IA LIDAR Data 001.las} solo cuando es nombre literal de archivo concreto (con \texttt{}), pero formato genérico en regular
+
+**Distinción:** Nombre literal de archivo concreto → \texttt{} (ej. \texttt{IA LIDAR Data 001.las}); mención del formato como concepto → regular (.las/.laz).
+
+---
+
+## 16. Expresiones "de forma" vs "de manera"
+
+**Regla:** Preferir "de manera" a "de forma" para construcciones adverbiales.
+
+**Ejemplos:**
+- ❌ "segmentar árboles individuales de forma automatizada"
+- ✅ "segmentar árboles individuales de manera automatizada"
+- ❌ "procesar de forma escalable"
+- ✅ "procesar de manera escalable"
+
+---
+
+## 17. Figuras: tamaño y ubicación
+
+**Regla:** La figura debe ir como mínimo en la misma subsección donde se la referencia por primera vez. El caption se limita a dos líneas; los detalles van en el texto. Ajustar el ancho para no dejar blanco excesivo a los costados.
+
+**Recomendación:**
+- Usar `width=0.85\textwidth` a `0.92\textwidth` para CHM/dosel (no `0.65` angosto)
+- Caption de Fig. 1.1: máximo dos líneas, sin repetir metodología extensa (ej. "CHM con copas derivado de nube preliminar Taller UNJu (4,2 GB).")
+- Verificar con `\ref{}` previo y compilación que no quede huérfana
+
+---
+
+## 18. Paréntesis de siglas
+
+**Regla:** La sigla entre paréntesis debe ir inmediatamente después del término que abrevia, antes de cualquier modificador.
+
+**Ejemplos:**
+- ❌ "índice Visible Atmospherically Resistant Index en borde rojo (HSI)"
+- ✅ "índice Visible Atmospherically Resistant Index (HSI) en borde rojo"
+
+---
+
+## 19. Itálica para términos en inglés
+
+**Regla:** La itálica se reserva para aclaraciones de siglas en inglés y términos técnicos no traducidos, no para todo término en inglés. Revisar caso por caso; `batch size`, `point cloud` solo en itálica si aclara sigla.
+
+**Ejemplos:**
+- ✅ \textit{Visible Atmospherically Resistant Index} (HSI) — aclara sigla HSI
+- ❌ \texttt{batch size} o \textit{batch size} si es parámetro literal → debe ser \texttt{batch\_size} (literal de `params.yaml`)
+- ✅ \texttt{batch\_size} 16 (literal de implementación, con \texttt{})
+- Revisar `overall accuracy (OA)`, `enhanced down-sampling` — normal si no aclara sigla
+
+---
+
+## 20. Conectores y muletillas
+
+**Regla:** Evitar conectores de relleno como "En conjunto," al inicio de párrafo si no aporta transición lógica.
+
+**Ejemplos:**
+- ❌ "En conjunto, los enfoques clásicos muestran..."
+- ✅ "Los enfoques clásicos muestran..." o "En síntesis, los enfoques..."
+
+---
+
+## 21. Aclaraciones en naranja y tracking interno
+
+**Regla:** Para aprobar el capítulo, borrar todas las aclaraciones en naranja del PDF entregado. Si es necesario dejar constancia de pendientes, crear un documento interno de tracking (no versionado o en carpeta oculta) y reemplazar las marcas naranjas por texto definitivo o por omisión.
+
+**Documento de tracking:** `.tmp/tracking_naranjas.md` (oculto, no versionado) con tabla: ID | Ubicación (Cap./Sección) | Pendiente | Fuente | Estado.
+
+**Ejemplo:**
+- ❌ En PDF: `\textcolor{orange}{[A completar — HU7/HU8 en curso]}`
+- ✅ En tracking interno: `| N1 | Cap.1 1.3 Tabla 1.1 filas 3-5 | 2-3 estudios Yungas | búsqueda | pendiente |`
+
+---
+
+## 22. Tablas: alineación y puntuación
+
+**Regla:** Todos los textos de las filas de la tabla se alinean a la izquierda (no justificar) para evitar espacios estirados entre palabras. Cada oración en celdas finaliza con punto.
+
+**LaTeX:**
+- Usar `p{...}` con alineación izquierda implícita (o `>{\raggedright\arraybackslash}p{...}` si hay justificación)
+- Evitar `l` centrado que estira espacios
+
+**Ejemplos:**
+- ❌ `p{2.6cm}` con texto justificado y sin punto
+- ✅ `p{2.6cm}` con texto alineado a la izquierda y punto final.
+
+
+
 ## Notas adicionales
 
 - Este documento debe actualizarse si se identifican nuevos patrones o reglas durante la redacción.
@@ -380,7 +511,7 @@ Antes de considerar una sección terminada, verificar:
 
 ---
 
-**Última actualización:** 24 de noviembre de 2025
+**Última actualización:** 05 de septiembre de 2026 — correcciones entrega 1
 
 **Resumen de correcciones aplicadas:**
 1. Gerundios → infinitivos/construcciones alternativas
@@ -397,4 +528,14 @@ Antes de considerar una sección terminada, verificar:
 12. Items de listas → sin cursiva en labels/títulos (solo cursiva para términos técnicos dentro del texto)
 13. Captions de figuras y tablas → finalizan con punto
 14. Tareas técnicas en tablas → finalizan con punto
-15. **Expresiones redundantes → simplificadas (evitar "el cual", "los cuales", "el mismo", "los mismos"; reemplazar por "que")**
+15. Expresiones redundantes → simplificadas (evitar "el cual", "los cuales", "el mismo", "los mismos"; reemplazar por "que")
+16. Siglas IA → inteligencia artificial (primera mención) y título sin sigla
+17. Resumen acotado a proyecto + vínculo + herramientas
+18. Formatos .las/.laz en regular, archivo literal con \texttt{}
+19. "de manera" en lugar de "de forma"
+20. Figuras en misma subsección, caption 2 líneas, ancho ajustado
+21. Sigla (HSI) inmediata al término
+22. Itálica reservada a aclarar sigla en inglés; `batch_size` literal con \texttt{}
+23. Conector "En conjunto," eliminado
+24. Naranja borrado para aprobar; tracking interno en .tmp
+25. Tablas a la izquierda y con punto final
