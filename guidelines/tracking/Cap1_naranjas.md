@@ -9,5 +9,7 @@
 | N3 | Cap.1 1.4 / Portada | Jurados | Definición tribunal | pendiente |
 | N4 | Cap.1 1.1 Fig. 1.1 | Ortofoto Yuto (ya resuelto con CHM real Taller UNJu) | INTA Yuto | resuelto — CHM real 4,2 GB |
 | N5 | Cap.1 1.4 Alcance | Confirmación n por clase (120 vs 38) | INTA | pendiente — alcance ajustado documentado |
+| N6 | Portada - Jurados (3) | Definición tribunal (Jurado 1-3) | Cátedra | pendiente — migrado de naranja |
+| N7 | Portada - Fecha y lugar | Ciudad y fecha definitiva | Cátedra | pendiente — migrado de naranja, actual: CABA septiembre 2026 |
 
 *Actualizado: 2026-09-05 — correcciones entrega 1. Al resolver, mover fila a done y quitar naranja correspondiente.*
