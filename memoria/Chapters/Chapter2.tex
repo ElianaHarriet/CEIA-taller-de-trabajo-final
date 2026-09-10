@@ -129,6 +129,6 @@ Producción INTA & Por definir (fuera de alcance) & Entregables \texttt{trees.gp
 \end{table}
 \renewcommand{\arraystretch}{1}
 
-Con esta separación, el entrenamiento de los modelos clásicos ( \t \textit{Random Forest}, \textit{XGBoost}, \textit{LightGBM}) insume segundos sobre los 38 individuos, mientras que el \textit{pipeline} punta a punta (18 etapas, 131 millones de puntos y 4,5\,GB) insume entre 30 y 90 minutos en CPU local. \textit{PointNet++} requiere GPU y su inferencia no exige GPU en producción, salvo para un reentrenamiento, que requeriría nuevamente \textit{Mendieta}.
+Con esta separación, el entrenamiento de los modelos clásicos ( \textit{Random Forest}, \textit{XGBoost}, \textit{LightGBM}) insume segundos sobre los 38 individuos, mientras que el \textit{pipeline} punta a punta (18 etapas, 131 millones de puntos y 4,5\,GB) insume entre 30 y 90 minutos en CPU local. \textit{PointNet++} requiere GPU y su inferencia no exige GPU en producción, salvo para un reentrenamiento, que requeriría nuevamente \textit{Mendieta}.
 
 
