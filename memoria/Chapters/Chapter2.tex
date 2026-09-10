@@ -15,6 +15,7 @@ En esta sección se describen los frameworks y bibliotecas de IA y aprendizaje a
 \begin{table}[htbp]
 \centering
 \setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.25}
 \scriptsize
 \caption{Frameworks y bibliotecas de IA/ML utilizados.}
 \label{tab:frameworks}
@@ -34,6 +35,7 @@ scikit-image & $\geq$0.25.0 & \texttt{watershed} con marcadores & Mejora \textit
 \bottomrule
 \end{tabular}
 \end{table}
+\renewcommand{\arraystretch}{1}
 
 La selección general del stack se basó en tres criterios documentados en el proyecto: integración nativa con aprendizaje automático y geoespacial, grafo dirigido acíclico reproducible con DVC y tiempos de instalación con uv inferiores a Poetry o Conda. La alternativa R con lidR, aunque madura en segmentación forestal, se descartó por menor integración con PyTorch y scikit-learn.
 
@@ -70,6 +72,7 @@ Etiquetados ML & Empalme 7,0\,m & 2\,MB \texttt{.parquet} & 38 & 5 especies (SCL
 \bottomrule
 \end{tabular}
 \end{table}
+\renewcommand{\arraystretch}{1}
 
 \begin{figure}[htbp]
     \centering
@@ -125,6 +128,7 @@ Producción INTA & Por definir (fuera de alcance) & Entregables \texttt{trees.gp
 \bottomrule
 \end{tabular}
 \end{table}
+\renewcommand{\arraystretch}{1}
 
 Con esta separación, el entrenamiento de los modelos clásicos (	extit{Random Forest}, 	extit{XGBoost}, 	extit{LightGBM}) insume segundos sobre los 38 individuos, mientras que el 	extit{pipeline} punta a punta (18 etapas, 131 millones de puntos y 4,5\,GB) insume entre 30 y 90 minutos en CPU local. \textit{PointNet++} requiere GPU y su inferencia no exige GPU en producción, salvo para un reentrenamiento, que requeriría nuevamente \textit{Mendieta}.
 
