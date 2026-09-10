@@ -363,6 +363,7 @@ Antes de considerar una sección terminada, verificar:
 - [ ] Sin conector "En conjunto," de relleno
 - [ ] Sin naranja en PDF entregado; pendientes en tracking versionado
 - [ ] Tablas con texto a la izquierda y punto final por oración
+- [ ] Cap. 2 sin hiperparámetros (reservados para Cap. 3)
 - [ ] Sin spoilers de resultados en Cap. 2 (comparaciones reservadas para Cap. 4) (usar $+$ en lugar de + para operadores)
 
 ---
@@ -519,6 +520,22 @@ Antes de considerar una sección terminada, verificar:
 - [ ] Justificaciones basadas en características del dataset (n, desbalance), no en resultados
 
 
+
+## 24. Nivel de detalle por capítulo (hiperparámetros y arquitectura)
+
+**Regla:** Cap. 2 presenta frameworks, datasets e infraestructura a nivel de herramienta y versión, sin hiperparámetros ni detalles de arquitectura. Los hiperparámetros (`learning_rate`, `hidden_channels`, `dropout`, `batch_size`, `weight_decay`), la arquitectura por capas y los valores de `params.yaml` corresponden a Cap. 3 (Diseño e implementación).
+
+**Ejemplos:**
+- ❌ En Cap. 2: "PointNet++ por árbol (2048 puntos, `hidden_channels` 32 64 128 256, `LayerNorm`, `dropout` 0,7)"
+- ✅ En Cap. 2: "PointNet++ por árbol (2048 puntos)"
+- ✅ En Cap. 3: "PointNet++ con `hidden_channels` 32 64 128 256, `LayerNorm` y `dropout` 0,7, `learning_rate` 0,001"
+
+**Checklist:**
+- [ ] Cap. 2 menciona frameworks y versiones, no hiperparámetros
+- [ ] `hidden_channels`, `learning_rate`, `dropout`, `weight_decay` solo en Cap. 3
+- [ ] `params.yaml` citado en Cap. 2 como referencia, no con valores literales extensos
+
+
 ## Notas adicionales
 
 - Este documento debe actualizarse si se identifican nuevos patrones o reglas durante la redacción.
@@ -527,7 +544,7 @@ Antes de considerar una sección terminada, verificar:
 
 ---
 
-**Última actualización:** 05 de septiembre de 2026 — correcciones entrega 1 + progresión lógica Cap. 2
+**Última actualización:** 05 de septiembre de 2026 — correcciones entrega 1 + progresión lógica e hiperparámetros Cap. 2
 
 **Resumen de correcciones aplicadas:**
 1. Gerundios → infinitivos/construcciones alternativas
@@ -556,3 +573,4 @@ Antes de considerar una sección terminada, verificar:
 24. Naranja borrado para aprobar; tracking versionado en guidelines/tracking
 25. Tablas a la izquierda y con punto final
 26. Sin spoilers en Cap. 2
+27. Hiperparámetros solo en Cap. 3, no en Cap. 2
