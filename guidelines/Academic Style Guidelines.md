@@ -362,7 +362,8 @@ Antes de considerar una sección terminada, verificar:
 - [ ] Itálica solo para aclarar sigla en inglés, `batch_size` con \texttt{}
 - [ ] Sin conector "En conjunto," de relleno
 - [ ] Sin naranja en PDF entregado; pendientes en tracking versionado
-- [ ] Tablas con texto a la izquierda y punto final por oración (usar $+$ en lugar de + para operadores)
+- [ ] Tablas con texto a la izquierda y punto final por oración
+- [ ] Sin spoilers de resultados en Cap. 2 (comparaciones reservadas para Cap. 4) (usar $+$ en lugar de + para operadores)
 
 ---
 
@@ -503,6 +504,21 @@ Antes de considerar una sección terminada, verificar:
 
 
 
+## 23. Progresión lógica y spoilers
+
+**Regla:** No anticipar resultados, conclusiones ni comparaciones de desempeño en capítulos introductorios (Cap. 1 y 2). Cada capítulo debe respetar su progresión lógica: Cap. 2 presenta herramientas y datos sin adelantar hallazgos que corresponden a Cap. 4 (Ensayos y resultados) o Cap. 3 (Diseño).
+
+**Ejemplos:**
+- ❌ En Cap. 2: "La limitación muestral explica por qué Random Forest superó a PointNet++" (spoiler de Cap. 4).
+- ✅ En Cap. 2: "La limitación muestral, con 38 individuos y clases con n<15, condiciona la elección de bibliotecas clásicas como referencia."
+- ✅ En Cap. 4: "Random Forest superó a PointNet++ (macro-F1 0,64 vs 0,56) con validación espacial."
+
+**Checklist:**
+- [ ] Cap. 2 describe frameworks/datasets/infra sin mencionar qué modelo fue mejor
+- [ ] Comparaciones de desempeño reservadas para Cap. 4
+- [ ] Justificaciones basadas en características del dataset (n, desbalance), no en resultados
+
+
 ## Notas adicionales
 
 - Este documento debe actualizarse si se identifican nuevos patrones o reglas durante la redacción.
@@ -511,7 +527,7 @@ Antes de considerar una sección terminada, verificar:
 
 ---
 
-**Última actualización:** 05 de septiembre de 2026 — correcciones entrega 1
+**Última actualización:** 05 de septiembre de 2026 — correcciones entrega 1 + progresión lógica Cap. 2
 
 **Resumen de correcciones aplicadas:**
 1. Gerundios → infinitivos/construcciones alternativas
@@ -539,3 +555,4 @@ Antes de considerar una sección terminada, verificar:
 23. Conector "En conjunto," eliminado
 24. Naranja borrado para aprobar; tracking versionado en guidelines/tracking
 25. Tablas a la izquierda y con punto final
+26. Sin spoilers en Cap. 2
