@@ -361,7 +361,7 @@ Antes de considerar una sección terminada, verificar:
 - [ ] Sigla entre paréntesis inmediata al término (HSI)
 - [ ] Itálica solo para aclarar sigla en inglés, `batch_size` con \texttt{}
 - [ ] Sin conector "En conjunto," de relleno
-- [ ] Sin naranja en PDF entregado; pendientes en tracking interno
+- [ ] Sin naranja en PDF entregado; pendientes en tracking versionado
 - [ ] Tablas con texto a la izquierda y punto final por oración (usar $+$ en lugar de + para operadores)
 
 ---
@@ -479,13 +479,13 @@ Antes de considerar una sección terminada, verificar:
 
 ## 21. Aclaraciones en naranja y tracking interno
 
-**Regla:** Para aprobar el capítulo, borrar todas las aclaraciones en naranja del PDF entregado. Si es necesario dejar constancia de pendientes, crear un documento interno de tracking (no versionado o en carpeta oculta) y reemplazar las marcas naranjas por texto definitivo o por omisión.
+**Regla:** Para aprobar el capítulo, borrar todas las aclaraciones en naranja del PDF entregado. Si es necesario dejar constancia de pendientes, crear un documento interno de tracking versionado en `guidelines/tracking/` y reemplazar las marcas naranjas por texto definitivo o por omisión.
 
-**Documento de tracking:** `.tmp/tracking_naranjas.md` (oculto, no versionado) con tabla: ID | Ubicación (Cap./Sección) | Pendiente | Fuente | Estado.
+**Documento de tracking:** `guidelines/tracking/Cap1_naranjas.md` (versionado) con tabla: ID | Ubicación (Cap./Sección) | Pendiente | Fuente | Estado.
 
 **Ejemplo:**
 - ❌ En PDF: `\textcolor{orange}{[A completar — HU7/HU8 en curso]}`
-- ✅ En tracking interno: `| N1 | Cap.1 1.3 Tabla 1.1 filas 3-5 | 2-3 estudios Yungas | búsqueda | pendiente |`
+- ✅ En tracking versionado: `| N1 | Cap.1 1.3 Tabla 1.1 filas 3-5 | 2-3 estudios Yungas | búsqueda | pendiente |`
 
 ---
 
@@ -537,5 +537,5 @@ Antes de considerar una sección terminada, verificar:
 21. Sigla (HSI) inmediata al término
 22. Itálica reservada a aclarar sigla en inglés; `batch_size` literal con \texttt{}
 23. Conector "En conjunto," eliminado
-24. Naranja borrado para aprobar; tracking interno en .tmp
+24. Naranja borrado para aprobar; tracking versionado en guidelines/tracking
 25. Tablas a la izquierda y con punto final
