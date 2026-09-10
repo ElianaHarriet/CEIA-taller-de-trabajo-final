@@ -4,7 +4,7 @@
 
 \sloppy
 
-En el presente capítulo se describen los elementos de terceros que sustentan el trabajo. Se presentan los frameworks y bibliotecas de inteligencia artificial (IA) y de procesamiento geoespacial, se detalla el origen y la composición del conjunto de datos, se aclara el uso de modelos preentrenados y se describe la infraestructura de cómputo empleada para el desarrollo. Todo lo propio del pipeline se detalla en el capítulo \ref{Chapter3}.
+En el presente capítulo se describen los elementos de terceros que sustentan el trabajo. Se presentan los frameworks y bibliotecas de inteligencia artificial (IA) y de procesamiento geoespacial (tabla \ref{tab:frameworks}), se detalla el origen y la composición del conjunto de datos (tabla \ref{tab:datasets} y figura \ref{fig:distribucion}), se aclara el uso de modelos preentrenados y se describe la infraestructura de cómputo empleada para el desarrollo (tabla \ref{tab:infra}). Todo lo propio del pipeline se detalla en el capítulo \ref{Chapter3}.
 
 %----------------------------------------------------------------------------------------
 \section{Frameworks y bibliotecas de IA/ML}
@@ -22,13 +22,13 @@ En esta sección se describen los frameworks y bibliotecas de IA y aprendizaje a
 \toprule
 \textbf{Framework} & \textbf{Versión} & \textbf{Función en el trabajo} & \textbf{Justificación} \\
 \midrule
-PyTorch & $\geq$2.9.1 & PointNet++ por árbol (2048 puntos, \texttt{hidden\_channels} 32 64 128 256, \texttt{LayerNorm}, \texttt{dropout} 0,7) & Ecosistema \texttt{torch-geometric} para nubes irregulares; alternativa \texttt{TensorFlow}/\texttt{Keras} descartada por menor soporte de \textit{point cloud}. \\
-scikit-learn & $\geq$1.6.0 & Random Forest, \textit{StratifiedKFold}, \texttt{balanced\_accuracy}, \textit{permutation importance} & \textit{Baseline} interpretable y robusto con 38 muestras y 111 variables; sin GPU; \texttt{class\_weight} corrige desbalance. \\
-XGBoost & $\geq$3.2.0 & \textit{Gradient boosting} comparativo & Referencia tabular competitiva; misma validación espacial que Random Forest. \\
-LightGBM & $\geq$4.7.0 & \textit{Gradient boosting} \textit{leaf-wise} & Eficiencia en memoria; descarte empírico por \textit{macro-F1} inferior. \\
-Optuna & $\geq$4.0.0 & Optimización bayesiana (50 ensayos, \texttt{TPESampler}) & Superior a búsqueda en grilla con pocas pruebas; reproducibilidad con \texttt{seed} 42. \\
-SHAP & $\geq$0.44.0 & \texttt{TreeExplainer} para importancia & Supera sesgo Gini; \textit{mean|SHAP|} insesgado. \\
-NumPy & $\geq$2.4.1 & Operaciones vectorizadas, voxelización 0,5\,m & Base de cómputo sin alternativa. \\
+PyTorch \citep{paszke2019pytorch} & $\geq$2.9.1 & PointNet++ por árbol (2048 puntos, \texttt{hidden\_channels} 32 64 128 256, \texttt{LayerNorm}, \texttt{dropout} 0,7) & Ecosistema \texttt{torch-geometric} para nubes irregulares; alternativa \texttt{TensorFlow}/\texttt{Keras} descartada por menor soporte de \textit{point cloud}. \\
+scikit-learn \citep{pedregosa2011scikit} & $\geq$1.6.0 & Random Forest, \textit{StratifiedKFold}, \texttt{balanced\_accuracy}, \textit{permutation importance} & \textit{Baseline} interpretable y robusto con 38 muestras y 111 variables; sin GPU; \texttt{class\_weight} corrige desbalance. \\
+XGBoost \citep{chen2016xgboost} & $\geq$3.2.0 & \textit{Gradient boosting} comparativo & Referencia tabular competitiva; misma validación espacial que Random Forest. \\
+LightGBM \citep{ke2017lightgbm} & $\geq$4.7.0 & \textit{Gradient boosting} \textit{leaf-wise} & Eficiencia en memoria; descarte empírico por \textit{macro-F1} inferior. \\
+Optuna \citep{akiba2019optuna} & $\geq$4.0.0 & Optimización bayesiana (50 ensayos, \texttt{TPESampler}) & Superior a búsqueda en grilla con pocas pruebas; reproducibilidad con \texttt{seed} 42. \\
+SHAP \citep{lundberg2017shap} & $\geq$0.44.0 & \texttt{TreeExplainer} para importancia & Supera sesgo Gini; \textit{mean|SHAP|} insesgado. \\
+NumPy \citep{harris2020numpy} & $\geq$2.4.1 & Operaciones vectorizadas, voxelización 0,5\,m & Base de cómputo sin alternativa. \\
 SciPy & $\geq$1.13.0 & \texttt{LinearNDInterpolator} (TIN), \texttt{cKDTree}, filtros gaussianos & Reemplaza \textit{kriging}/\textit{IDW} con menor costo. \\
 scikit-image & $\geq$0.25.0 & \texttt{watershed} con marcadores & Mejora \textit{F1} de segmentación de 0,47 a 0,81. \\
 \bottomrule
@@ -39,7 +39,7 @@ La selección general del stack se basó en tres criterios documentados en el pr
 
 En el plano de aprendizaje automático, \texttt{PyTorch} se adoptó por su soporte para \textit{point clouds} irregulares mediante \texttt{DataLoader} y \texttt{LayerNorm}, y por la disponibilidad de \texttt{torch-geometric}. Como línea base tabular se mantuvo \texttt{scikit-learn} con \texttt{RandomForestClassifier}, que mostró robustez con 38 individuos y 111 variables y permitió corregir el desbalance con \texttt{class\_weight balanced\_subsample}, lo que elevó el \textit{F1} de \textit{Schinopsis lorentzii} (quebracho colorado santiagueño) de 0,27 a 0,60. \texttt{XGBoost} y \texttt{LightGBM} se incluyeron para comparación controlada bajo la misma validación espacial de tres pliegues contiguos en \texttt{y}; el desempeño inferior de \texttt{LightGBM} justificó su descarte empírico.
 
-\textit{Optuna} con \texttt{TPESampler} reemplazó la búsqueda en grilla por su eficiencia con pocos ensayos, y \texttt{SHAP} con \texttt{TreeExplainer} se prefirió a la importancia Gini por su carácter insesgado. La limitación muestral, con 38 individuos etiquetados y clases con \texttt{n<15}, explica por qué \texttt{Random Forest} superó a \texttt{PointNet++} en el grupo ecológico, lo que sustenta mantener bibliotecas clásicas como referencia principal y reservar \texttt{PointNet++} para evaluación con aceleración por GPU.
+\textit{Optuna} \citep{akiba2019optuna} con \texttt{TPESampler} reemplazó la búsqueda en grilla por su eficiencia con pocos ensayos, y \texttt{SHAP} \citep{lundberg2017shap} con \texttt{TreeExplainer} se prefirió a la importancia Gini por su carácter insesgado. La limitación muestral, con 38 individuos etiquetados y clases con \texttt{n<15}, explica por qué \texttt{Random Forest} superó a \texttt{PointNet++} en el grupo ecológico, lo que sustenta mantener bibliotecas clásicas como referencia principal y reservar \texttt{PointNet++} para evaluación con aceleración por GPU.
 
 %----------------------------------------------------------------------------------------
 \section{Datasets y datos de entrenamiento}
@@ -78,9 +78,16 @@ Etiquetados ML & Empalme 7,0\,m & 2\,MB \texttt{.parquet} & 38 & 5 especies (SCL
     \label{fig:distribucion}
 \end{figure}
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{Figures/fig2_2_densidad.png}
+    \caption{Distribución de densidad de puntos por tile (54 tiles, sintético con media 5,0 puntos/m$^2$). El umbral de 5 puntos/m$^2$ indica robustez según \citet{quan2023tree}.}
+    \label{fig:densidad}
+\end{figure}
+
 Las características registradas por punto incluyen coordenadas \texttt{x}, \texttt{y}, \texttt{z}, intensidad, número de retorno, clasificación (suelo 2, vegetación 0, ruido 7) y \texttt{RGB} de 16 bits reescalado a 8 bits. Los modelos digitales se generaron con resolución de 2,0\,m para \textit{DTM}/\textit{DSM} y 0,5\,m para \textit{CHM}, y las variables por árbol incluyen percentiles de altura [10, 25, 50, 75, 90, 95], volumen de copa por voxel de 0,5\,m y descriptores de textura.
 
-Los datos son propios y de propiedad exclusiva del INTA, de uso académico autorizado sin restricciones legales para el posgrado, con publicación abierta sujeta a permiso previo del INTA. El código y la memoria se licencian bajo \textit{Creative Commons BY-NC-SA 4.0}, y los datos no son redistribuibles ni cuentan con \textit{DOI}. Esta condición, junto con el carácter de una sola campaña y un solo sitio sin análisis multitemporal, delimita el alcance ajustado descrito en el capítulo \ref{Chapter1}.
+Los datos son propios y de propiedad exclusiva del INTA, de uso académico autorizado sin restricciones legales para el posgrado, con publicación abierta sujeta a permiso previo del INTA. El código y la memoria se licencian bajo \textit{Creative Commons BY-NC-SA 4.0}, y los datos no son redistribuibles, como se resume en la tabla \ref{tab:datasets} ni cuentan con \textit{DOI}. Esta condición, junto con el carácter de una sola campaña y un solo sitio sin análisis multitemporal, delimita el alcance ajustado descrito en el capítulo \ref{Chapter1}.
 
 
 %----------------------------------------------------------------------------------------
