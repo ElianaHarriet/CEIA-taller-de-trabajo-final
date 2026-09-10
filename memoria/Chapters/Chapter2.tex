@@ -10,7 +10,7 @@ En el presente capítulo se describen los elementos de terceros que sustentan el
 \section{Frameworks y bibliotecas de IA/ML}
 \label{sec:frameworks}
 
-En esta sección se describen los frameworks y bibliotecas de IA y aprendizaje automático utilizados. La tabla \ref{tab:frameworks} resume las versiones declaradas en \texttt{pyproject.toml} y la función que cumple cada componente en el flujo de trabajo. La elección del stack se realizó con base en la comparación documentada en el proyecto entre \texttt{R} con \texttt{lidR} y \texttt{Python} con \texttt{PDAL}/\texttt{laspy}, y entre \texttt{PyTorch} y \texttt{TensorFlow}/\texttt{Keras}.
+En esta sección se describen los frameworks y bibliotecas de IA y aprendizaje automático utilizados. La tabla \ref{tab:frameworks} resume las versiones declaradas en \texttt{pyproject.toml} y la función que cumple cada componente en el flujo de trabajo. La elección del stack se realizó con base en la comparación documentada en el proyecto entre R con lidR y Python con PDAL/laspy, y entre PyTorch y TensorFlow/Keras.
 
 \begin{table}[htbp]
 \centering
@@ -18,11 +18,11 @@ En esta sección se describen los frameworks y bibliotecas de IA y aprendizaje a
 \scriptsize
 \caption{Frameworks y bibliotecas de IA/ML utilizados.}
 \label{tab:frameworks}
-\begin{tabular}{p{2.2cm} p{1.8cm} p{3.8cm} p{4.5cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{1.8cm} >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{4.5cm}}
 \toprule
 \textbf{Framework} & \textbf{Versión} & \textbf{Función en el trabajo} & \textbf{Justificación} \\
 \midrule
-PyTorch \citep{paszke2019pytorch} & $\geq$2.9.1 & PointNet++ por árbol (2048 puntos, \texttt{hidden\_channels} 32 64 128 256, \texttt{LayerNorm}, \texttt{dropout} 0,7) & Ecosistema \texttt{torch-geometric} para nubes irregulares; alternativa \texttt{TensorFlow}/\texttt{Keras} descartada por menor soporte de \textit{point cloud}. \\
+PyTorch \citep{paszke2019pytorch} & $\geq$2.9.1 & PointNet++ por árbol (2048 puntos, \texttt{hidden\_channels} 32 64 128 256, \texttt{LayerNorm}, \texttt{dropout} 0,7) & Ecosistema \texttt{torch-geometric} para nubes irregulares; alternativa TensorFlow/Keras descartada por menor soporte de \textit{point cloud}. \\
 scikit-learn \citep{pedregosa2011scikit} & $\geq$1.6.0 & Random Forest, \textit{StratifiedKFold}, \texttt{balanced\_accuracy}, \textit{permutation importance} & \textit{Baseline} interpretable y robusto con 38 muestras y 111 variables; sin GPU; \texttt{class\_weight} corrige desbalance. \\
 XGBoost \citep{chen2016xgboost} & $\geq$3.2.0 & \textit{Gradient boosting} comparativo & Referencia tabular competitiva; misma validación espacial que Random Forest. \\
 LightGBM \citep{ke2017lightgbm} & $\geq$4.7.0 & \textit{Gradient boosting} \textit{leaf-wise} & Eficiencia en memoria; descarte empírico por \textit{macro-F1} inferior. \\
@@ -35,11 +35,11 @@ scikit-image & $\geq$0.25.0 & \texttt{watershed} con marcadores & Mejora \textit
 \end{tabular}
 \end{table}
 
-La selección general del stack se basó en tres criterios documentados en el proyecto: integración nativa con aprendizaje automático y geoespacial, grafo dirigido acíclico reproducible con \texttt{DVC} y tiempos de instalación con \texttt{uv} inferiores a \texttt{Poetry} o \texttt{Conda}. La alternativa \texttt{R} con \texttt{lidR}, aunque madura en segmentación forestal, se descartó por menor integración con \texttt{PyTorch} y \texttt{scikit-learn}.
+La selección general del stack se basó en tres criterios documentados en el proyecto: integración nativa con aprendizaje automático y geoespacial, grafo dirigido acíclico reproducible con DVC y tiempos de instalación con uv inferiores a Poetry o Conda. La alternativa R con lidR, aunque madura en segmentación forestal, se descartó por menor integración con PyTorch y scikit-learn.
 
-En el plano de aprendizaje automático, \texttt{PyTorch} se adoptó por su soporte para \textit{point clouds} irregulares mediante \texttt{DataLoader} y \texttt{LayerNorm}, y por la disponibilidad de \texttt{torch-geometric}. Como línea base tabular se mantuvo \texttt{scikit-learn} con \texttt{RandomForestClassifier}, que mostró robustez con 38 individuos y 111 variables y permitió corregir el desbalance con \texttt{class\_weight balanced\_subsample}, lo que elevó el \textit{F1} de \textit{Schinopsis lorentzii} (quebracho colorado santiagueño) de 0,27 a 0,60. \texttt{XGBoost} y \texttt{LightGBM} se incluyeron para comparación controlada bajo la misma validación espacial de tres pliegues contiguos en \texttt{y}; el desempeño inferior de \texttt{LightGBM} justificó su descarte empírico.
+En el plano de aprendizaje automático, PyTorch se adoptó por su soporte para \textit{point clouds} irregulares mediante \texttt{DataLoader} y \texttt{LayerNorm}, y por la disponibilidad de \texttt{torch-geometric}. Como línea base tabular se mantuvo scikit-learn con \texttt{RandomForestClassifier}, que mostró robustez con 38 individuos y 111 variables y permitió corregir el desbalance con \texttt{class\_weight balanced\_subsample}, lo que elevó el \textit{F1} de \textit{Schinopsis lorentzii} (quebracho colorado santiagueño) de 0,27 a 0,60. XGBoost y LightGBM se incluyeron para comparación controlada bajo la misma validación espacial de tres pliegues contiguos en \texttt{y}; el desempeño inferior de LightGBM justificó su descarte empírico.
 
-\textit{Optuna} \citep{akiba2019optuna} con \texttt{TPESampler} reemplazó la búsqueda en grilla por su eficiencia con pocos ensayos, y \texttt{SHAP} \citep{lundberg2017shap} con \texttt{TreeExplainer} se prefirió a la importancia Gini por su carácter insesgado. La limitación muestral, con 38 individuos etiquetados y clases con \texttt{n<15}, explica por qué \texttt{Random Forest} superó a \texttt{PointNet++} en el grupo ecológico, lo que sustenta mantener bibliotecas clásicas como referencia principal y reservar \texttt{PointNet++} para evaluación con aceleración por GPU.
+\textit{Optuna} \citep{akiba2019optuna} con \texttt{TPESampler} reemplazó la búsqueda en grilla por su eficiencia con pocos ensayos, y SHAP \citep{lundberg2017shap} con \texttt{TreeExplainer} se prefirió a la importancia Gini por su carácter insesgado. La limitación muestral, con 38 individuos etiquetados y clases con \texttt{n<15}, explica por qué \texttt{Random Forest} superó a PointNet++ en el grupo ecológico, lo que sustenta mantener bibliotecas clásicas como referencia principal y reservar PointNet++ para evaluación con aceleración por GPU.
 
 %----------------------------------------------------------------------------------------
 \section{Datasets y datos de entrenamiento}
@@ -59,7 +59,7 @@ Las clases se definen con base en la taxonomía del archivo \texttt{config/taxon
 \scriptsize
 \caption{Composición del dataset por nivel.}
 \label{tab:datasets}
-\begin{tabular}{p{2.2cm} p{2.6cm} p{2.0cm} p{1.8cm} p{3.6cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{1.8cm} >{\raggedright\arraybackslash}p{3.6cm}}
 \toprule
 \textbf{Nivel} & \textbf{Origen / formato} & \textbf{Tamaño} & \textbf{n} & \textbf{Clases y distribución} \\
 \midrule
@@ -94,7 +94,7 @@ Los datos son propios y de propiedad exclusiva del INTA, de uso académico autor
 \section{Modelos preentrenados y transfer learning}
 \label{sec:pretrained}
 
-En esta sección se describe el uso de modelos preentrenados. No se emplearon modelos preentrenados ni técnicas de \textit{transfer learning} o \textit{fine-tuning} como punto de partida. Todos los clasificadores, tanto los clásicos \textit{Random Forest}, \textit{XGBoost} y \textit{LightGBM} del capítulo \ref{sec:datasets} como \textit{PointNet++} por nube cruda, fueron entrenados desde cero con inicialización aleatoria sobre los 38 individuos etiquetados del bosque. La configuración de \texttt{PointNet++} corresponde a 2048 puntos por árbol, \texttt{hidden\_channels} 32 64 128 256, optimizador \texttt{Adam} con \texttt{learning\_rate} 0,001, \texttt{weight\_decay} 0,001, \texttt{dropout} 0,7 y parada temprana con paciencia de diez épocas, definida en \texttt{params.yaml} y ejecutada en \texttt{steps/09\_pointnet/train.py}.
+En esta sección se describe el uso de modelos preentrenados. No se emplearon modelos preentrenados ni técnicas de \textit{transfer learning} o \textit{fine-tuning} como punto de partida. Todos los clasificadores, tanto los clásicos \textit{Random Forest}, \textit{XGBoost} y \textit{LightGBM} del capítulo \ref{sec:datasets} como \textit{PointNet++} por nube cruda, fueron entrenados desde cero con inicialización aleatoria sobre los 38 individuos etiquetados del bosque. La configuración de PointNet++ corresponde a 2048 puntos por árbol, \texttt{hidden\_channels} 32 64 128 256, optimizador Adam con \texttt{learning\_rate} 0,001, \texttt{weight\_decay} 0,001, \texttt{dropout} 0,7 y parada temprana con paciencia de diez épocas, definida en \texttt{params.yaml} y ejecutada en \texttt{steps/09\_pointnet/train.py}.
 
 La infraestructura para \textit{fine-tuning} con \texttt{--checkpoint} y \texttt{--freeze-blocks} existe en \texttt{steps/09\_pointnet/train.py} como opción de línea de comandos, pero no fue utilizada en el flujo canónico del proyecto (\texttt{dvc.yaml} \texttt{train\_baselines} y \texttt{train\_pointnet} sin \texttt{--checkpoint}). Con un conjunto de 38 individuos y clases con \texttt{n<15}, el uso de pesos preentrenados en \textit{ModelNet} o \textit{ShapeNet} no se consideró adecuado, ya que el dominio LiDAR forestal difiere del de objetos sintéticos y el tamaño muestral no permite una adaptación fiable sin sobreajuste. Por ello no corresponde la tabla de modelos preentrenados con arquitectura y dataset de preentrenamiento prevista en \texttt{Estructuras Memoria Tecnica.csv:12}, y se deja constancia de que el entrenamiento fue íntegramente desde cero.
 
@@ -107,7 +107,7 @@ En esta sección se describe la infraestructura de cómputo utilizada para el de
 
 La computadora personal se empleó para la mayor parte del pipeline, desde el teselado y la limpieza hasta la generación de \textit{DTM}/\textit{DSM}, la segmentación, la extracción de variables y el entrenamiento de los modelos clásicos. Este flujo, con 131 millones de puntos y 4,5\,GB, insume entre 30 y 90 minutos en una computadora moderna y no requiere aceleración por GPU; por ello \texttt{params.yaml} define \texttt{train.gpu\_available false} y el \textit{stage} \texttt{train\_pointnet} genera un \texttt{metrics.json} provisorio que permite que \texttt{dvc repro} continúe sin GPU.
 
-El entrenamiento de \textit{PointNet++} se realizó exclusivamente en \textit{Mendieta} Fase 2, único clúster del proyecto con GPU. Cada nodo cuenta con dos procesadores \textit{Intel Xeon E5-2680v2} de diez núcleos, 64\,GB de memoria y dos placas \textit{NVIDIA A30} de 24\,GB con arquitectura \textit{Ampere}, interconectadas por \textit{InfiniBand} y gestionadas por \texttt{SLURM} con la directiva \texttt{--gres=gpu:1}. El entorno se provisiona con \texttt{Rocky Linux 8.8}, controladores 535.54.03 y \texttt{CUDA} 11.8, y el flujo de despliegue sincroniza código y datos con \texttt{unc/deploy\_pointnet.sh} y recupera los resultados con \texttt{scp}. La tabla \ref{tab:infra} resume ambos entornos.
+El entrenamiento de \textit{PointNet++} se realizó exclusivamente en \textit{Mendieta} Fase 2, único clúster del proyecto con GPU. Cada nodo cuenta con dos procesadores \textit{Intel Xeon E5-2680v2} de diez núcleos, 64\,GB de memoria y dos placas \textit{NVIDIA A30} de 24\,GB con arquitectura \textit{Ampere}, interconectadas por \textit{InfiniBand} y gestionadas por \texttt{SLURM} con la directiva \texttt{--gres=gpu:1}. El entorno se provisiona con \texttt{Rocky Linux 8.8}, controladores 535.54.03 y CUDA 11.8, y el flujo de despliegue sincroniza código y datos con \texttt{unc/deploy\_pointnet.sh} y recupera los resultados con \texttt{scp}. La tabla \ref{tab:infra} resume ambos entornos.
 
 \begin{table}[htbp]
 \centering
@@ -115,12 +115,12 @@ El entrenamiento de \textit{PointNet++} se realizó exclusivamente en \textit{Me
 \setlength{\tabcolsep}{2pt}
 \caption{Infraestructura de desarrollo por rol.}
 \label{tab:infra}
-\begin{tabular}{p{2.8cm} p{4.0cm} p{5.5cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{5.5cm}}
 \toprule
 \textbf{Rol} & \textbf{Hardware} & \textbf{Software y uso} \\
 \midrule
-Desarrollo CPU (local) & PC x86-64, 30--90\,min para 131\,M puntos & \texttt{uv}, \texttt{DVC}, \texttt{Python} 3.11, \texttt{laspy}, \texttt{PDAL}, \texttt{scikit-learn}, \texttt{XGBoost}, \texttt{LightGBM}; 18 \textit{stages} sin GPU \\
-Entrenamiento GPU (Mendieta, CCAD-UNC) & 2$\times$ \textit{Xeon E5-2680v2} + 2$\times$ \textit{A30} 24\,GB por nodo, 64\,GB RAM, \texttt{CUDA} 11.8, \texttt{SLURM} & \texttt{PointNet++} (2048 puntos, \texttt{hidden\_channels} 32 64 128 256), \texttt{--gres=gpu:1} \\
+Desarrollo CPU (local) & PC x86-64, 30--90\,min para 131\,M puntos & \texttt{uv}, DVC, Python 3.11, laspy, PDAL, \texttt{scikit-learn}, XGBoost, LightGBM; 18 \textit{stages} sin GPU \\
+Entrenamiento GPU (Mendieta, CCAD-UNC) & 2$\times$ \textit{Xeon E5-2680v2} + 2$\times$ \textit{A30} 24\,GB por nodo, 64\,GB RAM, CUDA 11.8, \texttt{SLURM} & PointNet++ (2048 puntos, \texttt{hidden\_channels} 32 64 128 256), \texttt{--gres=gpu:1} \\
 Producción INTA & Por definir (fuera de alcance) & Entregables \texttt{trees.gpkg}, \texttt{rf\_model.joblib}, \texttt{params.yaml}; inferencia CPU suficiente \\
 \bottomrule
 \end{tabular}
