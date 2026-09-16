@@ -1,106 +1,168 @@
-\chapter{Diseño e implementación} % Main chapter title
+\chapter{Diseño e implementación}
 
-\label{Chapter3} % Change X to a consecutive number; for referencing this chapter elsewhere, use \ref{ChapterX}
+\label{Chapter3}
 
-En el presente capítulo se describe el diseño y la implementación del pipeline. Se detalla la arquitectura general, la preparación de datos a partir de la fuente descrita en el capítulo \ref{Chapter2}, y los componentes de entrenamiento y validación. La redacción sobre el contenido de la memoria debe hacerse en presente y todo lo referido al proyecto en pasado, siempre de modo impersonal.
+En el presente capítulo se describe el diseño y la implementación del pipeline. Se detalla el pipeline de datos desde la nube cruda hasta los rasgos por árbol, la arquitectura de los modelos tabulares y de PointNet++, y los criterios que sustentan las decisiones de diseño. La preparación aquí descrita corresponde a operaciones propias del proyecto sobre la fuente original del capítulo \ref{Chapter2}.
 
 \definecolor{mygreen}{rgb}{0,0.6,0}
 \definecolor{mygray}{rgb}{0.5,0.5,0.5}
 \definecolor{mymauve}{rgb}{0.58,0,0.82}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% parámetros para configurar el formato del código en los entornos lstlisting
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \lstset{ %
-  backgroundcolor=\color{white},   % choose the background color; you must add \usepackage{color} or \usepackage{xcolor}
-  basicstyle=\footnotesize,        % the size of the fonts that are used for the code
-  breakatwhitespace=false,         % sets if automatic breaks should only happen at whitespace
-  breaklines=true,                 % sets automatic line breaking
-  captionpos=b,                    % sets the caption-position to bottom
-  commentstyle=\color{mygreen},    % comment style
-  deletekeywords={...},            % if you want to delete keywords from the given language
-  %escapeinside={\%*}{*)},          % if you want to add LaTeX within your code
-  %extendedchars=true,              % lets you use non-ASCII characters; for 8-bits encodings only, does not work with UTF-8
-  %frame=single,	                % adds a frame around the code
-  keepspaces=true,                 % keeps spaces in text, useful for keeping indentation of code (possibly needs columns=flexible)
-  keywordstyle=\color{blue},       % keyword style
-  language=[ANSI]C,                % the language of the code
-  %otherkeywords={*,...},           % if you want to add more keywords to the set
-  numbers=left,                    % where to put the line-numbers; possible values are (none, left, right)
-  numbersep=5pt,                   % how far the line-numbers are from the code
-  numberstyle=\tiny\color{mygray}, % the style that is used for the line-numbers
-  rulecolor=\color{black},         % if not set, the frame-color may be changed on line-breaks within not-black text (e.g. comments (green here))
-  showspaces=false,                % show spaces everywhere adding particular underscores; it overrides 'showstringspaces'
-  showstringspaces=false,          % underline spaces within strings only
-  showtabs=false,                  % show tabs within strings adding particular underscores
-  stepnumber=1,                    % the step between two line-numbers. If it's 1, each line will be numbered
-  stringstyle=\color{mymauve},     % string literal style
-  tabsize=2,	                   % sets default tabsize to 2 spaces
-  title=\lstname,                  % show the filename of files included with \lstinputlisting; also try caption instead of title
-  morecomment=[s]{/*}{*/}
+  backgroundcolor=\color{white},
+  basicstyle=\footnotesize,
+  breaklines=true,
+  captionpos=b,
+  commentstyle=\color{mygreen},
+  keywordstyle=\color{blue},
+  language=[ANSI]C,
+  numbers=left,
+  numbersep=5pt,
+  numberstyle=\tiny\color{mygray},
+  showspaces=false,
+  showstringspaces=false,
+  tabsize=2,
 }
 
+%----------------------------------------------------------------------------------------
+\section{Pipeline de datos}
+\label{sec:pipeline}
+%----------------------------------------------------------------------------------------
+
+En esta sección se describe el pipeline de datos desde la recolección hasta la construcción del conjunto de trabajo. Se presentan las transformaciones aplicadas, los parámetros y los productos intermedios. Todo lo referido a la fuente original se encuentra en el capítulo \ref{Chapter2}.
+
+La figura \ref{fig:pipeline_datos} presenta el flujo completo implementado en el pipeline de DVC con 28 etapas.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{Figures/fig3_1_pipeline_datos.pdf}
+    \caption{Pipeline de datos desde nube cruda hasta rasgos por árbol. Las etapas corresponden al pipeline de DVC.}
+    \label{fig:pipeline_datos}
+\end{figure}
+
+\subsection{Adquisición y teselado}
+
+La nube cruda proviene del vuelo Yungas con 131 millones de puntos y 4,5\,GB en formato .las punto tipo 3, en EPSG:5346 (POSGAR 2007 / Argentina 4). El teselado dividió la nube en 54 tiles de 100\,m con 15\,m de solape, con conversión a .laz y corrección de CRS. La tabla \ref{tab:transformaciones} resume los parámetros principales.
+
+\subsection{Normalización y rasterización}
+
+La clasificación reutilizó las clases de proveedor 0 (vegetación), 2 (suelo) y 7 (ruido), con auditoría de suelo por tile y normalización de alturas con 8 vecinos de suelo para generar altura sobre el suelo, con detección automática de nubes ya normalizadas. Los modelos digitales se generaron con resolución de 2,0\,m mediante interpolador TIN para DTM y binning de máximo para DSM, con relleno de vacíos.
+
+La figura \ref{fig:ejemplo_preproceso} muestra ejemplos visuales del preproceso. Se trata de un placeholder que se reemplaza tras ejecutar el pipeline.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{Figures/fig3_2_placeholder.pdf}
+    \caption{Ejemplos visuales de preproceso. Placeholder: tile crudo RGB y CHM segmentado con 2442 árboles. Se genera con el pipeline.}
+    \label{fig:ejemplo_preproceso}
+\end{figure}
+
+\subsection{Segmentación de árboles individuales}
+
+El modelo de altura de dosel (CHM) se construyó con resolución de 0,5\,m y suavizado gaussiano con sigma 3,0 (aprox. 1,5\,m). La detección de ápices aplicó ventana variable por píxel $w(h)=\max(3,\lfloor(3+0,75h)/(4\cdot0,5)\rfloor\cdot4+1)$ con supresión de no máximos de 0,8\,m y segmentación watershed con altura mínima 3,0\,m. La validación contra 47 copas de campo obtuvo F1 de 0,82, con deduplicación de borde de 10\,m que redujo 2671 candidatos a 2442 árboles finales.
+
+\subsection{Extracción de rasgos y construcción del conjunto de trabajo}
+
+Cada árbol etiquetado cuenta con 29 variables estructurales y 113 variables con RGB. El tamaño se resume en tres niveles: nube cruda con 131 millones de puntos (217 millones con solape), 2671 candidatos y 2442 árboles tras deduplicación, y 38 individuos etiquetados tras empalme espacial con 7,0\,m (barrido de 5 a 15\,m, óptimo con cuatro individuos adicionales respecto a 5,0\,m).
+
+La tabla \ref{tab:transformaciones} sintetiza las transformaciones y la figura \ref{fig:distribucion_antes_despues} muestra la distribución por especie antes y después del empalme.
+
+\needspace{8\baselineskip}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Transformaciones principales del pipeline y parámetros.}
+\label{tab:transformaciones}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{4.3cm}}
+\toprule
+\textsc{Etapa} & \textsc{Parámetro} & \textsc{Valor y justificación} \\
+\midrule
+Teselado & tiling 100\,m / 15\,m solape & 54 tiles, balance entre memoria y solape para deduplicación. \\
+Normalización & hag\_neighbors 8, voxel 0,1\,m & HAG con 8 vecinos, detección automática de nube ya normalizada. \\
+Raster & TIN 2,0\,m, CHM 0,5\,m sigma 3,0 & DTM/DSM 2,0\,m, CHM 0,5\,m con suavizado 1,5\,m. \\
+Segmentación & $w(h)$, NMS 0,8\,m, compactness 0,1 & Ventana variable por altura, F1 0,82 vs LMF 0,48. \\
+Rasgos & voxel 0,5\,m, percentiles [10..95] & 27 estructurales + 84 RGB, QC 0,12\% missing. \\
+Empalme & max\_distance\_m 7,0\,m & Óptimo 38/48, barrido 5--15\,m. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Como se observa en la figura \ref{fig:distribucion_antes_despues}, la distribución antes y después del empalme muestra el desbalance que motiva la agrupación en grupo ecológico.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{Figures/fig3_3_distribucion_antes_despues.png}
+    \caption{Distribución por especie antes (48) y después del empalme (38). Dominante 23 y Subdominante 15.}
+    \label{fig:distribucion_antes_despues}
+\end{figure}
+
+Las clases se definen con base en la taxonomía del archivo \texttt{config/taxonomy.yaml}, que mapea cinco especies a cinco familias en relación uno a uno y a dos grupos ecológicos: Dominante (dosel emergente, \textit{Handroanthus impetiginosus} y \textit{Schinopsis lorentzii}) y Subdominante (estrato intermedio, \textit{Aspidosperma quebracho-blanco}, \textit{Anadenanthera colubrina} y \textit{Calycophyllum multiflorum}). La distribución tras el empalme es 22 SCLO, nueve CAPA, cinco ASQU, uno HAIM y uno ANCO, lo que resulta en 23 Dominante (60,5\,\%) y 15 Subdominante (39,5\,\%). La partición para validación es espacial y contigua en $y$ con tres pliegues (13, 13 y 12 individuos) y un hold-out de 26 para entrenamiento y 12 para prueba.
 
 %----------------------------------------------------------------------------------------
-%	SECTION 1
+\section{Arquitectura del modelo}
+\label{sec:arquitectura}
 %----------------------------------------------------------------------------------------
-\section{Preparación de datos}
 
-En esta sección se describe la preparación realizada sobre la fuente original del capítulo \ref{Chapter2} para construir el conjunto de trabajo. Todo lo aquí detallado corresponde a operaciones propias del proyecto y no a características de terceros.
+En esta sección se describe la arquitectura de los modelos utilizados y se justifican las decisiones de diseño. La elección de la taxonomía y de los modelos se realizó con base en la limitación muestral de 38 individuos y el desbalance con clases con $n<15$.
 
-El tamaño del dataset se resume en tres niveles que deben distinguirse para evitar confusión entre la detección masiva y el subconjunto etiquetado para aprendizaje automático. La nube cruda aporta 131 millones de puntos (217 millones tras el solapamiento de 54 tiles de 100\,m con 15\,m de solape), la segmentación detectó 2671 candidatos y 2442 árboles tras eliminar duplicados de borde (7,6 millones de puntos reasignados a treeID -1), y el empalme espacial entre copas de campo y ápices detectados, con max\_distance\_m 7,0\,m (barrido de 5 a 15\,m, óptimo en 7,0\,m con cuatro individuos adicionales respecto a 5,0\,m), produjo 38 individuos etiquetados para modelado. Este valor explica la diferencia entre los 120 árboles mencionados en el capítulo \ref{Chapter1} como referencia del sitio completo y los 38 efectivamente disponibles para entrenamiento en esta entrega.
+La agrupación en grupo ecológico se adoptó porque familia es uno a uno con especie en este conjunto (cinco especies corresponden a cinco familias), sin ganancia frente al desbalance. El archivo \texttt{config/taxonomy.yaml} mapea ASQU a Apocynaceae, ANCO a Fabaceae, SCLO a Anacardiaceae, HAIM a Bignoniaceae y CAPA a Rubiaceae, y a grupos Dominante (HAIM, SCLO, 23) y Subdominante (ASQU, ANCO, CAPA, 15). El parámetro train.taxonomy.level permite alternar entre grupo y especie.
 
-Cada árbol etiquetado cuenta con 29 variables estructurales en tree\_features.parquet y 113 variables (29 estructurales más 84 espectrales) en tree\_features\_with\_rgb.parquet, con un diccionario de variables en features\_dictionary.yaml.
+\subsection{Modelos tabulares de referencia}
 
-Las clases se definen con base en la taxonomía del archivo \texttt{config/taxonomy.yaml}, que mapea cinco especies a cinco familias en relación uno a uno y a dos grupos ecológicos por hábito en el bosque: Dominante (dosel emergente, \textit{Handroanthus impetiginosus} y \textit{Schinopsis lorentzii}) y Subdominante (estrato intermedio, \textit{Aspidosperma quebracho-blanco}, \textit{Anadenanthera colubrina} y \textit{Calycophyllum multiflorum}).
+La tabla \ref{tab:baselines} resume los tres modelos tabulares entrenados sobre 111 variables (27 estructurales + 84 RGB) con validación espacial de tres pliegues contiguos en $y$.
 
-La distribución tras el empalme con 38 individuos es 22, nueve, cinco, uno y uno en el orden SCLO, CAPA, ASQU, HAIM, ANCO, respectivamente, lo que resulta en 23 individuos Dominante (60,5\,\%) y 15 Subdominante (39,5\,\%), como se observa en la figura \ref{fig:distribucion} del capítulo \ref{Chapter2}. El desbalance es severo y dos clases con $n=1$ obtienen F1=0 en dos pliegues, lo que justifica el uso de class\_weight balanced\_subsample y la agrupación en grupo ecológico.
+\needspace{8\baselineskip}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Modelos tabulares de referencia e hiperparámetros.}
+\label{tab:baselines}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{3.8cm}}
+\toprule
+\textsc{Modelo} & \textsc{Librería} & \textsc{Hiperparámetros base} & \textsc{Hiperparámetros tuneados} \\
+\midrule
+Random Forest & scikit-learn & n\_estimators 100, max\_depth 10, class\_weight balanced & 275, 16, 6, balanced\_subsample (Optuna 50). \\
+XGBoost & xgboost & n\_estimators 100, max\_depth 6, learning\_rate 0,1 & Similar, con codificación de etiquetas. \\
+LightGBM & lightgbm & n\_estimators 100, max\_depth -1, learning\_rate 0,1 & leaf-wise, eficiente en memoria. \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-La partición para validación es espacial y contigua en $y$ con tres pliegues (13, 13 y 12 individuos) y un hold-out de 26 individuos para entrenamiento y 12 para prueba, correspondiente al pliegue norte. Las características registradas por punto incluyen coordenadas $x$, $y$, $z$, intensidad, número de retorno, clasificación (suelo 2, vegetación 0, ruido 7) y RGB de 16 bits reescalado a 8 bits. Los modelos digitales se generaron con resolución de 2,0\,m para DTM/DSM y 0,5\,m para CHM, y las variables por árbol incluyen percentiles de altura [10, 25, 50, 75, 90, 95], volumen de copa por voxel de 0,5\,m y descriptores de textura.
+La elección de Random Forest como referencia principal se justifica por su robustez con $n\ll p$ (38 individuos y 111 variables) y la corrección de desbalance con class\_weight balanced\_subsample, sin requerir GPU.
 
-\section{Análisis del software}
+\subsection{PointNet++ sobre nube cruda}
 
-Se puede agregar código o pseudocódigo dentro de un entorno lstlisting con el siguiente código:
+La figura \ref{fig:arquitectura} presenta la arquitectura de PointNet++ para nubes de puntos por árbol.
 
-\begin{verbatim}
-\begin{lstlisting}[caption= "un epígrafe descriptivo"]
-	las líneas de código irían aquí...
-\end{lstlisting}
-\end{verbatim}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{Figures/fig3_4_arquitectura.pdf}
+    \caption{Arquitectura PointNet++ para clasificación por árbol. Entrada $B\times2048\times6$, tres bloques SA y clasificador.}
+    \label{fig:arquitectura}
+\end{figure}
 
-A modo de ejemplo, se muestra el fragmento de código \ref{cod:vControl}:
+Cada nube por árbol se muestrea a 2048 puntos con o sin reemplazo, con centrado en media cero y escalado a norma unitaria, y con 6 canales (xyz + RGB normalizado 0--1) cuando use\_rgb es verdadero. La arquitectura aplica tres bloques de agrupamiento y muestreo (SA) con perceptrones multicapa, seguidos de max-pooling global y clasificador lineal.
 
-\begin{lstlisting}[label=cod:vControl,caption=Pseudocódigo del lazo principal de control.]  % Start your code-block
+La tabla \ref{tab:pointnet} detalla las capas y los parámetros.
 
-#define MAX_SENSOR_NUMBER 3
-#define MAX_ALARM_NUMBER  6
-#define MAX_ACTUATOR_NUMBER 6
+\needspace{8\baselineskip}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Capas y parámetros de PointNet++.}
+\label{tab:pointnet}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}p{4.5cm}}
+\toprule
+\textsc{Etapa} & \textsc{Canales} & \textsc{Notas} \\
+\midrule
+SA1 & 3$\rightarrow$32$\rightarrow$32$\rightarrow$64 & MLP con LayerNorm. \\
+SA2 & 64$\rightarrow$64$\rightarrow$64$\rightarrow$128 & Segundo bloque SA. \\
+SA3 & 128$\rightarrow$128$\rightarrow$256$\rightarrow$512 & Tercer bloque SA. \\
+Global & 512$\rightarrow$2/5 & Max-pool + lineal, dropout 0,7. \\
+Regularización & LayerNorm, dropout 0,7, EarlyStopping patience10 & Sobre macro-F1, weight\_decay 0,001. \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-uint32_t sensorValue[MAX_SENSOR_NUMBER];		
-FunctionalState alarmControl[MAX_ALARM_NUMBER];	//ENABLE or DISABLE
-state_t alarmState[MAX_ALARM_NUMBER];						//ON or OFF
-state_t actuatorState[MAX_ACTUATOR_NUMBER];			//ON or OFF
-
-void vControl() {
-
-	initGlobalVariables();
-	
-	period = 500 ms;
-		
-	while(1) {
-
-		ticks = xTaskGetTickCount();
-		
-		updateSensors();
-		
-		updateAlarms();
-		
-		controlActuators();
-		
-		vTaskDelayUntil(&ticks, period);
-	}
-}
-\end{lstlisting}
-
-
+Los canales ocultos son configurables vía hidden\_channels con valor por defecto 32 64 128 256 según los parámetros del pipeline. La entrada es $B\times2048\times6$ y la salida son logits para 2 clases (grupo) o 5 clases (especie). La decisión de usar PointNet++ se justifica por aprender geometría cruda sin rasterización, frente a los tabulares que dependen de rasgos artesanales, y por la disponibilidad de torch-geometric para nubes irregulares.
 
