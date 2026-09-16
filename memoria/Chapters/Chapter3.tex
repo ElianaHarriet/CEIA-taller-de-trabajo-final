@@ -42,11 +42,11 @@ La figura \ref{fig:pipeline_datos} presenta el flujo completo implementado en el
 
 \subsection{Adquisición y teselado}
 
-La nube cruda proviene del vuelo Yungas con 131 millones de puntos y 4,5\,GB en formato .las punto tipo 3, en EPSG:5346 (POSGAR 2007 / Argentina 4). El teselado dividió la nube en 54 tiles de 100\,m con 15\,m de solape, con conversión a .laz y corrección de CRS. La tabla \ref{tab:transformaciones} resume los parámetros principales.
+La nube cruda proviene del vuelo Yungas con 131 millones de puntos y 4.5\,GB en formato .las punto tipo 3, en EPSG:5346 (POSGAR 2007 / Argentina 4). El teselado dividió la nube en 54 tiles de 100\,m con 15\,m de solape, con conversión a .laz y corrección de CRS. La tabla \ref{tab:transformaciones} resume los parámetros principales.
 
 \subsection{Normalización y rasterización}
 
-La clasificación reutilizó las clases de proveedor 0 (vegetación), 2 (suelo) y 7 (ruido), con auditoría de suelo por tile y normalización de alturas con 8 vecinos de suelo para generar altura sobre el suelo, con detección automática de nubes ya normalizadas. Los modelos digitales se generaron con resolución de 2,0\,m mediante interpolador TIN para DTM y binning de máximo para DSM, con relleno de vacíos.
+La clasificación reutilizó las clases de proveedor 0 (vegetación), 2 (suelo) y 7 (ruido), con auditoría de suelo por tile y normalización de alturas con 8 vecinos de suelo para generar altura sobre el suelo, con detección automática de nubes ya normalizadas. Los modelos digitales se generaron con resolución de 2.0\,m mediante interpolador TIN para DTM y binning de máximo para DSM, con relleno de vacíos.
 
 La figura \ref{fig:ejemplo_preproceso} muestra ejemplos visuales del preproceso. Se trata de un placeholder que se reemplaza tras ejecutar el pipeline.
 
@@ -59,11 +59,11 @@ La figura \ref{fig:ejemplo_preproceso} muestra ejemplos visuales del preproceso.
 
 \subsection{Segmentación de árboles individuales}
 
-El modelo de altura de dosel (CHM) se construyó con resolución de 0,5\,m y suavizado gaussiano con sigma 3,0 (aprox. 1,5\,m). La detección de ápices aplicó ventana variable por píxel $w(h)=\max(3,\lfloor(3+0,75h)/(4\cdot0,5)\rfloor\cdot4+1)$ con supresión de no máximos de 0,8\,m y segmentación watershed con altura mínima 3,0\,m. La validación contra 47 copas de campo obtuvo F1 de 0,82, con deduplicación de borde de 10\,m que redujo 2671 candidatos a 2442 árboles finales.
+El modelo de altura de dosel (CHM) se construyó con resolución de 0.5\,m y suavizado gaussiano con sigma 3.0 (aprox. 1.5\,m). La detección de ápices aplicó ventana variable por píxel $w(h)=\max(3,\lfloor(3+0.75h)/(4\cdot0.5)\rfloor\cdot4+1)$ con supresión de no máximos de 0.8\,m y segmentación watershed con altura mínima 3.0\,m. La validación contra 47 copas de campo obtuvo F1 de 0.82, con deduplicación de borde de 10\,m que redujo 2671 candidatos a 2442 árboles finales.
 
 \subsection{Extracción de rasgos y construcción del conjunto de trabajo}
 
-Cada árbol etiquetado cuenta con 29 variables estructurales y 113 variables con RGB. El tamaño se resume en tres niveles: nube cruda con 131 millones de puntos (217 millones con solape), 2671 candidatos y 2442 árboles tras deduplicación, y 38 individuos etiquetados tras empalme espacial con 7,0\,m (barrido de 5 a 15\,m, óptimo con cuatro individuos adicionales respecto a 5,0\,m).
+Cada árbol etiquetado cuenta con 29 variables estructurales y 113 variables con RGB. El tamaño se resume en tres niveles: nube cruda con 131 millones de puntos (217 millones con solape), 2671 candidatos y 2442 árboles tras deduplicación, y 38 individuos etiquetados tras empalme espacial con 7.0\,m (barrido de 5 a 15\,m, óptimo con cuatro individuos adicionales respecto a 5.0\,m).
 
 La tabla \ref{tab:transformaciones} sintetiza las transformaciones y la figura \ref{fig:distribucion_antes_despues} muestra la distribución por especie antes y después del empalme.
 
@@ -78,11 +78,11 @@ La tabla \ref{tab:transformaciones} sintetiza las transformaciones y la figura \
 \textsc{Etapa} & \textsc{Parámetro} & \textsc{Valor y justificación} \\
 \midrule
 Teselado & tiling 100\,m / 15\,m solape & 54 tiles, balance entre memoria y solape para deduplicación. \\
-Normalización & hag\_neighbors 8, voxel 0,1\,m & HAG con 8 vecinos, detección automática de nube ya normalizada. \\
-Raster & TIN 2,0\,m, CHM 0,5\,m sigma 3,0 & DTM/DSM 2,0\,m, CHM 0,5\,m con suavizado 1,5\,m. \\
-Segmentación & $w(h)$, NMS 0,8\,m, compactness 0,1 & Ventana variable por altura, F1 0,82 vs LMF 0,48. \\
-Rasgos & voxel 0,5\,m, percentiles [10..95] & 27 estructurales + 84 RGB, QC 0,12\% missing. \\
-Empalme & max\_distance\_m 7,0\,m & Óptimo 38/48, barrido 5--15\,m. \\
+Normalización & hag\_neighbors 8, voxel 0.1\,m & HAG con 8 vecinos, detección automática de nube ya normalizada. \\
+Raster & TIN 2.0\,m, CHM 0.5\,m sigma 3.0 & DTM/DSM 2.0\,m, CHM 0.5\,m con suavizado 1.5\,m. \\
+Segmentación & $w(h)$, NMS 0.8\,m, compactness 0.1 & Ventana variable por altura, F1 0.82 vs LMF 0.48. \\
+Rasgos & voxel 0.5\,m, percentiles [10..95] & 27 estructurales + 84 RGB, QC 0.12\% missing. \\
+Empalme & max\_distance\_m 7.0\,m & Óptimo 38/48, barrido 5--15\,m. \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -96,7 +96,7 @@ Como se observa en la figura \ref{fig:distribucion_antes_despues}, la distribuci
     \label{fig:distribucion_antes_despues}
 \end{figure}
 
-Las clases se definen con base en la taxonomía del archivo \texttt{config/taxonomy.yaml}, que mapea cinco especies a cinco familias en relación uno a uno y a dos grupos ecológicos: Dominante (dosel emergente, \textit{Handroanthus impetiginosus} y \textit{Schinopsis lorentzii}) y Subdominante (estrato intermedio, \textit{Aspidosperma quebracho-blanco}, \textit{Anadenanthera colubrina} y \textit{Calycophyllum multiflorum}). La distribución tras el empalme es 22 SCLO, nueve CAPA, cinco ASQU, uno HAIM y uno ANCO, lo que resulta en 23 Dominante (60,5\,\%) y 15 Subdominante (39,5\,\%). La partición para validación es espacial y contigua en $y$ con tres pliegues (13, 13 y 12 individuos) y un hold-out de 26 para entrenamiento y 12 para prueba.
+Las clases se definen con base en la taxonomía, que mapea cinco especies a cinco familias en relación uno a uno y a dos grupos ecológicos: Dominante (dosel emergente, \textit{Handroanthus impetiginosus} y \textit{Schinopsis lorentzii}) y Subdominante (estrato intermedio, \textit{Aspidosperma quebracho-blanco}, \textit{Anadenanthera colubrina} y \textit{Calycophyllum multiflorum}). La distribución tras el empalme es 22 SCLO, nueve CAPA, cinco ASQU, uno HAIM y uno ANCO, lo que resulta en 23 Dominante (60.5\,\%) y 15 Subdominante (39.5\,\%). La partición para validación es espacial y contigua en $y$ con tres pliegues (13, 13 y 12 individuos) y un hold-out de 26 para entrenamiento y 12 para prueba.
 
 %----------------------------------------------------------------------------------------
 \section{Arquitectura del modelo}
@@ -105,7 +105,7 @@ Las clases se definen con base en la taxonomía del archivo \texttt{config/taxon
 
 En esta sección se describe la arquitectura de los modelos utilizados y se justifican las decisiones de diseño. La elección de la taxonomía y de los modelos se realizó con base en la limitación muestral de 38 individuos y el desbalance con clases con $n<15$.
 
-La agrupación en grupo ecológico se adoptó porque familia es uno a uno con especie en este conjunto (cinco especies corresponden a cinco familias), sin ganancia frente al desbalance. El archivo \texttt{config/taxonomy.yaml} mapea ASQU a Apocynaceae, ANCO a Fabaceae, SCLO a Anacardiaceae, HAIM a Bignoniaceae y CAPA a Rubiaceae, y a grupos Dominante (HAIM, SCLO, 23) y Subdominante (ASQU, ANCO, CAPA, 15). El parámetro train.taxonomy.level permite alternar entre grupo y especie.
+La agrupación en grupo ecológico se adoptó porque familia es uno a uno con especie en este conjunto (cinco especies corresponden a cinco familias), sin ganancia frente al desbalance. La taxonomía mapea ASQU a Apocynaceae, ANCO a Fabaceae, SCLO a Anacardiaceae, HAIM a Bignoniaceae y CAPA a Rubiaceae, y a grupos Dominante (HAIM, SCLO, 23) y Subdominante (ASQU, ANCO, CAPA, 15). El parámetro train.taxonomy.level permite alternar entre grupo y especie.
 
 \subsection{Modelos tabulares de referencia}
 
@@ -122,8 +122,8 @@ La tabla \ref{tab:baselines} resume los tres modelos tabulares entrenados sobre 
 \textsc{Modelo} & \textsc{Librería} & \textsc{Hiperparámetros base} & \textsc{Hiperparámetros tuneados} \\
 \midrule
 Random Forest & scikit-learn & n\_estimators 100, max\_depth 10, class\_weight balanced & 275, 16, 6, balanced\_subsample (Optuna 50). \\
-XGBoost & xgboost & n\_estimators 100, max\_depth 6, learning\_rate 0,1 & Similar, con codificación de etiquetas. \\
-LightGBM & lightgbm & n\_estimators 100, max\_depth -1, learning\_rate 0,1 & leaf-wise, eficiente en memoria. \\
+XGBoost & xgboost & n\_estimators 100, max\_depth 6, learning\_rate 0.1 & Similar, con codificación de etiquetas. \\
+LightGBM & lightgbm & n\_estimators 100, max\_depth -1, learning\_rate 0.1 & leaf-wise, eficiente en memoria. \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -158,11 +158,39 @@ La tabla \ref{tab:pointnet} detalla las capas y los parámetros.
 SA1 & 3$\rightarrow$32$\rightarrow$32$\rightarrow$64 & MLP con LayerNorm. \\
 SA2 & 64$\rightarrow$64$\rightarrow$64$\rightarrow$128 & Segundo bloque SA. \\
 SA3 & 128$\rightarrow$128$\rightarrow$256$\rightarrow$512 & Tercer bloque SA. \\
-Global & 512$\rightarrow$2/5 & Max-pool + lineal, dropout 0,7. \\
-Regularización & LayerNorm, dropout 0,7, EarlyStopping patience10 & Sobre macro-F1, weight\_decay 0,001. \\
+Global & 512$\rightarrow$2/5 & Max-pool + lineal, dropout 0.7. \\
+Regularización & LayerNorm, dropout 0.7, EarlyStopping patience10 & Sobre macro-F1, weight\_decay 0.001. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Los canales ocultos son configurables vía hidden\_channels con valor por defecto 32 64 128 256 según los parámetros del pipeline. La entrada es $B\times2048\times6$ y la salida son logits para 2 clases (grupo) o 5 clases (especie). La decisión de usar PointNet++ se justifica por aprender geometría cruda sin rasterización, frente a los tabulares que dependen de rasgos artesanales, y por la disponibilidad de torch-geometric para nubes irregulares.
+Los canales ocultos son configurables vía hidden\_channels, con valores por defecto por bloque SA detallados en la Tabla \ref{tab:pointnet} (32, 64, 128 y 256). La entrada es $B\times2048\times6$ y la salida son logits para 2 clases (grupo) o 5 clases (especie). La decisión de usar PointNet++ se justifica por aprender geometría cruda sin rasterización, frente a los tabulares que dependen de rasgos artesanales, y por la disponibilidad de torch-geometric para nubes irregulares.
+
+%----------------------------------------------------------------------------------------
+\section{Entrenamiento y optimización}
+\label{sec:entrenamiento}
+%----------------------------------------------------------------------------------------
+
+En esta sección se describirá el proceso de entrenamiento, los hiperparámetros, el optimizador y la estrategia de regularización. Placeholder: se detallará la búsqueda con Optuna (50 ensayos), \texttt{learning\_rate}, \texttt{batch\_size} y validación espacial. Se generará con el pipeline.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{Figures/fig3_2_placeholder.pdf}
+    \caption{Placeholder entrenamiento y optimización. Se genera con el pipeline.}
+    \label{fig:placeholder_entrenamiento}
+\end{figure}
+
+%----------------------------------------------------------------------------------------
+\section{Integración e implementación del sistema}
+\label{sec:integracion}
+%----------------------------------------------------------------------------------------
+
+En esta sección se describirá la integración del modelo en el sistema final y el flujo de inferencia en producción. Placeholder: se detallará la API/interfaz y el despliegue en Mendieta con \texttt{--gres=gpu:1}. Se genera con el pipeline.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{Figures/fig3_2_placeholder.pdf}
+    \caption{Placeholder integración del sistema. Se genera con el pipeline.}
+    \label{fig:placeholder_integracion}
+\end{figure}
 

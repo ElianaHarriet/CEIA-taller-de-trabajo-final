@@ -22,7 +22,7 @@ La figura \ref{fig:chm-copas} ilustra el tipo de producto que se deriva de una n
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.70\textwidth]{Figures/fig1_1_CHM_real.png}
-    \caption{CHM con copas derivado de nube preliminar Taller UNJu (4,2 GB).}
+    \caption{CHM con copas derivado de nube preliminar Taller UNJu (4.2 GB).}
     \label{fig:chm-copas}
 \end{figure}
 
@@ -53,9 +53,9 @@ La motivación del trabajo es doble. Desde el punto de vista operativo, dotar al
 
 En esta sección se revisan trabajos previos de clasificación de especies arbóreas a partir de datos LiDAR e inteligencia artificial. Se consideran dos familias de enfoques presentes en el pipeline de la figura \ref{fig:diagBloques}: modelos clásicos entrenados sobre rasgos estructurales por árbol y redes profundas que operan directamente sobre la nube de puntos. La tabla \ref{tab:estado-arte} sintetiza la comparación según el esquema obligatorio modelo | dataset | métricas | limitación \citep{quan2023tree,fan2023pointnet}.
 
-Quan et al. \citep{quan2023tree} estudian un bosque secundario natural templado con sistema UAV LiDAR e hiperespectral. Tras seleccionar rasgos por un enfoque híbrido de correlación y eliminación recursiva, evalúan un clasificador Random Forest. Con solo LiDAR obtienen \textit{overall accuracy} (OA) de 60,0\,\%, con solo hiperespectral 64,8\,\% y con la fusión LiDAR+HSI 75,7\,\%. Los rasgos más influyentes son la intensidad media de retornos simples (LiDAR) y el índice \textit{Visible Atmospherically Resistant Index} (HSI) en borde rojo, y demuestran robustez con densidades no inferiores a $\sim$5 pts/m$^2$ y resolución hiperespectral $\geq$0,3\,m. La limitación relevante es que solo LiDAR resulta insuficiente en bosque natural complejo y la ganancia depende de la fusión y de una selección de rasgos dependiente de la segmentación de copas, sin validación de transferibilidad entre sitios.
+Quan et al. \citep{quan2023tree} estudian un bosque secundario natural templado con sistema UAV LiDAR e hiperespectral. Tras seleccionar rasgos por un enfoque híbrido de correlación y eliminación recursiva, evalúan un clasificador Random Forest. Con solo LiDAR obtienen \textit{overall accuracy} (OA) de 60.0\,\%, con solo hiperespectral 64.8\,\% y con la fusión LiDAR+HSI 75.7\,\%. Los rasgos más influyentes son la intensidad media de retornos simples (LiDAR) y el índice \textit{Visible Atmospherically Resistant Index} (HSI) en borde rojo, y demuestran robustez con densidades no inferiores a $\sim$5 pts/m$^2$ y resolución hiperespectral $\geq$0.3\,m. La limitación relevante es que solo LiDAR resulta insuficiente en bosque natural complejo y la ganancia depende de la fusión y de una selección de rasgos dependiente de la segmentación de copas, sin validación de transferibilidad entre sitios.
 
-Fan et al. \citep{fan2023pointnet} abordan la clasificación con PointNet++ sobre datos aéreos. Seleccionan 11 especies en humedales del estuario del río Minjiang y parque Sanjiangkou (Fuzhou), construyen conjuntos de entrenamiento y prueba tras preproceso y segmentación individual, y comparan remuestreo directo versus remuestreo mejorado. Con el método \textit{multi-scale grouping} (MSG), 2048 puntos tras mejora y batch size 16 alcanzan OA de 91,82\,\%. El remuestreo mejorado supera al directo y el método MSG supera al agrupamiento simple (SSG); el sobremuestreo degrada por sobreajuste. La limitación es la necesidad de un remuestreo uniforme a cardinalidad fija, la sensibilidad a la heterogeneidad de densidad entre ALS y TLS, y el requerimiento de cientos de individuos por clase para sostener esa performance, condición no comparable al escenario con clases con $n<15$.
+Fan et al. \citep{fan2023pointnet} abordan la clasificación con PointNet++ sobre datos aéreos. Seleccionan 11 especies en humedales del estuario del río Minjiang y parque Sanjiangkou (Fuzhou), construyen conjuntos de entrenamiento y prueba tras preproceso y segmentación individual, y comparan remuestreo directo versus remuestreo mejorado. Con el método \textit{multi-scale grouping} (MSG), 2048 puntos tras mejora y batch size 16 alcanzan OA de 91.82\,\%. El remuestreo mejorado supera al directo y el método MSG supera al agrupamiento simple (SSG); el sobremuestreo degrada por sobreajuste. La limitación es la necesidad de un remuestreo uniforme a cardinalidad fija, la sensibilidad a la heterogeneidad de densidad entre ALS y TLS, y el requerimiento de cientos de individuos por clase para sostener esa performance, condición no comparable al escenario con clases con $n<15$.
 
 Los enfoques clásicos muestran buen desempeño con pocos datos pero dependen críticamente de la calidad de la segmentación y de rasgos artesanales, mientras que los profundos sobre nube cruda elevan la OA por encima de 90\,\% cuando se dispone de datasets grandes y densos. Esta brecha motiva la evaluación intrasitio con validación espacial y la agrupación en grupo ecológico propuesta en la sección \ref{sec:objetivos}.
 
@@ -70,8 +70,8 @@ Los enfoques clásicos muestran buen desempeño con pocos datos pero dependen cr
 \toprule
 \textsc{Autor (año)} & \textsc{Modelo} & \textsc{Dataset} & \textsc{Métricas} & \textsc{Limitación relevante} \\
 \midrule
-Quan et al. (2023) \citep{quan2023tree} & Random Forest sobre rasgos LiDAR+HSI & Bosque secundario natural (China, UAV LiDAR+HSI, $\geq$5 pts/m$^2$) & OA 60,0\,\% solo LiDAR; 75,7\,\% fusión. & Solo LiDAR insuficiente; requiere fusión HSI; sin transferibilidad entre sitios. \\
-Fan et al. (2023) \citep{fan2023pointnet} & PointNet++ MSG, 2048 pts, remuestreo mejorado & 11 especies, airborne LiDAR (Fuzhou, humedales) & OA 91,82\,\%. & Requiere cardinalidad fija y mejora de nube; sensible a densidad; necesita $n$ grande por clase. \\
+Quan et al. (2023) \citep{quan2023tree} & Random Forest sobre rasgos LiDAR+HSI & Bosque secundario natural (China, UAV LiDAR+HSI, $\geq$5 pts/m$^2$) & OA 60.0\,\% solo LiDAR; 75.7\,\% fusión. & Solo LiDAR insuficiente; requiere fusión HSI; sin transferibilidad entre sitios. \\
+Fan et al. (2023) \citep{fan2023pointnet} & PointNet++ MSG, 2048 pts, remuestreo mejorado & 11 especies, airborne LiDAR (Fuzhou, humedales) & OA 91.82\,\%. & Requiere cardinalidad fija y mejora de nube; sensible a densidad; necesita $n$ grande por clase. \\
 \bottomrule
 \end{tabular}
 \end{table}

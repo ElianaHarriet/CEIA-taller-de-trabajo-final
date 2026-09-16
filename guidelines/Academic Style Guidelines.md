@@ -154,21 +154,22 @@ Solo para términos técnicos en inglés que aclaran sigla dentro del texto del 
 - Números en tablas y listas técnicas
 
 ### Decimales
-**Regla:** Usar coma para separador decimal en español académico.
+**Regla:** Usar punto para separador decimal, también en español académico (actualizado 16/09/2026 a pedido, revierte V2 P24). La coma como separador decimal queda deshabilitada en este trabajo.
 
 **Ejemplos:**
-- ❌ "macro-F1 ≥ 0.70"
-- ✅ "macro-F1 ≥ 0,70"
-- ❌ "umbral de 0.50"
-- ✅ "umbral de 0,50"
-- ❌ "5.0 puntos/m2" en texto/caption → ✅ "5,0 puntos/m2" (V2 P24 highlight "coma para decimales")
-- ❌ "Fig. 2.2: media 5.0" → ✅ "media 5,0"
+- ❌ "macro-F1 ≥ 0,70"
+- ✅ "macro-F1 ≥ 0.70"
+- ❌ "umbral de 0,50"
+- ✅ "umbral de 0.50"
+- ❌ "5,0 puntos/m2" en texto/caption → ✅ "5.0 puntos/m2"
+- ❌ "Fig. 2.2: media 5,0" → ✅ "media 5.0"
+- ❌ "2,0 m" → ✅ "2.0 m" ; "0,5 m" → "0.5 m" ; "60,0 %" → "60.0 %"
 
-**Excepciones:**
-- Versiones de formato técnico: LAS 1.2/1.4 (mantener punto)
-- Números de leyes y normativas: Ley 25.326 (mantener punto)
-- Comandos y parámetros LaTeX: width=0.6, vspace{0.5em} (mantener punto)
-- Literales de código/`params.yaml`: \texttt{learning\_rate: 0.001} (mantener punto del literal)
+**Excepciones (mantienen punto, ya coincidentes con regla general):**
+- Versiones de formato técnico: LAS 1.2/1.4
+- Números de leyes y normativas: Ley 25.326
+- Comandos y parámetros LaTeX: width=0.6, vspace{0.5em}
+- Literales de código/`params.yaml`: \texttt{learning\_rate: 0.001}
 
 ### Separadores de miles
 **Regla:** No usar puntos ni comas como separadores de miles en español académico. Usar espacio fino o nada.
@@ -611,9 +612,9 @@ La figura~\ref{fig:densidad} muestra la distribución de densidad por tile (medi
 **Regla:** Cap. 2 presenta frameworks, datasets e infraestructura a nivel de herramienta y versión, sin hiperparámetros ni detalles de arquitectura. Los hiperparámetros (`learning_rate`, `hidden_channels`, `dropout`, `batch_size`, `weight_decay`), la arquitectura por capas y los valores de `params.yaml` corresponden a Cap. 3 (Diseño e implementación).
 
 **Ejemplos:**
-- ❌ En Cap. 2: "PointNet++ por árbol (2048 puntos, `hidden_channels` 32 64 128 256, `LayerNorm`, `dropout` 0,7)"
+- ❌ En Cap. 2: "PointNet++ por árbol (2048 puntos, `hidden_channels` 32 64 128 256, `LayerNorm`, `dropout` 0.7)"
 - ✅ En Cap. 2: "PointNet++ por árbol (2048 puntos)"
-- ✅ En Cap. 3: "PointNet++ con `hidden_channels` 32 64 128 256, `LayerNorm` y `dropout` 0,7, `learning_rate` 0,001"
+- ✅ En Cap. 3: "PointNet++ con `hidden_channels` por bloque SA (32, 64, 128 y 256, Tabla 3.3), `LayerNorm` y `dropout` 0.7, `learning_rate` 0.001"
 
 **Checklist:**
 - [ ] Cap. 2 menciona frameworks y versiones, no hiperparámetros
