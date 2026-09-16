@@ -53,7 +53,7 @@ Los datos provienen de la Estación Experimental de Cultivos Tropicales del INTA
 
 Los datos de campo consisten en dos capas vectoriales en formato .shp: Arboles.shp con 48 individuos georreferenciados y Copa.shp con 47 copas delimitadas. La distribución de campo comprende cinco especies: \textit{Schinopsis lorentzii} (quebracho colorado santiagueño) 24 (50,0\,\%), \textit{Calycophyllum multiflorum} (palo blanco) 14 (29,2\,\%), \textit{Aspidosperma quebracho-blanco} (quebracho blanco) seis (12,5\,\%), \textit{Anadenanthera colubrina} (cebil colorado) tres (6,3\,\%) y \textit{Handroanthus impetiginosus} (lapacho rosado) uno (2,1\,\%).
 
-La tabla \ref{tab:datasets} resume la fuente original por nivel. Todo lo referido a la preparación (segmentación de árboles individuales, emparejamiento espacial con max\_distance\_m, construcción de tree\_features.parquet y agrupación en grupo ecológico) se detalla en el capítulo \ref{Chapter3}.
+La tabla \ref{tab:datasets} resume la fuente original por nivel. Todo lo referido a la preparación (segmentación de árboles individuales, emparejamiento espacial con max\_distance\_m, construcción de tree\_features.parquet y agrupación en grupo ecológico) se detalla en el capítulo \ref{Chapter3} (Diseño e implementación).
 
 \needspace{8\baselineskip}
 \begin{table}[htbp]
@@ -108,7 +108,7 @@ La infraestructura para fine-tuning con --checkpoint y --freeze-blocks existe en
 \section{Infraestructura de cómputo}
 \label{sec:infra}
 
-En esta sección se describe la infraestructura de cómputo utilizada para el desarrollo. Se distinguen dos entornos de desarrollo: la computadora personal y el clúster Mendieta del Centro de Cómputo de Alto Desempeño de la Universidad Nacional de Córdoba, integrante del Sistema Nacional de Computación de Alto Desempeño \citep{UNC2026}. La infraestructura de producción donde el INTA alojará el software entregado queda fuera del alcance del trabajo y se aborda en el capítulo \ref{Chapter3}.
+En esta sección se describe la infraestructura de cómputo utilizada para el desarrollo. Se distinguen dos entornos de desarrollo: la computadora personal y el clúster Mendieta del Centro de Cómputo de Alto Desempeño de la Universidad Nacional de Córdoba, integrante del Sistema Nacional de Computación de Alto Desempeño \citep{UNC2026}. La infraestructura de producción donde el INTA alojará el software entregado queda fuera del alcance del trabajo y se aborda en el capítulo \ref{Chapter3} (Diseño e implementación).
 
 La computadora personal se empleó para la mayor parte del pipeline, desde el teselado y la limpieza hasta la generación de DTM/DSM, la segmentación, la extracción de variables y el entrenamiento de los modelos clásicos. Este flujo, con 131 millones de puntos y 4,5\,GB, insume entre 30 y 90 minutos en una computadora moderna y no requiere aceleración por GPU; por ello params.yaml define train.gpu\_available false y el stage train\_pointnet genera un metrics.json provisorio que permite que dvc repro continúe sin GPU.
 
