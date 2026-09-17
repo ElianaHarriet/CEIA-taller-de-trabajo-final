@@ -35,7 +35,7 @@ La figura \ref{fig:pipeline_datos} presenta el flujo completo implementado en el
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.88\textwidth]{Figures/fig3_1_pipeline_datos.png}
+    \includegraphics[width=0.88\textwidth]{Figures/fig3_1_pipeline_datos.pdf}
     \caption{Pipeline de datos desde nube cruda hasta rasgos por árbol. Las etapas corresponden al pipeline de DVC.}
     \label{fig:pipeline_datos}
 \end{figure}
@@ -48,20 +48,13 @@ La nube cruda proviene del vuelo Yungas con 131 millones de puntos y 4.5\,GB en 
 
 La clasificación reutilizó las clases de proveedor 0 (vegetación), 2 (suelo) y 7 (ruido), con auditoría de suelo por tile y normalización de alturas con 8 vecinos de suelo para generar altura sobre el suelo, con detección automática de nubes ya normalizadas. Los modelos digitales se generaron con resolución de 2.0\,m mediante interpolador TIN para DTM y binning de máximo para DSM, con relleno de vacíos.
 
-Las figuras \ref{fig:ejemplo_tile} y \ref{fig:ejemplo_chm} muestran ejemplos visuales del preproceso: tile crudo RGB y CHM segmentado con copas delimitadas.
+La figura \ref{fig:ejemplo_preproceso} muestra un ejemplo visual del preproceso.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.88\textwidth]{Figures/fig3_2a_tile_crudo.png}
     \caption{Ejemplo de tile crudo RGB (Taller UNJu).}
-    \label{fig:ejemplo_tile}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.88\textwidth]{Figures/fig3_2b_chm_segmentado.png}
-    \caption{CHM segmentado con copas delimitadas y 2442 árboles detectados.}
-    \label{fig:ejemplo_chm}
+    \label{fig:ejemplo_preproceso}
 \end{figure}
 
 \subsection{Segmentación de árboles individuales}
@@ -182,7 +175,7 @@ En esta sección se describirá el proceso de entrenamiento, los hiperparámetro
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.88\textwidth]{Figures/fig3_2_placeholder.pdf}
+    \includegraphics[width=0.88\textwidth]{Figures/fig3_5_placeholder.pdf}
     \caption{Placeholder entrenamiento y optimización. Se genera con el pipeline.}
     \label{fig:placeholder_entrenamiento}
 \end{figure}
@@ -196,8 +189,15 @@ En esta sección se describirá la integración del modelo en el sistema final y
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.88\textwidth]{Figures/fig3_2_placeholder.pdf}
+    \includegraphics[width=0.88\textwidth]{Figures/fig3_6_placeholder.pdf}
     \caption{Placeholder integración del sistema. Se genera con el pipeline.}
     \label{fig:placeholder_integracion}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{Figures/fig3_7_placeholder.pdf}
+    \caption{Placeholder flujo de inferencia en producción. Se genera con el pipeline.}
+    \label{fig:placeholder_inferencia}
 \end{figure}
 
