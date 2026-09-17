@@ -35,7 +35,7 @@ La figura \ref{fig:pipeline_datos} presenta el flujo completo implementado en el
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.88\textwidth]{Figures/fig3_1_pipeline_datos.pdf}
+    \includegraphics[width=0.88\textwidth]{Figures/fig3_1_pipeline_datos.png}
     \caption{Pipeline de datos desde nube cruda hasta rasgos por árbol. Las etapas corresponden al pipeline de DVC.}
     \label{fig:pipeline_datos}
 \end{figure}
@@ -48,13 +48,20 @@ La nube cruda proviene del vuelo Yungas con 131 millones de puntos y 4.5\,GB en 
 
 La clasificación reutilizó las clases de proveedor 0 (vegetación), 2 (suelo) y 7 (ruido), con auditoría de suelo por tile y normalización de alturas con 8 vecinos de suelo para generar altura sobre el suelo, con detección automática de nubes ya normalizadas. Los modelos digitales se generaron con resolución de 2.0\,m mediante interpolador TIN para DTM y binning de máximo para DSM, con relleno de vacíos.
 
-La figura \ref{fig:ejemplo_preproceso} muestra ejemplos visuales del preproceso. Se trata de un placeholder que se reemplaza tras ejecutar el pipeline.
+Las figuras \ref{fig:ejemplo_tile} y \ref{fig:ejemplo_chm} muestran ejemplos visuales del preproceso: tile crudo RGB y CHM segmentado con copas delimitadas.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.88\textwidth]{Figures/fig3_2_placeholder.pdf}
-    \caption{Ejemplos visuales de preproceso. Placeholder: tile crudo RGB y CHM segmentado con 2442 árboles. Se genera con el pipeline.}
-    \label{fig:ejemplo_preproceso}
+    \includegraphics[width=0.88\textwidth]{Figures/fig3_2a_tile_crudo.png}
+    \caption{Ejemplo de tile crudo RGB (Taller UNJu).}
+    \label{fig:ejemplo_tile}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{Figures/fig3_2b_chm_segmentado.png}
+    \caption{CHM segmentado con copas delimitadas y 2442 árboles detectados.}
+    \label{fig:ejemplo_chm}
 \end{figure}
 
 \subsection{Segmentación de árboles individuales}
