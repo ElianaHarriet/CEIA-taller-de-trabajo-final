@@ -22,7 +22,11 @@
 \usepackage[utf8]{inputenc} % Codificación de entrada UTF-8
 \usepackage[T1]{fontenc}    % Codificación de salida para caracteres especiales
 \usepackage{graphicx}       % Manejo de gráficos
+\usepackage{needspace}      % Evitar viudas/huérfanas y figuras huérfanas (Guidelines §7)
+\usepackage{float}          % Posicionamiento [H] para figuras dentro de subsección (Guidelines §17 P17)
+\usepackage{subcaption}     % Subfiguras con subcaptions (Fig 3.2a, 3.2b)
 \usepackage{eso-pic}        % Permite agregar fondos
+\usepackage{xr-hyper}       % Referencias cruzadas entre archivos con hyperref
 \usepackage{hyperref}       % Manejo de hipervínculos y marcadores
 
 % Redefinición de caracteres problemáticos en marcadores
@@ -48,6 +52,9 @@
   \def\^{}%
   \def\textunderscore{\_} % Manejo del subrayado en marcadores
 }
+
+% Referencias cruzadas entre capítulos
+\externaldocument[ch1-]{Chapters/Chapter1}
 
 
 % Definir comandos requeridos por la clase
@@ -77,9 +84,9 @@
 
 \begin{abstract}
 \addchaptertocentry{\abstractname} % Agregar resumen al índice
-Con base en la Carrera de Especialización en Inteligencia Artificial de la FIUBA, se desarrolló un sistema basado en inteligencia artificial para la segmentación de árboles individuales y la clasificación por grupo ecológico a partir de nubes de puntos LiDAR de bosques nativos de las Yungas, en colaboración con la Estación Experimental de Cultivos Tropicales del INTA Yuto.
+En el contexto de la Carrera de Especialización en Inteligencia Artificial de la FIUBA, se desarrolló un sistema basado en inteligencia artificial para la segmentación de árboles individuales y la clasificación por grupo ecológico a partir de nubes de puntos LiDAR de bosques nativos de las Yungas, en colaboración con la Estación Experimental de Cultivos Tropicales del INTA Yuto.
 
-El proyecto se implementó como un pipeline modular y reproducible y se validó de manera preliminar con validación espacial intra-sitio. Las herramientas de la carrera aplicadas comprenden el procesamiento de nubes de puntos, el aprendizaje automático y profundo y las técnicas de validación y evaluación de modelos de clasificación.
+El proyecto se implementó como un pipeline modular y reproducible y se validó de manera preliminar con validación espacial intrasitio. Las herramientas de la carrera aplicadas comprenden el procesamiento de nubes de puntos, el aprendizaje automático y profundo, y las técnicas de validación y evaluación de modelos de clasificación.
 \end{abstract}
 
 %----------------------------------------------------------------------------------------

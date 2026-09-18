@@ -1,6 +1,6 @@
 # Lineamientos de Estilo Académico para el Trabajo Final
 
-**Documento de referencia:** Compilación de correcciones aplicadas al charter del proyecto  
+**Documento de referencia:** Compilación de correcciones aplicadas al charter del proyecto y a V2 (PDF 33p, 19 highlights Sebastián Roldán 13/09/2026)  
 **Fecha de creación:** 10 de noviembre de 2025  
 **Propósito:** Mantener consistencia en el estilo académico a lo largo de todo el documento
 
@@ -84,25 +84,35 @@ Cuando después de dos puntos sigue una sigla técnica, mantener las mayúsculas
 
 ## 3. Uso de cursivas (itálicas)
 
-**Regla general:** Términos en inglés, expresiones latinas y siglas técnicas van en cursiva.
+### 3.1 Regla general: aclara sigla en inglés
 
-**Ejemplos:**
+**Regla:** Itálica reservada exclusivamente para (a) aclarar siglas en inglés y (b) términos técnicos en inglés no traducidos que requieren énfasis puntual. No usar para resaltar términos genéricos, marcas de herramientas sin sigla asociada ni nombres del sistema propio.
+
+**Ejemplos correctos (aclara sigla en inglés):**
 - ✅ \textit{Light Detection and Ranging} (LiDAR)
 - ✅ \textit{Cross-Industry Standard Process for Data Mining} (CRISP-DM)
 - ✅ \textit{e.g.}, \textit{i.e.}
-- ✅ \emph{Sprint Review}, \emph{Product Backlog}
-- ✅ \textit{DTM} (\textit{Digital Terrain Model})
-- ✅ \textit{DSM} (\textit{Digital Surface Model})
-- ✅ \textit{nDSM} (\textit{normalized DSM})
+- ✅ \textit{Digital Terrain Model} (DTM)
+- ✅ \textit{Visible Atmospherically Resistant Index} (VARI) — aclara sigla VARI
 
-**Siglas técnicas - primera aparición:**
-Cuando una sigla técnica aparece por primera vez, debe incluirse su definición completa en itálica:
+**Primera aparición con sigla:**
 - ✅ "Se generan el \textit{DTM} (\textit{Digital Terrain Model}, modelo digital del terreno) y el \textit{DSM} (\textit{Digital Surface Model}, modelo digital de superficie)"
-- Apariciones posteriores: usar solo \textit{DTM}, \textit{DSM}, \textit{nDSM} en itálica
+- Apariciones posteriores: usar solo \textit{DTM}, \textit{DSM} en itálica si aclara sigla; de lo contrario, regular.
 
 **Excepción:** Cuando el término extranjero ya está ampliamente adoptado y no requiere énfasis (evaluar caso por caso).
 
-### Regla especial: Items de listas
+### 3.2 Dónde NO usar itálica (V2 19 highlights)
+
+**Regla:** Todo \textit{...} debe justificar "aclara sigla en inglés". Si no, pasar a regular o a \texttt{} (§19).
+
+**Ejemplos (correcciones Sebastián Roldán):**
+- ❌ \textit{Baseline} — sin sigla asociada → ✅ Baseline (regular)
+- ❌ \textit{DataLoader}, \textit{LayerNorm}, \textit{torch-geometric}, \textit{RandomForestClassifier}, \textit{class weight}, \textit{TreeExplainer} → no aclaran sigla → ✅ regular (y si es nombre del sistema propio, \texttt{})
+- ❌ \textit{point clouds} genérico → ✅ point clouds en regular (o "nubes de puntos" en español)
+- ❌ \textit{batch size} como parámetro literal → ✅ \texttt{batch\_size} (literal de `params.yaml`, ver §19.1)
+- ✅ Auditoría global: buscar `\textit{` en todo el proyecto y validar uno por uno.
+
+### 3.3 Items de listas
 
 **Regla:** Los items de listas NO requieren cursiva. Usar texto plano para los labels/títulos de items.
 
@@ -119,9 +129,9 @@ Cuando una sigla técnica aparece por primera vez, debe incluirse su definición
 - Labels descriptivos en enumeraciones
 
 **Dónde SÍ usar cursiva en listas:**
-Solo para términos técnicos en inglés o conceptos específicos dentro del texto del item:
-- ✅ `\item Validación: se utilizará \textit{hold-out} por bloques o \textit{k-fold} espacial.`
-- ✅ `\item El modelo incluirá \textit{feature importance} y análisis de errores.`
+Solo para términos técnicos en inglés que aclaran sigla dentro del texto del item:
+- ✅ `\item Validación: se utilizará \textit{hold-out} por bloques o \textit{k-fold} espacial.` (hold-out/k-fold son siglas consagradas con guion en inglés)
+- ❌ `\item El modelo incluirá \textit{feature importance} y análisis de errores.` → ✅ regular salvo que aclare sigla
 
 ---
 
@@ -144,18 +154,22 @@ Solo para términos técnicos en inglés o conceptos específicos dentro del tex
 - Números en tablas y listas técnicas
 
 ### Decimales
-**Regla:** Usar coma para separador decimal en español académico.
+**Regla:** Usar punto para separador decimal, también en español académico (actualizado 16/09/2026 a pedido, revierte V2 P24). La coma como separador decimal queda deshabilitada en este trabajo.
 
 **Ejemplos:**
-- ❌ "macro-F1 ≥ 0.70"
-- ✅ "macro-F1 ≥ 0,70"
-- ❌ "umbral de 0.50"
-- ✅ "umbral de 0,50"
+- ❌ "macro-F1 ≥ 0,70"
+- ✅ "macro-F1 ≥ 0.70"
+- ❌ "umbral de 0,50"
+- ✅ "umbral de 0.50"
+- ❌ "5,0 puntos/m2" en texto/caption → ✅ "5.0 puntos/m2"
+- ❌ "Fig. 2.2: media 5,0" → ✅ "media 5.0"
+- ❌ "2,0 m" → ✅ "2.0 m" ; "0,5 m" → "0.5 m" ; "60,0 %" → "60.0 %"
 
-**Excepciones:**
-- Versiones de formato técnico: LAS 1.2/1.4 (mantener punto)
-- Números de leyes y normativas: Ley 25.326 (mantener punto)
-- Comandos y parámetros LaTeX: width=0.6, vspace{0.5em} (mantener punto)
+**Excepciones (mantienen punto, ya coincidentes con regla general):**
+- Versiones de formato técnico: LAS 1.2/1.4
+- Números de leyes y normativas: Ley 25.326
+- Comandos y parámetros LaTeX: width=0.6, vspace{0.5em}
+- Literales de código/`params.yaml`: \texttt{learning\_rate: 0.001}
 
 ### Separadores de miles
 **Regla:** No usar puntos ni comas como separadores de miles en español académico. Usar espacio fino o nada.
@@ -177,11 +191,12 @@ Solo para términos técnicos en inglés o conceptos específicos dentro del tex
 ## 5. Expresiones específicas
 
 ### "Con base en" vs "en base a"
-**Regla:** Usar "con base en" (forma académica correcta).
+**Regla:** Usar "con base en" (forma académica correcta). En el resumen, preferir la fórmula institucional acordada "En el contexto de la Carrera..." (V2 P3) en lugar de "Con base en la Carrera..." cuando se referencia el marco académico.
 
 **Ejemplos:**
 - ❌ "en base a los datos disponibles"
 - ✅ "con base en los datos disponibles"
+- ❌ "Con base en la Carrera de Especialización..." (resumen) → ✅ "En el contexto de la Carrera de Especialización en Inteligencia Artificial de la FIUBA, se desarrolló..."
 
 ### "A partir de"
 **Regla:** Preferir "a partir de" para indicar origen o fundamento.
@@ -237,7 +252,7 @@ Solo para términos técnicos en inglés o conceptos específicos dentro del tex
 ## 7. Control de viudas y huérfanas
 
 ### Títulos huérfanos
-**Regla:** Evitar que títulos importantes queden solos al final de una página.
+**Regla:** Evitar que títulos importantes queden solos al final de una página. Evitar también últimas líneas muy cortas (1-2 palabras) al final de párrafo/página ("evitar últimas líneas tan cortas", V2 P25).
 
 **Solución aplicada:**
 ```latex
@@ -245,10 +260,15 @@ Solo para términos técnicos en inglés o conceptos específicos dentro del tex
 \usepackage{needspace}
 \widowpenalty=10000
 \clubpenalty=10000
+\raggedbottom % si la clase lo permite
 
 % Antes de títulos importantes en el contenido:
 \needspace{3\baselineskip}
 \emph{Riesgos identificados:}
+
+% Antes de figura/tabla que corta párrafo:
+\needspace{8\baselineskip}
+\begin{table}[htbp] ... \end{table}
 ```
 
 **Cuándo aplicar `\needspace`:**
@@ -256,6 +276,8 @@ Solo para términos técnicos en inglés o conceptos específicos dentro del tex
 - Especialmente antes de listas que siguen a un subtítulo
 - En transiciones críticas del documento
 - Antes de items en listas que quedan huérfanos al final de página
+- **Antes de figuras/tablas** para que no corten un párrafo por la mitad (V2 P26 "la tabla no debe cortar un párrafo")
+- Cuando un párrafo termina con una línea de 1-2 palabras → reescribir párrafo o ajustar con `\looseness`/`\enlargethispage`
 
 **Importante:** La configuración global con `enumitem` (`\setlist{before=\needspace{...}}`) no funciona confiablemente para items internos de listas. Es mejor agregar `\needspace{4\baselineskip}` manualmente antes de cada item problemático.
 
@@ -269,9 +291,15 @@ Solo para términos técnicos en inglés o conceptos específicos dentro del tex
 - Definir términos técnicos la primera vez que se usan
 
 ### Párrafos
-- Mantener párrafos de longitud razonable (no más de 8-10 líneas)
+- Mantener párrafos de longitud razonable (no más de 6-8 líneas; ideal 4-6). Párrafo muy largo → separar en dos con ideas distintas (V2 P23 "párrafo muy largo: separar" sobre "Las clases se definen...").
 - Un párrafo = una idea principal
 - Usar conectores lógicos entre párrafos
+- Evitar párrafos de una sola oración aislada entre tablas/figuras
+
+### Comas y puntuación
+- Revisar comas faltantes en enumeraciones con "y" cuando la cláusula previa es larga: `profundo y` → `profundo, y` si corresponde a pausa (V2 P3 "coma" sobre "profundo y").
+- Usar coma decimal (ver §4), no punto.
+- Evitar oraciones de >30 palabras sin pausa.
 
 ### Voz activa vs pasiva
 - Preferir voz activa cuando sea posible
@@ -285,9 +313,18 @@ Solo para términos técnicos en inglés o conceptos específicos dentro del tex
 Mantener consistencia en el uso de:
 - **LiDAR** (no Lidar, ni LIDAR en algunos casos y LiDAR en otros)
 - **INTA Yuto** (completo cuando se menciona por primera vez en una sección)
-- **pipeline** (italizado o no, decidir y mantener consistencia)
+- **pipeline** (regular; decidir y mantener consistencia; no itálica salvo sigla)
 - **nubes de puntos** (no "nube de punto")
 - **árboles de gran porte** (término acordado con INTA)
+
+### Prefijos sin guión (V2 P3)
+**Regla:** Prefijos como `intra-`, `inter-`, `multi-`, `sub-` van soldados sin guión según RAE, salvo que la base comience con mayúscula o sea sigla/número.
+
+**Ejemplos:**
+- ❌ "validación espacial intra-sitio" → ✅ "validación espacial intrasitio"
+- ❌ "intra-específico" → ✅ "intraespecífico"
+- ✅ "interinstitucional", "multitemporal", "subdominante"
+- Excepción: "intra-INTA" (base mayúscula, raro) → mantener guión
 
 ### Unidades
 - Siempre con espacio entre número y unidad: 200 ha, 120 árboles
@@ -305,15 +342,20 @@ Mantener consistencia en el uso de:
 - ❌ "como se detalla en la Sección 12"
 
 ### Captions de figuras y tablas
-**Regla:** Todas las captions de figuras y tablas deben finalizar con punto.
+**Regla:** Todas las captions de figuras y tablas deben finalizar con punto. Captions de figuras: máximo dos líneas (ver §17).
 
 **Ejemplos:**
 - ❌ `\caption{WBS — HU1 a HU4}`
 - ✅ `\caption{WBS — HU1 a HU4.}`
-- ❌ `\caption{Diagrama de Gantt - Sprints 0 a 3}`
-- ✅ `\caption{Diagrama de Gantt - Sprints 0 a 3.}`
 - ❌ `\caption{Diagrama en bloques del sistema propuesto}`
 - ✅ `\caption{Diagrama en bloques del sistema propuesto.}`
+
+### Citas en introducciones
+**Regla (V2 P21):** No incluir referencias bibliográficas `(tabla 2.1), [1,2]` en la pequeña introducción del capítulo. Reservar citas para el cuerpo donde se desarrolla el concepto.
+
+**Ejemplos:**
+- ❌ En intro Cap.2: "Se presentan los frameworks (tabla 2.1), se detalla el origen (tabla 2.2 y figura 2.1)..." → ✅ "Se presentan los frameworks y bibliotecas, se detalla el origen y la composición del conjunto de datos, se aclara el uso de modelos preentrenados y se describe la infraestructura."
+- ✅ En cuerpo 2.1: "La tabla 2.1 resume las versiones..."
 
 ### Tareas técnicas en tablas
 **Regla:** Todas las tareas técnicas en tablas (WBS, planificación de sprints) deben finalizar con punto.
@@ -321,10 +363,6 @@ Mantener consistencia en el uso de:
 **Ejemplos:**
 - ❌ `HU1 & Configurar estructura de carpetas y archivo de configuración (rutas, seeds) & 2\,h & Alta`
 - ✅ `HU1 & Configurar estructura de carpetas y archivo de configuración (rutas, seeds). & 2\,h & Alta`
-- ❌ `2 & Script de ingesta y validación LiDAR (HU1) & 12\,h & 0\%`
-- ✅ `2 & Script de ingesta y validación LiDAR (HU1). & 12\,h & 0\%`
-- ❌ `14 & Diseño de presentación para defensa & 8\,h & 0\%`
-- ✅ `14 & Diseño de presentación para defensa. & 8\,h & 0\%`
 
 ---
 
@@ -334,24 +372,29 @@ Antes de considerar una sección terminada, verificar:
 
 - [ ] No hay gerundios innecesarios
 - [ ] Todas las siglas están correctamente capitalizadas
-- [ ] Términos en inglés y siglas técnicas (DTM, DSM, nDSM) están en cursiva
+- [ ] Itálica solo para aclarar siglas en inglés (revisar todo el trabajo; Baseline, point clouds en regular)
+- [ ] Monoespaciado solo para literales del sistema propio (\texttt{batch\_size}, \texttt{tree\_features.parquet}, rutas)
 - [ ] Siglas técnicas definidas en primera aparición
-- [ ] Items de listas sin cursiva en labels/títulos (solo cursiva para términos técnicos dentro del texto)
-- [ ] Captions de figuras y tablas finalizan con punto
+- [ ] Items de listas sin cursiva en labels/títulos (solo cursiva para términos técnicos que aclaran sigla dentro del texto)
+- [ ] Captions de figuras y tablas finalizan con punto y figura ≤2 líneas
 - [ ] Tareas técnicas en tablas finalizan con punto
 - [ ] Números sin separadores de miles incorrectos
 - [ ] Números del 1-9 escritos en letras en texto narrativo (excepto contextos técnicos)
-- [ ] Decimales con coma (0,70 no 0.70) excepto en comandos LaTeX y versiones técnicas
-- [ ] "Con base en" en lugar de "en base a"
+- [ ] Decimales con coma (0,70 no 0.70; 5,0 no 5.0) excepto en comandos LaTeX, versiones técnicas y literales de código
+- [ ] "Con base en" en lugar de "en base a"; resumen con "En el contexto de la Carrera..."
 - [ ] Evitar "el cual", "los cuales", "el mismo", "los mismos" (reemplazar por "que")
 - [ ] Minúsculas después de dos puntos (excepto nombres propios)
 - [ ] Roles y prioridades en minúsculas ("Como técnico...", "Prioridad: alta")
 - [ ] Expresiones formales en lugar de coloquiales
 - [ ] Títulos de sección sin numeración manual
 - [ ] No se usa `\titulo` dentro del contenido del documento
-- [ ] Títulos importantes tienen `\needspace` si es necesario
+- [ ] Títulos importantes tienen `\needspace` si es necesario; tablas/figuras no cortan párrafos
+- [ ] Últimas líneas no quedan de 1-2 palabras; párrafos ≤8 líneas
+- [ ] Prefijos sin guión (intrasitio, no intra-sitio)
+- [ ] Comas revisadas (profundo, y)
+- [ ] Figuras/tablas en misma subsección que su referencia y cerca de ella; figuras no pegadas (párrafo entre medio)
 - [ ] Terminología consistente en toda la sección
-- [ ] Referencias internas usan `\ref`, no números manuales
+- [ ] Referencias internas usan `\ref`, no números manuales; intros de capítulo sin referencias a tablas/figuras
 - [ ] Fórmulas matemáticas con espaciado correcto (usar $+$ en lugar de + para operadores)
 - [ ] Sigla IA expandida la primera vez (inteligencia artificial (IA)), título sin sigla
 - [ ] Resumen limitado a proyecto + vínculo empresa + herramientas carrera
@@ -362,9 +405,10 @@ Antes de considerar una sección terminada, verificar:
 - [ ] Itálica solo para aclarar sigla en inglés, `batch_size` con \texttt{}
 - [ ] Sin conector "En conjunto," de relleno
 - [ ] Sin naranja en PDF entregado; pendientes en tracking versionado
-- [ ] Tablas con texto a la izquierda y punto final por oración
+- [ ] Tablas con texto a la izquierda y punto final por oración; cabeceras sin "oprule" cortado y sin "-" suelto
+- [ ] Cap. 2 solo fuentes originales; preparación de datos (segmentación, emparejamiento, etiquetado) en Cap. 3
 - [ ] Cap. 2 sin hiperparámetros (reservados para Cap. 3)
-- [ ] Sin spoilers de resultados en Cap. 2 (comparaciones reservadas para Cap. 4) (usar $+$ en lugar de + para operadores)
+- [ ] Sin spoilers de resultados en Cap. 2 (comparaciones reservadas para Cap. 4)
 
 ---
 
@@ -375,7 +419,7 @@ Antes de considerar una sección terminada, verificar:
 **Cómo reemplazar:**
 - Usar `\emph{...}` para énfasis puntual.
 - Si funciona como subtítulo dentro del texto y se desea más jerarquía, preferir `\subsection*{...}` o `\subsubsection*{...}` (sin numeración), o `\emph{...}` si no se quiere crear un título.
-- En tablas, evitar `\textbf{...}` en celdas; usar formato regular o versalitas `\textsc{...}` si se necesita distinción leve.
+- En tablas, evitar `\textbf{...}` en celdas; usar formato regular o versalitas `\textsc{...}` si se necesita distinción leve. Cabeceras: usar `booktabs` con `\toprule`/`\midrule`/`\bottomrule` y texto en regular; no dejar `\oprule extbf-` cortado (V2 P21 "corregir" y P23/P26 "arreglar").
 
 **Ejemplos:**
 - ❌ `\textbf{Alcance ajustado:}`
@@ -407,6 +451,8 @@ Antes de considerar una sección terminada, verificar:
 - [ ] Vínculo con empresa/institución (1 frase, ej. INTA Yuto + LSE FIUBA)
 - [ ] Herramientas de la carrera aplicadas (1 párrafo, ej. procesamiento de nubes, ML/DL, validación)
 - [ ] No incluir detalles de figuras, métricas finas ni metodología extensa
+- [ ] Fórmula acordada: "En el contexto de la Carrera de Especialización en Inteligencia Artificial de la FIUBA, se desarrolló..." (no "Con base en la Carrera...") — V2 P3
+- [ ] Prefijos sin guión: "validación espacial intrasitio" (no "intra-sitio") — V2 P3
 
 ---
 
@@ -436,14 +482,37 @@ Antes de considerar una sección terminada, verificar:
 
 ---
 
-## 17. Figuras: tamaño y ubicación
+## 17. Figuras: tamaño, ubicación y proximidad
 
-**Regla:** La figura debe ir como mínimo en la misma subsección donde se la referencia por primera vez. El caption se limita a dos líneas; los detalles van en el texto. Ajustar el ancho para no dejar blanco excesivo a los costados.
+**Regla:** La figura debe ir **como mínimo en la misma subsección donde se la referencia por primera vez** (V2 P17, regla de Sebastián "ya pedido"). La referencia textual (\ref) debe estar **cerca** de la figura (mismo párrafo o párrafo inmediatamente anterior), no a páginas de distancia (V2 P23/P24 "acercar más", "traer la referencia un poco más cerca"). No dejar dos figuras pegadas sin texto entre medio; incluir un párrafo de referencia entre ellas (V2 P24).
 
 **Recomendación:**
 - Usar `width=0.85\textwidth` a `0.92\textwidth` para CHM/dosel (no `0.65` angosto)
-- Caption de Fig. 1.1: máximo dos líneas, sin repetir metodología extensa (ej. "CHM con copas derivado de nube preliminar Taller UNJu (4,2 GB).")
-- Verificar con `\ref{}` previo y compilación que no quede huérfana
+- Caption de figuras: máximo dos líneas, sin repetir metodología extensa (ej. "CHM con copas derivado de nube preliminar Taller UNJu (4,2 GB).") — V2 P24 "achicar a dos líneas"
+- Colocar figura inmediatamente después de su párrafo de referencia: texto → \ref → figura, no figura → texto
+- Si hay dos figuras (2.1 y 2.2): estructura obligatoria → párrafo intro 2.2 → referencia a Fig 2.1 → Fig 2.1 → párrafo que separa → referencia a Fig 2.2 → Fig 2.2 (no Fig 2.1 + Fig 2.2 contiguas)
+- Verificar con `\ref{}` previo y compilación que no quede huérfana ni en subsección distinta (1.1 vs 1.2)
+
+**Ejemplo correcto (V2 P24):**
+```latex
+Como se observa en la figura~\ref{fig:distribucion}, el desbalance motiva la agrupación en grupo ecológico.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.88\textwidth]{Figures/fig2_1_distribucion.png}
+  \caption{Distribución por especie y por grupo ecológico (38 individuos).}
+  \label{fig:distribucion}
+\end{figure}
+
+La figura~\ref{fig:densidad} muestra la distribución de densidad por tile (media 5,0 puntos/m2).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.88\textwidth]{Figures/fig2_2_densidad.png}
+  \caption{Distribución de densidad de puntos por tile (54 tiles, media 5,0 puntos/m2).}
+  \label{fig:densidad}
+\end{figure}
+```
 
 ---
 
@@ -457,25 +526,41 @@ Antes de considerar una sección terminada, verificar:
 
 ---
 
-## 19. Itálica para términos en inglés
+## 19. Monoespaciado y literales del sistema propio
 
-**Regla:** La itálica se reserva para aclaraciones de siglas en inglés y términos técnicos no traducidos, no para todo término en inglés. Revisar caso por caso; `batch size`, `point cloud` solo en itálica si aclara sigla.
+### 19.1 Cuándo usar \texttt{} (literales copiables)
+
+**Regla:** `\texttt{}` reservado **exclusivamente** para literales del sistema propio: nombres de funciones, clases, rutas, archivos concretos y parámetros de `params.yaml`/`pyproject.toml`. Debe ser un literal copiable y ejecutable.
 
 **Ejemplos:**
-- ✅ \textit{Visible Atmospherically Resistant Index} (HSI) — aclara sigla HSI
-- ❌ \texttt{batch size} o \textit{batch size} si es parámetro literal → debe ser \texttt{batch\_size} (literal de `params.yaml`)
-- ✅ \texttt{batch\_size} 16 (literal de implementación, con \texttt{})
-- Revisar `overall accuracy (OA)`, `enhanced down-sampling` — normal si no aclara sigla
+- ✅ \texttt{batch\_size}, \texttt{hidden\_channels}, \texttt{learning\_rate}, \texttt{dropout}, \texttt{random\_state} — parámetros de `params.yaml`
+- ✅ \texttt{tree\_features.parquet}, \texttt{steps/09\_pointnet/train.py}, \texttt{config/taxonomy.yaml} — rutas/archivos concretos
+- ✅ \texttt{RandomForestClassifier} solo si se referencia como clase literal del código; no como mención genérica de la librería (ver §19.2)
+
+### 19.2 Cuándo NO usar \texttt{} (conceptos genéricos)
+
+**Regla:** Palabras genéricas en inglés, formatos genéricos y menciones de librerías como concepto van en regular (no \texttt{} ni \textit{}), salvo que aclaren sigla (§3.1).
+
+**Ejemplos:**
+- ❌ \texttt{batch size} o \textit{batch size} genérico → ✅ \texttt{batch\_size} si es el parámetro literal, o "tamaño de lote" / batch size en regular si es concepto
+- ❌ \texttt{.las}/ \textit{.las} como formato genérico → ✅ .las en regular (ver §15); solo el archivo concreto \texttt{IA LIDAR Data 001.las} con \texttt{}
+- ❌ \textit{DataLoader}, \textit{LayerNorm}, \textit{torch-geometric}, \textit{RandomForestClassifier} en itálica → ✅ regular; usar \texttt{} solo si es literal de código invocado, no como mención genérica de librería
+- ❌ \textit{point clouds} genérico → ✅ point clouds en regular
+
+### 19.3 Auditoría
+
+- Revisar todo el trabajo: cada \texttt{} debe corresponder a un literal copiable del repo; cada \textit{} debe aclarar sigla en inglés (§3.1). V2 P22: Sebastián marcó todo el párrafo de frameworks para revisar ambos.
 
 ---
 
 ## 20. Conectores y muletillas
 
-**Regla:** Evitar conectores de relleno como "En conjunto," al inicio de párrafo si no aporta transición lógica.
+**Regla:** Evitar conectores de relleno como "En conjunto," al inicio de párrafo si no aporta transición lógica. Evitar frases redundantes tipo "Todo lo propio del pipeline se detalla en el capítulo 3." en introducciones (V2 P21 "no es necesario") — si la estructura de capítulos ya se anunció en el párrafo previo, no repetir.
 
 **Ejemplos:**
 - ❌ "En conjunto, los enfoques clásicos muestran..."
 - ✅ "Los enfoques clásicos muestran..." o "En síntesis, los enfoques..."
+- ❌ Intro Cap.2: "Se presentan... (tabla 2.1)... Todo lo propio del pipeline se detalla en el capítulo 3." → ✅ "Se presentan los frameworks y bibliotecas, se detalla el origen del conjunto de datos, se aclara el uso de modelos preentrenados y se describe la infraestructura." (sin referencias a tablas ni frase redundante)
 
 ---
 
@@ -496,14 +581,15 @@ Antes de considerar una sección terminada, verificar:
 **Regla:** Todos los textos de las filas de la tabla se alinean a la izquierda (no justificar) para evitar espacios estirados entre palabras. Cada oración en celdas finaliza con punto.
 
 **LaTeX:**
-- Usar `p{...}` con alineación izquierda implícita (o `>{\raggedright\arraybackslash}p{...}` si hay justificación)
+- Usar `p{...}` con `>{\raggedright\arraybackslash}p{...}` para alineación izquierda
 - Evitar `l` centrado que estira espacios
+- Cabeceras: usar `\toprule`, `\midrule`, `\bottomrule` de `booktabs`; texto en regular (no `\textbf{}`), sin guión suelto `-` ni `oprule` cortado. Ej: `\toprule \textsc{Framework} & \textsc{Versión} & ... \\ \midrule` (V2 P21/P26 "corregir"/"arreglar" por `oprule extbf-` cortado)
 
 **Ejemplos:**
 - ❌ `p{2.6cm}` con texto justificado y sin punto
 - ✅ `p{2.6cm}` con texto alineado a la izquierda y punto final.
 
-
+---
 
 ## 23. Progresión lógica y spoilers
 
@@ -519,22 +605,255 @@ Antes de considerar una sección terminada, verificar:
 - [ ] Comparaciones de desempeño reservadas para Cap. 4
 - [ ] Justificaciones basadas en características del dataset (n, desbalance), no en resultados
 
-
+---
 
 ## 24. Nivel de detalle por capítulo (hiperparámetros y arquitectura)
 
 **Regla:** Cap. 2 presenta frameworks, datasets e infraestructura a nivel de herramienta y versión, sin hiperparámetros ni detalles de arquitectura. Los hiperparámetros (`learning_rate`, `hidden_channels`, `dropout`, `batch_size`, `weight_decay`), la arquitectura por capas y los valores de `params.yaml` corresponden a Cap. 3 (Diseño e implementación).
 
 **Ejemplos:**
-- ❌ En Cap. 2: "PointNet++ por árbol (2048 puntos, `hidden_channels` 32 64 128 256, `LayerNorm`, `dropout` 0,7)"
+- ❌ En Cap. 2: "PointNet++ por árbol (2048 puntos, `hidden_channels` 32 64 128 256, `LayerNorm`, `dropout` 0.7)"
 - ✅ En Cap. 2: "PointNet++ por árbol (2048 puntos)"
-- ✅ En Cap. 3: "PointNet++ con `hidden_channels` 32 64 128 256, `LayerNorm` y `dropout` 0,7, `learning_rate` 0,001"
+- ✅ En Cap. 3: "PointNet++ con `hidden_channels` por bloque SA (32, 64, 128 y 256, Tabla 3.3), `LayerNorm` y `dropout` 0.7, `learning_rate` 0.001"
 
 **Checklist:**
 - [ ] Cap. 2 menciona frameworks y versiones, no hiperparámetros
 - [ ] `hidden_channels`, `learning_rate`, `dropout`, `weight_decay` solo en Cap. 3
 - [ ] `params.yaml` citado en Cap. 2 como referencia, no con valores literales extensos
 
+---
+
+## 25. Separación por capítulos: fuente vs preparación (V2 P22 — regla crítica)
+
+**Regla:** Cap. 2 describe **únicamente** la fuente de los datos y sus características originales (origen, formato, tamaño, n, distribución por clase). **Toda operación de preparación sobre esos datos** (segmentación de árboles individuales, emparejamiento con etiquetas de campo, etiquetado, construcción de `tree_features.parquet`, agrupación en grupo ecológico, partición espacial) corresponde a **Cap. 3 (Diseño e implementación)**.
+
+**Por qué:** Cap. 2 responde "¿qué datos de terceros existen?", Cap. 3 responde "¿qué hice con esos datos para construir el conjunto de trabajo?".
+
+**Ejemplos:**
+- ❌ En 2.2: "La distribución tras el empalme con 38 individuos es 22, nueve..." y "La partición espacial es contigua en y con tres pliegues..." → ✅ Mover a Cap. 3: "3.2 Preparación de datos: emparejamiento, etiquetado y partición"
+- ✅ En 2.2: "Los datos provienen de la Estación Experimental de Cultivos Tropicales del INTA Yuto. El vuelo capturó 4,5 GB (131 M puntos) en 54 tiles, formato .las (EPSG:5346). Las etiquetas de campo comprenden 48 individuos en cinco especies (24 SCLO...)."
+- ❌ En 2.2: "29 variables estructurales en tree_features.parquet y 113..." (producto derivado) → ✅ En 3.x: "A partir de la nube cruda se derivaron 29 variables..."
+
+**Checklist:**
+- [ ] 2.2 sin `tree_features.parquet`, sin `features_dictionary.yaml`, sin `config/taxonomy.yaml`, sin pliegues ni hold-out
+- [ ] 2.2 sin mención a segmentación/emparejamiento/etiquetado
+- [ ] Cap. 3 incluye subsección "Preparación de datos" con todo lo movido, citando los mismos productos como salidas del pipeline
+
+---
+
+## 26. Proximidad de la referencia textual (V2 P23-P24)
+
+**Regla:** Cada figura o tabla debe referenciarse textualmente **cerca**: en el párrafo inmediatamente anterior (o el mismo párrafo si es corto), no a páginas de distancia. Acercar la referencia lo más posible a la tabla/figura.
+
+**Ejemplos:**
+- ❌ Texto en p.8 introduce tabla 2.2, pero tabla aparece en p.9 sin referencia cercana → ✅ Insertar párrafo de 1-2 líneas justo antes: "La tabla 2.2 resume la composición por nivel (nube cruda, etiquetas de campo)."
+- ❌ "La figura 2.1 muestra..." a 15 líneas de la figura → ✅ Mover la frase a 1-2 líneas antes del `\begin{figure}`
+- ✅ Técnica: si la figura se va a otra página por flujo, usar `\needspace{8\baselineskip}` antes del párrafo de referencia para mantenerlos juntos
+
+---
+
+## 27. Tablas: formato de cabecera y no interrupción (V2 P21/P23/P26)
+
+**Regla integrada de tablas:**
+
+1. **Cabecera sin cortar:** No dejar `\toprule` cortado (`oprule`), `extbf-` suelto ni celdas a medio partir entre páginas. Usar `longtable` o `supertabular` si la tabla ocupa >0,6 páginas; de lo contrario, ajustar `p{...}` y reducir interlineado con `\small` o `\footnotesize` sin romper filas.
+2. **No cortar párrafo:** La tabla no debe insertarse en medio de un párrafo. Estructura obligatoria: párrafo completo → referencia → tabla → párrafo siguiente (nuevo). No: mitad de párrafo → tabla → resto del párrafo (V2 P26 "la tabla no debe cortar un párrafo").
+3. **Ajuste de altura:** Si la tabla roza el margen inferior, moverla completa a la página siguiente con `[htbp]` + `\needspace`.
+
+**Ejemplo de corrección:**
+```latex
+% ❌ Mal: párrafo cortado + cabecera rota
+Las clases se definen... \begin{table}[h] \begin{tabular}{l ... oprule extbf- ...}
+% ✅ Bien: párrafo cerrado, referencia, tabla en página siguiente si hace falta
+Las clases se definen con base en la taxonomía institucional.
+
+La tabla 2.2 resume la composición por nivel.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \begin{tabular}{>{\raggedright\arraybackslash}p{2cm} ...}
+    \toprule
+    Nivel & Origen / formato & Tamaño & n & Clases y distribución \\
+    \midrule
+    ...
+    \bottomrule
+  \end{tabular}
+  \caption{Composición del dataset por nivel.}
+  \label{tab:datasets}
+\end{table}
+```
+
+---
+
+## 28. Párrafos: longitud, separación y líneas cortas (V2 P23/P25)
+
+**Regla:**
+- **Párrafo muy largo → separar** (V2 P23 sobre "Las clases se definen con base en la taxonomía..."): si un párrafo supera 8-10 líneas o contiene dos ideas (definición taxonómica + distribución + justificación), dividir en dos párrafos por idea (definición vs distribución).
+- **Evitar últimas líneas muy cortas / viudas** (V2 P25 "evitar últimas líneas tan cortas"): no dejar una línea final con 1-3 palabras ("3.", "etc."). Reescribir la última oración para alargarla o usar `\looseness=-1` / `\enlargethispage{1\baselineskip}` puntual sin abusar.
+
+**Ejemplos:**
+- ❌ Párrafo de 18 líneas "Las clases se definen con base en la taxonomía del archivo config/taxonomy.yaml, que mapea... La distribución de campo con 48 individuos es... lo que resulta en... como se observa en la figura 2.1. El desbalance es severo..." → ✅ Dividir:
+  - P1: "Las clases se definen con base en la taxonomía del archivo \texttt{config/taxonomy.yaml}, que mapea cinco especies a dos grupos ecológicos: Dominante y Subdominante."
+  - P2: "La distribución de campo es 48 individuos (24 SCLO, 14 CAPA...) y tras el empalme 38 (22, nueve...). Como se observa en la figura~\ref{fig:distribucion}, el desbalance motiva la agrupación."
+- ❌ Página termina con "3." solo en última línea → ✅ Reescribir párrafo previo para que la última línea tenga ≥15 caracteres o mover figura
+
+---
+
+## 29. Economía textual y redundancias (V2 P21)
+
+**Regla:** Eliminar frases innecesarias y referencias redundantes en introducciones de capítulo. Si la estructura ya se anunció en el párrafo de apertura, no repetir.
+
+**Ejemplos:**
+- ❌ Intro Cap.2: "Se presentan los frameworks y bibliotecas ... (tabla 2.1), se detalla el origen y la composición del conjunto de datos (tabla 2.2 y figura 2.1), se aclara el uso de modelos preentrenados y se describe la infraestructura ... (tabla 2.3). Todo lo propio del pipeline se detalla en el capítulo 3." → ✅ "Se presentan los frameworks y bibliotecas, se detalla el origen y la composición del conjunto de datos, se aclara el uso de modelos preentrenados y se describe la infraestructura de cómputo empleada para el desarrollo." (sin tablas citadas ni frase redundante)
+- ❌ Cierre intro: "Todo lo propio del pipeline se detalla en el capítulo 3." aislado → ✅ Integrar al párrafo de apertura o eliminar si ya se explicitó
+
+---
+
+## 30. Puntuación fina (V2 P3)
+
+**Regla:** Revisar comas en enumeraciones complejas y antes de "y" cuando las cláusulas son largas.
+
+**Ejemplos:**
+- ❌ "el procesamiento de nubes de puntos, el aprendizaje automático y profundo y las técnicas de validación..." → ✅ "el procesamiento de nubes de puntos, el aprendizaje automático y profundo, y las técnicas de validación..."
+- Revisar con corrector ortográfico externo (LanguageTool) cada sección antes de entregar
+
+---
+
+## 31. Kit de validación automática (nuevo)
+
+**Propósito:** Minimizar correcciones en la próxima entrega. Cada regla tiene un script en `guidelines/.tmp/` que falla en CI local si hay violación.
+
+**Uso:**
+```bash
+# Validar todo antes de commit
+bash guidelines/.tmp/validate_all.sh
+# o regla por regla
+python3 guidelines/.tmp/check_italica.py memoria/Chapters/Chapter2.tex
+```
+
+**Mapa rápido (§ → script):**
+| § | Regla | Script | Qué detecta |
+|---|-------|--------|-------------|
+| 3 | Itálica solo aclara sigla | `check_italica.py` | lista todo `\textit{...}` y marca sospechosos (`Baseline`, `point cloud`, `DataLoader`) |
+| 9 | Prefijos sin guión | `check_prefijos.py` | `intra-sitio`, `intra-`, `inter-` con guión |
+| 4 | Decimales con coma | `check_decimales.py` | `5.0` en texto (permite `LAS 1.2`, literales `0.001`) |
+| 19 | Monoespaciado | `check_monoespaciado.py` | `\texttt{...}` sin `_` ni ruta, y genéricos con `\texttt{.las}` |
+| 17 | Figuras pegadas/proximidad | `check_figuras.py` | `end{figure}` seguido de `begin{figure}` sin `\ref` entre medio, `\ref` lejos |
+| 25 | Cap2 vs Cap3 | `check_cap2_cap3.py` | `tree_features`, `taxonomy.yaml`, `max_distance`, `hold-out`, `pliegue` en `Chapter2.tex` |
+| 27 | Tablas cabecera rota | `check_tablas.py` | `oprule`, `extbf` sin `\`, tabla que corta párrafo |
+| 10/29 | Intro sin citas | `check_intro_citas.py` | `(tabla \ref` en primeros 8 líneas de cada `\chapter` |
+| 7/28 | Viudas/párrafo largo | `check_parrafos.py` | párrafos >10 líneas, última línea <10 chars |
+
+Ver `guidelines/.tmp/README.md` para detalles de cada script y falsos positivos permitidos.
+
+---
+
+## Apéndice A — Mapa de 19 highlights V2 → § guideline
+
+| # | Página | Highlight Sebastián | Ubicación tex | § guideline | Fix aplicado en guía |
+|---|--------|---------------------|---------------|-------------|----------------------|
+| 1 | P3 | `sin guión` → `intra-sitio` | `memorianueva.tex:82`, `Chapter1.tex:60,82,87` | §9 | Prefijos sin guión |
+| 2 | P3 | `no es necesario / En el contexto de la Carrera...` | `memorianueva.tex:80` | §5, §14 | `En el contexto...` no `Con base en...` |
+| 3 | P3 | `coma` → `profundo y` | `memorianueva.tex:82` | §8, §30 | `profundo, y` |
+| 4 | P17 | `figura en misma subsección (1.1)` | `Chapter1.tex:22-36` float Fig 1.2 | §17 | `needspace` + `[htbp]` |
+| 5 | P18 | `regular / monoespaciado reservado` → `batch_size` | `Chapter1.tex:58` | §19.1 | `\texttt{batch\_size}` literal |
+| 6 | P21 | `corregir` → cabecera `oprule extbf-` | `Chapter2.tex:24` | §27 | `\toprule` + `\textsc{}` |
+| 7 | P21 | `itálica reservada` → `Baseline` | `Chapter2.tex:28` | §3.2 | `Baseline` regular |
+| 8 | P21 | `no incluir referencias en intro` | `Chapter2.tex:8` `(tabla 2.1)` | §10, §29 | Intro sin `(tabla \ref` |
+| 9 | P21 | `no es necesario` → `Todo lo propio...` | `Chapter2.tex:8` | §29 | Eliminar frase redundante |
+| 10 | P22 | `mezclan dataset terceros + preparación → Cap.3` | `Chapter2.tex:46-55,67-71` | §25 | Mover a Cap.3 |
+| 11 | P22 | `itálica solo sigla / mono solo sistema` → párrafo PyTorch | `Chapter2.tex:27-43` | §3.2, §19 | Auditoría global |
+| 12 | P23 | `acercar más a su referencia` | `Chapter2.tex:49` vs `57` | §26 | Ref a 1-2 líneas de tabla |
+| 13 | P23 | `arreglar` → cabecera | `Chapter2.tex:64` | §27 | Cabecera sin cortar |
+| 14 | P23 | `párrafo muy largo: separar` | `Chapter2.tex:55` `Las clases...` | §28 | Dividir en 2 párrafos |
+| 15 | P24 | `incluir párrafo antes de fig + coma decimales` | `Chapter2.tex:76-88` figs pegadas, `5.0` | §17, §4 | Párrafo entre figs + `5,0` |
+| 16 | P24 | `achicar a dos líneas / traer ref más cerca` | `Chapter2.tex:86` caption | §17 | Caption ≤2 líneas |
+| 17 | P25 | `evitar últimas líneas tan cortas` | pág. 25 `3.` | §7, §28 | `\looseness` o reescribir |
+| 18 | P26 | `arreglar` → cabecera | `Chapter2.tex:121` | §27 | `\toprule` |
+| 19 | P26 | `la tabla no debe cortar un párrafo` | `Chapter2.tex:112-129` | §27 | Párrafo completo → ref → tabla |
+
+---
+
+## Apéndice B — Árbol de decisión itálica vs monoespaciado vs regular
+
+```
+¿Es literal copiable del repo (función, clase, ruta, param params.yaml)?
+  ├─ Sí → \texttt{...}  (ej. \texttt{batch\_size}, \texttt{tree\_features.parquet})  §19.1
+  └─ No → ¿Aclaras sigla en inglés (ej. Light Detection and Ranging (LiDAR))?
+           ├─ Sí → \textit{...}  (ej. \textit{Visible Atmospherically Resistant Index} (HSI))  §3.1
+           └─ No → regular (ej. Baseline, point clouds, Random Forest concepto, .las formato)  §3.2 / §15
+```
+
+Regla de oro: si dudas, **regular**. Solo `\textit` si puedes nombrar la sigla; solo `\texttt` si puedes copiarlo a terminal y funciona.
+
+---
+
+## Apéndice C — Comandos de auditoría rápida (copiar/pegar)
+
+```bash
+# 1. Prefijos con guión (debe dar 0)
+grep -rn "intra-sitio\|intra-\|inter-sitio" memoria/ || echo "OK prefijos"
+
+# 2. Itálica sospechosa (revisar manualmente)
+grep -n "\\textit" memoria/Chapters/*.tex
+
+# 3. Monoespaciado genérico
+grep -n "texttt{.las" memoria/Chapters/*.tex  # debe dar 0
+
+# 4. Decimales con punto en texto (excluir LAS 1.2 y literales)
+grep -n -E "[0-9]\.[0-9]" memoria/Chapters/Chapter2.tex | grep -v "LAS 1\." | grep -v "texttt"
+
+# 5. Cabeceras rotas
+grep -n "oprule\|extbf" memoria/Chapters/*.tex  # debe dar 0
+
+# 6. Intro con citas
+head -n 10 memoria/Chapters/Chapter2.tex | grep -n "tabla \\\\ref"
+
+# 7. Figuras pegadas
+grep -n -A1 "end{figure}" memoria/Chapters/Chapter2.tex | grep "begin{figure}"
+```
+
+Para validación completa: `bash guidelines/.tmp/validate_all.sh` (ver `guidelines/.tmp/README.md`).
+
+---
+
+## 32. Flujo pre-entrega obligatorio (para 0 correcciones)
+
+**Objetivo:** El testeo ciego 16/19 no-corregidos demuestra que la guía sola no alcanza — hace falta flujo mecánico previo a cada commit.
+
+**Flujo 3 pasos (5 min):**
+```bash
+# 1. Validar (falla si hay violación)
+bash guidelines/.tmp/validate_all.sh
+# 2. Auto-fix mecánico donde es seguro (prefijos, decimales texto, oprule)
+bash guidelines/.tmp/validate_all.sh --fix   # o python3 guidelines/.tmp/check_prefijos.py --fix
+# 3. Re-validar + compilar
+bash guidelines/.tmp/validate_all.sh && cd memoria && latexmk -pdf memorianueva.tex
+```
+
+**Quick Fix Table — los 16 no-corregidos del testeo → comando:**
+
+| # | Error | Fix manual (antes → después) | Auto-fix | Script |
+|---|-------|-------------------------------|----------|--------|
+| 1 | `intra-sitio` | `intra-sitio` → `intrasitio` | `sed -i 's/intra-sitio/intrasitio/g'` | `check_prefijos.py --fix` |
+| 2 | `Con base en la Carrera...` | → `En el contexto de la Carrera...` | manual (1 línea abstract) | `check_resumen.py` |
+| 3 | `profundo y` sin coma | `profundo y` → `profundo, y` | manual | — |
+| 4-6 | `oprule`/`extbf` | `oprule` → `\toprule`, `extbf` → `\textsc` | `sed` | `check_tablas.py --fix` |
+| 7 | `\textit{Baseline}` | → `Baseline` | `sed` | `check_italica.py --fix` |
+| 8-9 | Intro con `(tabla \ref` + `Todo lo propio...` | borrar citas en intro, borrar frase | manual | `check_intro_citas.py` |
+| 10 | `tree_features` en Cap2 | mover bloque a `Chapter3.tex:xx` (preparación) | manual (mover 8 líneas) | `check_cap2_cap3.py` |
+| 11 | 37 `\textit{}` | auditoría 1:1 con árbol §3 vs §19 | `check_italica.py --fix` lista | — |
+| 12 | Ref lejos | acercar `La tabla X resume...` a 2 líneas antes | manual | `check_figuras.py` |
+| 13-15 | Figs pegadas | insertar párrafo `\ref` entre Fig 2.1/2.2 | manual | `check_figuras.py` |
+| 16 | `5.0` texto | `5,0` (mantener `LAS 1.2`, literales `0.001`) | `sed` | `check_decimales.py --fix` |
+
+**Idea adicional propuesta (no solo más reglas):** 
+- **Pre-commit hook** `guidelines/.tmp/hooks/pre-commit` que bloquea `git commit` si `validate_all.sh` falla (ver `guidelines/.tmp/hooks/`).
+- **Checklist imprimible** `guidelines/.tmp/CHECKLIST.md` para marcar a mano antes de `git push`.
+- **Modo `--fix` en 4 scripts mecánicos** para que el agente corrija solo sin tocar contenido intelectual.
+
+---
 
 ## Notas adicionales
 
@@ -544,7 +863,7 @@ Antes de considerar una sección terminada, verificar:
 
 ---
 
-**Última actualización:** 05 de septiembre de 2026 — correcciones entrega 1 + progresión lógica e hiperparámetros Cap. 2
+**Última actualización:** 14 de septiembre de 2026 — v3.2: §32 flujo pre-entrega + Quick Fix 16 errores + --fix en 4 scripts + pre-commit hook; testeo ciego 16/19 → 0 con flujo
 
 **Resumen de correcciones aplicadas:**
 1. Gerundios → infinitivos/construcciones alternativas
@@ -553,24 +872,27 @@ Antes de considerar una sección terminada, verificar:
 4. Prioridades → minúsculas ("Prioridad: alta")
 5. Negritas en contenido → énfasis con `\emph{...}`
 6. Números 1-9 en texto narrativo → escritos en letras (seis, un)
-7. Decimales → formato con coma (0,70 no 0.70)
-8. Siglas técnicas DTM/DSM/nDSM → en itálica con definición en primera aparición
+7. Decimales → formato con coma (0,70 no 0.70; 5,0 no 5.0)
+8. Siglas técnicas DTM/DSM/nDSM → en itálica con definición en primera aparición; itálica solo si aclara sigla en inglés (Baseline en regular)
 9. Expresiones coloquiales → formales académicas
 10. Fórmulas matemáticas → espaciado correcto con operadores en modo matemático
-11. Control de página → `\needspace` manual antes de items problemáticos
-12. Items de listas → sin cursiva en labels/títulos (solo cursiva para términos técnicos dentro del texto)
-13. Captions de figuras y tablas → finalizan con punto
+11. Control de página → `\needspace` manual antes de items problemáticos; tablas/figuras no cortan párrafos
+12. Items de listas → sin cursiva en labels/títulos (solo cursiva para términos que aclaran sigla dentro del texto)
+13. Captions de figuras y tablas → finalizan con punto; figura ≤2 líneas
 14. Tareas técnicas en tablas → finalizan con punto
 15. Expresiones redundantes → simplificadas (evitar "el cual", "los cuales", "el mismo", "los mismos"; reemplazar por "que")
-16. Siglas IA → inteligencia artificial (primera mención) y título sin sigla
+16. Siglas IA → inteligencia artificial (primera mención) y título sin sigla; resumen con "En el contexto de la Carrera..."
 17. Resumen acotado a proyecto + vínculo + herramientas
 18. Formatos .las/.laz en regular, archivo literal con \texttt{}
 19. "de manera" en lugar de "de forma"
-20. Figuras en misma subsección, caption 2 líneas, ancho ajustado
+20. Figuras en misma subsección que su referencia, cerca y sin pegar (párrafo entre medio), ancho 0.85-0.92\textwidth
 21. Sigla (HSI) inmediata al término
-22. Itálica reservada a aclarar sigla en inglés; `batch_size` literal con \texttt{}
-23. Conector "En conjunto," eliminado
+22. Monoespaciado reservado a literales del sistema propio (\texttt{batch\_size}); genéricos en regular
+23. Conector "En conjunto," eliminado; frases redundantes ("Todo lo propio...") eliminadas
 24. Naranja borrado para aprobar; tracking versionado en guidelines/tracking
-25. Tablas a la izquierda y con punto final
-26. Sin spoilers en Cap. 2
-27. Hiperparámetros solo en Cap. 3, no en Cap. 2
+25. Tablas a la izquierda, con punto final, cabeceras sin "oprule" cortado y sin "-" suelto
+26. Sin spoilers en Cap. 2; Cap. 2 sin hiperparámetros (reservados para Cap. 3)
+27. Progresión lógica: Cap. 2 solo fuentes originales; preparación (segmentación, emparejamiento, etiquetado, partición) en Cap. 3
+28. Referencia textual cercana a tabla/figura (no a páginas de distancia)
+29. Párrafos ≤8 líneas; dividir párrafos muy largos; evitar últimas líneas de 1-3 palabras
+30. Prefijos sin guión (intrasitio, no intra-sitio); comas revisadas (profundo, y); decimales con coma
