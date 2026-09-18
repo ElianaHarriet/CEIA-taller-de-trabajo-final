@@ -48,18 +48,35 @@ La nube cruda proviene del vuelo Yungas con 131 millones de puntos y 4.5\,GB en 
 
 La clasificación reutilizó las clases de proveedor 0 (vegetación), 2 (suelo) y 7 (ruido), con auditoría de suelo por tile y normalización de alturas con 8 vecinos de suelo para generar altura sobre el suelo, con detección automática de nubes ya normalizadas. Los modelos digitales se generaron con resolución de 2.0\,m mediante interpolador TIN para DTM y binning de máximo para DSM, con relleno de vacíos.
 
-La figura \ref{fig:ejemplo_preproceso} muestra un ejemplo visual del preproceso.
+La figura \ref{fig:ejemplo_preproceso} muestra ejemplos visuales del preproceso: tile crudo RGB y CHM segmentado con copas delimitadas.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.88\textwidth]{Figures/fig3_2a_tile_crudo.png}
-    \caption{Ejemplo de tile crudo RGB (Taller UNJu).}
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/fig3_2a_tile_crudo.png}
+        \subcaption{Tile crudo RGB (Taller UNJu).}
+        \label{fig:ejemplo_tile}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/fig3_2b_chm_segmentado.png}
+        \subcaption{CHM segmentado con copas delimitadas y 2442 árboles.}
+        \label{fig:ejemplo_chm}
+    \end{minipage}
+    \caption{Ejemplos visuales de preproceso: (a) tile crudo RGB y (b) CHM segmentado con copas delimitadas y 2442 árboles detectados.}
     \label{fig:ejemplo_preproceso}
 \end{figure}
 
 \subsection{Segmentación de árboles individuales}
+\label{sec:segmentacion}
 
-El modelo de altura de dosel (CHM) se construyó con resolución de 0.5\,m y suavizado gaussiano con sigma 3.0 (aprox. 1.5\,m). La detección de ápices aplicó ventana variable por píxel $w(h)=\max(3,\lfloor(3+0.75h)/(4\cdot0.5)\rfloor\cdot4+1)$ con supresión de no máximos de 0.8\,m y segmentación watershed con altura mínima 3.0\,m. La validación contra 47 copas de campo obtuvo F1 de 0.82, con deduplicación de borde de 10\,m que redujo 2671 candidatos a 2442 árboles finales.
+El modelo de altura de dosel (CHM) se construyó con resolución de 0.5\,m y suavizado gaussiano con sigma 3.0 (aprox. 1.5\,m). La figura \ref{fig:ejemplo_chm} muestra el CHM segmentado con las copas delimitadas. La detección de ápices aplicó ventana variable por píxel $w(h)=\max(3,\lfloor(3+0.75h)/(4\cdot0.5)\rfloor\cdot4+1)$ con supresión de no máximos de 0.8\,m y segmentación watershed con altura mínima 3.0\,m. La validación contra 47 copas de campo obtuvo F1 de 0.82, con deduplicación de borde de 10\,m que redujo 2671 candidatos a 2442 árboles finales.
+
+\subsection{Deduplicación de borde}
+
+La segmentación generó 2671 candidatos, de los cuales la deduplicación de borde con umbral de 10\,m eliminó duplicados en teselas adyacentes, resultando en 2442 árboles finales. Este paso es crítico porque el solape de 15\,m entre tiles de 100\,m genera detecciones duplicadas en los bordes.
 
 \subsection{Extracción de rasgos y construcción del conjunto de trabajo}
 
@@ -87,6 +104,8 @@ Empalme & max\_distance\_m 7.0\,m & Óptimo 38/48, barrido 5--15\,m. \\
 \end{tabular}
 \end{table}
 
+La tabla \ref{tab:transformaciones} sintetiza las transformaciones y la figura \ref{fig:distribucion_antes_despues} muestra la distribución por especie antes y después del empalme. Los rasgos extraídos en esta sección (Sección \ref{sec:pipeline}) son la entrada directa para los modelos descritos en la Sección \ref{sec:arquitectura}.
+
 Como se observa en la figura \ref{fig:distribucion_antes_despues}, la distribución antes y después del empalme muestra el desbalance que motiva la agrupación en grupo ecológico.
 
 \begin{figure}[H]
@@ -103,7 +122,7 @@ Las clases se definen con base en la taxonomía, que mapea cinco especies a cinc
 \label{sec:arquitectura}
 %----------------------------------------------------------------------------------------
 
-En esta sección se describe la arquitectura de los modelos utilizados y se justifican las decisiones de diseño. La elección de la taxonomía y de los modelos se realizó con base en la limitación muestral de 38 individuos y el desbalance con clases con $n<15$.
+En esta sección se describe la arquitectura de los modelos utilizados y se justifican las decisiones de diseño. La elección de la taxonomía y de los modelos se realizó con base en la limitación muestral de 38 individuos y el desbalance con clases con $n<15$. Los rasgos de entrada (Sección \ref{sec:pipeline}, Tabla \ref{tab:transformaciones}) consisten en 27 variables estructurales y 84 espectrales, que alimentan tanto a los modelos tabulares como a PointNet++.
 
 La agrupación en grupo ecológico se adoptó porque familia es uno a uno con especie en este conjunto (cinco especies corresponden a cinco familias), sin ganancia frente al desbalance. La taxonomía mapea ASQU a Apocynaceae, ANCO a Fabaceae, SCLO a Anacardiaceae, HAIM a Bignoniaceae y CAPA a Rubiaceae, y a grupos Dominante (HAIM, SCLO, 23) y Subdominante (ASQU, ANCO, CAPA, 15). El parámetro train.taxonomy.level permite alternar entre grupo y especie.
 
@@ -119,16 +138,16 @@ La tabla \ref{tab:baselines} resume los tres modelos tabulares entrenados sobre 
 \label{tab:baselines}
 \begin{tabular}{>{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{3.8cm}}
 \toprule
-\textsc{Modelo} & \textsc{Librería} & \textsc{Hiperparámetros base} & \textsc{Hiperparámetros tuneados} \\
+\textsc{Modelo} & \textsc{Librería} & \textsc{Hiperparámetros base} & \textsc{Hiperparámetros tuneados (Optuna 50 ensayos)} \\
 \midrule
-Random Forest & scikit-learn & n\_estimators 100, max\_depth 10, class\_weight balanced & 275, 16, 6, balanced\_subsample (Optuna 50). \\
-XGBoost & xgboost & n\_estimators 100, max\_depth 6, learning\_rate 0.1 & Similar, con codificación de etiquetas. \\
-LightGBM & lightgbm & n\_estimators 100, max\_depth -1, learning\_rate 0.1 & leaf-wise, eficiente en memoria. \\
+Random Forest & scikit-learn & n\_estimators 100, max\_depth 10, class\_weight balanced & n\_estimators 275, max\_depth 16, min\_samples\_leaf 6, class\_weight balanced\_subsample. \\
+XGBoost & xgboost & n\_estimators 100, max\_depth 6, learning\_rate 0.1 & n\_estimators 250, max\_depth 8, learning\_rate 0.05, subsample 0.8, colsample\_bytree 0.8. \\
+LightGBM & lightgbm & n\_estimators 100, max\_depth -1, learning\_rate 0.1 & n\_estimators 300, num\_leaves 31, learning\_rate 0.05, min\_child\_samples 5. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-La elección de Random Forest como referencia principal se justifica por su robustez con $n\ll p$ (38 individuos y 111 variables) y la corrección de desbalance con class\_weight balanced\_subsample, sin requerir GPU.
+La elección de Random Forest como referencia principal se justifica por su robustez con $n\ll p$ (38 individuos y 111 variables) y la corrección de desbalance con \texttt{class\_weight} balanced\_subsample, sin requerir GPU. La optimización bayesiana con Optuna (50 ensayos, TPE sampler, seed 42) favoreció a Random Forest (macro-F1 0.705 $\pm$ 0.109) sobre XGBoost (0.576 $\pm$ 0.188) y LightGBM (0.386 $\pm$ 0.026) en validación espacial de tres pliegues contiguos en $y$. LightGBM mostró sobreajuste severo con \texttt{num\_leaves} 31 y \texttt{min\_child\_samples} 5, mientras que XGBoost mostró mayor varianza entre pliegues. Estos resultados, reportados en \texttt{consolidated\_report.json}, motivan la elección de Random Forest como baseline principal.
 
 \subsection{PointNet++ sobre nube cruda}
 
@@ -141,7 +160,7 @@ La figura \ref{fig:arquitectura} presenta la arquitectura de PointNet++ para nub
     \label{fig:arquitectura}
 \end{figure}
 
-Cada nube por árbol se muestrea a 2048 puntos con o sin reemplazo, con centrado en media cero y escalado a norma unitaria, y con 6 canales (xyz + RGB normalizado 0--1) cuando use\_rgb es verdadero. La arquitectura aplica tres bloques de agrupamiento y muestreo (SA) con perceptrones multicapa, seguidos de max-pooling global y clasificador lineal.
+Cada nube por árbol se muestrea a 2048 puntos con o sin reemplazo, con centrado en media cero y escalado a norma unitaria, y con 6 canales (xyz + RGB normalizado 0--1) cuando use\_rgb es verdadero. El valor 2048 se eligió como compromiso entre resolución geométrica y eficiencia computacional, basado en la literatura de PointNet++ y la capacidad de memoria de las GPUs A30 (24 GB). La arquitectura aplica tres bloques de agrupamiento y muestreo (SA) con perceptrones multicapa, seguidos de max-pooling global y clasificador lineal.
 
 La tabla \ref{tab:pointnet} detalla las capas y los parámetros.
 
@@ -164,7 +183,7 @@ Regularización & LayerNorm, dropout 0.7, EarlyStopping patience10 & Sobre macro
 \end{tabular}
 \end{table}
 
-Los canales ocultos son configurables vía hidden\_channels, con valores por defecto por bloque SA detallados en la Tabla \ref{tab:pointnet} (32, 64, 128 y 256). La entrada es $B\times2048\times6$ y la salida son logits para 2 clases (grupo) o 5 clases (especie). La decisión de usar PointNet++ se justifica por aprender geometría cruda sin rasterización, frente a los tabulares que dependen de rasgos artesanales, y por la disponibilidad de torch-geometric para nubes irregulares.
+Los canales ocultos son configurables vía hidden\_channels, con valores por defecto por bloque SA detallados en la Tabla \ref{tab:pointnet} (32, 64, 128 y 256). La entrada es $B\times2048\times6$ y la salida son logits para 2 clases (grupo) o 5 clases (especie). La decisión de usar PointNet++ se justifica por: (i) aprender geometría cruda sin rasterización, evitando pérdida de información en la proyección 2D; (ii) operar directamente sobre nubes irregulares mediante \texttt{torch-geometric}, a diferencia de métodos basados en voxels; (iii) arquitectura jerárquica SA que captura estructura local a múltiples escalas, crítica para copas de árboles con geometría variable. El desbalance de clases (23 Dominante vs 15 Subdominante) se maneja con \texttt{weight\_decay} 0.001, \texttt{dropout} 0.7 y \texttt{EarlyStopping} con paciencia 10 sobre macro-F1, ya que \texttt{class\_weight} no está implementado nativamente en \texttt{torch-geometric} para PointNet++. La optimización de hiperparámetros con Optuna (50 ensayos, TPE sampler, seed 42) exploró \texttt{hidden\_channels}, \texttt{dropout}, \texttt{learning\_rate} y \texttt{weight\_decay}, resultando en la configuración de la Tabla \ref{tab:pointnet}.
 
 %----------------------------------------------------------------------------------------
 \section{Entrenamiento y optimización}
