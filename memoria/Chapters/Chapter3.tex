@@ -48,31 +48,19 @@ La nube cruda proviene del vuelo Yungas con 131 millones de puntos y 4.5\,GB en 
 
 La clasificación reutilizó las clases de proveedor 0 (vegetación), 2 (suelo) y 7 (ruido), con auditoría de suelo por tile y normalización de alturas con 8 vecinos de suelo para generar altura sobre el suelo, con detección automática de nubes ya normalizadas. Los modelos digitales se generaron con resolución de 2.0\,m mediante interpolador TIN para DTM y binning de máximo para DSM, con relleno de vacíos.
 
-La figura \ref{fig:ejemplo_preproceso} muestra ejemplos visuales del preproceso: tile crudo RGB y CHM segmentado con copas delimitadas.
+La figura \ref{fig:ejemplo_preproceso} muestra un ejemplo visual del preproceso: tile crudo RGB. El CHM correspondiente se muestra en la Figura \ref{ch1-fig:chm-copas} del Capítulo \ref{Chapter1}.
 
 \begin{figure}[H]
     \centering
-    \begin{minipage}{0.48\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{Figures/fig3_2a_tile_crudo.png}
-        \subcaption{Tile crudo RGB (Taller UNJu).}
-        \label{fig:ejemplo_tile}
-    \end{minipage}
-    \hfill
-    \begin{minipage}{0.48\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{Figures/fig3_2b_chm_segmentado.png}
-        \subcaption{CHM segmentado con copas delimitadas y 2442 árboles.}
-        \label{fig:ejemplo_chm}
-    \end{minipage}
-    \caption{Ejemplos visuales de preproceso: (a) tile crudo RGB y (b) CHM segmentado con copas delimitadas y 2442 árboles detectados.}
+    \includegraphics[width=0.88\textwidth]{Figures/fig3_2a_tile_crudo.png}
+    \caption{Ejemplo de tile crudo RGB (Taller UNJu).}
     \label{fig:ejemplo_preproceso}
 \end{figure}
 
 \subsection{Segmentación de árboles individuales}
 \label{sec:segmentacion}
 
-El modelo de altura de dosel (CHM) se construyó con resolución de 0.5\,m y suavizado gaussiano con sigma 3.0 (aprox. 1.5\,m). La figura \ref{fig:ejemplo_chm} muestra el CHM segmentado con las copas delimitadas. La detección de ápices aplicó ventana variable por píxel $w(h)=\max(3,\lfloor(3+0.75h)/(4\cdot0.5)\rfloor\cdot4+1)$ con supresión de no máximos de 0.8\,m y segmentación watershed con altura mínima 3.0\,m. La validación contra 47 copas de campo obtuvo F1 de 0.82, con deduplicación de borde de 10\,m que redujo 2671 candidatos a 2442 árboles finales.
+El modelo de altura de dosel (CHM) se construyó con resolución de 0.5\,m y suavizado gaussiano con sigma 3.0 (aprox. 1.5\,m). El CHM correspondiente se muestra en la Figura \ref{ch1-fig:chm-copas} del Capítulo \ref{Chapter1}. La detección de ápices aplicó ventana variable por píxel $w(h)=\max(3,\lfloor(3+0.75h)/(4\cdot0.5)\rfloor\cdot4+1)$ con supresión de no máximos de 0.8\,m y segmentación watershed con altura mínima 3.0\,m. La validación contra 47 copas de campo obtuvo F1 de 0.82, con deduplicación de borde de 10\,m que redujo 2671 candidatos a 2442 árboles finales.
 
 \subsection{Deduplicación de borde}
 

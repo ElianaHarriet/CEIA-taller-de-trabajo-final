@@ -26,6 +26,7 @@
 \usepackage{float}          % Posicionamiento [H] para figuras dentro de subsección (Guidelines §17 P17)
 \usepackage{subcaption}     % Subfiguras con subcaptions (Fig 3.2a, 3.2b)
 \usepackage{eso-pic}        % Permite agregar fondos
+\usepackage{xr-hyper}       % Referencias cruzadas entre archivos con hyperref
 \usepackage{hyperref}       % Manejo de hipervínculos y marcadores
 
 % Redefinición de caracteres problemáticos en marcadores
@@ -51,6 +52,9 @@
   \def\^{}%
   \def\textunderscore{\_} % Manejo del subrayado en marcadores
 }
+
+% Referencias cruzadas entre capítulos
+\externaldocument[ch1-]{Chapters/Chapter1}
 
 
 % Definir comandos requeridos por la clase
