@@ -154,16 +154,16 @@ Solo para términos técnicos en inglés que aclaran sigla dentro del texto del 
 - Números en tablas y listas técnicas
 
 ### Decimales
-**Regla:** Usar punto para separador decimal, también en español académico (actualizado 16/09/2026 a pedido, revierte V2 P24). La coma como separador decimal queda deshabilitada en este trabajo.
+**Regla:** Usar coma para separador decimal en español académico (actualizado 19/09/2026 a pedido de Sebastián Roldán V3, revierte punto del 16/09). El punto como separador decimal queda deshabilitado en texto narrativo, captions y tablas.
 
 **Ejemplos:**
-- ❌ "macro-F1 ≥ 0,70"
-- ✅ "macro-F1 ≥ 0.70"
-- ❌ "umbral de 0,50"
-- ✅ "umbral de 0.50"
-- ❌ "5,0 puntos/m2" en texto/caption → ✅ "5.0 puntos/m2"
-- ❌ "Fig. 2.2: media 5,0" → ✅ "media 5.0"
-- ❌ "2,0 m" → ✅ "2.0 m" ; "0,5 m" → "0.5 m" ; "60,0 %" → "60.0 %"
+- ❌ "macro-F1 ≥ 0.70"
+- ✅ "macro-F1 ≥ 0,70"
+- ❌ "umbral de 0.50"
+- ✅ "umbral de 0,50"
+- ❌ "5.0 puntos/m2" en texto/caption → ✅ "5,0 puntos/m2"
+- ❌ "Fig. 2.2: media 5.0" → ✅ "media 5,0"
+- ❌ "2.0 m" → ✅ "2,0 m" ; "0.5 m" → "0,5 m" ; "60.0 %" → "60,0 %"
 
 **Excepciones (mantienen punto, ya coincidentes con regla general):**
 - Versiones de formato técnico: LAS 1.2/1.4
