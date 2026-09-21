@@ -35,20 +35,20 @@ La figura \ref{fig:pipeline_datos} presenta el flujo completo implementado en el
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.88\textwidth]{Figures/fig3_1_pipeline_datos.pdf}
+    \includegraphics[width=0.92\textwidth]{Figures/fig3_1_pipeline_datos.pdf}
     \caption{Pipeline de datos desde nube cruda hasta rasgos por árbol. Las etapas corresponden al pipeline de DVC.}
     \label{fig:pipeline_datos}
 \end{figure}
 
 \subsection{Adquisición y teselado}
 
-La nube cruda proviene del vuelo Yungas con 131 millones de puntos y 4.5\,GB en formato .las punto tipo 3, en EPSG:5346 (POSGAR 2007 / Argentina 4). El teselado dividió la nube en 54 tiles de 100\,m con 15\,m de solape, con conversión a .laz y corrección de CRS. La tabla \ref{tab:transformaciones} resume los parámetros principales.
+La nube cruda proviene del vuelo Yungas con 131 millones de puntos y 4,5\,GB en formato .las punto tipo 3, en EPSG:5346 (POSGAR 2007 / Argentina 4). El teselado dividió la nube en 54 tiles de 100\,m con 15\,m de solape, con conversión a .laz y corrección de CRS. La tabla \ref{tab:transformaciones} resume los parámetros principales.
 
 \subsection{Normalización y rasterización}
 
-La clasificación reutilizó las clases de proveedor 0 (vegetación), 2 (suelo) y 7 (ruido), con auditoría de suelo por tile y normalización de alturas con 8 vecinos de suelo para generar altura sobre el suelo, con detección automática de nubes ya normalizadas. Los modelos digitales se generaron con resolución de 2.0\,m mediante interpolador TIN para DTM y binning de máximo para DSM, con relleno de vacíos.
+La clasificación reutilizó las clases de proveedor 0 (vegetación), 2 (suelo) y 7 (ruido), con auditoría de suelo por tile y normalización de alturas con ocho vecinos de suelo para generar altura sobre el suelo, con detección automática de nubes ya normalizadas. Los modelos digitales se generaron con resolución de 2,0\,m mediante interpolador TIN para DTM y binning de máximo para DSM, con relleno de vacíos.
 
-La figura \ref{fig:ejemplo_preproceso} muestra un ejemplo visual del preproceso: tile crudo RGB. El CHM correspondiente se muestra en la Figura \ref{ch1-fig:chm-copas} del Capítulo \ref{Chapter1}.
+La figura~\ref{fig:ejemplo_preproceso} muestra un ejemplo visual del preproceso: tile crudo RGB. El CHM correspondiente se muestra en la figura~\ref{ch1-fig:chm-copas} del capítulo~\ref{Chapter1}.
 
 \begin{figure}[H]
     \centering
@@ -60,17 +60,17 @@ La figura \ref{fig:ejemplo_preproceso} muestra un ejemplo visual del preproceso:
 \subsection{Segmentación de árboles individuales}
 \label{sec:segmentacion}
 
-El modelo de altura de dosel (CHM) se construyó con resolución de 0.5\,m y suavizado gaussiano con sigma 3.0 (aprox. 1.5\,m). El CHM correspondiente se muestra en la Figura \ref{ch1-fig:chm-copas} del Capítulo \ref{Chapter1}. La detección de ápices aplicó ventana variable por píxel $w(h)=\max(3,\lfloor(3+0.75h)/(4\cdot0.5)\rfloor\cdot4+1)$ con supresión de no máximos de 0.8\,m y segmentación watershed con altura mínima 3.0\,m. La validación contra 47 copas de campo obtuvo F1 de 0.82, con deduplicación de borde de 10\,m que redujo 2671 candidatos a 2442 árboles finales.
+El modelo de altura de dosel (CHM) se construyó con resolución de 0,5\,m y suavizado gaussiano con sigma 3,0 (aprox. 1,5\,m). El CHM correspondiente se muestra en la figura~\ref{ch1-fig:chm-copas} del capítulo~\ref{Chapter1}. La detección de ápices aplicó ventana variable por píxel $w(h)=\max(3,\lfloor(3+0{,}75h)/(4\cdot0{,}5)\rfloor\cdot4+1)$ con supresión de no máximos de 0,8\,m y segmentación watershed con altura mínima 3,0\,m. La validación contra 47 copas de campo obtuvo F1 de 0,82, con deduplicación de borde de 10\,m que redujo 2671 candidatos a 2442 árboles finales.
 
 \subsection{Deduplicación de borde}
 
-La segmentación generó 2671 candidatos, de los cuales la deduplicación de borde con umbral de 10\,m eliminó duplicados en teselas adyacentes, resultando en 2442 árboles finales. Este paso es crítico porque el solape de 15\,m entre tiles de 100\,m genera detecciones duplicadas en los bordes.
+La segmentación generó 2671 candidatos, de los cuales la deduplicación de borde con umbral de 10\,m eliminó duplicados en teselas adyacentes, lo que resultó en 2442 árboles finales. Este paso es crítico porque el solape de 15\,m entre tiles de 100\,m genera detecciones duplicadas en los bordes.
 
 \subsection{Extracción de rasgos y construcción del conjunto de trabajo}
 
-Cada árbol etiquetado cuenta con 29 variables estructurales y 113 variables con RGB. El tamaño se resume en tres niveles: nube cruda con 131 millones de puntos (217 millones con solape), 2671 candidatos y 2442 árboles tras deduplicación, y 38 individuos etiquetados tras empalme espacial con 7.0\,m (barrido de 5 a 15\,m, óptimo con cuatro individuos adicionales respecto a 5.0\,m).
+Cada árbol etiquetado cuenta con 29 variables estructurales y 113 variables con RGB. El tamaño se resume en tres niveles: nube cruda con 131 millones de puntos (217 millones con solape), 2671 candidatos y 2442 árboles tras deduplicación, y 38 individuos etiquetados tras empalme espacial con 7,0\,m (barrido de 5 a 15\,m, óptimo con cuatro individuos adicionales respecto a 5,0\,m).
 
-La tabla \ref{tab:transformaciones} sintetiza las transformaciones y la figura \ref{fig:distribucion_antes_despues} muestra la distribución por especie antes y después del empalme.
+La tabla~\ref{tab:transformaciones} sintetiza las transformaciones y la figura~\ref{fig:distribucion_antes_despues} muestra la distribución por especie antes y después del empalme.
 
 \needspace{8\baselineskip}
 \begin{table}[htbp]
@@ -83,40 +83,40 @@ La tabla \ref{tab:transformaciones} sintetiza las transformaciones y la figura \
 \textsc{Etapa} & \textsc{Parámetro} & \textsc{Valor y justificación} \\
 \midrule
 Teselado & tiling 100\,m / 15\,m solape & 54 tiles, balance entre memoria y solape para deduplicación. \\
-Normalización & hag\_neighbors 8, voxel 0.1\,m & HAG con 8 vecinos, detección automática de nube ya normalizada. \\
-Raster & TIN 2.0\,m, CHM 0.5\,m sigma 3.0 & DTM/DSM 2.0\,m, CHM 0.5\,m con suavizado 1.5\,m. \\
-Segmentación & $w(h)$, NMS 0.8\,m, compactness 0.1 & Ventana variable por altura, F1 0.82 vs LMF 0.48. \\
-Rasgos & voxel 0.5\,m, percentiles [10..95] & 27 estructurales + 84 RGB, QC 0.12\% missing. \\
-Empalme & max\_distance\_m 7.0\,m & Óptimo 38/48, barrido 5--15\,m. \\
+Normalización & hag\_neighbors 8, voxel 0,1\,m & HAG con 8 vecinos, detección automática de nube ya normalizada. \\
+Raster & TIN 2,0\,m, CHM 0,5\,m sigma 3,0 & DTM/DSM 2,0\,m, CHM 0,5\,m con suavizado 1,5\,m. \\
+Segmentación & $w(h)$, NMS 0,8\,m, compactness 0,1 & Ventana variable por altura, F1 0,82 vs LMF 0,48. \\
+Rasgos & voxel 0,5\,m, percentiles [10..95] & 27 estructurales + 84 RGB, QC 0,12\% missing. \\
+Empalme & max\_distance\_m 7,0\,m & Óptimo 38/48, barrido 5--15\,m. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-La tabla \ref{tab:transformaciones} sintetiza las transformaciones y la figura \ref{fig:distribucion_antes_despues} muestra la distribución por especie antes y después del empalme. Los rasgos extraídos en esta sección (Sección \ref{sec:pipeline}) son la entrada directa para los modelos descritos en la Sección \ref{sec:arquitectura}.
+La tabla~\ref{tab:transformaciones} sintetiza las transformaciones y la figura~\ref{fig:distribucion_antes_despues} muestra la distribución por especie antes y después del empalme. Los rasgos extraídos en esta sección (sección~\ref{sec:pipeline}) son la entrada directa para los modelos descritos en la sección~\ref{sec:arquitectura}.
 
 Como se observa en la figura \ref{fig:distribucion_antes_despues}, la distribución antes y después del empalme muestra el desbalance que motiva la agrupación en grupo ecológico.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.88\textwidth]{Figures/fig3_3_distribucion_antes_despues.png}
+    \includegraphics[width=0.92\textwidth]{Figures/fig3_3_distribucion_antes_despues.png}
     \caption{Distribución por especie antes (48) y después del empalme (38). Dominante 23 y Subdominante 15.}
     \label{fig:distribucion_antes_despues}
 \end{figure}
 
-Las clases se definen con base en la taxonomía, que mapea cinco especies a cinco familias en relación uno a uno y a dos grupos ecológicos: Dominante (dosel emergente, \textit{Handroanthus impetiginosus} y \textit{Schinopsis lorentzii}) y Subdominante (estrato intermedio, \textit{Aspidosperma quebracho-blanco}, \textit{Anadenanthera colubrina} y \textit{Calycophyllum multiflorum}). La distribución tras el empalme es 22 SCLO, nueve CAPA, cinco ASQU, uno HAIM y uno ANCO, lo que resulta en 23 Dominante (60.5\,\%) y 15 Subdominante (39.5\,\%). La partición para validación es espacial y contigua en $y$ con tres pliegues (13, 13 y 12 individuos) y un hold-out de 26 para entrenamiento y 12 para prueba.
+Las clases se definen con base en la taxonomía, que mapea cinco especies a cinco familias en relación uno a uno y a dos grupos ecológicos: Dominante (dosel emergente, \textit{Handroanthus impetiginosus} y \textit{Schinopsis lorentzii}) y Subdominante (estrato intermedio, \textit{Aspidosperma quebracho-blanco}, \textit{Anadenanthera colubrina} y \textit{Calycophyllum multiflorum}). La distribución tras el empalme es 22 SCLO, nueve CAPA, cinco ASQU, uno HAIM y uno ANCO, lo que resulta en 23 Dominante (60,5\,\%) y 15 Subdominante (39,5\,\%). La partición para validación es espacial y contigua en $y$ con tres pliegues (13, 13 y 12 individuos) y un hold-out de 26 para entrenamiento y 12 para prueba.
 
 %----------------------------------------------------------------------------------------
 \section{Arquitectura del modelo}
 \label{sec:arquitectura}
 %----------------------------------------------------------------------------------------
 
-En esta sección se describe la arquitectura de los modelos utilizados y se justifican las decisiones de diseño. La elección de la taxonomía y de los modelos se realizó con base en la limitación muestral de 38 individuos y el desbalance con clases con $n<15$. Los rasgos de entrada (Sección \ref{sec:pipeline}, Tabla \ref{tab:transformaciones}) consisten en 27 variables estructurales y 84 espectrales, que alimentan tanto a los modelos tabulares como a PointNet++.
+En esta sección se describe la arquitectura de los modelos utilizados y se justifican las decisiones de diseño. La elección de la taxonomía y de los modelos se realizó con base en la limitación muestral de 38 individuos y el desbalance con clases con $n<15$. Los rasgos de entrada (sección~\ref{sec:pipeline}, tabla~\ref{tab:transformaciones}) consisten en 27 variables estructurales y 84 espectrales, que alimentan tanto a los modelos tabulares como a PointNet++.
 
 La agrupación en grupo ecológico se adoptó porque familia es uno a uno con especie en este conjunto (cinco especies corresponden a cinco familias), sin ganancia frente al desbalance. La taxonomía mapea ASQU a Apocynaceae, ANCO a Fabaceae, SCLO a Anacardiaceae, HAIM a Bignoniaceae y CAPA a Rubiaceae, y a grupos Dominante (HAIM, SCLO, 23) y Subdominante (ASQU, ANCO, CAPA, 15). El parámetro train.taxonomy.level permite alternar entre grupo y especie.
 
 \subsection{Modelos tabulares de referencia}
 
-La tabla \ref{tab:baselines} resume los tres modelos tabulares entrenados sobre 111 variables (27 estructurales + 84 RGB) con validación espacial de tres pliegues contiguos en $y$.
+La tabla~\ref{tab:baselines} resume los tres modelos tabulares entrenados sobre 111 variables (27 estructurales + 84 RGB) con validación espacial de tres pliegues contiguos en $y$.
 
 \needspace{8\baselineskip}
 \begin{table}[htbp]
@@ -129,17 +129,17 @@ La tabla \ref{tab:baselines} resume los tres modelos tabulares entrenados sobre 
 \textsc{Modelo} & \textsc{Librería} & \textsc{Hiperparámetros base} & \textsc{Hiperparámetros tuneados (Optuna 50 ensayos)} \\
 \midrule
 Random Forest & scikit-learn & n\_estimators 100, max\_depth 10, class\_weight balanced & n\_estimators 275, max\_depth 16, min\_samples\_leaf 6, class\_weight balanced\_subsample. \\
-XGBoost & xgboost & n\_estimators 100, max\_depth 6, learning\_rate 0.1 & n\_estimators 250, max\_depth 8, learning\_rate 0.05, subsample 0.8, colsample\_bytree 0.8. \\
-LightGBM & lightgbm & n\_estimators 100, max\_depth -1, learning\_rate 0.1 & n\_estimators 300, num\_leaves 31, learning\_rate 0.05, min\_child\_samples 5. \\
+XGBoost & xgboost & n\_estimators 100, max\_depth 6, learning\_rate 0,1 & n\_estimators 250, max\_depth 8, learning\_rate 0,05, subsample 0,8, colsample\_bytree 0,8. \\
+LightGBM & lightgbm & n\_estimators 100, max\_depth -1, learning\_rate 0,1 & n\_estimators 300, num\_leaves 31, learning\_rate 0,05, min\_child\_samples 5. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-La elección de Random Forest como referencia principal se justifica por su robustez con $n\ll p$ (38 individuos y 111 variables) y la corrección de desbalance con \texttt{class\_weight} balanced\_subsample, sin requerir GPU. La optimización bayesiana con Optuna (50 ensayos, TPE sampler, seed 42) favoreció a Random Forest (macro-F1 0.705 $\pm$ 0.109) sobre XGBoost (0.576 $\pm$ 0.188) y LightGBM (0.386 $\pm$ 0.026) en validación espacial de tres pliegues contiguos en $y$. LightGBM mostró sobreajuste severo con \texttt{num\_leaves} 31 y \texttt{min\_child\_samples} 5, mientras que XGBoost mostró mayor varianza entre pliegues. Estos resultados, reportados en \texttt{consolidated\_report.json}, motivan la elección de Random Forest como baseline principal.
+La elección de Random Forest como referencia principal se justifica por su robustez con $n\ll p$ (38 individuos y 111 variables) y la corrección de desbalance con class\_weight balanced\_subsample, sin requerir GPU. La optimización bayesiana con Optuna (50 ensayos, TPE sampler, seed 42) favoreció a Random Forest (macro-F1 0,705 $\pm$ 0,109) sobre XGBoost (0,576 $\pm$ 0,188) y LightGBM (0,386 $\pm$ 0,026) en validación espacial de tres pliegues contiguos en $y$. LightGBM mostró sobreajuste severo con num\_leaves 31 y min\_child\_samples 5, mientras que XGBoost mostró mayor varianza entre pliegues. Estos resultados, reportados en \texttt{consolidated\_report.json}, motivan la elección de Random Forest como baseline principal.
 
 \subsection{PointNet++ sobre nube cruda}
 
-La figura \ref{fig:arquitectura} presenta la arquitectura de PointNet++ para nubes de puntos por árbol.
+La figura~\ref{fig:arquitectura} presenta la arquitectura de PointNet++ para nubes de puntos por árbol.
 
 \begin{figure}[H]
     \centering
@@ -148,9 +148,9 @@ La figura \ref{fig:arquitectura} presenta la arquitectura de PointNet++ para nub
     \label{fig:arquitectura}
 \end{figure}
 
-Cada nube por árbol se muestrea a 2048 puntos con o sin reemplazo, con centrado en media cero y escalado a norma unitaria, y con 6 canales (xyz + RGB normalizado 0--1) cuando use\_rgb es verdadero. El valor 2048 se eligió como compromiso entre resolución geométrica y eficiencia computacional, basado en la literatura de PointNet++ y la capacidad de memoria de las GPUs A30 (24 GB). La arquitectura aplica tres bloques de agrupamiento y muestreo (SA) con perceptrones multicapa, seguidos de max-pooling global y clasificador lineal.
+Cada nube por árbol se muestrea a 2048 puntos con o sin reemplazo, con centrado en media cero y escalado a norma unitaria, y con seis canales (xyz + RGB normalizado 0--1) cuando use\_rgb es verdadero. El valor 2048 se eligió como compromiso entre resolución geométrica y eficiencia computacional, basado en la literatura de PointNet++ y la capacidad de memoria de las GPUs A30 (24 GB). La arquitectura aplica tres bloques de agrupamiento y muestreo (SA) con perceptrones multicapa, seguidos de max-pooling global y clasificador lineal.
 
-La tabla \ref{tab:pointnet} detalla las capas y los parámetros.
+La tabla~\ref{tab:pointnet} detalla las capas y los parámetros.
 
 \needspace{8\baselineskip}
 \begin{table}[htbp]
@@ -165,13 +165,15 @@ La tabla \ref{tab:pointnet} detalla las capas y los parámetros.
 SA1 & 3$\rightarrow$32$\rightarrow$32$\rightarrow$64 & MLP con LayerNorm. \\
 SA2 & 64$\rightarrow$64$\rightarrow$64$\rightarrow$128 & Segundo bloque SA. \\
 SA3 & 128$\rightarrow$128$\rightarrow$256$\rightarrow$512 & Tercer bloque SA. \\
-Global & 512$\rightarrow$2/5 & Max-pool + lineal, dropout 0.7. \\
-Regularización & LayerNorm, dropout 0.7, EarlyStopping patience10 & Sobre macro-F1, weight\_decay 0.001. \\
+Global & 512$\rightarrow$2/5 & Max-pool + lineal, dropout 0,7. \\
+Regularización & LayerNorm, dropout 0,7, EarlyStopping patience10 & Sobre macro-F1, weight\_decay 0,001. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Los canales ocultos son configurables vía hidden\_channels, con valores por defecto por bloque SA detallados en la Tabla \ref{tab:pointnet} (32, 64, 128 y 256). La entrada es $B\times2048\times6$ y la salida son logits para 2 clases (grupo) o 5 clases (especie). La decisión de usar PointNet++ se justifica por: (i) aprender geometría cruda sin rasterización, evitando pérdida de información en la proyección 2D; (ii) operar directamente sobre nubes irregulares mediante \texttt{torch-geometric}, a diferencia de métodos basados en voxels; (iii) arquitectura jerárquica SA que captura estructura local a múltiples escalas, crítica para copas de árboles con geometría variable. El desbalance de clases (23 Dominante vs 15 Subdominante) se maneja con \texttt{weight\_decay} 0.001, \texttt{dropout} 0.7 y \texttt{EarlyStopping} con paciencia 10 sobre macro-F1, ya que \texttt{class\_weight} no está implementado nativamente en \texttt{torch-geometric} para PointNet++. La optimización de hiperparámetros con Optuna (50 ensayos, TPE sampler, seed 42) exploró \texttt{hidden\_channels}, \texttt{dropout}, \texttt{learning\_rate} y \texttt{weight\_decay}, resultando en la configuración de la Tabla \ref{tab:pointnet}.
+Los canales ocultos son configurables vía \texttt{hidden\_channels}, con valores por defecto por bloque SA detallados en la tabla~\ref{tab:pointnet} (32, 64, 128 y 256). La entrada es $B\times2048\times6$ y la salida son logits para dos clases (grupo) o cinco clases (especie).
+
+La decisión de usar PointNet++ se justifica por: (i) aprender geometría cruda sin rasterización, evitando pérdida de información en la proyección 2D; (ii) operar directamente sobre nubes irregulares mediante torch-geometric, a diferencia de métodos basados en voxels; (iii) arquitectura jerárquica SA que captura estructura local a múltiples escalas, crítica para copas de árboles con geometría variable. El desbalance de clases (23 Dominante vs 15 Subdominante) se maneja con \texttt{weight\_decay} 0,001, \texttt{dropout} 0,7 y \texttt{EarlyStopping} con paciencia 10 sobre macro-F1, ya que class\_weight no está implementado nativamente en torch-geometric para PointNet++. La optimización de hiperparámetros con Optuna (50 ensayos, TPE sampler, seed 42) exploró \texttt{hidden\_channels}, \texttt{dropout}, \texttt{learning\_rate} y \texttt{weight\_decay}, cuyo resultado se ve en la configuración de la tabla~\ref{tab:pointnet}.
 
 %----------------------------------------------------------------------------------------
 \section{Entrenamiento y optimización}
@@ -200,6 +202,8 @@ En esta sección se describirá la integración del modelo en el sistema final y
     \caption{Placeholder para la Sección 3.4 — Integración del sistema. Se genera con el pipeline.}
     \label{fig:placeholder_integracion}
 \end{figure}
+
+La figura~\ref{fig:placeholder_inferencia} detalla el flujo de inferencia en producción.
 
 \begin{figure}[H]
     \centering
