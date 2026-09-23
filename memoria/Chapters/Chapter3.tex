@@ -68,7 +68,7 @@ La segmentación generó 2671 candidatos, de los cuales la deduplicación de bor
 
 \subsection{Extracción de rasgos y construcción del conjunto de trabajo}
 
-Cada árbol etiquetado cuenta con 29 variables estructurales y 113 variables con RGB. El tamaño se resume en tres niveles: nube cruda con 131 millones de puntos (217 millones con solape), 2671 candidatos y 2442 árboles tras deduplicación, y 38 individuos etiquetados tras empalme espacial con 7,0\,m (barrido de 5 a 15\,m, óptimo con cuatro individuos adicionales respecto a 5,0\,m).
+Cada árbol etiquetado cuenta con 27 variables estructurales y 84 variables espectrales (111 en total con RGB). El tamaño se resume en tres niveles: nube cruda con 131 millones de puntos (217 millones con solape), 2671 candidatos y 2442 árboles tras deduplicación, y 38 individuos etiquetados tras empalme espacial con 7,0\,m (barrido de 5 a 15\,m, óptimo con cuatro individuos adicionales respecto a 5,0\,m).
 
 La tabla~\ref{tab:transformaciones} sintetiza las transformaciones y la figura~\ref{fig:distribucion_antes_despues} muestra la distribución por especie antes y después del empalme.
 
@@ -112,7 +112,7 @@ Las clases se definen con base en la taxonomía, que mapea cinco especies a cinc
 
 En esta sección se describe la arquitectura de los modelos utilizados y se justifican las decisiones de diseño. La elección de la taxonomía y de los modelos se realizó con base en la limitación muestral de 38 individuos y el desbalance con clases con $n<15$. Los rasgos de entrada (sección~\ref{sec:pipeline}, tabla~\ref{tab:transformaciones}) consisten en 27 variables estructurales y 84 espectrales, que alimentan tanto a los modelos tabulares como a PointNet++.
 
-La agrupación en grupo ecológico se adoptó porque familia es uno a uno con especie en este conjunto (cinco especies corresponden a cinco familias), sin ganancia frente al desbalance. La taxonomía mapea ASQU a Apocynaceae, ANCO a Fabaceae, SCLO a Anacardiaceae, HAIM a Bignoniaceae y CAPA a Rubiaceae, y a grupos Dominante (HAIM, SCLO, 23) y Subdominante (ASQU, ANCO, CAPA, 15). El parámetro train.taxonomy.level permite alternar entre grupo y especie.
+La agrupación en grupo ecológico se adoptó, con acuerdo con el INTA Yuto, porque familia es uno a uno con especie en este conjunto (cinco especies corresponden a cinco familias), sin ganancia frente al desbalance. La taxonomía mapea ASQU a Apocynaceae, ANCO a Fabaceae, SCLO a Anacardiaceae, HAIM a Bignoniaceae y CAPA a Rubiaceae, y a grupos Dominante (HAIM, SCLO, 23) y Subdominante (ASQU, ANCO, CAPA, 15). El parámetro \texttt{train.taxonomy.level} permite alternar entre grupo y especie, por lo que la clasificación a nivel familia permanece trazable vía \texttt{config/taxonomy.yaml} y \texttt{--taxonomy-level familia}.
 
 \subsection{Modelos tabulares de referencia}
 
@@ -148,7 +148,7 @@ La figura~\ref{fig:arquitectura} presenta la arquitectura de PointNet++ para nub
     \label{fig:arquitectura}
 \end{figure}
 
-Cada nube por árbol se muestrea a 2048 puntos con o sin reemplazo, con centrado en media cero y escalado a norma unitaria, y con seis canales (xyz + RGB normalizado 0--1) cuando use\_rgb es verdadero. El valor 2048 se eligió como compromiso entre resolución geométrica y eficiencia computacional, basado en la literatura de PointNet++ y la capacidad de memoria de las GPUs A30 (24 GB). La arquitectura aplica tres bloques de agrupamiento y muestreo (SA) con perceptrones multicapa, seguidos de max-pooling global y clasificador lineal.
+Cada nube por árbol se muestrea a 2048 puntos con o sin reemplazo, con centrado en media cero y escalado a norma unitaria, y con seis canales (xyz + RGB normalizado 0--1) cuando use\_rgb es verdadero. El valor 2048 se eligió como compromiso entre resolución geométrica y eficiencia computacional, basado en la literatura de PointNet++ y la capacidad de memoria de las GPUs A30 (24 GB). La arquitectura aplica tres bloques de perceptrones multicapa compartidos con normalización por capas, seguidos de max-pooling global y clasificador lineal (aproximación a PointNet con tres bloques MLP; no implementa agrupamiento jerárquico con muestreo y agrupamiento de PointNet++ completo, ver \texttt{model.py}).
 
 La tabla~\ref{tab:pointnet} detalla las capas y los parámetros.
 
@@ -166,7 +166,7 @@ SA1 & 3$\rightarrow$32$\rightarrow$32$\rightarrow$64 & MLP con LayerNorm. \\
 SA2 & 64$\rightarrow$64$\rightarrow$64$\rightarrow$128 & Segundo bloque SA. \\
 SA3 & 128$\rightarrow$128$\rightarrow$256$\rightarrow$512 & Tercer bloque SA. \\
 Global & 512$\rightarrow$2/5 & Max-pool + lineal, dropout 0,7. \\
-Regularización & LayerNorm, dropout 0,7, EarlyStopping patience10 & Sobre macro-F1, weight\_decay 0,001. \\
+Regularización & LayerNorm, \texttt{dropout} 0,7, \texttt{EarlyStopping} patience 10 & Sobre macro-F1, \texttt{weight\_decay} 0,001. \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -191,7 +191,7 @@ En esta sección se describe el proceso de entrenamiento de los modelos, los hip
 
 \subsection{Protocolo de entrenamiento}
 
-El entrenamiento siguió el particionado espacial de la sección~\ref{sec:pipeline}: validación cruzada en tres pliegues contiguos en $y$ con semilla 42 y un hold-out externo de 26 individuos para entrenamiento y 12 para prueba, sin fuga de información entre conjuntos. Los modelos tabulares se entrenaron con \texttt{train\_baselines.py} sobre las 111 variables (27 estructurales y 84 espectrales). Las nubes por árbol se entrenaron con \texttt{train.py} de PointNet++ mediante Adam con tasa de aprendizaje 0,001 y \texttt{weight\_decay} 0,001, entropía cruzada ponderada por clase y un máximo de 100 épocas, con frenado temprano de paciencia 10 sobre macro-F1 y persistencia del mejor punto de control por pliegue.
+El entrenamiento siguió el particionado espacial de la sección~\ref{sec:pipeline}: validación cruzada en tres pliegues contiguos en $y$ con semilla 42 y un hold-out externo de 26 individuos para entrenamiento (pliegues 0 y 1, Sur-Centro) y 12 para prueba (pliegue 2, Norte), sin fuga de información entre conjuntos. Los modelos tabulares se entrenaron con \texttt{train\_baselines.py} sobre las 111 variables (27 estructurales y 84 espectrales). Las nubes por árbol se entrenaron con \texttt{train.py} de PointNet++ mediante Adam con tasa de aprendizaje 0,001 y \texttt{weight\_decay} 0,001, entropía cruzada ponderada por clase y un máximo de 100 épocas, con frenado temprano de paciencia 10 sobre macro-F1 y persistencia del mejor punto de control por pliegue.
 
 \subsection{Tasa de aprendizaje fija}
 
@@ -218,7 +218,7 @@ PointNet++ & learning\_rate, weight\_decay, dropout, batch\_size, n\_points, hid
 \end{tabular}
 \end{table}
 
-El ajuste de PointNet++ se realizó con 12 ensayos de 60 épocas en GPU mediante \texttt{tune\_pointnet.slurm} en Mendieta, fuera del pipeline de DVC. La configuración resultante para grupo ecológico usa tasa de aprendizaje 0,00015, 1024 puntos, canales 32 64 128 y sin RGB.
+El ajuste de PointNet++ se realizó con 12 ensayos de 60 épocas en GPU mediante \texttt{tune\_pointnet.slurm} en Mendieta (\texttt{unc/tune\_pointnet.slurm:25}), fuera del pipeline de DVC. La configuración ganadora para grupo ecológico alcanzó macro-F1 de 0,593 en validación cruzada (tasa de aprendizaje 0,00015, 1024 puntos, canales 32 64 128 y sin RGB, \texttt{unc/train\_pointnet.slurm:15}).
 
 \subsection{Regularización y criterio de selección}
 
@@ -228,12 +228,14 @@ La regularización combina normalización por capas, \texttt{dropout} 0,7 en el 
 
 Los modelos tabulares se entrenaron en CPU local. PointNet++ se entrenó en una GPU A30 de Mendieta mediante \texttt{deploy\_pointnet.sh} para sincronización y lanzamiento con \texttt{sbatch}, y \texttt{integrate\_pointnet.sh} para la integración de resultados y la reejecución de las etapas dependientes con DVC.
 
+La reproducibilidad del flujo se asegura con semilla fija 42, configuración versionada en \texttt{params.yaml} y \texttt{dvc.yaml}, y persistencia de puntos de control y métricas por pliegue. Cada ejecución genera artefactos con sello temporal y permite reejecutar el entrenamiento completo con \texttt{dvc repro} sin intervención manual.
+
 %----------------------------------------------------------------------------------------
 \section{Integración e implementación del sistema}
 \label{sec:integracion}
 %----------------------------------------------------------------------------------------
 
-En esta sección se describirá la integración del modelo en el sistema final y el flujo de inferencia en producción. Placeholder para esta sección — se detallará la API/interfaz y el despliegue en Mendieta. Las Figuras \ref{fig:placeholder_integracion} y \ref{fig:placeholder_inferencia} son placeholders para la Sección 3.4 y se generan con el pipeline.
+En esta sección se describirá la integración del modelo en el sistema final y el flujo de inferencia en producción. Placeholder para esta sección — se detallará la API/interfaz y el despliegue en Mendieta. La figura~\ref{fig:placeholder_integracion} presenta la integración del sistema y la figura~\ref{fig:placeholder_inferencia} detalla el flujo de inferencia; ambas se generan con el pipeline.
 
 \begin{figure}[H]
     \centering
