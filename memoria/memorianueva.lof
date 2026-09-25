@@ -8,7 +8,7 @@
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {3.1}{\ignorespaces Pipeline de datos desde nube cruda hasta rasgos por árbol. Las etapas corresponden al pipeline de DVC.}}{12}{figure.caption.15}%
 \contentsline {figure}{\numberline {3.2}{\ignorespaces Ejemplo de tile crudo RGB (Taller UNJu).}}{13}{figure.caption.16}%
-\contentsline {figure}{\numberline {3.3}{\ignorespaces CHM segmentado con copas delimitadas (mismo tile).}}{14}{figure.caption.17}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces CHM segmentado con copas delimitadas (ese tile).}}{14}{figure.caption.17}%
 \contentsline {figure}{\numberline {3.4}{\ignorespaces Distribución por especie antes (48) y después del empalme (38). Dominante 23 y Subdominante 15.}}{15}{figure.caption.19}%
 \contentsline {figure}{\numberline {3.5}{\ignorespaces Arquitectura PointNet++ para clasificación por árbol. Entrada $B\times 2048\times 6$, tres bloques SA y clasificador.}}{18}{figure.caption.21}%
 \contentsline {figure}{\numberline {3.6}{\ignorespaces Flujo de entrenamiento desde las asignaciones de pliegue hasta el reporte consolidado. La rama PointNet++ se ejecuta en GPU en Mendieta.}}{19}{figure.caption.23}%

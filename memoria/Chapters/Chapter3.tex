@@ -2,7 +2,7 @@
 
 \label{Chapter3}
 
-En el presente capítulo se describe el diseño y la implementación del pipeline. Se detalla el pipeline de datos desde la nube cruda hasta los rasgos por árbol, la arquitectura de los modelos tabulares y de PointNet++, y los criterios que sustentan las decisiones de diseño. La preparación aquí descrita corresponde a operaciones propias del proyecto sobre la fuente original del capítulo \ref{Chapter2}.
+En el presente capítulo se describe el diseño y la implementación del pipeline. Se detalla el pipeline de datos desde la nube cruda hasta los rasgos por árbol, la arquitectura de los modelos tabulares y de PointNet++, y los criterios que sustentan las decisiones de diseño. La preparación aquí descrita corresponde a operaciones propias del proyecto sobre la fuente original del capítulo~\ref{Chapter2}.
 
 \definecolor{mygreen}{rgb}{0,0.6,0}
 \definecolor{mygray}{rgb}{0.5,0.5,0.5}
@@ -29,9 +29,9 @@ En el presente capítulo se describe el diseño y la implementación del pipelin
 \label{sec:pipeline}
 %----------------------------------------------------------------------------------------
 
-En esta sección se describe el pipeline de datos desde la recolección hasta la construcción del conjunto de trabajo. Se presentan las transformaciones aplicadas, los parámetros y los productos intermedios. Todo lo referido a la fuente original se encuentra en el capítulo \ref{Chapter2}.
+En esta sección se describe el pipeline de datos desde la recolección hasta la construcción del conjunto de trabajo. Se presentan las transformaciones aplicadas, los parámetros y los productos intermedios. Todo lo referido a la fuente original se encuentra en el capítulo~\ref{Chapter2}.
 
-La figura \ref{fig:pipeline_datos} presenta el flujo completo implementado en el pipeline de DVC con 28 etapas.
+La figura~\ref{fig:pipeline_datos} presenta el flujo completo implementado en el pipeline de DVC.
 
 \begin{figure}[H]
     \centering
@@ -42,13 +42,13 @@ La figura \ref{fig:pipeline_datos} presenta el flujo completo implementado en el
 
 \subsection{Adquisición y teselado}
 
-La nube cruda proviene del vuelo Yungas con 131 millones de puntos y 4,5\,GB en formato .las punto tipo 3, en EPSG:5346 (POSGAR 2007 / Argentina 4). El teselado dividió la nube en 54 tiles de 100\,m con 15\,m de solape, con conversión a .laz y corrección de CRS. La tabla \ref{tab:transformaciones} resume los parámetros principales.
+La nube cruda proviene del vuelo Yungas con 131 millones de puntos y 4,5\,GB en formato .las punto tipo 3, en EPSG:5346 (POSGAR 2007 / Argentina 4). El teselado dividió la nube en 54 tiles de 100\,m con 15\,m de solape, con conversión a .laz y corrección de CRS. La tabla~\ref{tab:transformaciones} resume los parámetros principales.
 
 \subsection{Normalización y rasterización}
 
 La clasificación reutilizó las clases de proveedor 0 (vegetación), 2 (suelo) y 7 (ruido), con auditoría de suelo por tile y normalización de alturas con ocho vecinos de suelo para generar altura sobre el suelo, con detección automática de nubes ya normalizadas. Los modelos digitales se generaron con resolución de 2,0\,m mediante interpolador TIN para DTM y binning de máximo para DSM, con relleno de vacíos.
 
-La figura~\ref{fig:ejemplo_preproceso} muestra un ejemplo visual del preproceso: tile crudo RGB.  
+La figura~\ref{fig:ejemplo_preproceso} muestra un ejemplo visual del preproceso: tile crudo RGB. 
 
 \begin{figure}[H]
     \centering
@@ -62,7 +62,7 @@ La figura~\ref{fig:chm_segmentado} muestra el CHM segmentado correspondiente, co
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.88\textwidth]{Figures/fig3_2b_chm_segmentado.png}
-    \caption{CHM segmentado con copas delimitadas (mismo tile).}
+    \caption{CHM segmentado con copas delimitadas (ese tile).}
     \label{fig:chm_segmentado}
 \end{figure}
 
@@ -73,7 +73,7 @@ El modelo de altura de dosel (CHM) se construyó con resolución de 0,5\,m y sua
 
 \subsection{Deduplicación de borde}
 
-La segmentación generó 2671 candidatos, de los cuales la deduplicación de borde con umbral de 10\,m eliminó duplicados en teselas adyacentes, lo que resultó en 2442 árboles finales. Este paso es crítico porque el solape de 15\,m entre tiles de 100\,m genera detecciones duplicadas en los bordes.
+La segmentación generó 2671 candidatos; la deduplicación de borde con umbral de 10\,m eliminó duplicados en teselas adyacentes, lo que resultó en 2442 árboles finales. Este paso es crítico porque el solape de 15\,m entre tiles de 100\,m genera detecciones duplicadas en los bordes.
 
 \subsection{Extracción de rasgos y construcción del conjunto de trabajo}
 
@@ -101,9 +101,9 @@ Empalme & max\_distance\_m 7,0\,m & Óptimo 38/48, barrido 5--15\,m. \\
 \end{tabular}
 \end{table}
 
-La tabla~\ref{tab:transformaciones} sintetiza las transformaciones y la figura~\ref{fig:distribucion_antes_despues} muestra la distribución por especie antes y después del empalme. Los rasgos extraídos en esta sección (sección~\ref{sec:pipeline}) son la entrada directa para los modelos descritos en la sección~\ref{sec:arquitectura}.
+Los rasgos extraídos en esta sección (sección~\ref{sec:pipeline}) son la entrada directa para los modelos descritos en la sección~\ref{sec:arquitectura}.
 
-Como se observa en la figura \ref{fig:distribucion_antes_despues}, la distribución antes y después del empalme muestra el desbalance que motiva la agrupación en grupo ecológico.
+Como se observa en la figura~\ref{fig:distribucion_antes_despues}, la distribución antes y después del empalme muestra el desbalance que motiva la agrupación en grupo ecológico.
 
 \begin{figure}[H]
     \centering
@@ -112,7 +112,9 @@ Como se observa en la figura \ref{fig:distribucion_antes_despues}, la distribuci
     \label{fig:distribucion_antes_despues}
 \end{figure}
 
-Las clases se definen con base en la taxonomía, que mapea cinco especies a cinco familias en relación uno a uno y a dos grupos ecológicos: Dominante (dosel emergente, \textit{Handroanthus impetiginosus} y \textit{Schinopsis lorentzii}) y Subdominante (estrato intermedio, \textit{Aspidosperma quebracho-blanco}, \textit{Anadenanthera colubrina} y \textit{Calycophyllum multiflorum}). La distribución tras el empalme es 22 SCLO, nueve CAPA, cinco ASQU, uno HAIM y uno ANCO, lo que resulta en 23 Dominante (60,5\,\%) y 15 Subdominante (39,5\,\%). La partición para validación es espacial y contigua en $y$ con tres pliegues (13, 13 y 12 individuos) y un hold-out de 26 para entrenamiento y 12 para prueba.
+Las clases se definen con base en la taxonomía, que mapea cinco especies a cinco familias en relación uno a uno y a dos grupos ecológicos: dominante (dosel emergente, \textit{Handroanthus impetiginosus} y \textit{Schinopsis lorentzii}) y subdominante (estrato intermedio, \textit{Aspidosperma quebracho-blanco}, \textit{Anadenanthera colubrina} y \textit{Calycophyllum multiflorum}).
+
+La distribución tras el empalme es 22 SCLO, nueve CAPA, cinco ASQU, uno HAIM y uno ANCO, lo que resulta en 23 Dominante (60,5\,\%) y 15 Subdominante (39,5\,\%). La partición para validación es espacial y contigua en $y$ con tres pliegues (13, 13 y 12 individuos) y un hold-out de 26 para entrenamiento y 12 para prueba.
 
 %----------------------------------------------------------------------------------------
 \section{Arquitectura del modelo}
@@ -121,7 +123,7 @@ Las clases se definen con base en la taxonomía, que mapea cinco especies a cinc
 
 En esta sección se describe la arquitectura de los modelos utilizados y se justifican las decisiones de diseño. La elección de la taxonomía y de los modelos se realizó con base en la limitación muestral de 38 individuos y el desbalance con clases con $n<15$. Los rasgos de entrada (sección~\ref{sec:pipeline}, tabla~\ref{tab:transformaciones}) consisten en 27 variables estructurales y 84 espectrales, que alimentan tanto a los modelos tabulares como a PointNet++.
 
-La agrupación en grupo ecológico se adoptó, con acuerdo con el INTA Yuto, porque familia es uno a uno con especie en este conjunto (cinco especies corresponden a cinco familias), sin ganancia frente al desbalance. La taxonomía mapea ASQU a Apocynaceae, ANCO a Fabaceae, SCLO a Anacardiaceae, HAIM a Bignoniaceae y CAPA a Rubiaceae, y a grupos Dominante (HAIM, SCLO, 23) y Subdominante (ASQU, ANCO, CAPA, 15). El parámetro \texttt{train.taxonomy.level} permite alternar entre grupo y especie, por lo que la clasificación a nivel familia permanece trazable vía \texttt{config/taxonomy.yaml} y \texttt{--taxonomy-level familia}.
+La agrupación en grupo ecológico se adoptó, con acuerdo con el INTA Yuto, porque familia es uno a uno con especie en este conjunto (cinco especies corresponden a cinco familias), sin ganancia frente al desbalance. La taxonomía mapea ASQU a Apocynaceae, ANCO a Fabaceae, SCLO a Anacardiaceae, HAIM a Bignoniaceae y CAPA a Rubiaceae, y a grupos Dominante (HAIM, SCLO, 23) y Subdominante (ASQU, ANCO, CAPA, 15). El parámetro \texttt{train.taxonomy.level} permite alternar entre grupo y especie, por lo que la clasificación a nivel familia permanece trazable vía \texttt{config/taxonomy.yaml} y \texttt{--taxonomy-level} familia.
 
 \subsection{Modelos tabulares de referencia}
 
@@ -182,7 +184,7 @@ Regularización & LayerNorm, \texttt{dropout} 0,7, \texttt{EarlyStopping} patien
 
 Los canales ocultos son configurables vía \texttt{hidden\_channels}, con valores por defecto por bloque SA detallados en la tabla~\ref{tab:pointnet} (32, 64, 128 y 256). La entrada es $B\times2048\times6$ y la salida son logits para dos clases (grupo) o cinco clases (especie).
 
-La decisión de usar PointNet++ se justifica por: (i) aprender geometría cruda sin rasterización, evitando pérdida de información en la proyección 2D; (ii) operar directamente sobre nubes irregulares mediante torch-geometric, a diferencia de métodos basados en voxels; (iii) arquitectura jerárquica SA que captura estructura local a múltiples escalas, crítica para copas de árboles con geometría variable. El desbalance de clases (23 Dominante vs 15 Subdominante) se maneja con \texttt{weight\_decay} 0,001, \texttt{dropout} 0,7 y \texttt{EarlyStopping} con paciencia 10 sobre macro-F1, ya que class\_weight no está implementado nativamente en torch-geometric para PointNet++. Los valores de \texttt{hidden\_channels}, \texttt{dropout}, \texttt{learning\_rate} y \texttt{weight\_decay} se ajustaron con Optuna y el resultado se ve en la configuración de la tabla~\ref{tab:pointnet}; el detalle del proceso se describe en la sección~\ref{sec:entrenamiento}.
+La decisión de usar PointNet++ se justifica por: (i) aprender geometría cruda sin rasterización, que evita pérdida de información en la proyección 2D; (ii) operar directamente sobre nubes irregulares mediante torch-geometric, a diferencia de métodos basados en voxels; (iii) arquitectura jerárquica SA que captura estructura local a múltiples escalas, crítica para copas de árboles con geometría variable. El desbalance de clases (23 Dominante vs 15 Subdominante) se maneja con \texttt{weight\_decay} 0,001, \texttt{dropout} 0,7 y \texttt{EarlyStopping} con paciencia 10 sobre macro-F1, ya que class\_weight no está implementado nativamente en torch-geometric para PointNet++. Los valores de \texttt{hidden\_channels}, \texttt{dropout}, \texttt{learning\_rate} y \texttt{weight\_decay} se ajustaron con Optuna y el resultado se presenta en la configuración de la tabla~\ref{tab:pointnet}; el detalle del proceso se describe en la sección~\ref{sec:entrenamiento}.
 
 %----------------------------------------------------------------------------------------
 \section{Entrenamiento y optimización}
@@ -214,7 +216,7 @@ La búsqueda en modelos tabulares usó Optuna con muestreador TPE, semilla 42 y 
 \begin{table}[htbp]
 \centering
 \scriptsize
-\caption{Espacios de búsqueda de Optuna para modelos tabulares y PointNet++}
+\caption{Espacios de búsqueda de Optuna para modelos tabulares y PointNet++.}
 \label{tab:espacios_optuna}
 \begin{tabular}{>{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{5.5cm}}
 \toprule
@@ -261,7 +263,7 @@ La figura~\ref{fig:sistema_completo} presenta la arquitectura del sistema comple
 
 La figura~\ref{fig:flujo_inferencia} detalla el flujo de inferencia en producción, que opera en modo batch por línea de comandos sin requerir servicio en línea. El punto de entrada es \texttt{tree\_features\_with\_rgb.parquet} con 2442 filas y 111 columnas. El mejor modelo tabular, \texttt{rf\_model.joblib} con 275 estimadores y profundidad 16, se carga con \texttt{joblib.load} previa importación de \texttt{train\_model} para resolver \texttt{\_XGBWrapper} en el caso de XGBoost. La inferencia con \texttt{predict\_species.py} genera \texttt{predictions.csv} y \texttt{predictions.parquet} con identificador de árbol, especie predicha y probabilidades por clase. La variante PointNet++ usa \texttt{predict.py} con \texttt{tree\_clouds\_labeled/} y \texttt{fold\_assignments.csv} para producir \texttt{pointnet\_predictions/} de forma análoga.
 
-Los formatos de exportación para el INTA son \texttt{species\_predictions.gpkg} con capa de puntos en EPSG:5346 para QGIS y \texttt{predicted\_las/} con 2443 archivos \texttt{.laz} en formato punto 7 versión 1.4 para CloudCompare. Cada archivo conserva posición, altura normalizada y color, y añade dimensiones extra para identificador y predicción. El reporte consolidado en \texttt{consolidated\_report.json} y los análisis de errores y SHAP completan los entregables.
+Como muestra la figura~\ref{fig:flujo_inferencia}, los formatos de exportación para el INTA son \texttt{species\_predictions.gpkg} con capa de puntos en EPSG:5346 para QGIS y \texttt{predicted\_las/} con 2443 archivos \texttt{.laz} en formato punto 7 versión 1.4 para CloudCompare. Cada archivo conserva posición, altura normalizada y color, y añade dimensiones extra para identificador y predicción. El reporte consolidado en \texttt{consolidated\_report.json} y los análisis de errores y SHAP completan los entregables.
 
 \begin{figure}[H]
     \centering

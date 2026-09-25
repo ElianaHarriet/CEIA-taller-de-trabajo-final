@@ -9,6 +9,6 @@
 \contentsline {table}{\numberline {3.1}{\ignorespaces Transformaciones principales del pipeline y parámetros.}}{15}{table.caption.18}%
 \contentsline {table}{\numberline {3.2}{\ignorespaces Modelos tabulares de referencia e hiperparámetros.}}{17}{table.caption.20}%
 \contentsline {table}{\numberline {3.3}{\ignorespaces Capas y parámetros de PointNet++.}}{18}{table.caption.22}%
-\contentsline {table}{\numberline {3.4}{\ignorespaces Espacios de búsqueda de Optuna para modelos tabulares y PointNet++}}{20}{table.caption.24}%
+\contentsline {table}{\numberline {3.4}{\ignorespaces Espacios de búsqueda de Optuna para modelos tabulares y PointNet++.}}{20}{table.caption.24}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
