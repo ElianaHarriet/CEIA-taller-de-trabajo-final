@@ -77,7 +77,7 @@ La segmentación generó 2671 candidatos; la deduplicación de borde con umbral 
 
 \subsection{Extracción de rasgos y construcción del conjunto de trabajo}
 
-Cada árbol etiquetado cuenta con 27 variables estructurales y 84 variables espectrales (111 en total con RGB). El tamaño se resume en tres niveles: nube cruda con 131 millones de puntos (217 millones con solape), 2671 candidatos y 2442 árboles tras deduplicación, y 38 individuos etiquetados tras empalme espacial con 7,0\,m (barrido de 5 a 15\,m, óptimo con cuatro individuos adicionales respecto a 5,0\,m).
+Cada árbol etiquetado cuenta con 27 variables estructurales y 84 variables espectrales (111 en total con RGB). El tamaño se resume en tres niveles: nube cruda con 131 millones de puntos (217 millones con solape), 2671 candidatos y 2442 árboles tras deduplicación, y 38 individuos etiquetados tras empalme espacial con 7,0\,m (barrido de 5 a 15\,m, óptimo con cuatro individuos adicionales respecto a 5,0\,m). No se aplicó aumento de datos, dada la integridad espacial requerida con 38 individuos. El voxel de 0,1\,m corresponde a la normalización de alturas y el de 0,5\,m a la extracción de rasgos. El control de calidad reportó 0,12\,\% de faltantes.
 
 La tabla~\ref{tab:transformaciones} sintetiza las transformaciones y la figura~\ref{fig:distribucion_antes_despues} muestra la distribución por especie antes y después del empalme.
 
@@ -159,7 +159,7 @@ La figura~\ref{fig:arquitectura} presenta la arquitectura de PointNet++ para nub
     \label{fig:arquitectura}
 \end{figure}
 
-Cada nube por árbol se muestrea a 2048 puntos con o sin reemplazo, con centrado en media cero y escalado a norma unitaria, y con seis canales (xyz + RGB normalizado 0--1) cuando use\_rgb es verdadero. El valor 2048 se eligió como compromiso entre resolución geométrica y eficiencia computacional, basado en la literatura de PointNet++ y la capacidad de memoria de las GPUs A30 (24 GB). La arquitectura aplica tres bloques de perceptrones multicapa compartidos con normalización por capas, seguidos de max-pooling global y clasificador lineal (aproximación a PointNet con tres bloques MLP; no implementa agrupamiento jerárquico con muestreo y agrupamiento de PointNet++ completo, ver \texttt{model.py}).
+Cada nube por árbol se muestrea a 2048 puntos con o sin reemplazo, con centrado en media cero y escalado a norma unitaria, y con seis canales (xyz + RGB normalizado 0--1) cuando use\_rgb es verdadero. El valor 2048 se eligió como compromiso entre resolución geométrica y eficiencia computacional, basado en la literatura de PointNet++ y la capacidad de memoria de las GPUs A30 (24 GB). La arquitectura aplica tres bloques de perceptrones multicapa compartidos con normalización por capas, seguidos de max-pooling global y clasificador lineal (aproximación a PointNet con tres bloques MLP; no implementa agrupamiento jerárquico con muestreo y agrupamiento de PointNet++ completo, ver \texttt{model.py}). Se usó normalización por capas en lugar de normalización por lote, dada la variabilidad del tamaño de lote entre 4 y 16 en el ajuste.
 
 La tabla~\ref{tab:pointnet} detalla las capas y los parámetros.
 
@@ -233,7 +233,7 @@ El ajuste de PointNet++ se realizó con 12 ensayos de 60 épocas en GPU mediante
 
 \subsection{Regularización y criterio de selección}
 
-La regularización combina normalización por capas, \texttt{dropout} 0,7 en el clasificador, decaimiento de pesos con \texttt{weight\_decay} 0,001 y frenado temprano con paciencia de 10 épocas sobre macro-F1. El desbalance se corrige con class\_weight en los modelos tabulares y con entropía cruzada ponderada en PointNet++, como se describe en la sección~\ref{sec:arquitectura}. El criterio de selección es el mejor macro-F1 de validación cruzada espacial, consolidado en \texttt{consolidated\_report.json}; las métricas completas y la comparación entre modelos corresponden al capítulo~\ref{Chapter4}.
+La regularización combina normalización por capas, \texttt{dropout} 0,7 en el clasificador, decaimiento de pesos con \texttt{weight\_decay} 0,001 y frenado temprano con paciencia de 10 épocas sobre macro-F1. El desbalance se corrige con class\_weight en los modelos tabulares y con entropía cruzada ponderada en PointNet++, como se describe en la sección~\ref{sec:arquitectura}. El criterio de selección es el mejor macro-F1 de validación cruzada espacial, consolidado en \texttt{consolidated\_report.json}; las métricas completas y la comparación entre modelos corresponden al capítulo~\ref{Chapter4}. El modelo canónico del sistema es Random Forest como mejor macro-F1; PointNet++ permanece como rama experimental.
 
 \subsection{Infraestructura de ejecución}
 
@@ -250,20 +250,41 @@ En esta sección se describe la integración del modelo en el sistema final y el
 
 \subsection{Arquitectura del sistema integrado}
 
-La figura~\ref{fig:sistema_completo} presenta la arquitectura del sistema completo, que integra las siete etapas del pipeline. El flujo inicia con la ingesta de la nube cruda y las etiquetas, continúa con clasificación, normalización y rasterización, segmentación de 2442 árboles y extracción de 27 variables estructurales y 84 espectrales, y finaliza con modelado, predicción y exportación. El modelado bifurca en rama tabular en CPU local (Random Forest, XGBoost, LightGBM) y rama PointNet++ en GPU en Mendieta. La capa de integración consolida ambos mediante \texttt{organize\_results.py}, que copia métricas y modelos a \texttt{model\_results/} y genera \texttt{comparison.json} con la selección del mejor modelo por macro-F1. La exportación produce entregables para el INTA en formatos abiertos.
+La figura~\ref{fig:sistema_completo} presenta la arquitectura del sistema completo, que integra las siete fases del pipeline. El flujo inicia con la ingesta de la nube cruda y las etiquetas, continúa con clasificación, normalización y rasterización, segmentación de 2442 árboles y extracción de 27 variables estructurales y 84 espectrales, y finaliza con modelado, predicción y exportación. El modelado bifurca en rama tabular en CPU local (Random Forest, XGBoost, LightGBM) y rama PointNet++ en GPU en Mendieta. La capa de integración consolida ambos mediante \texttt{organize\_results.py}, que copia métricas y modelos a \texttt{model\_results/} y genera \texttt{comparison.json} con la selección del mejor modelo por macro-F1. La exportación produce entregables para el INTA en formatos abiertos.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.90\textwidth]{Figures/fig3_6_sistema.pdf}
-    \caption{Arquitectura del sistema completo con siete etapas y expansión de la integración. La rama tabular se ejecuta en CPU y la rama PointNet++ en GPU en Mendieta.}
+    \caption{Arquitectura del sistema completo con siete fases y expansión de la integración. La rama tabular se ejecuta en CPU y la rama PointNet++ en GPU en Mendieta.}
     \label{fig:sistema_completo}
 \end{figure}
 
 \subsection{Flujo de inferencia y formatos de exportación}
 
-La figura~\ref{fig:flujo_inferencia} detalla el flujo de inferencia en producción, que opera en modo batch por línea de comandos sin requerir servicio en línea. El punto de entrada es \texttt{tree\_features\_with\_rgb.parquet} con 2442 filas y 111 columnas. El mejor modelo tabular, \texttt{rf\_model.joblib} con 275 estimadores y profundidad 16, se carga con \texttt{joblib.load} previa importación de \texttt{train\_model} para resolver \texttt{\_XGBWrapper} en el caso de XGBoost. La inferencia con \texttt{predict\_species.py} genera \texttt{predictions.csv} y \texttt{predictions.parquet} con identificador de árbol, especie predicha y probabilidades por clase. La variante PointNet++ usa \texttt{predict.py} con \texttt{tree\_clouds\_labeled/} y \texttt{fold\_assignments.csv} para producir \texttt{pointnet\_predictions/} de forma análoga.
+La figura~\ref{fig:flujo_inferencia} detalla el flujo de inferencia en producción, que opera en modo batch por línea de comandos sin requerir servicio en línea. El punto de entrada es \texttt{tree\_features\_with\_rgb.parquet} con 2442 filas y 111 columnas. El mejor modelo tabular, \texttt{rf\_model.joblib} con 275 estimadores y profundidad 16, se carga con \texttt{joblib.load} previa importación de \texttt{train\_model} para resolver \texttt{\_XGBWrapper} en el caso de XGBoost. La inferencia con \texttt{predict\_species.py} genera \texttt{predictions.csv} y \texttt{predictions.parquet} con identificador de árbol, especie predicha y probabilidades por clase. La variante PointNet++ usa \texttt{predict.py} con \texttt{tree\_clouds\_labeled/} y \texttt{fold\_assignments.csv} para producir \texttt{pointnet\_predictions/} de manera análoga.
 
-Como muestra la figura~\ref{fig:flujo_inferencia}, los formatos de exportación para el INTA son \texttt{species\_predictions.gpkg} con capa de puntos en EPSG:5346 para QGIS y \texttt{predicted\_las/} con 2443 archivos \texttt{.laz} en formato punto 7 versión 1.4 para CloudCompare. Cada archivo conserva posición, altura normalizada y color, y añade dimensiones extra para identificador y predicción. El reporte consolidado en \texttt{consolidated\_report.json} y los análisis de errores y SHAP completan los entregables.
+La tabla~\ref{tab:ejemplo_predicciones} muestra cinco filas reales de \texttt{predictions.csv} con valores redondeados a dos decimales, incluido un caso límite (árbol 6 con 0,50/0,50).
+
+\needspace{8\baselineskip}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Ejemplo de predicciones por árbol con valores ilustrativos redondeados.}
+\label{tab:ejemplo_predicciones}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{3.0cm}}
+\toprule
+\textsc{treeID} & \textsc{Especie predicha} & \textsc{Prob. Dominante} & \textsc{Prob. Subdominante} \\
+\midrule
+3 & Subdominante & 0,14 & 0,86. \\
+6 & Dominante & 0,50 & 0,50. \\
+7 & Subdominante & 0,23 & 0,77. \\
+219 & Dominante & 0,81 & 0,19. \\
+263 & Dominante & 0,81 & 0,19. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Como muestra la figura~\ref{fig:flujo_inferencia}, los formatos de exportación para el INTA son \texttt{species\_predictions.gpkg} con capa de puntos en EPSG:5346 para QGIS y \texttt{predicted\_las/} con 2442 archivos .laz en formato punto 7 versión 1.4 para CloudCompare. Cada archivo conserva posición, altura normalizada y color, y añade dimensiones extra para identificador y predicción. El reporte consolidado en \texttt{consolidated\_report.json} y los análisis de errores y SHAP completan los entregables.
 
 \begin{figure}[H]
     \centering
