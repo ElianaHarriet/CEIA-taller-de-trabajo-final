@@ -50,7 +50,7 @@ La clasificación reutilizó las clases de proveedor 0 (vegetación), 2 (suelo) 
 
 La figura~\ref{fig:ejemplo_preproceso} muestra un ejemplo visual del preproceso: tile crudo RGB. 
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.88\textwidth]{Figures/fig3_2a_tile_crudo.png}
     \caption{Ejemplo de tile crudo RGB (Taller UNJu).}
@@ -59,7 +59,7 @@ La figura~\ref{fig:ejemplo_preproceso} muestra un ejemplo visual del preproceso:
 
 La figura~\ref{fig:chm_segmentado} muestra el CHM segmentado correspondiente, con la delimitación de copas por watershed.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.88\textwidth]{Figures/fig3_2b_chm_segmentado.png}
     \caption{CHM segmentado con copas delimitadas (ese tile).}
@@ -77,7 +77,7 @@ La segmentación generó 2671 candidatos; la deduplicación de borde con umbral 
 
 \subsection{Extracción de rasgos y construcción del conjunto de trabajo}
 
-Cada árbol etiquetado cuenta con 27 variables estructurales y 84 variables espectrales (111 en total con RGB). El tamaño se resume en tres niveles: nube cruda con 131 millones de puntos (217 millones con solape), 2671 candidatos y 2442 árboles tras deduplicación, y 38 individuos etiquetados tras empalme espacial con 7,0\,m (barrido de 5 a 15\,m, óptimo con cuatro individuos adicionales respecto a 5,0\,m). No se aplicó aumento de datos, dada la integridad espacial requerida con 38 individuos. El voxel de 0,1\,m corresponde a la normalización de alturas y el de 0,5\,m a la extracción de rasgos. El control de calidad reportó 0,12\,\% de faltantes.
+Cada árbol etiquetado cuenta con 27 variables estructurales y 84 variables espectrales (111 en total con RGB). El tamaño se resume en tres niveles: nube cruda con 131 millones de puntos (217 millones con solape), 2671 candidatos y 2442 árboles tras deduplicación, y 38 individuos etiquetados tras empalme espacial con 7,0\,m (barrido de 5 a 15\,m, óptimo con cuatro individuos adicionales respecto a 5,0\,m). No se aplicó aumento de datos, dada la integridad espacial requerida con 38 individuos. El voxel de 0,1\,m corresponde a la normalización de alturas y el de 0,5\,m a la extracción de rasgos. El control de calidad reportó 0,12\,\% de faltantes. El director comprometió 20 individuos adicionales, con lo que la muestra alcanzaría 58 individuos y la clasificación a nivel especie resultaría viable.
 
 La tabla~\ref{tab:transformaciones} sintetiza las transformaciones y la figura~\ref{fig:distribucion_antes_despues} muestra la distribución por especie antes y después del empalme.
 
@@ -105,7 +105,7 @@ Los rasgos extraídos en esta sección (sección~\ref{sec:pipeline}) son la entr
 
 Como se observa en la figura~\ref{fig:distribucion_antes_despues}, la distribución antes y después del empalme muestra el desbalance que motiva la agrupación en grupo ecológico.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.92\textwidth]{Figures/fig3_3_distribucion_antes_despues.png}
     \caption{Distribución por especie antes (48) y después del empalme (38). Dominante 23 y Subdominante 15.}
@@ -155,7 +155,7 @@ La figura~\ref{fig:arquitectura} presenta la arquitectura de PointNet++ para nub
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.88\textwidth]{Figures/fig3_4_arquitectura.pdf}
-    \caption{Arquitectura PointNet++ para clasificación por árbol. Entrada $B\times2048\times6$, tres bloques SA y clasificador.}
+    \caption{Arquitectura PointNet++ para clasificación por árbol. Entrada $B\times2048\times6$, tres bloques MLP y clasificador.}
     \label{fig:arquitectura}
 \end{figure}
 
@@ -299,5 +299,5 @@ La reproducibilidad se asegura con semilla fija 42, configuración versionada en
 
 \subsection{Alcance y limitaciones}
 
-El sistema entrega un pipeline modular y reproducible que cubre desde la nube cruda hasta la clasificación y exportación, sin aspirar a despliegue en producción en infraestructura del INTA ni a interfaz gráfica, ambos fuera de alcance según el Project Charter. Tampoco se aborda análisis multitemporal, estimación de biomasa ni monitoreo de series, que requieren datos adicionales. La validación es intrasitio con hold-out 26/12 y validación cruzada de tres pliegues, por lo que la generalización a otros bosques queda como trabajo futuro con datos de nuevos sitios.
+El sistema entrega un pipeline modular y reproducible que cubre desde la nube cruda hasta la clasificación y exportación, sin aspirar a despliegue en producción en infraestructura del INTA ni a interfaz gráfica, ambos fuera de alcance según el Project Charter. Tampoco se aborda análisis multitemporal, estimación de biomasa ni monitoreo de series, que requieren datos adicionales. La validación es intrasitio con hold-out 26/12 y validación cruzada de tres pliegues, por lo que la generalización a otros bosques queda como trabajo futuro con datos de nuevos sitios. El diseño modular permite su replicación por equipos del INTA de otras zonas con ajuste de sistema de referencia, teselado y taxonomía.
 

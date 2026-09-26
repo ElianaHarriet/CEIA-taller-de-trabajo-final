@@ -6,10 +6,10 @@
 \contentsline {table}{\numberline {2.2}{\ignorespaces Composición de la fuente original.}}{8}{table.caption.11}%
 \contentsline {table}{\numberline {2.3}{\ignorespaces Infraestructura de desarrollo por rol.}}{10}{table.caption.14}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {3.1}{\ignorespaces Transformaciones principales del pipeline y parámetros.}}{15}{table.caption.18}%
-\contentsline {table}{\numberline {3.2}{\ignorespaces Modelos tabulares de referencia e hiperparámetros.}}{17}{table.caption.20}%
-\contentsline {table}{\numberline {3.3}{\ignorespaces Capas y parámetros de PointNet++.}}{19}{table.caption.22}%
-\contentsline {table}{\numberline {3.4}{\ignorespaces Espacios de búsqueda de Optuna para modelos tabulares y PointNet++.}}{20}{table.caption.24}%
-\contentsline {table}{\numberline {3.5}{\ignorespaces Ejemplo de predicciones por árbol con valores ilustrativos redondeados.}}{22}{table.caption.26}%
+\contentsline {table}{\numberline {3.1}{\ignorespaces Transformaciones principales del pipeline y parámetros.}}{14}{table.caption.18}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Modelos tabulares de referencia e hiperparámetros.}}{16}{table.caption.20}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces Capas y parámetros de PointNet++.}}{18}{table.caption.22}%
+\contentsline {table}{\numberline {3.4}{\ignorespaces Espacios de búsqueda de Optuna para modelos tabulares y PointNet++.}}{19}{table.caption.24}%
+\contentsline {table}{\numberline {3.5}{\ignorespaces Ejemplo de predicciones por árbol con valores ilustrativos redondeados.}}{21}{table.caption.26}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
