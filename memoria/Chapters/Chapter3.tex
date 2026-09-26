@@ -77,12 +77,12 @@ La segmentación generó 2671 candidatos; la deduplicación de borde con umbral 
 
 \subsection{Extracción de rasgos y construcción del conjunto de trabajo}
 
-Cada árbol etiquetado cuenta con 27 variables estructurales y 84 variables espectrales (111 en total con RGB). El tamaño se resume en tres niveles: nube cruda con 131 millones de puntos (217 millones con solape), 2671 candidatos y 2442 árboles tras deduplicación, y 38 individuos etiquetados tras empalme espacial con 7,0\,m (barrido de 5 a 15\,m, óptimo con cuatro individuos adicionales respecto a 5,0\,m). No se aplicó aumento de datos, dada la integridad espacial requerida con 38 individuos. El voxel de 0,1\,m corresponde a la normalización de alturas y el de 0,5\,m a la extracción de rasgos. El control de calidad reportó 0,12\,\% de faltantes. El director comprometió 20 individuos adicionales, con lo que la muestra alcanzaría 58 individuos y la clasificación a nivel especie resultaría viable.
+Cada árbol etiquetado cuenta con 27 variables estructurales y 84 variables espectrales (111 en total con RGB). El tamaño se resume en tres niveles: nube cruda con 131 millones de puntos (217 millones con solape), 2671 candidatos y 2442 árboles tras deduplicación, y 38 individuos etiquetados tras empalme espacial con 7,0\,m (barrido de 5 a 15\,m, óptimo con cuatro individuos adicionales respecto a 5,0\,m). No se aplicó aumento de datos, dada la integridad espacial requerida con 38 individuos. El voxel de 0,1\,m corresponde a la normalización de alturas y el de 0,5\,m a la extracción de rasgos. El control de calidad reportó 0,12\,\% de faltantes. El director ofreció gestionar la incorporación de 20 individuos adicionales, con lo que la muestra alcanzaría 58 individuos y la clasificación a nivel especie resultaría viable.
 
 La tabla~\ref{tab:transformaciones} sintetiza las transformaciones y la figura~\ref{fig:distribucion_antes_despues} muestra la distribución por especie antes y después del empalme.
 
 \needspace{8\baselineskip}
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \scriptsize
 \caption{Transformaciones principales del pipeline y parámetros.}
@@ -105,7 +105,7 @@ Los rasgos extraídos en esta sección (sección~\ref{sec:pipeline}) son la entr
 
 Como se observa en la figura~\ref{fig:distribucion_antes_despues}, la distribución antes y después del empalme muestra el desbalance que motiva la agrupación en grupo ecológico.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.92\textwidth]{Figures/fig3_3_distribucion_antes_despues.png}
     \caption{Distribución por especie antes (48) y después del empalme (38). Dominante 23 y Subdominante 15.}
@@ -125,11 +125,11 @@ En esta sección se describe la arquitectura de los modelos utilizados y se just
 
 La agrupación en grupo ecológico se adoptó, con acuerdo con el INTA Yuto, porque familia es uno a uno con especie en este conjunto (cinco especies corresponden a cinco familias), sin ganancia frente al desbalance. La taxonomía mapea ASQU a Apocynaceae, ANCO a Fabaceae, SCLO a Anacardiaceae, HAIM a Bignoniaceae y CAPA a Rubiaceae, y a grupos Dominante (HAIM, SCLO, 23) y Subdominante (ASQU, ANCO, CAPA, 15). El parámetro \texttt{train.taxonomy.level} permite alternar entre grupo y especie, por lo que la clasificación a nivel familia permanece trazable vía \texttt{config/taxonomy.yaml} y \texttt{--taxonomy-level} familia.
 
+\needspace{14\baselineskip}
 \subsection{Modelos tabulares de referencia}
 
 La tabla~\ref{tab:baselines} resume los tres modelos tabulares entrenados sobre 111 variables (27 estructurales + 84 RGB) con validación espacial de tres pliegues contiguos en $y$.
 
-\needspace{8\baselineskip}
 \begin{table}[htbp]
 \centering
 \scriptsize
@@ -148,6 +148,7 @@ LightGBM & lightgbm & n\_estimators 100, max\_depth -1, learning\_rate 0,1 & n\_
 
 La elección de Random Forest como referencia principal se justifica por su robustez con $n\ll p$ (38 individuos y 111 variables) y la corrección de desbalance con class\_weight balanced\_subsample, sin requerir GPU. La optimización bayesiana con Optuna (50 ensayos, TPE sampler, seed 42) favoreció a Random Forest (macro-F1 0,705 $\pm$ 0,109) sobre XGBoost (0,576 $\pm$ 0,188) y LightGBM (0,386 $\pm$ 0,026) en validación espacial de tres pliegues contiguos en $y$. LightGBM mostró sobreajuste severo con num\_leaves 31 y min\_child\_samples 5, mientras que XGBoost mostró mayor varianza entre pliegues. Estos resultados, reportados en \texttt{consolidated\_report.json}, motivan la elección de Random Forest como baseline principal.
 
+\needspace{14\baselineskip}
 \subsection{PointNet++ sobre nube cruda}
 
 La figura~\ref{fig:arquitectura} presenta la arquitectura de PointNet++ para nubes de puntos por árbol.
@@ -161,9 +162,9 @@ La figura~\ref{fig:arquitectura} presenta la arquitectura de PointNet++ para nub
 
 Cada nube por árbol se muestrea a 2048 puntos con o sin reemplazo, con centrado en media cero y escalado a norma unitaria, y con seis canales (xyz + RGB normalizado 0--1) cuando use\_rgb es verdadero. El valor 2048 se eligió como compromiso entre resolución geométrica y eficiencia computacional, basado en la literatura de PointNet++ y la capacidad de memoria de las GPUs A30 (24 GB). La arquitectura aplica tres bloques de perceptrones multicapa compartidos con normalización por capas, seguidos de max-pooling global y clasificador lineal (aproximación a PointNet con tres bloques MLP; no implementa agrupamiento jerárquico con muestreo y agrupamiento de PointNet++ completo, ver \texttt{model.py}). Se usó normalización por capas en lugar de normalización por lote, dada la variabilidad del tamaño de lote entre 4 y 16 en el ajuste.
 
+\needspace{12\baselineskip}
 La tabla~\ref{tab:pointnet} detalla las capas y los parámetros.
 
-\needspace{8\baselineskip}
 \begin{table}[htbp]
 \centering
 \scriptsize
@@ -202,15 +203,15 @@ En esta sección se describe el proceso de entrenamiento de los modelos, los hip
 
 \subsection{Protocolo de entrenamiento}
 
-El entrenamiento siguió el particionado espacial de la sección~\ref{sec:pipeline}: validación cruzada en tres pliegues contiguos en $y$ con semilla 42 y un hold-out externo de 26 individuos para entrenamiento (pliegues 0 y 1, Sur-Centro) y 12 para prueba (pliegue 2, Norte), sin fuga de información entre conjuntos. Los modelos tabulares se entrenaron con \texttt{train\_baselines.py} sobre las 111 variables (27 estructurales y 84 espectrales). Las nubes por árbol se entrenaron con \texttt{train.py} de PointNet++ mediante Adam con tasa de aprendizaje 0,001 y \texttt{weight\_decay} 0,001, entropía cruzada ponderada por clase y un máximo de 100 épocas, con frenado temprano de paciencia 10 sobre macro-F1 y persistencia del mejor punto de control por pliegue.
+El entrenamiento siguió el particionado espacial de la sección~\ref{sec:pipeline}: validación cruzada en tres pliegues contiguos en $y$ con semilla 42 y un hold-out externo de 26 individuos para entrenamiento (pliegues 0 y 1, Sur-Centro) y 12 para prueba (pliegue 2, Norte), sin fuga de información entre conjuntos. Los modelos tabulares se entrenaron con \texttt{train\_baselines.py} sobre las 111 variables (27 estructurales y 84 espectrales). Las nubes por árbol se entrenaron con \texttt{train.py} de PointNet++ mediante Adam con tasa de aprendizaje 0,001 y \texttt{weight\_decay} 0,001, entropía cruzada ponderada por clase y un máximo de 100 épocas, con frenado temprano de paciencia 10 sobre macro-F1 y persistencia del mejor checkpoint por pliegue.
 
 \subsection{Tasa de aprendizaje fija}
 
-Se utilizó tasa de aprendizaje fija de 0,001, configurable en \texttt{train.learning\_rate}, sin programador de tasa de aprendizaje. La decisión se fundamenta en: (i) el tamaño de muestra por pliegue, de aproximadamente 25 árboles, con el que un programador típico no dispone de épocas suficientes para actuar antes del frenado temprano; (ii) el frenado temprano con paciencia de 10 épocas sobre macro-F1 como mecanismo principal de regularización; (iii) la estabilidad de la tasa fija combinada con decaimiento de pesos y dropout, suficiente para la convergencia en pocas decenas de épocas; (iv) la simplicidad y reproducibilidad, que reduce el espacio de búsqueda de Optuna. No se evaluaron programadores alternativos; la decisión se documenta por transparencia metodológica.
+Se utilizó una tasa de aprendizaje fija de 0,001, configurable en \texttt{train.learning\_rate}, sin scheduler de tasa de aprendizaje. La decisión se fundamenta en: (i) el tamaño de muestra por pliegue, de aproximadamente 25 árboles, con el que un scheduler típico no dispone de épocas suficientes para actuar antes del frenado temprano; (ii) el frenado temprano con paciencia de 10 épocas sobre macro-F1 como mecanismo principal de regularización; (iii) la estabilidad de la tasa fija combinada con decaimiento de pesos y dropout, suficiente para la convergencia en pocas decenas de épocas; (iv) la simplicidad y reproducibilidad, que reduce el espacio de búsqueda de Optuna.
 
 \subsection{Búsqueda de hiperparámetros con Optuna}
 
-La búsqueda en modelos tabulares usó Optuna con muestreador TPE, semilla 42 y 50 ensayos, con macro-F1 de validación cruzada espacial como objetivo, mediante las etapas \texttt{tune\_baselines} y \texttt{tune\_baselines\_especie} del pipeline de DVC. La tabla~\ref{tab:espacios_optuna} resume los espacios explorados. La configuración seleccionada por grupo ecológico corresponde a la columna de tuneados de la tabla~\ref{tab:baselines}.
+La búsqueda en modelos tabulares usó Optuna con sampler TPE, semilla 42 y 50 ensayos, con macro-F1 de validación cruzada espacial como objetivo, mediante las etapas \texttt{tune\_baselines} y \texttt{tune\_baselines\_especie} del pipeline de DVC. La tabla~\ref{tab:espacios_optuna} resume los espacios explorados. La configuración seleccionada por grupo ecológico corresponde a la columna de tuneados de la tabla~\ref{tab:baselines}.
 
 \needspace{8\baselineskip}
 \begin{table}[htbp]
@@ -292,6 +293,10 @@ Como muestra la figura~\ref{fig:flujo_inferencia}, los formatos de exportación 
     \caption{Flujo de inferencia batch desde rasgos y modelo hasta entregables geoespaciales. La inferencia tabular es suficiente en CPU.}
     \label{fig:flujo_inferencia}
 \end{figure}
+
+\subsection{Capa de uso para el usuario final}
+
+Sobre los entregables se construyó una capa de herramientas de línea de comandos que evita operar directamente sobre los archivos intermedios. Un inventario por árbol permite inspeccionar variables y predicciones de un individuo elegido; un filtro por especie, altura o confianza permite seleccionar subconjuntos y exportarlos en los formatos geoespaciales; un resumen por sitio reporta densidad de individuos y cobertura de copa; y una comparación de modelos consolida las métricas de las cuatro alternativas entrenadas. El paquete incluye además una prueba de humo que verifica la cadena completa sobre un subconjunto reducido y un proyecto QGIS con estilos preconfigurados para las dos categorías ecológicas, de modo que el usuario final pueda consumir los productos sin conocer las herramientas de desarrollo.
 
 \subsection{Reproducibilidad y despliegue}
 
