@@ -33,7 +33,7 @@ En esta sección se describe el pipeline de datos desde la recolección hasta la
 
 La figura~\ref{fig:pipeline_datos} presenta el flujo completo implementado en el pipeline de DVC.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.92\textwidth]{Figures/fig3_1_pipeline_datos.pdf}
     \caption{Pipeline de datos desde nube cruda hasta rasgos por árbol. Las etapas corresponden al pipeline de DVC.}
@@ -105,7 +105,7 @@ Los rasgos extraídos en esta sección (sección~\ref{sec:pipeline}) son la entr
 
 Como se observa en la figura~\ref{fig:distribucion_antes_despues}, la distribución antes y después del empalme muestra el desbalance que motiva la agrupación en grupo ecológico.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.92\textwidth]{Figures/fig3_3_distribucion_antes_despues.png}
     \caption{Distribución por especie antes (48) y después del empalme (38). Dominante 23 y Subdominante 15.}
@@ -125,7 +125,7 @@ En esta sección se describe la arquitectura de los modelos utilizados y se just
 
 La agrupación en grupo ecológico se adoptó, con acuerdo con el INTA Yuto, porque familia es uno a uno con especie en este conjunto (cinco especies corresponden a cinco familias), sin ganancia frente al desbalance. La taxonomía mapea ASQU a Apocynaceae, ANCO a Fabaceae, SCLO a Anacardiaceae, HAIM a Bignoniaceae y CAPA a Rubiaceae, y a grupos Dominante (HAIM, SCLO, 23) y Subdominante (ASQU, ANCO, CAPA, 15). El parámetro \texttt{train.taxonomy.level} permite alternar entre grupo y especie, por lo que la clasificación a nivel familia permanece trazable vía \texttt{config/taxonomy.yaml} y \texttt{--taxonomy-level} familia.
 
-\needspace{14\baselineskip}
+\needspace{8\baselineskip}
 \subsection{Modelos tabulares de referencia}
 
 La tabla~\ref{tab:baselines} resume los tres modelos tabulares entrenados sobre 111 variables (27 estructurales + 84 RGB) con validación espacial de tres pliegues contiguos en $y$.
@@ -148,12 +148,12 @@ LightGBM & lightgbm & n\_estimators 100, max\_depth -1, learning\_rate 0,1 & n\_
 
 La elección de Random Forest como referencia principal se justifica por su robustez con $n\ll p$ (38 individuos y 111 variables) y la corrección de desbalance con class\_weight balanced\_subsample, sin requerir GPU. La optimización bayesiana con Optuna (50 ensayos, TPE sampler, seed 42) favoreció a Random Forest (macro-F1 0,705 $\pm$ 0,109) sobre XGBoost (0,576 $\pm$ 0,188) y LightGBM (0,386 $\pm$ 0,026) en validación espacial de tres pliegues contiguos en $y$. LightGBM mostró sobreajuste severo con num\_leaves 31 y min\_child\_samples 5, mientras que XGBoost mostró mayor varianza entre pliegues. Estos resultados, reportados en \texttt{consolidated\_report.json}, motivan la elección de Random Forest como baseline principal.
 
-\needspace{14\baselineskip}
+\needspace{8\baselineskip}
 \subsection{PointNet++ sobre nube cruda}
 
 La figura~\ref{fig:arquitectura} presenta la arquitectura de PointNet++ para nubes de puntos por árbol.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.88\textwidth]{Figures/fig3_4_arquitectura.pdf}
     \caption{Arquitectura PointNet++ para clasificación por árbol. Entrada $B\times2048\times6$, tres bloques MLP y clasificador.}
@@ -194,7 +194,7 @@ La decisión de usar PointNet++ se justifica por: (i) aprender geometría cruda 
 
 En esta sección se describe el proceso de entrenamiento de los modelos, los hiperparámetros, el optimizador y la estrategia de regularización. El flujo completo, desde las asignaciones de pliegue hasta el reporte consolidado, se resume en la figura~\ref{fig:flujo_entrenamiento} y corresponde a las etapas de entrenamiento del pipeline de DVC.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.90\textwidth]{Figures/fig3_5_entrenamiento.pdf}
     \caption{Flujo de entrenamiento desde las asignaciones de pliegue hasta el reporte consolidado. La rama PointNet++ se ejecuta en GPU en Mendieta.}
@@ -253,7 +253,7 @@ En esta sección se describe la integración del modelo en el sistema final y el
 
 La figura~\ref{fig:sistema_completo} presenta la arquitectura del sistema completo, que integra las siete fases del pipeline. El flujo inicia con la ingesta de la nube cruda y las etiquetas, continúa con clasificación, normalización y rasterización, segmentación de 2442 árboles y extracción de 27 variables estructurales y 84 espectrales, y finaliza con modelado, predicción y exportación. El modelado bifurca en rama tabular en CPU local (Random Forest, XGBoost, LightGBM) y rama PointNet++ en GPU en Mendieta. La capa de integración consolida ambos mediante \texttt{organize\_results.py}, que copia métricas y modelos a \texttt{model\_results/} y genera \texttt{comparison.json} con la selección del mejor modelo por macro-F1. La exportación produce entregables para el INTA en formatos abiertos.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.90\textwidth]{Figures/fig3_6_sistema.pdf}
     \caption{Arquitectura del sistema completo con siete fases y expansión de la integración. La rama tabular se ejecuta en CPU y la rama PointNet++ en GPU en Mendieta.}
@@ -287,7 +287,7 @@ La tabla~\ref{tab:ejemplo_predicciones} muestra cinco filas reales de \texttt{pr
 
 Como muestra la figura~\ref{fig:flujo_inferencia}, los formatos de exportación para el INTA son \texttt{species\_predictions.gpkg} con capa de puntos en EPSG:5346 para QGIS y \texttt{predicted\_las/} con 2442 archivos .laz en formato punto 7 versión 1.4 para CloudCompare. Cada archivo conserva posición, altura normalizada y color, y añade dimensiones extra para identificador y predicción. El reporte consolidado en \texttt{consolidated\_report.json} y los análisis de errores y SHAP completan los entregables.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.90\textwidth]{Figures/fig3_7_inferencia.pdf}
     \caption{Flujo de inferencia batch desde rasgos y modelo hasta entregables geoespaciales. La inferencia tabular es suficiente en CPU.}
