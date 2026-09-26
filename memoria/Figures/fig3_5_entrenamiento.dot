@@ -1,26 +1,28 @@
-// Fig. 3.5 - Flujo de entrenamiento y optimización (Capítulo 3.3)
+// Fig. 3.6 - Flujo de entrenamiento y optimización (Capítulo 3.3)
 // Fuente versionada del diagrama. Regenerar con:
 //   dot -Tpdf fig3_5_entrenamiento.dot -o fig3_5_entrenamiento.pdf
 //   dot -Tpng fig3_5_entrenamiento.dot -o fig3_5_entrenamiento.png
 digraph flujo_entrenamiento {
-    rankdir=LR;
+    rankdir=TB;
     splines=polyline;
-    nodesep=0.4;
+    nodesep=0.45;
     ranksep=0.5;
-    fontsize=12;
+    fontsize=20;
     fontname="Helvetica";
-    label="FLUJO DE ENTRENAMIENTO - CAPITULO 3.3";
-    labelloc=t;
 
-    node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10];
-    edge [fontname="Helvetica", fontsize=9, color="#1a5fb4", arrowsize=0.8];
+    node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=17,
+          penwidth=2, margin="0.25,0.15"];
+    edge [fontname="Helvetica", fontsize=15, color="#1a5fb4", arrowsize=1.4, penwidth=2];
 
+    // Columna 1: búsqueda de hiperparámetros
     folds [fillcolor="#e6f0fb", color="#1a5fb4",
         label="fold_assignments.csv\n38 individuos - 3 pliegues"];
     tune [fillcolor="#cfe3fa", color="#1a5fb4",
         label="tune_baselines\nOptuna TPE - 50 ensayos\nseed 42"];
     best [fillcolor="#e6f0fb", color="#1a5fb4",
         label="best config\nmacro-F1 CV espacial"];
+
+    // Columna 2: entrenamiento y evaluación
     train [fillcolor="#a9cdf5", color="#1a5fb4",
         label="train\ntabulares CPU\nPointNet GPU"];
     holdout [fillcolor="#e6f0fb", color="#1a5fb4",
@@ -31,7 +33,14 @@ digraph flujo_entrenamiento {
     mendieta [fillcolor="#fff3d6", color="#b5830a", style="rounded,filled,dashed",
         label="Mendieta\nsbatch - integrate"];
 
-    folds -> tune -> best -> train -> holdout -> report;
-    mendieta -> train [style=dashed, color="#b5830a",
-        label="PointNet GPU"];
+    // Ranks: 3 filas x 2 columnas
+    { rank=same; folds; train; }
+    { rank=same; tune; holdout; }
+    { rank=same; best; report; }
+    { rank=same; mendieta; }
+
+    folds -> tune -> best;
+    best -> train;
+    train -> holdout -> report;
+    mendieta -> train [style=dashed, color="#b5830a", label="PointNet GPU"];
 }

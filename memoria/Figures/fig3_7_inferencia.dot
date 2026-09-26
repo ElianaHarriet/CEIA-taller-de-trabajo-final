@@ -1,29 +1,45 @@
-// Fig. 3.7 - Flujo de inferencia en producción Batch CLI (Capítulo 3.4)
+// Fig. 3.8 - Flujo de inferencia en producción, batch CLI (Capítulo 3.4)
 // Regenerar: dot -Tpdf fig3_7_inferencia.dot -o fig3_7_inferencia.pdf
 digraph inferencia {
-    rankdir=LR;
+    rankdir=TB;
     splines=polyline;
     nodesep=0.4;
-    ranksep=0.5;
-    fontsize=12;
+    ranksep=0.42;
+    fontsize=18;
     fontname="Helvetica";
-    label="FLUJO DE INFERENCIA EN PRODUCCION - BATCH CLI";
-    labelloc=t;
 
-    node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=9];
-    edge [fontname="Helvetica", fontsize=8, color="#1a5fb4", arrowsize=0.8];
+    node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=16,
+          penwidth=2, margin="0.25,0.15"];
+    edge [fontname="Helvetica", fontsize=14, color="#1a5fb4", arrowsize=1.3, penwidth=2];
 
-    features [fillcolor="#e6f0fb", color="#1a5fb4", label="tree_features\n2442 x 111"];
-    model [fillcolor="#cfe3fa", color="#1a5fb4", label="rf_model.joblib\n275/16/6\n+ _XGBWrapper"];
-    predict [fillcolor="#a9cdf5", color="#1a5fb4", label="dvc repro\npredict_species\npredict_pointnet"];
-    csv [fillcolor="#e6f0fb", color="#1a5fb4", label="predictions.csv\ntreeID, especie, prob"];
-    gpkg [fillcolor="#7fb3ef", color="#1a5fb4", label="species_predictions.gpkg\nQGIS EPSG:5346"];
-    laz [fillcolor="#7fb3ef", color="#1a5fb4", label="predicted_las/\n2443 .laz 1,6GB"];
-    report [fillcolor="#fff3d6", color="#b5830a", style="rounded,filled,dashed", label="consolidated_report\n+ error_analysis"];
+    // Entradas
+    feats [fillcolor="#e6f0fb", color="#1a5fb4",
+        label="tree_features_with_rgb.parquet\n2442 x 111"];
+    model [fillcolor="#cfe3fa", color="#1a5fb4",
+        label="rf_model.joblib\n275 / 16 / 6\nbalanced_subsample"];
 
-    features -> predict;
-    model -> predict [style=dashed, color="#b5830a", label="  params.yaml"];
-    predict -> csv -> gpkg;
+    // Inferencia
+    infer [fillcolor="#a9cdf5", color="#1a5fb4",
+        label="dvc repro\npredict_species\npredict_pointnet"];
+
+    // Salida tabular
+    csv   [fillcolor="#e6f0fb", color="#1a5fb4",
+        label="predictions.csv / .parquet\ntreeID, especie, prob"];
+
+    // Salidas para INTA
+    gpkg  [fillcolor="#7fb3ef", color="#1a5fb4",
+        label="species_predictions.gpkg\nQGIS - EPSG:5346"];
+    laz   [fillcolor="#7fb3ef", color="#1a5fb4",
+        label="predicted_las/\n2442 .laz - 1,6 GB"];
+    rep   [fillcolor="#fff3d6", color="#b5830a", style="rounded,filled,dashed",
+        label="consolidated_report\n+ error_analysis + SHAP"];
+
+    { rank=same; gpkg; laz; rep; }
+
+    feats -> infer;
+    model -> infer;
+    infer -> csv;
+    csv -> gpkg;
     csv -> laz;
-    csv -> report [style=dashed, color="#b5830a"];
+    csv -> rep;
 }
