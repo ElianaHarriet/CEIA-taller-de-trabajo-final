@@ -42,7 +42,7 @@ La figura~\ref{fig:pipeline_datos} presenta el flujo completo implementado en el
 
 \subsection{Adquisición y teselado}
 
-La nube cruda proviene del vuelo Yungas con 131 millones de puntos y 4,5\,GB en formato .las punto tipo 3, en EPSG:5346 (POSGAR 2007 / Argentina 4). El teselado dividió la nube en 54 tiles de 100\,m con 15\,m de solape, con conversión a .laz y corrección de CRS. La tabla~\ref{tab:transformaciones} resume los parámetros principales.
+La nube cruda proviene del vuelo Yungas con 131 millones de puntos y 4,5\,GB en formato .las punto tipo 3, en EPSG:5346 (POSGAR 2007 / Argentina 4). El teselado dividió la nube en 54 tiles de 100\,m con 15\,m de solape, con conversión a .laz y corrección de CRS.
 
 \subsection{Normalización y rasterización}
 
@@ -247,7 +247,7 @@ La reproducibilidad del flujo se asegura con semilla fija 42, configuración ver
 \label{sec:integracion}
 %----------------------------------------------------------------------------------------
 
-En esta sección se describe la integración del modelo en el sistema final y el flujo de inferencia en producción. La arquitectura completa y el flujo batch se resumen en las figuras~\ref{fig:sistema_completo} y \ref{fig:flujo_inferencia} y corresponden a las etapas finales del pipeline de DVC.
+En esta sección se describe la integración del modelo en el sistema final y el flujo de inferencia en producción, con foco en la arquitectura del sistema, los formatos de exportación, la reproducibilidad y los límites de alcance.
 
 \subsection{Arquitectura del sistema integrado}
 

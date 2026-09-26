@@ -417,7 +417,8 @@ Antes de considerar una sección terminada, verificar:
 - [ ] Resumen limitado a proyecto + vínculo empresa + herramientas carrera
 - [ ] Formatos .las/.laz en regular, archivo literal con \texttt{}
 - [ ] "de manera" en lugar de "de forma"
-- [ ] Figuras en misma subsección, caption 2 líneas, ancho 0.85-0.92\textwidth
+- [ ] **Cada figura, imagen y tabla está en la misma subsección donde se la menciona por primera vez** (§17)
+- [ ] Figuras con caption de 2 líneas, ancho 0.85-0.92\textwidth
 - [ ] Sigla entre paréntesis inmediata al término (HSI)
 - [ ] Itálica solo para aclarar sigla en inglés, `batch_size` con \texttt{}
 - [ ] Sin conector "En conjunto," de relleno
@@ -501,7 +502,13 @@ Antes de considerar una sección terminada, verificar:
 
 ## 17. Figuras: tamaño, ubicación y proximidad
 
-**Regla:** La figura debe ir **como mínimo en la misma subsección donde se la referencia por primera vez** (V2 P17, regla de Sebastián "ya pedido"). La referencia textual (\ref) debe estar **cerca** de la figura (mismo párrafo o párrafo inmediatamente anterior), no a páginas de distancia (V2 P23/P24 "acercar más", "traer la referencia un poco más cerca"). No dejar dos figuras pegadas sin texto entre medio; incluir un párrafo de referencia entre ellas (V2 P24).
+**Regla (crítica):** Toda figura, imagen y tabla debe estar **en la misma subsección donde se la menciona por primera vez**. Aplica igual a figuras, tablas e imágenes. Una mención anticipada en otra subsección es una violación, aunque la referencia "correcta" exista después (V2 P17 + regla de Sebastián "ya pedido", 19/09/2026).
+
+**Verificación automática:** `python3 guidelines/.tmp/check_subseccion.py memoria/Chapters/Chapter*.tex` (incluido en `validate_all.sh`). Compara, para cada `\label`, la subsección de su primer `\ref` con la subsección donde está el objeto, y reporta las diferencias.
+
+**Cómo se corrige:** mover el objeto a la subsección de su mención, o quitar la mención anticipada (no las dos). Las introducciones de capítulo o sección **no** referencian figuras ni tablas (§29): la referencia va en la subsección donde el objeto reside.
+
+**La figura debe ir además** cerca de su referencia (mismo párrafo o el inmediatamente anterior). La referencia textual (\ref) debe estar **cerca** de la figura (mismo párrafo o párrafo inmediatamente anterior), no a páginas de distancia (V2 P23/P24 "acercar más", "traer la referencia un poco más cerca"). No dejar dos figuras pegadas sin texto entre medio; incluir un párrafo de referencia entre ellas (V2 P24).
 
 **Recomendación:**
 - Usar `width=0.85\textwidth` a `0.92\textwidth` para CHM/dosel (no `0.65` angosto)
@@ -761,6 +768,7 @@ python3 guidelines/.tmp/check_italica.py memoria/Chapters/Chapter2.tex
 | 27 | Tablas cabecera rota | `check_tablas.py` | `oprule`, `extbf` sin `\`, tabla que corta párrafo |
 | 10/29 | Intro sin citas | `check_intro_citas.py` | `(tabla \ref` en primeros 8 líneas de cada `\chapter` |
 | 7/28 | Viudas/párrafo largo | `check_parrafos.py` | párrafos >10 líneas, última línea <10 chars |
+| 17 | Figura en su subsección | `check_subseccion.py` | objeto en subsección distinta de su primer `\ref` |
 
 Ver `guidelines/.tmp/README.md` para detalles de cada script y falsos positivos permitidos.
 
@@ -802,7 +810,7 @@ Ver `guidelines/.tmp/README.md` para detalles de cada script y falsos positivos 
            └─ No → regular (ej. Baseline, point clouds, Random Forest concepto, .las formato)  §3.2 / §15
 ```
 
-Regla de oro: si dudas, **regular**. Solo `\textit` si puedes nombrar la sigla; solo `\texttt` si puedes copiarlo a terminal y funciona.
+Regla de oro (figuras y tablas): si dudas si va en otra subsección, **va en la subsección donde se la menciona**. Regla de oro (itálica y mono): si dudas, **regular**. Solo `\textit` si puedes nombrar la sigla; solo `\texttt` si puedes copiarlo a terminal y funciona.
 
 ---
 
