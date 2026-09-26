@@ -112,7 +112,24 @@ Cuando después de dos puntos sigue una sigla técnica, mantener las mayúsculas
 - ❌ \textit{batch size} como parámetro literal → ✅ \texttt{batch\_size} (literal de `params.yaml`, ver §19.1)
 - ✅ Auditoría global: buscar `\textit{` en todo el proyecto y validar uno por uno.
 
-### 3.3 Items de listas
+### 3.3 Términos técnicos en inglés: no calcar
+
+**Regla:** Los términos técnicos que la comunidad usa en inglés **no se traducen** (V3, 19/09/2026, observación Sebastián Roldán: "los términos que son en inglés se ponen en inglés"). Traducirlos literalmente produce calcos que nadie emplea en la literatura.
+
+**Calcos prohibidos (traducción literal → forma correcta):**
+- ❌ "programador de tasa de aprendizaje" → ✅ **scheduler** de tasa de aprendizaje
+- ❌ "muestreador TPE" → ✅ **sampler** TPE
+- ❌ "punto de control" (de un modelo) → ✅ **checkpoint**
+- ❌ "tamaño de lote" como parámetro → ✅ **batch size** / `batch_size`
+- ❌ "regularizador" → ✅ **regularizador** solo si es el concepto; si es la técnica, **regularization**
+
+**Listas de referencia:**
+- **Con traducción asentada (usar español):** tasa de aprendizaje (*learning rate*), época (*epoch*), frenado temprano (*early stopping*), optimizador, sobreajuste (*overfitting*).
+- **Sin traducción (usar inglés):** hold-out, k-fold, dropout, batch size, max-pooling, scheduler, sampler, checkpoint, weight decay.
+
+**Regla práctica:** si el término aparece en la documentación oficial de la librería (PyTorch, Optuna, scikit-learn) en inglés y la traducción literal suena ajena al campo, se deja en inglés y se explica en español la primera vez si aporta claridad.
+
+### 3.4 Items de listas
 
 **Regla:** Los items de listas NO requieren cursiva. Usar texto plano para los labels/títulos de items.
 
@@ -130,7 +147,7 @@ Cuando después de dos puntos sigue una sigla técnica, mantener las mayúsculas
 
 **Dónde SÍ usar cursiva en listas:**
 Solo para términos técnicos en inglés que aclaran sigla dentro del texto del item:
-- ✅ `\item Validación: se utilizará \textit{hold-out} por bloques o \textit{k-fold} espacial.` (hold-out/k-fold son siglas consagradas con guion en inglés)
+- ✅ `\item Validación: se utilizará hold-out por bloques o k-fold espacial.` (hold-out/k-fold son siglas consagradas con guion en inglés)
 - ❌ `\item El modelo incluirá \textit{feature importance} y análisis de errores.` → ✅ regular salvo que aclare sigla
 
 ---
