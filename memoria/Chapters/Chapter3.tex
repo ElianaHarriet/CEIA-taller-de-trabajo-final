@@ -33,7 +33,7 @@ En esta sección se describe el pipeline de datos desde la recolección hasta la
 
 La figura~\ref{fig:pipeline_datos} presenta el flujo completo implementado en el pipeline de DVC.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.92\textwidth]{Figures/fig3_1_pipeline_datos.pdf}
     \caption{Pipeline de datos desde nube cruda hasta rasgos por árbol. Las etapas corresponden al pipeline de DVC.}
@@ -42,7 +42,28 @@ La figura~\ref{fig:pipeline_datos} presenta el flujo completo implementado en el
 
 \subsection{Adquisición y teselado}
 
-La nube cruda proviene del vuelo Yungas con 131 millones de puntos y 4,5\,GB en formato .las punto tipo 3, en EPSG:5346 (POSGAR 2007 / Argentina 4). El teselado dividió la nube en 54 tiles de 100\,m con 15\,m de solape, con conversión a .laz y corrección de CRS.
+La nube cruda proviene del vuelo Yungas con 131 millones de puntos y 4,5\,GB en formato .las punto tipo 3, en EPSG:5346 (POSGAR 2007 / Argentina 4). El teselado dividió la nube en 54 tiles de 100\,m con 15\,m de solape, con conversión a .laz y corrección de CRS. La tabla~\ref{tab:transformaciones} resume los parámetros principales de cada etapa del pipeline.
+
+\needspace{8\baselineskip}
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Transformaciones principales del pipeline y parámetros.}
+\label{tab:transformaciones}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{4.3cm}}
+\toprule
+\textsc{Etapa} & \textsc{Parámetro} & \textsc{Valor y justificación} \\
+\midrule
+Teselado & tiling 100\,m / 15\,m solape & 54 tiles, balance entre memoria y solape para deduplicación. \\
+Normalización & hag\_neighbors 8, voxel 0,1\,m & HAG con 8 vecinos, detección automática de nube ya normalizada. \\
+Raster & TIN 2,0\,m, CHM 0,5\,m sigma 3,0 & DTM/DSM 2,0\,m, CHM 0,5\,m con suavizado 1,5\,m. \\
+Segmentación & $w(h)$, NMS 0,8\,m, compactness 0,1 & Ventana variable por altura, F1 0,82 vs LMF 0,48. \\
+Rasgos & voxel 0,5\,m, percentiles [10..95] & 27 estructurales + 84 RGB, QC 0,12\% missing. \\
+Empalme & max\_distance\_m 7,0\,m & Óptimo 38/48, barrido 5--15\,m. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 
 \subsection{Normalización y rasterización}
 
@@ -79,27 +100,8 @@ La segmentación generó 2671 candidatos; la deduplicación de borde con umbral 
 
 Cada árbol etiquetado cuenta con 27 variables estructurales y 84 variables espectrales (111 en total con RGB). El tamaño se resume en tres niveles: nube cruda con 131 millones de puntos (217 millones con solape), 2671 candidatos y 2442 árboles tras deduplicación, y 38 individuos etiquetados tras empalme espacial con 7,0\,m (barrido de 5 a 15\,m, óptimo con cuatro individuos adicionales respecto a 5,0\,m). No se aplicó aumento de datos, dada la integridad espacial requerida con 38 individuos. El voxel de 0,1\,m corresponde a la normalización de alturas y el de 0,5\,m a la extracción de rasgos. El control de calidad reportó 0,12\,\% de faltantes. El director ofreció gestionar la incorporación de 20 individuos adicionales, con lo que la muestra alcanzaría 58 individuos y la clasificación a nivel especie resultaría viable.
 
-La tabla~\ref{tab:transformaciones} sintetiza las transformaciones y la figura~\ref{fig:distribucion_antes_despues} muestra la distribución por especie antes y después del empalme.
+La figura~\ref{fig:distribucion_antes_despues} muestra la distribución por especie antes y después del empalme.
 
-\needspace{8\baselineskip}
-\begin{table}[H]
-\centering
-\scriptsize
-\caption{Transformaciones principales del pipeline y parámetros.}
-\label{tab:transformaciones}
-\begin{tabular}{>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{4.3cm}}
-\toprule
-\textsc{Etapa} & \textsc{Parámetro} & \textsc{Valor y justificación} \\
-\midrule
-Teselado & tiling 100\,m / 15\,m solape & 54 tiles, balance entre memoria y solape para deduplicación. \\
-Normalización & hag\_neighbors 8, voxel 0,1\,m & HAG con 8 vecinos, detección automática de nube ya normalizada. \\
-Raster & TIN 2,0\,m, CHM 0,5\,m sigma 3,0 & DTM/DSM 2,0\,m, CHM 0,5\,m con suavizado 1,5\,m. \\
-Segmentación & $w(h)$, NMS 0,8\,m, compactness 0,1 & Ventana variable por altura, F1 0,82 vs LMF 0,48. \\
-Rasgos & voxel 0,5\,m, percentiles [10..95] & 27 estructurales + 84 RGB, QC 0,12\% missing. \\
-Empalme & max\_distance\_m 7,0\,m & Óptimo 38/48, barrido 5--15\,m. \\
-\bottomrule
-\end{tabular}
-\end{table}
 
 Los rasgos extraídos en esta sección (sección~\ref{sec:pipeline}) son la entrada directa para los modelos descritos en la sección~\ref{sec:arquitectura}.
 
@@ -160,7 +162,7 @@ La figura~\ref{fig:arquitectura} presenta la arquitectura de PointNet++ para nub
     \label{fig:arquitectura}
 \end{figure}
 
-Cada nube por árbol se muestrea a 2048 puntos con o sin reemplazo, con centrado en media cero y escalado a norma unitaria, y con seis canales (xyz + RGB normalizado 0--1) cuando use\_rgb es verdadero. El valor 2048 se eligió como compromiso entre resolución geométrica y eficiencia computacional, basado en la literatura de PointNet++ y la capacidad de memoria de las GPUs A30 (24 GB). La arquitectura aplica tres bloques de perceptrones multicapa compartidos con normalización por capas, seguidos de max-pooling global y clasificador lineal (aproximación a PointNet con tres bloques MLP; no implementa agrupamiento jerárquico con muestreo y agrupamiento de PointNet++ completo, ver \texttt{model.py}). Se usó normalización por capas en lugar de normalización por lote, dada la variabilidad del tamaño de lote entre 4 y 16 en el ajuste.
+Cada nube por árbol se muestrea a 2048 puntos con o sin reemplazo, con centrado en media cero y escalado a norma unitaria, y con seis canales (xyz + RGB normalizado 0--1) cuando use\_rgb es verdadero. El valor 2048 se eligió como compromiso entre resolución geométrica y eficiencia computacional, basado en la literatura de PointNet++ y la capacidad de memoria de las GPUs A30 (24 GB). La arquitectura aplica tres bloques de perceptrones multicapa compartidos con layer normalization, seguidos de max-pooling global y clasificador lineal (aproximación a PointNet con tres bloques MLP; no implementa agrupamiento jerárquico con muestreo y agrupamiento de PointNet++ completo, ver \texttt{model.py}). Se usó layer normalization en lugar de batch normalization, dada la variabilidad del batch size entre 4 y 16 en el ajuste.
 
 \needspace{12\baselineskip}
 La tabla~\ref{tab:pointnet} detalla las capas y los parámetros.
@@ -203,15 +205,15 @@ En esta sección se describe el proceso de entrenamiento de los modelos, los hip
 
 \subsection{Protocolo de entrenamiento}
 
-El entrenamiento siguió el particionado espacial de la sección~\ref{sec:pipeline}: validación cruzada en tres pliegues contiguos en $y$ con semilla 42 y un hold-out externo de 26 individuos para entrenamiento (pliegues 0 y 1, Sur-Centro) y 12 para prueba (pliegue 2, Norte), sin fuga de información entre conjuntos. Los modelos tabulares se entrenaron con \texttt{train\_baselines.py} sobre las 111 variables (27 estructurales y 84 espectrales). Las nubes por árbol se entrenaron con \texttt{train.py} de PointNet++ mediante Adam con tasa de aprendizaje 0,001 y \texttt{weight\_decay} 0,001, entropía cruzada ponderada por clase y un máximo de 100 épocas, con frenado temprano de paciencia 10 sobre macro-F1 y persistencia del mejor checkpoint por pliegue.
+El entrenamiento siguió el spatial split de la sección~\ref{sec:pipeline}: validación cruzada en tres pliegues contiguos en $y$ con semilla 42 y un hold-out externo de 26 individuos para entrenamiento (pliegues 0 y 1, Sur-Centro) y 12 para prueba (pliegue 2, Norte), sin fuga de información entre conjuntos. Los modelos tabulares se entrenaron con \texttt{train\_baselines.py} sobre las 111 variables (27 estructurales y 84 espectrales). Las nubes por árbol se entrenaron con \texttt{train.py} de PointNet++ mediante Adam con tasa de aprendizaje 0,001 y \texttt{weight\_decay} 0,001, entropía cruzada ponderada por clase y un máximo de 100 épocas, con early stopping de paciencia 10 sobre macro-F1 y persistencia del mejor checkpoint por pliegue.
 
 \subsection{Tasa de aprendizaje fija}
 
-Se utilizó una tasa de aprendizaje fija de 0,001, configurable en \texttt{train.learning\_rate}, sin scheduler de tasa de aprendizaje. La decisión se fundamenta en: (i) el tamaño de muestra por pliegue, de aproximadamente 25 árboles, con el que un scheduler típico no dispone de épocas suficientes para actuar antes del frenado temprano; (ii) el frenado temprano con paciencia de 10 épocas sobre macro-F1 como mecanismo principal de regularización; (iii) la estabilidad de la tasa fija combinada con decaimiento de pesos y dropout, suficiente para la convergencia en pocas decenas de épocas; (iv) la simplicidad y reproducibilidad, que reduce el espacio de búsqueda de Optuna.
+Se utilizó una tasa de aprendizaje fija de 0,001, configurable en \texttt{train.learning\_rate}, sin scheduler de tasa de aprendizaje. La decisión se fundamenta en: (i) el tamaño de muestra por pliegue, de aproximadamente 25 árboles, con el que un scheduler típico no dispone de épocas suficientes para actuar antes del early stopping; (ii) el early stopping con paciencia de 10 épocas sobre macro-F1 como mecanismo principal de regularización; (iii) la estabilidad de la tasa fija combinada con weight decay y dropout, suficiente para la convergencia en pocas decenas de épocas; (iv) la simplicidad y reproducibilidad, que reduce el espacio de búsqueda de Optuna.
 
 \subsection{Búsqueda de hiperparámetros con Optuna}
 
-La búsqueda en modelos tabulares usó Optuna con sampler TPE, semilla 42 y 50 ensayos, con macro-F1 de validación cruzada espacial como objetivo, mediante las etapas \texttt{tune\_baselines} y \texttt{tune\_baselines\_especie} del pipeline de DVC. La tabla~\ref{tab:espacios_optuna} resume los espacios explorados. La configuración seleccionada por grupo ecológico corresponde a la columna de tuneados de la tabla~\ref{tab:baselines}.
+La búsqueda en modelos tabulares usó Optuna con sampler TPE, semilla 42 y 50 ensayos, con macro-F1 de spatial cross-validation como objetivo, mediante las etapas \texttt{tune\_baselines} y \texttt{tune\_baselines\_especie} del pipeline de DVC. La tabla~\ref{tab:espacios_optuna} resume los espacios explorados. La configuración seleccionada por grupo ecológico corresponde a la columna de tuneados de la tabla~\ref{tab:baselines}.
 
 \needspace{8\baselineskip}
 \begin{table}[htbp]
@@ -234,7 +236,7 @@ El ajuste de PointNet++ se realizó con 12 ensayos de 60 épocas en GPU mediante
 
 \subsection{Regularización y criterio de selección}
 
-La regularización combina normalización por capas, \texttt{dropout} 0,7 en el clasificador, decaimiento de pesos con \texttt{weight\_decay} 0,001 y frenado temprano con paciencia de 10 épocas sobre macro-F1. El desbalance se corrige con class\_weight en los modelos tabulares y con entropía cruzada ponderada en PointNet++, como se describe en la sección~\ref{sec:arquitectura}. El criterio de selección es el mejor macro-F1 de validación cruzada espacial, consolidado en \texttt{consolidated\_report.json}; las métricas completas y la comparación entre modelos corresponden al capítulo~\ref{Chapter4}. El modelo canónico del sistema es Random Forest como mejor macro-F1; PointNet++ permanece como rama experimental.
+La regularización combina layer normalization, \texttt{dropout} 0,7 en el clasificador, weight decay 0,001 y early stopping con paciencia de 10 épocas sobre macro-F1. El desbalance se corrige con class\_weight en los modelos tabulares y con entropía cruzada ponderada en PointNet++, como se describe en la sección~\ref{sec:arquitectura}. El criterio de selección es el mejor macro-F1 de spatial cross-validation, consolidado en \texttt{consolidated\_report.json}; las métricas completas y la comparación entre modelos corresponden al capítulo~\ref{Chapter4}. El modelo canónico del sistema es Random Forest como mejor macro-F1; PointNet++ permanece como rama experimental.
 
 \subsection{Infraestructura de ejecución}
 
@@ -247,18 +249,27 @@ La reproducibilidad del flujo se asegura con semilla fija 42, configuración ver
 \label{sec:integracion}
 %----------------------------------------------------------------------------------------
 
-En esta sección se describe la integración del modelo en el sistema final y el flujo de inferencia en producción, con foco en la arquitectura del sistema, los formatos de exportación, la reproducibilidad y los límites de alcance.
+En esta sección se describe la integración del modelo en el sistema final y el flujo de inferencia en producción. La arquitectura completa y el flujo batch se resumen en las figuras~\ref{fig:sistema_completo} y \ref{fig:flujo_inferencia} y corresponden a las etapas finales del pipeline de DVC.
 
-\subsection{Arquitectura del sistema integrado}
-
-La figura~\ref{fig:sistema_completo} presenta la arquitectura del sistema completo, que integra las siete fases del pipeline. El flujo inicia con la ingesta de la nube cruda y las etiquetas, continúa con clasificación, normalización y rasterización, segmentación de 2442 árboles y extracción de 27 variables estructurales y 84 espectrales, y finaliza con modelado, predicción y exportación. El modelado bifurca en rama tabular en CPU local (Random Forest, XGBoost, LightGBM) y rama PointNet++ en GPU en Mendieta. La capa de integración consolida ambos mediante \texttt{organize\_results.py}, que copia métricas y modelos a \texttt{model\_results/} y genera \texttt{comparison.json} con la selección del mejor modelo por macro-F1. La exportación produce entregables para el INTA en formatos abiertos.
-
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.90\textwidth]{Figures/fig3_6_sistema.pdf}
     \caption{Arquitectura del sistema completo con siete fases y expansión de la integración. La rama tabular se ejecuta en CPU y la rama PointNet++ en GPU en Mendieta.}
     \label{fig:sistema_completo}
 \end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{Figures/fig3_7_inferencia.pdf}
+    \caption{Flujo de inferencia batch desde rasgos y modelo hasta entregables geoespaciales. La inferencia tabular es suficiente en CPU.}
+    \label{fig:flujo_inferencia}
+\end{figure}
+
+
+\subsection{Arquitectura del sistema integrado}
+
+La figura~\ref{fig:sistema_completo} presenta la arquitectura del sistema completo, que integra las siete fases del pipeline. El flujo inicia con la ingesta de la nube cruda y las etiquetas, continúa con clasificación, normalización y rasterización, segmentación de 2442 árboles y extracción de 27 variables estructurales y 84 espectrales, y finaliza con modelado, predicción y exportación. El modelado bifurca en rama tabular en CPU local (Random Forest, XGBoost, LightGBM) y rama PointNet++ en GPU en Mendieta. La capa de integración consolida ambos mediante \texttt{organize\_results.py}, que copia métricas y modelos a \texttt{model\_results/} y genera \texttt{comparison.json} con la selección del mejor modelo por macro-F1. La exportación produce entregables para el INTA en formatos abiertos.
+
 
 \subsection{Flujo de inferencia y formatos de exportación}
 
@@ -287,12 +298,6 @@ La tabla~\ref{tab:ejemplo_predicciones} muestra cinco filas reales de \texttt{pr
 
 Como muestra la figura~\ref{fig:flujo_inferencia}, los formatos de exportación para el INTA son \texttt{species\_predictions.gpkg} con capa de puntos en EPSG:5346 para QGIS y \texttt{predicted\_las/} con 2442 archivos .laz en formato punto 7 versión 1.4 para CloudCompare. Cada archivo conserva posición, altura normalizada y color, y añade dimensiones extra para identificador y predicción. El reporte consolidado en \texttt{consolidated\_report.json} y los análisis de errores y SHAP completan los entregables.
 
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.90\textwidth]{Figures/fig3_7_inferencia.pdf}
-    \caption{Flujo de inferencia batch desde rasgos y modelo hasta entregables geoespaciales. La inferencia tabular es suficiente en CPU.}
-    \label{fig:flujo_inferencia}
-\end{figure}
 
 \subsection{Capa de uso para el usuario final}
 

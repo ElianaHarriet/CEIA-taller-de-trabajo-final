@@ -122,10 +122,13 @@ Cuando después de dos puntos sigue una sigla técnica, mantener las mayúsculas
 - ❌ "punto de control" (de un modelo) → ✅ **checkpoint**
 - ❌ "tamaño de lote" como parámetro → ✅ **batch size** / `batch_size`
 - ❌ "regularizador" → ✅ **regularizador** solo si es el concepto; si es la técnica, **regularization**
+- ❌ "frenado temprano" / "parada temprana" → ✅ **early stopping**
+- ❌ "particionado espacial" / "reparto espacial" → ✅ **spatial split**
+- ❌ "validación cruzada espacial" → ✅ **spatial cross-validation**
 
 **Listas de referencia:**
-- **Con traducción asentada (usar español):** tasa de aprendizaje (*learning rate*), época (*epoch*), frenado temprano (*early stopping*), optimizador, sobreajuste (*overfitting*).
-- **Sin traducción (usar inglés):** hold-out, k-fold, dropout, batch size, max-pooling, scheduler, sampler, checkpoint, weight decay.
+- **Con traducción asentada (usar español):** tasa de aprendizaje (*learning rate*), época (*epoch*), optimizador, sobreajuste (*overfitting*).
+- **Sin traducción (usar inglés):** hold-out, k-fold, dropout, batch size, max-pooling, scheduler, sampler, checkpoint, weight decay, early stopping, spatial split, spatial cross-validation.
 
 **Regla práctica:** si el término aparece en la documentación oficial de la librería (PyTorch, Optuna, scikit-learn) en inglés y la traducción literal suena ajena al campo, se deja en inglés y se explica en español la primera vez si aporta claridad.
 
