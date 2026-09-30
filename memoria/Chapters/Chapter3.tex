@@ -31,7 +31,7 @@ En el presente capítulo se describe el diseño y la implementación del pipelin
 
 En esta sección se describe el pipeline de datos desde la recolección hasta la construcción del conjunto de trabajo. Se presentan las transformaciones aplicadas, los parámetros y los productos intermedios. Todo lo referido a la fuente original se encuentra en el capítulo~\ref{Chapter2}.
 
-La figura~\ref{fig:pipeline_datos} presenta el flujo completo implementado en el pipeline de DVC.
+La figura~\ref{fig:pipeline_datos} presenta el flujo completo implementado en el pipeline de DVC (\textit{Data Version Control}).
 
 \begin{figure}[H]
     \centering
@@ -56,8 +56,8 @@ La nube cruda proviene del vuelo Yungas con 131 millones de puntos y 4,5\,GB en 
 \midrule
 Teselado & tiling 100\,m / 15\,m solape & 54 tiles, balance entre memoria y solape para deduplicación. \\
 Normalización & hag\_neighbors 8, voxel 0,1\,m & HAG con 8 vecinos, detección automática de nube ya normalizada. \\
-Raster & TIN 2,0\,m, CHM 0,5\,m sigma 3,0 & DTM/DSM 2,0\,m, CHM 0,5\,m con suavizado 1,5\,m. \\
-Segmentación & $w(h)$, NMS 0,8\,m, compactness 0,1 & Ventana variable por altura, copa mínima 10\,m$^2$, F1 0,82 vs LMF 0,48. \\
+Raster & \textit{Triangulated Irregular Network} (TIN) 2,0\,m, CHM 0,5\,m sigma 3,0 & \textit{Digital Terrain Model} (DTM) y \textit{Digital Surface Model} (DSM) a 2,0\,m, CHM 0,5\,m con suavizado 1,5\,m. \\
+Segmentación & $w(h)$, supresión de no máximos (NMS) 0,8\,m, compactness 0,1 & Ventana variable por altura, copa mínima 10\,m$^2$, F1 0,82 vs LMF 0,48. \\
 Rasgos & voxel 0,5\,m, percentiles [10..95] & 27 estructurales + 84 RGB, QC 0,12\% missing. \\
 Empalme & max\_distance\_m 7,0\,m & Óptimo 38/48, barrido 5--15\,m. \\
 \bottomrule
@@ -239,10 +239,9 @@ El ajuste de PointNet++ se realizó con 12 ensayos de 60 épocas en GPU mediante
 La regularización combina layer normalization, \texttt{dropout} 0,7 en el clasificador, weight decay 0,001 y early stopping con paciencia de 10 épocas sobre macro-F1. El desbalance se corrige con class\_weight en los modelos tabulares y con entropía cruzada ponderada en PointNet++, como se describe en la sección~\ref{sec:arquitectura}. El criterio de selección es el mejor macro-F1 de spatial cross-validation, consolidado en \texttt{consolidated\_report.json}; las métricas completas y la comparación entre modelos corresponden al capítulo~\ref{Chapter4}. El modelo canónico del sistema es Random Forest como mejor macro-F1; PointNet++ permanece como rama experimental.
 
 \subsection{Infraestructura de ejecución}
+\label{subsec:infraestructura}
 
 Los modelos tabulares se entrenaron en CPU local. PointNet++ se entrenó en una GPU A30 de Mendieta mediante \texttt{deploy\_pointnet.sh} para sincronización y lanzamiento con \texttt{sbatch}, y \texttt{integrate\_pointnet.sh} para la integración de resultados y la reejecución de las etapas dependientes con DVC.
-
-La reproducibilidad del flujo se asegura con semilla fija 42, configuración versionada en \texttt{params.yaml} y \texttt{dvc.yaml}, y persistencia de puntos de control y métricas por pliegue. Cada ejecución genera artefactos con sello temporal y permite reejecutar el entrenamiento completo con \texttt{dvc repro} sin intervención manual.
 
 %----------------------------------------------------------------------------------------
 \section{Integración e implementación del sistema}
@@ -296,7 +295,7 @@ La tabla~\ref{tab:ejemplo_predicciones} muestra cinco filas reales de \texttt{pr
 \end{tabular}
 \end{table}
 
-Como muestra la figura~\ref{fig:flujo_inferencia}, los formatos de exportación para el INTA son \texttt{species\_predictions.gpkg} con capa de puntos en EPSG:5346 para QGIS y \texttt{predicted\_las/} con 2442 archivos .laz en formato punto 7 versión 1.4 para CloudCompare. Cada archivo conserva posición, altura normalizada y color, y añade dimensiones extra para identificador y predicción. El reporte consolidado en \texttt{consolidated\_report.json} y los análisis de errores y SHAP completan los entregables.
+Como muestra la figura~\ref{fig:flujo_inferencia}, los formatos de exportación para el INTA son \texttt{species\_predictions.gpkg} con capa de puntos en EPSG:5346 para QGIS y \texttt{predicted\_las/} con 2442 archivos .laz en formato punto 7 versión 1.4 para CloudCompare. Cada archivo conserva posición, altura normalizada y color, y añade dimensiones extra para identificador y predicción. El reporte consolidado en \texttt{consolidated\_report.json} y los análisis de errores y SHAP (\textit{SHapley Additive exPlanations}) completan los entregables.
 
 
 \subsection{Capa de uso para el usuario final}
@@ -305,7 +304,7 @@ Sobre los entregables se construyó una capa de herramientas de línea de comand
 
 \subsection{Reproducibilidad y despliegue}
 
-La reproducibilidad se asegura con semilla fija 42, configuración versionada en \texttt{params.yaml} y \texttt{dvc.yaml}, y persistencia de puntos de control y métricas por pliegue. Cada etapa registra artefactos con sello temporal y permite reejecutar el flujo con \texttt{dvc repro} sin intervención manual. Los modelos tabulares se entrenan en CPU local con \texttt{dvc repro train\_baselines predict\_species}. PointNet++ se entrena en GPU A30 de Mendieta mediante \texttt{deploy\_pointnet.sh} para sincronización y lanzamiento con \texttt{sbatch}, y \texttt{integrate\_pointnet.sh} para la integración de resultados y la reejecución de etapas dependientes. La inferencia posterior es suficiente en CPU y no requiere GPU.
+La reproducibilidad se asegura con semilla fija 42, configuración versionada en \texttt{params.yaml} y \texttt{dvc.yaml}, y persistencia de checkpoints y métricas por pliegue. Cada etapa registra artefactos con sello temporal y permite reejecutar el flujo con \texttt{dvc repro} sin intervención manual, incluidos los comandos de entrenamiento e inferencia descritos en la sección~\ref{subsec:infraestructura}. La inferencia posterior es suficiente en CPU y no requiere GPU.
 
 \subsection{Alcance y limitaciones}
 
