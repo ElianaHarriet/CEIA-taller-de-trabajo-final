@@ -49,9 +49,9 @@ En el plano de aprendizaje automático, PyTorch se adoptó por su soporte para n
 
 En esta sección se describen los conjuntos de datos de terceros utilizados. Los datos son propios del proyecto, provistos por el INTA Yuto, y corresponden a la fuente original antes de cualquier preparación.
 
-Los datos provienen de la Estación Experimental de Cultivos Tropicales del INTA Yuto, en el marco de la vinculación con el Laboratorio de Sistemas Embebidos de la FIUBA. El vuelo se realizó sobre bosque nativo de las Yungas y el primer lote entregado el 13 de abril de 2026 contiene la nube cruda con 131 millones de puntos y 4.5\,GB, en formato .las punto tipo 3 con intensidad, número de retorno y RGB de 16 bits, en el sistema de referencia EPSG:5346 (POSGAR 2007 / Argentina 4). El área cubierta por este lote es de aproximadamente 40 hectáreas, que forma parte del sitio ajustado de 200 a 300 hectáreas previsto con el INTA.
+Los datos provienen de la Estación Experimental de Cultivos Tropicales del INTA Yuto, en el marco de la vinculación con el Laboratorio de Sistemas Embebidos de la FIUBA. El vuelo se realizó sobre bosque nativo de las Yungas y el primer lote entregado el 13 de abril de 2026 contiene la nube cruda con 131 millones de puntos y 4.5\,GB, en formato .las punto tipo 3 con intensidad, número de retorno y RGB de 16 bits, en el sistema de referencia EPSG:5346 (POSGAR 2007 / Argentina 4). El área cubierta por este lote es de aproximadamente 55 hectáreas, que forma parte del sitio ajustado de 200 a 300 hectáreas previsto con el INTA.
 
-Los datos de campo consisten en dos capas vectoriales en formato .shp con 48 individuos georreferenciados y 47 copas delimitadas. La distribución de campo comprende cinco especies: \textit{Schinopsis lorentzii} (quebracho colorado santiagueño) 24 (50.0\,\%), \textit{Calycophyllum multiflorum} (palo blanco) 14 (29.2\,\%), \textit{Aspidosperma quebracho-blanco} (quebracho blanco) seis (12.5\,\%), \textit{Anadenanthera colubrina} (cebil colorado) tres (6.3\,\%) y \textit{Handroanthus impetiginosus} (lapacho rosado) uno (2.1\,\%).
+Los datos de campo consisten en dos capas vectoriales en formato .shp con 48 individuos georreferenciados y 47 copas delimitadas, del supuesto Charter de 120 árboles ajustado a 48 etiquetas entregadas (38 vinculadas tras empalme de 7,0\,m, sección~\ref{sec:pipeline}). La distribución de campo comprende cinco especies: \textit{Schinopsis lorentzii} (quebracho colorado santiagueño) 24 (50.0\,\%), \textit{Calycophyllum multiflorum} (palo blanco) 14 (29.2\,\%), \textit{Aspidosperma quebracho-blanco} (quebracho blanco) seis (12.5\,\%), \textit{Anadenanthera colubrina} (cebil colorado) tres (6.3\,\%) y \textit{Handroanthus impetiginosus} (lapacho rosado) uno (2.1\,\%).
 
 La tabla \ref{tab:datasets} resume la fuente original por nivel. Todo lo referido a la preparación (segmentación, emparejamiento espacial y construcción de rasgos) se detalla en el capítulo \ref{Chapter3} (Diseño e implementación).
 
@@ -125,7 +125,7 @@ El entrenamiento de PointNet++ se realizó exclusivamente en Mendieta Fase 2, ú
 \toprule
 \textsc{Rol} & \textsc{Hardware} & \textsc{Software y uso} \\
 \midrule
-Desarrollo CPU (local) & PC x86-64, 30--90\,min para 131\,M puntos & uv, DVC, Python 3.11, laspy, PDAL, scikit-learn, XGBoost, LightGBM; 18 stages sin GPU \\
+Desarrollo CPU (local) & PC x86-64, 30--90\,min para 131\,M puntos & uv, DVC, Python 3.11, laspy, PDAL, scikit-learn, XGBoost, LightGBM; etapas sin GPU \\
 Entrenamiento GPU (Mendieta, CCAD-UNC) & 2$ imes$ Xeon E5-2680v2 + 2$ imes$ A30 24\,GB por nodo, 64\,GB RAM, CUDA 11.8, SLURM & PointNet++ (2048 puntos), --gres=gpu:1 \\
 Producción INTA & Por definir (fuera de alcance) & Entregables \texttt{trees.gpkg}, \texttt{rf\_model.joblib}, \texttt{params.yaml}; inferencia CPU suficiente \\
 \bottomrule
@@ -133,6 +133,6 @@ Producción INTA & Por definir (fuera de alcance) & Entregables \texttt{trees.gp
 \end{table}
 \renewcommand{\arraystretch}{1}
 
-Con esta separación, el entrenamiento de los modelos clásicos (Random Forest, XGBoost, LightGBM) insume segundos sobre los 38 individuos, mientras que el pipeline punta a punta (18 etapas, 131 millones de puntos y 4.5\,GB) insume entre 30 y 90 minutos en CPU local. PointNet++ requiere GPU y su inferencia no exige GPU en producción, salvo para un reentrenamiento, que requeriría nuevamente Mendieta.
+Con esta separación, el entrenamiento de los modelos clásicos (Random Forest, XGBoost, LightGBM) insume segundos sobre los 38 individuos, mientras que el pipeline punta a punta (59 etapas, 131 millones de puntos y 4.5\,GB) insume entre 30 y 90 minutos en CPU local. PointNet++ requiere GPU y su inferencia no exige GPU en producción, salvo para un reentrenamiento, que requeriría nuevamente Mendieta.
 
 

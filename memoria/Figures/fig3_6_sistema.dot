@@ -1,0 +1,39 @@
+// Fig. 3.7 - Arquitectura del sistema completo (Capítulo 3.4) - Híbrida
+// 7 fases del pipeline + expansión de la integración (predict/organize/export)
+// Regenerar: dot -Tpdf fig3_6_sistema.dot -o fig3_6_sistema.pdf
+digraph sistema_completo {
+    rankdir=TB;
+    splines=polyline;
+    nodesep=0.45;
+    ranksep=0.5;
+    fontsize=18;
+    fontname="Helvetica";
+
+    node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=16,
+          penwidth=2, margin="0.25,0.15"];
+    edge [fontname="Helvetica", fontsize=14, color="#1a5fb4", arrowsize=1.3, penwidth=2];
+
+    // Columna 1: pipeline de datos
+    raw   [fillcolor="#e6f0fb", color="#1a5fb4", label="01 Ingesta\nLAS 131M + 48 etiquetas"];
+    clas  [fillcolor="#e6f0fb", color="#1a5fb4", label="02 Clasificación\nsuelo / vegetación"];
+    norm  [fillcolor="#e6f0fb", color="#1a5fb4", label="03 Normalización\nHAG 8 vecinos"];
+    rast  [fillcolor="#e6f0fb", color="#1a5fb4", label="04 Raster\nDTM / DSM 2,0 m"];
+    segm  [fillcolor="#cfe3fa", color="#1a5fb4", label="05 Segmentación\n2442 árboles"];
+
+    // Columna 2: modelado e integración
+    feat  [fillcolor="#cfe3fa", color="#1a5fb4", label="06-07 Rasgos\n27 + 84 (111)"];
+    mod   [fillcolor="#a9cdf5", color="#1a5fb4", label="08-09 Modelado\nRF/XGB/LGBM\nPointNet++"];
+    pred  [fillcolor="#f5e6a3", color="#b5830a", label="predict_species\npredict_pointnet\n2442 predicciones"];
+    org   [fillcolor="#f5e6a3", color="#b5830a", label="organize_results\ncomparison.json"];
+    exp   [fillcolor="#7fb3ef", color="#1a5fb4", label="Exportación\n.gpkg 492 KB\n.laz 1,6 GB"];
+
+    { rank=same; raw;  feat; }
+    { rank=same; clas; mod;  }
+    { rank=same; norm; pred; }
+    { rank=same; rast; org;  }
+    { rank=same; segm; exp;  }
+
+    raw -> clas -> norm -> rast -> segm;
+    segm -> feat;
+    feat -> mod -> pred -> org -> exp;
+}
