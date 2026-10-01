@@ -427,6 +427,7 @@ Antes de considerar una sección terminada, verificar:
 - [ ] Sin conector "En conjunto," de relleno
 - [ ] Sin naranja en PDF entregado; pendientes en tracking versionado
 - [ ] Tablas con texto a la izquierda y punto final por oración; cabeceras sin "oprule" cortado y sin "-" suelto
+- [ ] **Tablas con la fuente principal** (sin `\small`/`\footnotesize`/`\scriptsize`); log de LaTeX sin `Overfull \hbox` de tabla (§22)
 - [ ] Cap. 2 solo fuentes originales; preparación de datos (segmentación, emparejamiento, etiquetado) en Cap. 3
 - [ ] Cap. 2 sin hiperparámetros (reservados para Cap. 3)
 - [ ] Sin spoilers de resultados en Cap. 2 (comparaciones reservadas para Cap. 4)
@@ -460,6 +461,18 @@ Antes de considerar una sección terminada, verificar:
 - ✅ "para un lector no experto en inteligencia artificial (IA), cómo una nube..."
 
 **Nota portada:** En `portada.tex` el título debe ir sin siglas, con "inteligencia artificial" completo.
+
+**Criterio de qué siglas expandir (30/09/2026).** La regla de "primera vez" no aplica a todas por igual. Expandir por consenso produce ruido (nadie escribe "Unidad de Procesamiento de Gráficos"), y omitir por pereza deja siglas de proyecto sin explicar. Distinguir tres casos:
+
+| Categoría | Qué hacer | Ejemplos |
+|---|---|---|
+| **Herramienta o concepto propio del proyecto** | Expandir siempre en la primera mención | DVC (*Data Version Control*), DTM/DSM (*Digital Terrain Model*/*Digital Surface Model*), TIN (*Triangulated Irregular Network*), NMS (supresión de no máximos), SHAP (*SHapley Additive exPlanations*), macro-F1 |
+| **Sigla consagrada en el campo, de uso diario** | **No** expandir; se reconoce por la disciplina | GPU, CPU, EPSG, LAS, POSGAR, SIG, RGB |
+| **Sigla de Peak/estado (*status*) o título de figura** | No expandir | `EN CURSO`, `COMPLETO` |
+
+**Dónde expandir cuando la primera mención cae en una tabla.** Si una sigla aparece primero dentro de una tabla (por ejemplo, los parámetros de una etapa), el `caption` no alcanza: hay que expandir **en la celda** de esa tabla, porque el lector la ve antes que la prosa. En el Cap. 3, DTM, DSM, TIN y NMS se expandieron dentro de la Tabla 3.1 por esa razón.
+
+**Formato de la expansión:** el nombre en inglés va en `\textit{}` (§3.1), no en versalitas ni en negrita, porque lo que se aclara es el término en inglés del que viene la sigla.
 
 ---
 
@@ -508,6 +521,23 @@ Antes de considerar una sección terminada, verificar:
 **Regla (crítica):** Toda figura, imagen y tabla debe estar **en la misma subsección donde se la menciona por primera vez**. Aplica igual a figuras, tablas e imágenes. Una mención anticipada en otra subsección es una violación, aunque la referencia "correcta" exista después (V2 P17 + regla de Sebastián "ya pedido", 19/09/2026).
 
 **Verificación automática:** `python3 guidelines/.tmp/check_subseccion.py memoria/Chapters/Chapter*.tex` (incluido en `validate_all.sh`). Compara, para cada `\label`, la subsección de su primer `\ref` con la subsección donde está el objeto, y reporta las diferencias.
+
+**Verificación en el PDF renderizado (obligatoria):** la comprobación anterior mira el **fuente**, y el fuente miente. Un flotante `[htbp]` puede estar en la subsección correcta en el `.tex` y renderizarse en la siguiente. Hay que verificar además sobre el PDF: `python3 guidelines/.tmp/check_rendered.py`, que compara la posición real (página + coordenada *y*) de cada pie de figura y cabecera de tabla contra el último título que la precede. Esta verificación detectó dos escapes que el chequeo de fuente daba por buenos (Fig. 3.1 y Fig. 3.8 en el Cap. 3).
+
+Al medir sobre el PDF hay que descartar dos fuentes de falso positivo: los **encabezados de página** (el título de sección se repite arriba de cada hoja) y las **páginas de índice** (el índice también lista los títulos).
+
+**Solución estructural: `\FloatBarrier` (no pinning manual).** Fijar un flotante con `[H]` es un juego perdido: cada vez que cambia la paginación —y cambia con cada corrección de tamaño de tabla, de caption o de párrafo— los flotantes libres vuelven a escapar. La solución es impedir que crucen el límite de subsección:
+
+```latex
+% En el preámbulo:
+\usepackage{placeins}
+
+% Antes de cada \subsection:
+\FloatBarrier
+\subsection{...}
+```
+
+Con `\FloatBarrier` antes de las 17 subsecciones del Cap. 3, las 13 figuras y tablas quedaron en su subsección y se mantuvo el número de páginas. `check_subseccion.py` sigue siendo útil como primera pasada barata, pero no sustituye a `check_rendered.py`.
 
 **Cómo se corrige:** mover el objeto a la subsección de su mención, o quitar la mención anticipada (no las dos). Las introducciones de capítulo o sección **no** referencian figuras ni tablas (§29): la referencia va en la subsección donde el objeto reside.
 
@@ -603,9 +633,25 @@ La figura~\ref{fig:densidad} muestra la distribución de densidad por tile (medi
 
 ---
 
-## 22. Tablas: alineación y puntuación
+## 22. Tablas: alineación, tamaño de fuente y puntuación
 
 **Regla:** Todos los textos de las filas de la tabla se alinean a la izquierda (no justificar) para evitar espacios estirados entre palabras. Cada oración en celdas finaliza con punto.
+
+**Regla de tamaño de fuente (cátedra, 30/09/2026):** la fuente de la tabla debe ser **del mismo tamaño que la fuente principal** del documento. No usar `\small`, `\footnotesize`, `\scriptsize` ni `\tiny` dentro de `table`.
+
+- ❌ `\begin{table}...\small\begin{tabular}...` → fuente menor que la del texto
+- ✅ sin declaración de tamaño: la tabla hereda la fuente principal
+
+**Cómo hacer entrar una tabla sin reducir la fuente:** agrandar la fuente aumenta el ancho necesario, así que la corrección es ajustar el *caja*, no la tipografía, en este orden:
+1. **Reducir `\tabcolsep`** (padding horizontal). El default es `6pt`, que con 4 columnas suma casi 1,7 cm. `2pt`–`2.5pt` es lo que ya usan los capítulos 1 y 2. Definirlo una vez por capítulo, antes de la primera tabla: `\setlength{\tabcolsep}{2.5pt}`.
+2. **Redistribuir anchos `p{...}`** que ocupen el ancho disponible sin pasarse de `\textwidth` (con la geometría de esta tesis, ~13,7 cm útiles).
+3. **Recortar/redactar el texto de las celdas** como último recurso, no la fuente.
+
+**Verificación:** el log de LaTeX debe quedar sin `Overfull \hbox` asociado a una tabla. Compilar y greppear:
+```bash
+grep 'Overfull .hbox' memoria/memorianueva.log
+```
+Si aparece, el ancho de columnas más `\tabcolsep` excede el texto útil.
 
 **LaTeX:**
 - Usar `p{...}` con `>{\raggedright\arraybackslash}p{...}` para alineación izquierda
@@ -683,7 +729,7 @@ La figura~\ref{fig:densidad} muestra la distribución de densidad por tile (medi
 
 **Regla integrada de tablas:**
 
-1. **Cabecera sin cortar:** No dejar `\toprule` cortado (`oprule`), `extbf-` suelto ni celdas a medio partir entre páginas. Usar `longtable` o `supertabular` si la tabla ocupa >0,6 páginas; de lo contrario, ajustar `p{...}` y reducir interlineado con `\small` o `\footnotesize` sin romper filas.
+1. **Cabecera sin cortar:** No dejar `\toprule` cortado (`oprule`), `extbf-` suelto ni celdas a medio partir entre páginas. Usar `longtable` o `supertabular` si la tabla ocupa >0,6 páginas; de lo contrario, ajustar `p{...}` y `\tabcolsep` sin romper filas. **Nunca reducir el tamaño de la fuente** (ver §22, regla de cátedra 30/09/2026).
 2. **No cortar párrafo:** La tabla no debe insertarse en medio de un párrafo. Estructura obligatoria: párrafo completo → referencia → tabla → párrafo siguiente (nuevo). No: mitad de párrafo → tabla → resto del párrafo (V2 P26 "la tabla no debe cortar un párrafo").
 3. **Ajuste de altura:** Si la tabla roza el margen inferior, moverla completa a la página siguiente con `[htbp]` + `\needspace`.
 
@@ -771,7 +817,13 @@ python3 guidelines/.tmp/check_italica.py memoria/Chapters/Chapter2.tex
 | 27 | Tablas cabecera rota | `check_tablas.py` | `oprule`, `extbf` sin `\`, tabla que corta párrafo |
 | 10/29 | Intro sin citas | `check_intro_citas.py` | `(tabla \ref` en primeros 8 líneas de cada `\chapter` |
 | 7/28 | Viudas/párrafo largo | `check_parrafos.py` | párrafos >10 líneas, última línea <10 chars |
-| 17 | Figura en su subsección | `check_subseccion.py` | objeto en subsección distinta de su primer `\ref` |
+| 17 | Figura en su subsección (fuente) | `check_subseccion.py` | objeto en subsección distinta de su primer `\ref` |
+| 17 | Figura en su subsección (**PDF renderizado**) | `check_rendered.py` | posición real (página + *y*) del pie de figura contra el último título que la precede; detecta escapes de `[htbp]` que el fuente no muestra |
+| Todas | Auditoría genérica de reglas | `audit_chapter.py` | aplica ~20 reglas mecánicas (§1, §2, §3, §4, §5, §6, §9, §10, §12, §15, §16, §19, §20, §21, §22) y lista hallazgos con línea |
+| 28 | Longitud de párrafos (líneas reales) | `parrafos_largos.py` | mide líneas renderizadas en el PDF, agrupando por salto vertical; descarta las estimaciones por caracteres, que no son confiables |
+| Todas | Caracteres corruptos | `check_caracteres.py` | ideogramas CJK, hiragana, katakana o hangul en el texto versionado. **Es el primer check del flujo**: si hay caracteres corruptos, todo lo demás es ruido. Un trabajo en castellano nunca los lleva; aparecen al pegar texto de otro idioma o al truncar una palabra en una edición automática, y son fáciles de no ver en un diff porque se leen como si fueran parte de la palabra |
+
+**Estos scripts son locales y NO están versionados.** El directorio `guidelines/.tmp/` queda ignorado por `.gitignore` (patrón `.*/`), así que un clon del repositorio no los contiene. Hasta que se versionen, las reglas de §31 y el flujo de §32 dependen de archivos que solo existen en la máquina donde se redactó. Verificar que el script exista antes de confiar en su salida.
 
 Ver `guidelines/.tmp/README.md` para detalles de cada script y falsos positivos permitidos.
 
