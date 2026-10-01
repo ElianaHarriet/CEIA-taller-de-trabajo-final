@@ -1,18 +1,18 @@
 \babel@toc {spanish}{}\relax 
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {1.1}{\ignorespaces CHM con copas derivado de nube preliminar Taller UNJu (4.2 GB).}}{2}{figure.caption.7}%
+\contentsline {figure}{\numberline {1.1}{\ignorespaces CHM con copas derivado de nube preliminar Taller UNJu (4,2 GB).}}{2}{figure.caption.7}%
 \contentsline {figure}{\numberline {1.2}{\ignorespaces Pipeline integral propuesto. Líneas sólidas: flujo principal; punteadas: usos opcionales.}}{3}{figure.caption.8}%
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {2.1}{\ignorespaces Distribución por especie (48) y por grupo ecológico. Detalle con 38 individuos en capítulo 3.}}{9}{figure.caption.12}%
-\contentsline {figure}{\numberline {2.2}{\ignorespaces Distribución de densidad de puntos por tile (54 tiles, media 5.0 puntos/m$^2$).}}{9}{figure.caption.13}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces Distribución de densidad de puntos por tile (54 tiles, media 5,0 puntos/m$^2$).}}{10}{figure.caption.13}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {3.1}{\ignorespaces Pipeline de datos desde nube cruda hasta rasgos por árbol. Las etapas corresponden al pipeline de DVC.}}{12}{figure.caption.15}%
-\contentsline {figure}{\numberline {3.2}{\ignorespaces Ejemplo de tile crudo RGB (Taller UNJu).}}{13}{figure.caption.17}%
-\contentsline {figure}{\numberline {3.3}{\ignorespaces CHM segmentado con copas delimitadas (ese tile).}}{14}{figure.caption.18}%
-\contentsline {figure}{\numberline {3.4}{\ignorespaces Distribución por especie antes (48) y después del empalme (38). Dominante 23 y Subdominante 15.}}{15}{figure.caption.19}%
-\contentsline {figure}{\numberline {3.5}{\ignorespaces Arquitectura PointNet++ para clasificación por árbol. Entrada $B\times 2048\times 6$, tres bloques MLP y clasificador.}}{17}{figure.caption.21}%
-\contentsline {figure}{\numberline {3.6}{\ignorespaces Flujo de entrenamiento desde las asignaciones de pliegue hasta el reporte consolidado. La rama PointNet++ se ejecuta en GPU en Mendieta.}}{18}{figure.caption.23}%
-\contentsline {figure}{\numberline {3.7}{\ignorespaces Arquitectura del sistema completo con siete fases y expansión de la integración. La rama tabular se ejecuta en CPU y la rama PointNet++ en GPU en Mendieta.}}{20}{figure.caption.25}%
-\contentsline {figure}{\numberline {3.8}{\ignorespaces Flujo de inferencia batch desde rasgos y modelo hasta entregables geoespaciales. La inferencia tabular es suficiente en CPU.}}{21}{figure.caption.26}%
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Pipeline de datos desde nube cruda hasta rasgos por árbol. Las etapas corresponden al pipeline de DVC.}}{14}{figure.caption.15}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Ejemplo de tile crudo RGB (Taller UNJu).}}{16}{figure.caption.17}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces CHM segmentado con copas delimitadas (ese tile).}}{16}{figure.caption.18}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Distribución por especie antes (48) y después del empalme (38). Dominante 23 y Subdominante 15.}}{18}{figure.caption.19}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces Arquitectura PointNet++ para clasificación por árbol. Entrada $B\times 2048\times 6$, tres bloques MLP y clasificador.}}{20}{figure.caption.21}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces Flujo de entrenamiento desde las asignaciones de pliegue hasta el reporte consolidado. La rama PointNet++ se ejecuta en GPU en Mendieta.}}{21}{figure.caption.23}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces Arquitectura del sistema completo con siete fases y expansión de la integración. La rama tabular se ejecuta en CPU y la rama PointNet++ en GPU en Mendieta.}}{23}{figure.caption.25}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces Flujo de inferencia batch desde rasgos y modelo hasta entregables geoespaciales. La inferencia tabular es suficiente en CPU.}}{24}{figure.caption.26}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
