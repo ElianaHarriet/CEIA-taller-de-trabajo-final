@@ -656,7 +656,30 @@ La redacción anterior ("cada oración en celdas finaliza con punto") era demasi
 
 **Por qué (esto no es PURISMO):** el `.cls` de la tesis carga `\RequirePackage{palatino}` (`MastersDoctoralThesis.cls:205`), y Palatino **no tiene versalitas reales**. LaTeX las simula escalando la misma fuente al 80%, de modo que las cabeceras en `\textsc` se embeben como `URWPalladioL-Roma` a **8.7pt** mientras el cuerpo va a **10.9pt**. Misma familia tipográfica, distinto tamaño: el resultado se lee como una tipografía diferente y descuadró el formato de tabla respecto del resto del documento, que fue la observación de la corrector ("puede ser que sea una fuente distinta a la de la plantilla?"). Verificable con `page.get_fonts()` sobre el PDF.
 
-**Nota sobre figuras:** las figuras importadas como PDF desde herramientas externas (`diagBloques.pdf`, `fig3_1_pipeline_datos.pdf`, `fig3_4_arquitectura.pdf`, `fig3_5_entrenamiento.pdf`, `fig3_6_sistema.pdf`, `fig3_7_inferencia.pdf`) traen **Arial, Helvetica o Computer Modern** embebidos, no Palatino. Cuando haya que regenerarlas, pedir que salgan en Palatino.
+**Nota sobre figuras:** las figuras importadas como PDF desde herramientas externas traen **Arial, Helvetica o Computer Modern** embebidos, no Palatino. Se regeneran en Palatino.
+
+### 17.1 Regla obligatoria: versionar el código que genera las figuras
+
+**Regla:** toda figura que se genere por código (script, `.dot` de Graphviz, notebook) debe tener **su archivo generador versionado junto a la figura**, en `memoria/Figures/`. El `.pdf` o `.png` que se incrusta es un *artefacto*: no se edita a mano.
+
+**Por qué es obligatoria:** la corrección de María Carina Roldán (30/09/2026) pidió cambiar el separador decimal dentro de la Fig. 3.1 (`2.0m`, `0.5m`, `0.8`, `3.0`, `7.0`, `4.5 GB`) y de la Fig. 3.5 (`Dropout 0.7`, `weight_decay 0.001`). Esos valores **no están en el `.tex`**: quedan congelados dentro del PDF de la imagen, que LaTeX no puede editar. Sin el código generador la corrección era imposible y había que redibujar la figura entera a ciegas, leyendo el contenido de la imagen para reconstruirlo. Con el código, se corrigen y se regeneran.
+
+**Cómo se cumple:**
+1. El generador va junto a la figura: `memoria/Figures/gen_figuras_cap3.py` genera `fig3_1_pipeline_datos.pdf` y `fig3_4_arquitectura.pdf`.
+2. Sus reglas van **en el docstring**, porque son las que se rompen al regenerar: coma decimal, Palatino, tamaño de lienzo.
+3. Se versionan **el `.pdf` y el script**. El `.pdf` para que el documento compile sin depender de Python; el script para que la figura se pueda corregir.
+4. Al regenerar, comprobar el resultado: separador decimal y fuentes embebidas.
+
+**Verificación de una figura regenerada:**
+```python
+import pymupdf, re
+d = pymupdf.open('memoria/Figures/fig3_1_pipeline_datos.pdf')
+t = ' '.join(' '.join(p.get_text().split()) for p in d)
+print(sorted(set(re.findall(r'(?<![\d.])\d+\.\d+(?![\d])', t))))   # debe ser []
+print(sorted({x[3] for p in d for x in p.get_fonts(full=True)}))   # debe ser Palatino-*
+```
+
+**El tamaño del lienzo importa.** Como `\includegraphics` escala la figura al ancho del texto, la tipografía dentro del archivo tiene que estar en puntos de lienzo grandes para que al escalar quede legible. La Fig. 3.1 se dibuja en 1127×1646 pt y se muestra a 0,92 del ancho de texto (~359 pt), o sea escala 0,32: un texto de 25 pt en el lienzo queda en ~8 pt en el documento. Cambiar el tamaño del lienzo sin recalcular la tipografía deja el texto ilegible o gigante.
 
 **Regla de tamaño de fuente (cátedra, 30/09/2026):** la fuente de la tabla debe ser **del mismo tamaño que la fuente principal** del documento. No usar `\small`, `\footnotesize`, `\scriptsize` ni `\tiny` dentro de `table`.
 
