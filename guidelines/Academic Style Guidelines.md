@@ -426,7 +426,7 @@ Antes de considerar una sección terminada, verificar:
 - [ ] Itálica solo para aclarar sigla en inglés, `batch_size` con \texttt{}
 - [ ] Sin conector "En conjunto," de relleno
 - [ ] Sin naranja en PDF entregado; pendientes en tracking versionado
-- [ ] Tablas con texto a la izquierda y punto final por oración; cabeceras sin "oprule" cortado y sin "-" suelto
+- [ ] Tablas con texto a la izquierda; **punto solo en celdas de texto, no en celdas numéricas**; cabeceras en **frase sin `\textsc{}`**; sin "oprule" cortado y sin "-" suelto
 - [ ] **Tablas con la fuente principal** (sin `\small`/`\footnotesize`/`\scriptsize`); log de LaTeX sin `Overfull \hbox` de tabla (§22)
 - [ ] Cap. 2 solo fuentes originales; preparación de datos (segmentación, emparejamiento, etiquetado) en Cap. 3
 - [ ] Cap. 2 sin hiperparámetros (reservados para Cap. 3)
@@ -635,7 +635,24 @@ La figura~\ref{fig:densidad} muestra la distribución de densidad por tile (medi
 
 ## 22. Tablas: alineación, tamaño de fuente y puntuación
 
-**Regla:** Todos los textos de las filas de la tabla se alinean a la izquierda (no justificar) para evitar espacios estirados entre palabras. Cada oración en celdas finaliza con punto.
+**Regla:** Todos los textos de las filas de la tabla se alinean a la izquierda (no justificar) para evitar espacios estirados entre palabras.
+
+**Regla de punto final (corrección María Carina Roldán, 30/09/2026):** el punto final va en las celdas cuyo contenido es **texto** (una oración o una frase). **No** va en las celdas cuyo contenido es un **valor numérico**.
+
+- ✅ celda de texto: `54 tiles, balance entre memoria y solape para deduplicación.`
+- ❌ celda numérica: `0,86.` → ✅ `0,86`
+- ❌ celda numérica: `n_estimators 100, max_depth 10, class_weight balanced.` → quitar el punto: no es una oración completa
+
+La redacción anterior ("cada oración en celdas finaliza con punto") era demasiado absoluta y llevaba a poner punto en celdas que solo contienen un número, que es exactamente lo que la corrector marcó en la Tabla 3.5 (columna `Prob. Subdominante`: `0,86.`, `0,50.`, `0,77.`). Criterio: si al leer la celda sola no hay una oración, no lleva punto.
+
+**Regla de cabeceras (corrección María Carina Roldán, 30/09/2026):** las cabeceras van en **frase**, con mayúscula solo en la inicial, en la misma fuente y tamaño del cuerpo. **No usar `\textsc{}`.**
+
+- ❌ `\textsc{Modelo}` → ✅ `Modelo`
+- ❌ `\textsc{Hiperparámetros tuneados}` → ✅ `Hiperparámetros tuneados`
+
+**Por qué (esto no es PURISMO):** el `.cls` de la tesis carga `\RequirePackage{palatino}` (`MastersDoctoralThesis.cls:205`), y Palatino **no tiene versalitas reales**. LaTeX las simula escalando la misma fuente al 80%, de modo que las cabeceras en `\textsc` se embeben como `URWPalladioL-Roma` a **8.7pt** mientras el cuerpo va a **10.9pt**. Misma familia tipográfica, distinto tamaño: el resultado se lee como una tipografía diferente y descuadró el formato de tabla respecto del resto del documento, que fue la observación de la corrector ("puede ser que sea una fuente distinta a la de la plantilla?"). Verificable con `page.get_fonts()` sobre el PDF.
+
+**Nota sobre figuras:** las figuras importadas como PDF desde herramientas externas (`diagBloques.pdf`, `fig3_1_pipeline_datos.pdf`, `fig3_4_arquitectura.pdf`, `fig3_5_entrenamiento.pdf`, `fig3_6_sistema.pdf`, `fig3_7_inferencia.pdf`) traen **Arial, Helvetica o Computer Modern** embebidos, no Palatino. Cuando haya que regenerarlas, pedir que salgan en Palatino.
 
 **Regla de tamaño de fuente (cátedra, 30/09/2026):** la fuente de la tabla debe ser **del mismo tamaño que la fuente principal** del documento. No usar `\small`, `\footnotesize`, `\scriptsize` ni `\tiny` dentro de `table`.
 
@@ -656,7 +673,7 @@ Si aparece, el ancho de columnas más `\tabcolsep` excede el texto útil.
 **LaTeX:**
 - Usar `p{...}` con `>{\raggedright\arraybackslash}p{...}` para alineación izquierda
 - Evitar `l` centrado que estira espacios
-- Cabeceras: usar `\toprule`, `\midrule`, `\bottomrule` de `booktabs`; texto en regular (no `\textbf{}`), sin guión suelto `-` ni `oprule` cortado. Ej: `\toprule \textsc{Framework} & \textsc{Versión} & ... \\ \midrule` (V2 P21/P26 "corregir"/"arreglar" por `oprule extbf-` cortado)
+- Cabeceras: usar `\toprule`, `\midrule`, `\bottomrule` de `booktabs`; texto en regular (no `\textbf{}`, no `\textsc{}`), en frase y con la fuente del cuerpo; sin guión suelto `-` ni `oprule` cortado. Ej: `\toprule Framework & Versión & ... \\ \midrule` (V2 P21/P26 "corregir"/"arreglar" por `oprule extbf-` cortado)
 
 **Ejemplos:**
 - ❌ `p{2.6cm}` con texto justificado y sin punto

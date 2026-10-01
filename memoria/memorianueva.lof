@@ -3,7 +3,7 @@
 \contentsline {figure}{\numberline {1.1}{\ignorespaces CHM con copas derivado de nube preliminar Taller UNJu (4,2 GB).}}{2}{figure.caption.7}%
 \contentsline {figure}{\numberline {1.2}{\ignorespaces Pipeline integral propuesto. Líneas sólidas: flujo principal; punteadas: usos opcionales.}}{3}{figure.caption.8}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {2.1}{\ignorespaces Distribución por especie (48) y por grupo ecológico. Detalle con 38 individuos en capítulo 3.}}{9}{figure.caption.12}%
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Distribución por especie y por grupo ecológico.}}{9}{figure.caption.12}%
 \contentsline {figure}{\numberline {2.2}{\ignorespaces Distribución de densidad de puntos por tile (54 tiles, media 5,0 puntos/m$^2$).}}{10}{figure.caption.13}%
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {3.1}{\ignorespaces Pipeline de datos desde nube cruda hasta rasgos por árbol. Las etapas corresponden al pipeline de DVC.}}{14}{figure.caption.15}%
