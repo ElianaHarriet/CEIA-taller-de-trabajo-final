@@ -48,9 +48,9 @@ En el plano de aprendizaje automático, PyTorch se adoptó por su soporte para n
 
 En esta sección se describen los conjuntos de datos utilizados. Son datos propios del trabajo, provistos por el INTA Yuto, y corresponden a la fuente original antes de cualquier preparación.
 
-Los datos provienen de la Estación Experimental de Cultivos Tropicales del INTA Yuto, en el marco de la vinculación con el Laboratorio de Sistemas Embebidos de la FIUBA. El vuelo se realizó sobre bosque nativo de las Yungas y el primer lote entregado el 13 de abril de 2026 contiene la nube cruda con 131 millones de puntos y 4,5\,GB, en formato .las punto tipo 3 con intensidad, número de retorno y RGB de 16 bits, en el sistema de referencia EPSG:5346 (POSGAR 2007 / Argentina 4). El área cubierta por este lote es de aproximadamente 55 hectáreas, que forma parte del sitio ajustado de 200 a 300 hectáreas previsto con el INTA.
+Los datos provienen de la Estación Experimental de Cultivos Tropicales del INTA Yuto, en el marco de la vinculación con el Laboratorio de Sistemas Embebidos de la FIUBA. El vuelo se realizó sobre bosque nativo de las Yungas y el primer lote entregado el 13 de abril de 2026 contiene la nube cruda con 131 millones de puntos y 4,5\,GB, en formato \texttt{.las} punto tipo 3 con intensidad, número de retorno y RGB de 16 bits, en el sistema de referencia EPSG:5346 (POSGAR 2007 / Argentina 4). El área cubierta por este lote es de aproximadamente 55 hectáreas, que forma parte del sitio ajustado de 200 a 300 hectáreas previsto con el INTA.
 
-Los datos de campo consisten en dos capas vectoriales en formato .shp con 48 individuos georreferenciados y 47 copas delimitadas, del supuesto Charter de 120 árboles ajustado a 48 etiquetas entregadas (38 vinculadas tras empalme de 7,0\,m, sección~\ref{sec:pipeline}). La distribución de campo comprende cinco especies: \textit{Schinopsis lorentzii} (quebracho colorado santiagueño) 24 (50,0\,\%), \textit{Calycophyllum multiflorum} (palo blanco) 14 (29,2\,\%), \textit{Aspidosperma quebracho-blanco} (quebracho blanco) seis (12,5\,\%), \textit{Anadenanthera colubrina} (cebil colorado) tres (6,3\,\%) y \textit{Handroanthus impetiginosus} (lapacho rosado) uno (2,1\,\%).
+Los datos de campo consisten en dos capas vectoriales en formato \texttt{.shp} con 48 individuos georreferenciados y 47 copas delimitadas, del supuesto Charter de 120 árboles ajustado a 48 etiquetas entregadas (38 vinculadas tras empalme de 7,0\,m, sección~\ref{sec:pipeline}). La distribución de campo comprende cinco especies: \textit{Schinopsis lorentzii} (quebracho colorado santiagueño) 24 (50,0\,\%), \textit{Calycophyllum multiflorum} (palo blanco) 14 (29,2\,\%), \textit{Aspidosperma quebracho-blanco} (quebracho blanco) seis (12,5\,\%), \textit{Anadenanthera colubrina} (cebil colorado) tres (6,3\,\%) y \textit{Handroanthus impetiginosus} (lapacho rosado) uno (2,1\,\%).
 
 La tabla \ref{tab:datasets} resume la fuente original por nivel. Todo lo referido a la preparación (segmentación, emparejamiento espacial y construcción de rasgos) se detalla en el capítulo \ref{Chapter3} (Diseño e implementación).
 
@@ -64,8 +64,8 @@ La tabla \ref{tab:datasets} resume la fuente original por nivel. Todo lo referid
 \toprule
 Nivel & Origen / formato & Tamaño & n / distribución \\
 \midrule
-Nube cruda & Vuelo Yungas, .las punto 3, EPSG:5346 & 4,5\,GB, 131\,M puntos, 54 tiles & — \\
-Etiquetas campo & INTA, Arboles.shp, Copa.shp & 10\,MB & 48 individuos (SCLO 24, CAPA 14, ASQU 6, ANCO 3, HAIM 1); 2 grupos \\
+Nube cruda & Vuelo Yungas, \texttt{.las} punto 3, EPSG:5346 & 4,5\,GB, 131\,M puntos, 54 tiles & — \\
+Etiquetas campo & INTA, \texttt{Arboles.shp}, \texttt{Copa.shp} & 10\,MB & 48 individuos (SCLO 24, CAPA 14, ASQU 6, ANCO 3, HAIM 1); 2 grupos \\
 \bottomrule
 \end{tabular}
 \end{table}

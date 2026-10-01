@@ -418,7 +418,7 @@ Antes de considerar una sección terminada, verificar:
 - [ ] Fórmulas matemáticas con espaciado correcto (usar $+$ en lugar de + para operadores)
 - [ ] Sigla IA expandida la primera vez (inteligencia artificial (IA)), título sin sigla
 - [ ] Resumen limitado a proyecto + vínculo empresa + herramientas carrera
-- [ ] Formatos .las/.laz en regular, archivo literal con \texttt{}
+- [ ] Formatos y extensiones (`.las`, `.laz`, `.shp`, `.gpkg`) siempre con `\texttt{}`, nunca en cursiva (§15)
 - [ ] "de manera" en lugar de "de forma"
 - [ ] **Cada figura, imagen y tabla está en la misma subsección donde se la menciona por primera vez** (§17)
 - [ ] Figuras con caption de 2 líneas, ancho 0.85-0.92\textwidth
@@ -492,15 +492,18 @@ Antes de considerar una sección terminada, verificar:
 
 ## 15. Formatos de archivo
 
-**Regla:** Los formatos y extensiones de archivo se escriben con tipografía normal (regular), sin `\texttt{}` ni cursiva, cuando se mencionan como formato genérico.
+**Regla (corregida, María Carina Roldán 30/09/2026):** las extensiones de archivo van **siempre con `\texttt{}`**, se mencionen como formato genérico o como nombre literal. La cursiva queda reservada para aclarar sigla (§3.1).
 
 **Ejemplos:**
-- ❌ formato \texttt{.las}/\texttt{.laz} o \textit{.las}
-- ✅ formato .las/.laz (regular, punto incluido)
-- ❌ archivo \texttt{IA LIDAR Data 001.las} en descripción general
-- ✅ archivo \texttt{IA LIDAR Data 001.las} solo cuando es nombre literal de archivo concreto (con \texttt{}), pero formato genérico en regular
+- ✅ formato \texttt{.las}/\texttt{.laz} (LAS/LAZ)
+- ✅ formato \texttt{.shp}, \texttt{.gpkg}, \texttt{.csv}, \texttt{.parquet}
+- ✅ 2442 archivos \texttt{.laz} en formato punto 7 versión 1.4
+- ❌ "formato .las" en regular
+- ❌ \textit{.las} (cursiva sobre un formato)
 
-**Distinción:** Nombre literal de archivo concreto → \texttt{} (ej. \texttt{IA LIDAR Data 001.las}); mención del formato como concepto → regular (.las/.laz).
+**Qué cambió y por qué.** La versión anterior de esta regla, heredada de la corrección anterior, decía lo contrario: "los formatos se escriben con tipografía normal, sin `\texttt{}`... mención del formato como concepto → regular". La nueva correctora marcó **cinco menciones** de `.las`, `.laz` y `.shp` con la indicación uniforme "aplicar `\texttt{}`", sin excepciones ni distinciones. Cinco marcas concordantes y sin una sola excepción es criterio, no descuido, así que la regla se invierte.
+
+**Alcance de la inversión:** aplica a la extensión con punto (`.las`, `.laz`, `.shp`, `.gpkg`, `.csv`, `.parquet`). No aplica a las versiones de esos formatos dentro de la prosa ni a nombres de archivo concretos, que ya usaban `\texttt{}` antes.
 
 ---
 
@@ -600,7 +603,8 @@ La figura~\ref{fig:densidad} muestra la distribución de densidad por tile (medi
 
 **Ejemplos:**
 - ❌ \texttt{batch size} o \textit{batch size} genérico → ✅ \texttt{batch\_size} si es el parámetro literal, o "tamaño de lote" / batch size en regular si es concepto
-- ❌ \texttt{.las}/ \textit{.las} como formato genérico → ✅ .las en regular (ver §15); solo el archivo concreto \texttt{IA LIDAR Data 001.las} con \texttt{}
+- ✅ `.las`/`.laz`/`.shp` con `\texttt{}` **también** cuando se mencionan como formato genérico (regla revisada, ver §15); nunca en cursiva
+- ❌ \textit{.las} (cursiva sobre una extensión)
 - ❌ \textit{DataLoader}, \textit{LayerNorm}, \textit{torch-geometric}, \textit{RandomForestClassifier} en itálica → ✅ regular; usar \texttt{} solo si es literal de código invocado, no como mención genérica de librería
 - ❌ \textit{point clouds} genérico → ✅ point clouds en regular
 

@@ -44,7 +44,7 @@ La figura~\ref{fig:pipeline_datos} presenta el flujo completo implementado en el
 \FloatBarrier
 \subsection{Adquisición y teselado}
 
-La nube cruda proviene del vuelo Yungas con 131 millones de puntos y 4,5\,GB en formato .las punto tipo 3, en EPSG:5346 (POSGAR 2007 / Argentina 4). El teselado dividió la nube en 54 tiles de 100\,m con 15\,m de solape, con conversión a .laz y corrección de CRS. La tabla~\ref{tab:transformaciones} resume los parámetros principales de cada etapa del pipeline.
+La nube cruda proviene del vuelo Yungas con 131 millones de puntos y 4,5\,GB en formato \texttt{.las} punto tipo 3, en EPSG:5346 (POSGAR 2007 / Argentina 4). El teselado dividió la nube en 54 tiles de 100\,m con 15\,m de solape, con conversión a \texttt{.laz} y corrección de CRS. La tabla~\ref{tab:transformaciones} resume los parámetros principales de cada etapa del pipeline.
 
 \needspace{8\baselineskip}
 \begin{table}[H]
@@ -314,7 +314,7 @@ treeID & Especie predicha & Prob. Dominante & Prob. Subdominante \\
 \end{tabular}
 \end{table}
 
-Como muestra la figura~\ref{fig:flujo_inferencia}, los formatos de exportación para el INTA son \texttt{species\_predictions.gpkg} con capa de puntos en EPSG:5346 para QGIS y \texttt{predicted\_las/} con 2442 archivos .laz en formato punto 7 versión 1.4 para CloudCompare. Cada archivo conserva posición, altura normalizada y color, y añade dimensiones extra para identificador y predicción. El reporte consolidado en \texttt{consolidated\_report.json} y los análisis de errores y SHAP (\textit{SHapley Additive exPlanations}) completan los entregables.
+Como muestra la figura~\ref{fig:flujo_inferencia}, los formatos de exportación para el INTA son \texttt{species\_predictions.gpkg} con capa de puntos en EPSG:5346 para QGIS y \texttt{predicted\_las/} con 2442 archivos \texttt{.laz} en formato punto 7 versión 1.4 para CloudCompare. Cada archivo conserva posición, altura normalizada y color, y añade dimensiones extra para identificador y predicción. El reporte consolidado en \texttt{consolidated\_report.json} y los análisis de errores y SHAP (\textit{SHapley Additive exPlanations}) completan los entregables.
 
 
 \FloatBarrier

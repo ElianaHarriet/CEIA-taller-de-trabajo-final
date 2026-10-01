@@ -26,7 +26,7 @@
 | ID | Ubicación | Pendiente | Por qué queda abierto |
 |---|---|---|---|
 | P1 | Cap.1 p15, Cap.2 p17 | Incluir referencia bibliográfica (estación INTA Yuto; herramientas del INTA) | **Falta la fuente.** No se inventa una cita: hay que consultar la fuente real o al cliente |
-| P2 | Cap.3 3.1.2, 3.1.1, 3.1.3 | "aplicar `\texttt{}`" sobre `.las/.laz`/`.shp` (5 marcas) | Contradice §15, que exige formato genérico en regular. Decisión de la alumna: se revisa junto con §15 |
+| P2 | Cap.1 1.1, Cap.2 2.2, Cap.3 3.1.1, 3.4.2 | `\texttt{}` en extensiones `.las`/`.laz`/`.shp` (5 marcas) | **Resuelto 30/09.** La alumna decide dar vuelta la regla del corrector anterior: se invierte §15, §19.2, §11 y `check_monoespaciado.py`. 7 cambios (5 marcados + 2 de consistencia) |
 | P3 | Cap.2 2.2, Cap.3 3.2, Cap.5 | "trabajo" en lugar de "proyecto" (10 ocurrencias) | Choca con el nombre *Project Charter* y con §14. Decisión de la alumna |
 
 ## Pendientes técnicos (falta insumo)
