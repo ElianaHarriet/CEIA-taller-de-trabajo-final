@@ -8,7 +8,7 @@
 \addvspace {10\p@ }
 \contentsline {table}{\numberline {3.1}{\ignorespaces Transformaciones principales del pipeline y parámetros.}}{15}{table.caption.16}%
 \contentsline {table}{\numberline {3.2}{\ignorespaces Modelos tabulares de referencia e hiperparámetros.}}{19}{table.caption.20}%
-\contentsline {table}{\numberline {3.3}{\ignorespaces Capas y parámetros de PointNet++.}}{19}{table.caption.22}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces Capas y parámetros de PointNet++.}}{20}{table.caption.22}%
 \contentsline {table}{\numberline {3.4}{\ignorespaces Espacios de búsqueda de Optuna para modelos tabulares y PointNet++.}}{22}{table.caption.24}%
 \contentsline {table}{\numberline {3.5}{\ignorespaces Ejemplo de predicciones por árbol con valores ilustrativos redondeados.}}{25}{table.caption.27}%
 \addvspace {10\p@ }
