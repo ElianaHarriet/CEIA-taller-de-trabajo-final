@@ -141,6 +141,8 @@ La agrupación en grupo ecológico se adoptó, con acuerdo con el INTA Yuto, por
 
 La tabla~\ref{tab:baselines} resume los tres modelos tabulares entrenados sobre 111 variables (27 estructurales + 84 RGB) con validación espacial de tres pliegues contiguos en $y$.
 
+La elección de Random Forest como referencia principal se justifica por su robustez con $n\ll p$ (38 individuos y 111 variables) y la corrección de desbalance con class\_weight balanced\_subsample, sin requerir GPU. La optimización bayesiana con Optuna (50 ensayos, TPE sampler, seed 42) favoreció a Random Forest (macro-F1 0,705 $\pm$ 0,109) sobre XGBoost (0,576 $\pm$ 0,188) y LightGBM (0,386 $\pm$ 0,026) en validación espacial de tres pliegues contiguos en $y$. LightGBM mostró sobreajuste severo con num\_leaves 31 y min\_child\_samples 5, mientras que XGBoost mostró mayor varianza entre pliegues. Estos resultados, reportados en \texttt{consolidated\_report.json}, motivan la elección de Random Forest como baseline principal.
+
 \begin{table}[H]
 \centering
 \caption{Modelos tabulares de referencia e hiperparámetros.}
@@ -156,7 +158,6 @@ LightGBM & lightgbm & n\_estimators 100, max\_depth -1, learning\_rate 0,1 & n\_
 \end{tabular}
 \end{table}
 
-La elección de Random Forest como referencia principal se justifica por su robustez con $n\ll p$ (38 individuos y 111 variables) y la corrección de desbalance con class\_weight balanced\_subsample, sin requerir GPU. La optimización bayesiana con Optuna (50 ensayos, TPE sampler, seed 42) favoreció a Random Forest (macro-F1 0,705 $\pm$ 0,109) sobre XGBoost (0,576 $\pm$ 0,188) y LightGBM (0,386 $\pm$ 0,026) en validación espacial de tres pliegues contiguos en $y$. LightGBM mostró sobreajuste severo con num\_leaves 31 y min\_child\_samples 5, mientras que XGBoost mostró mayor varianza entre pliegues. Estos resultados, reportados en \texttt{consolidated\_report.json}, motivan la elección de Random Forest como baseline principal.
 
 \needspace{8\baselineskip}
 \FloatBarrier
@@ -164,9 +165,9 @@ La elección de Random Forest como referencia principal se justifica por su robu
 
 La figura~\ref{fig:arquitectura} presenta la arquitectura de PointNet++ para nubes de puntos por árbol.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.88\textwidth]{Figures/fig3_4_arquitectura.pdf}
+    \includegraphics[width=0.86\textwidth]{Figures/fig3_4_arquitectura.pdf}
     \caption{Arquitectura PointNet++ para clasificación por árbol. Entrada $B\times2048\times6$, tres bloques MLP y clasificador.}
     \label{fig:arquitectura}
 \end{figure}
@@ -297,7 +298,7 @@ La inferencia con \texttt{predict\_species.py} genera \texttt{predictions.csv} y
 La tabla~\ref{tab:ejemplo_predicciones} muestra cinco filas reales de \texttt{predictions.csv} con valores redondeados a dos decimales, incluido un caso límite (árbol 6 con 0,50/0,50).
 
 \needspace{8\baselineskip}
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{Ejemplo de predicciones por árbol con valores ilustrativos redondeados.}
 \label{tab:ejemplo_predicciones}

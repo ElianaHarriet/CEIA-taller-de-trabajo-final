@@ -130,6 +130,6 @@ Producción INTA & Por definir (fuera de alcance) & Entregables \texttt{trees.gp
 
 Con esta separación, el entrenamiento de los modelos clásicos (Random Forest, XGBoost, LightGBM) insume segundos sobre los 38 individuos, mientras que el pipeline punta a punta (59 etapas, 131 millones de puntos y 4,5\,GB) insume entre 30 y 90 minutos en CPU local. PointNet++ requiere GPU y su inferencia no exige GPU en producción, salvo para un reentrenamiento, que requeriría nuevamente Mendieta.
 
-La inspección de los productos geoespaciales se realiza con QGIS \citep{qgis2024}, que es la herramienta de escritorio prevista para que el INTA consuma los entregables sin operar sobre los archivos intermedios; el capítulo~\ref{Chapter3} detalla el proyecto con sus estilos y la forma en que se integra al flujo.
+La inspección de los productos geoespaciales se realiza con QGIS \citep{qgis2024}, que es la herramienta de escritorio prevista para que el INTA consuma los entregables sin operar sobre los archivos intermedios; el capítulo~\ref{Chapter3} detalla el trabajo con sus estilos y la forma en que se integra al flujo.
 
 
