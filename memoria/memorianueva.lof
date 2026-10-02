@@ -11,7 +11,7 @@
 \contentsline {figure}{\numberline {3.3}{\ignorespaces CHM segmentado con copas delimitadas (ese tile).}}{15}{figure.caption.18}%
 \contentsline {figure}{\numberline {3.4}{\ignorespaces Distribución por especie antes (48) y después del empalme (38). Dominante 23 y Subdominante 15.}}{17}{figure.caption.19}%
 \contentsline {figure}{\numberline {3.5}{\ignorespaces Arquitectura PointNet++ para clasificación por árbol. Entrada $B\times 2048\times 6$, tres bloques MLP y clasificador.}}{18}{figure.caption.21}%
-\contentsline {figure}{\numberline {3.6}{\ignorespaces Flujo de entrenamiento desde las asignaciones de pliegue hasta el reporte consolidado. La rama PointNet++ se ejecuta en GPU en Mendieta.}}{20}{figure.caption.23}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces Flujo de entrenamiento desde las asignaciones de fold hasta el reporte consolidado. La rama PointNet++ se ejecuta en GPU en Mendieta.}}{20}{figure.caption.23}%
 \contentsline {figure}{\numberline {3.7}{\ignorespaces Arquitectura del sistema completo con siete fases y expansión de la integración. La rama tabular se ejecuta en CPU y la rama PointNet++ en GPU en Mendieta.}}{22}{figure.caption.25}%
 \contentsline {figure}{\numberline {3.8}{\ignorespaces Flujo de inferencia batch desde rasgos y modelo hasta entregables geoespaciales. La inferencia tabular es suficiente en CPU.}}{22}{figure.caption.26}%
 \addvspace {10\p@ }

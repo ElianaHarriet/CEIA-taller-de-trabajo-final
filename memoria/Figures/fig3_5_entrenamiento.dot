@@ -16,7 +16,7 @@ digraph flujo_entrenamiento {
 
     // Columna 1: búsqueda de hiperparámetros
     folds [fillcolor="#e6f0fb", color="#1a5fb4",
-        label="fold_assignments.csv\n38 individuos - 3 pliegues"];
+        label="fold_assignments.csv\n38 individuos - 3 folds"];
     tune [fillcolor="#cfe3fa", color="#1a5fb4",
         label="tune_baselines\nOptuna TPE - 50 ensayos\nseed 42"];
     best [fillcolor="#e6f0fb", color="#1a5fb4",
