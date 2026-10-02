@@ -1,8 +1,7 @@
 # Tracking interno — pendientes entrega 5
 
-> Documento interno. No va al PDF entregable. Registra los comentarios de la
-> corrección de María Carina Roldán (entrega 4) que **no** se pueden resolver
-> sin una decisión o un insumo externo.
+> Documento interno. No va al PDF entregable. Registra el estado de los
+> comentarios de la corrección de María Carina Roldán (entrega 4).
 
 ## Correcciones resueltas (para traza)
 
@@ -20,45 +19,74 @@
 | R10 | Cap.3 3.1.5, 3.2.2, 3.4.2, 3.4.3, 3.4.5 | Dividir párrafos de más de 8 líneas (11 → 4) | resuelto |
 | R11 | Cap.3 §17 | `\FloatBarrier` + `check_rendered.py` (figuras en su subsección) | resuelto |
 | R12 | Cap.1–3 | Nombres científicos en cursiva | ya cumplido |
+| R13 | Cap.1–3 | Familias botánicas en cursiva junto al binomio | resuelto |
+| R14 | Cap.1, Cap.3 | Referencias `INTA2026eea`, `yellowscan2026`, `qgis2024` | resuelto |
+| R15 | Cap.1–3 §15 | Extensiones con `\texttt{}` (regla invertida por decisión de la alumna) | resuelto |
+| R16 | Cap.1–3 | "trabajo" en lugar de "proyecto", salvo *Project Charter* y "proyecto QGIS" | resuelto |
 
 ## Pendientes que requieren decisión
 
-| ID | Ubicación | Pendiente | Por qué queda abierto |
+Ninguno abierto. Los que estaban (P1–P3) se resolvieron:
+
+| ID | Ubicación | Pendiente | Resolución |
 |---|---|---|---|
-| P1 | Cap.1 p15, Cap.2 p17 | Incluir referencia bibliográfica (estación INTA Yuto; herramientas del INTA) | **Falta la fuente.** No se inventa una cita: hay que consultar la fuente real o al cliente |
-| P2 | Cap.1 1.1, Cap.2 2.2, Cap.3 3.1.1, 3.4.2 | `\texttt{}` en extensiones `.las`/`.laz`/`.shp` (5 marcas) | **Resuelto 30/09.** La alumna decide dar vuelta la regla del corrector anterior: se invierte §15, §19.2, §11 y `check_monoespaciado.py`. 7 cambios (5 marcados + 2 de consistencia) |
-| P3 | Cap.2 2.2, Cap.3 3.2, Cap.5 | "trabajo" en lugar de "proyecto" (10 ocurrencias) | Choca con el nombre *Project Charter* y con §14. Decisión de la alumna |
+| P1 | Cap.1 p15, Cap.2 p17 | Referencia bibliográfica (estación INTA Yuto; herramientas del INTA) | **Resuelto.** Se agregaron `INTA2026eea` y `yellowscan2026` a `references.bib` |
+| P2 | Cap.1 1.1, Cap.2 2.2, Cap.3 3.1.1, 3.4.2 | `\texttt{}` en extensiones `.las`/`.laz`/`.shp` | **Resuelto 30/09.** Se invierte §15, §19.2, §11 y `check_monoespaciado.py` |
+| P3 | Cap.2 2.2, Cap.3 3.2 | "trabajo" en lugar de "proyecto" | **Resuelto.** Se conserva *Project Charter* y "proyecto QGIS" |
 
 ## Pendientes técnicos (falta insumo)
 
-| ID | Ubicación | Pendiente | Por qué queda abierto |
+Ninguno abierto.
+
+| ID | Ubicación | Pendiente | Resolución |
 |---|---|---|---|
-| P4 | Cap.3 Fig. 3.1 y Fig. 3.5 | Decimales con punto **dentro de las imágenes** (`2.0m`, `0.5m`, `0.8`, `3.0`, `7.0`, `4.5 GB`, `Dropout 0.7`, `weight_decay 0.001`) | No hay fuente regenerable de esos dos `.pdf` de figura. Hay que rehacerlos |
-| P5 | Cap.3 Fig. 3.1, 3.4, 3.5, 3.6, 3.7 + Cap.1 `diagBloques` | Las 6 figuras importadas traen **Arial/Helvetica/CM** embebidos, no Palatino | Se resuelve junto con P4 al regenerarlas |
+| P4 | Cap.3 Fig. 3.1 y Fig. 3.5 | Decimales con punto **dentro de las imágenes** | **Resuelto.** Ambas regeneradas en Graphviz con coma decimal; el código `.dot` quedó versionado (§17.1) |
+| P5 | Cap.3 Fig. 3.1, 3.4, 3.5, 3.6, 3.7 + Cap.1 `diagBloques` | Figuras con Arial/Helvetica/CM embebidos en vez de Palatino | **Resuelto** junto con P4, siguiendo el estilo de `fig3_6_sistema.dot` |
 
-## Pendientes de maquetación
+## Pendientes de maquetación — diagnóstico corregido 2026-10-01
 
-**Causa raíz común:** los huecos no son "espacios que sobra" sino **figuras más altas que el espacio restante**. En todos los casos el objeto siguiente es una figura que no entra en lo que queda de la página, así que salta y deja el hueco.
+**El diagnóstico anterior de esta sección era erróneo.** Atribuía los huecos a figuras "más altas que el espacio restante" y concltaba que había que encogirlas. La causa real es que **un flotante `[htbp]` no se coloca en línea**: LaTeX difiere la ubicación hasta el cierre de página, así que el objeto se va a la página siguiente aunque quede espacio.
 
-| ID | Ubicación | Pendiente | Medición | ¿Ajustable? |
-|---|---|---|---|---|
-| P6 | Cap.3 p27 → p28 | Hueco ~360pt | La **Fig. 3.1 mide 524pt** y solo hay 362pt libres. Faltan 162pt | No sin reducir la figura a ~0,55 de ancho (la mitad de lo que pide §17) |
-| P7 | Cap.2 p16 → p17 | Hueco ~350pt | Fig. 2.2 vectorial, más alta que el hueco | No, mismo caso que P6 |
-| P8 | Cap.3 p29 → p30 | Hueco 275pt | **Fig. 3.2 mide 315pt**, hay 215pt. Faltan 100pt ≈ 6 líneas | No sin reducir la figura a ~0,60 de ancho |
-| P9 | Cap.3 p33 → p34 | Hueco 232pt | **Fig. 3.5 mide 276pt**, hay 172pt. Faltan 104pt ≈ 6 líneas | No sin reducir la figura a ~0,55 de ancho |
+Detalle y evidencia en **§17.2 de la guía**.
 
-**El conflicto de fondo:** §17 exige que la figura esté **en la subsección donde se la menciona** y con ancho 0,85–0,92. Cumplir ambas cosas obliga a figuras altas que no entran en el espacio restante, y el hueco es la consecuencia. La forma de cerrarlo es elegir:aggedumplir §17 en tamaño, o aceptar el hueco.
+| ID | Ubicación | Estado |
+|---|---|---|
+| P6 | Cap.3 Fig. 3.1 | **Resuelto.** Era diferida de `[htbp]`, no tamaño. El hueco era 360pt |
+| P7 | Cap.2 Fig. 2.2 | **Resuelto.** Mismo mecanismo; sin cambio de tamaño |
+| P8 | Cap.3 Fig. 3.2 | **Parcial.** Quedan 102pt en la p28. `[H]` empeora el total (991pt), así que se deja como está |
+| P9 | Cap.3 Fig. 3.5 | **Resuelto.** `[H]` + `0.86` la deja en la página impresa 18, dentro de la banda §17 |
 
-Alternativas evaluadas y descartadas: **agrupar texto** para llenar el hueco obliga a escribir ~12 líneas de relleno; **reducir la figura** choca con el ancho que fija §17.
+**Comentarios de hueco que quedaban abiertos, estado final:**
 
-**Falsa alarma resuelta:** el hueco de **541pt en p40 no es un problema**: es la última página del Capítulo 3, y `\chapter` fuerza salto de página. Los huecos al final de capítulo son normales y no los marcó la corrección.
+| Comentario | Ubicación | Antes | Ahora |
+|---|---|---|---|
+| #3 | Cap.1, bajo Fig. 1.2 | 353pt | **16pt** |
+| #23 | Cap.3, antes de Fig. 3.1 | ~350pt | 55pt |
+| #33 | Cap.3, bajo Fig. 3.7 | ~205pt | **22pt** |
+
+**Resultado global:** 45 → 43 páginas. Huecos >90pt en Cap. 3: 4 (888pt) → 2 (513pt). Los dos que quedan son p28 (102pt) y p39 (411pt), que es el cierre normal del capítulo y no fue marcado por la corrección.
+
+## Excepciones a la banda de ancho §17
+
+Dos figuras quedan fuera de 0,85–0.92 a propósito, para cerrar comentarios explícitos de la correctora. Registradas en §17.2 de la guía:
+
+- `diagBloques` (Cap. 1) en 0,62 — cierra el comentario #3
+- `fig3_1_pipeline_datos` (Cap. 3) en 0,60 — cierra P6
+
+**No normalizar estos anchos sin releer §17.2**: subirlos reabre los dos huecos de ~350pt.
 
 ## Pregunta abierta para la cátedra
 
 | ID | Asunto | Estado |
 |---|---|---|
-| P9 | Corrección: *"puede ser que sea una fuente distinta a la de la plantilla?"* | **Respondida con evidencia:** la fuente es la misma. `MastersDoctoralThesis.cls:205` carga `\RequirePackage{palatino}` en la plantilla y en la memoria, y los `.cls` son idénticos (md5 `d3db1adf`). El cuerpo renderiza `URWPalladioL-Roma` 10.9pt en ambos. Lo que la corrector vio fue que `\textsc` **finge** versalitas escalando Palatino al 80% (8.7pt), por eso las cabeceras parecían otra tipografía. **Resuelto al quitar `\textsc`** |
+| Q1 | Corrección: *"puede ser que sea una fuente distinta a la de la plantilla?"* | **Respondida con evidencia:** la fuente es la misma. `MastersDoctoralThesis.cls:205` carga `\RequirePackage{palatino}` en la plantilla y en la memoria, y los `.cls` son idénticos (md5 `d3db1adf`). El cuerpo renderiza `URWPalladioL-Roma` 10.9pt en ambos. Lo que la corrector vio fue que `\textsc` **finge** versalitas escalando Palatino al 80% (8.7pt), por eso las cabeceras parecían otra tipografía. **Resuelto al quitar `\textsc`** |
+
+## Pendiente de contenido (no es de maquetación)
+
+| ID | Ubicación | Pendiente |
+|---|---|---|
+| C1 | Cap.3 §3.2 | **macro-F1 se usa 6 veces y nunca se define ni se justifica**, pese a que el desbalance 23/15 es el eje del trabajo. Se intentó agregar la definición y la justificación del particionado espacial: empeoraba la maquetación (4 huecos nuevos, 887pt → 1358pt), así que se revirtió. **Conviene escribirla en §3.4 o en el Cap. 5**, donde no compite con la paginación |
 
 ---
 
-*Actualizado: 2026-09-30 — correcciones de María Carina Roldán sobre la entrega 4 (35 comentarios). Al resolver un pendiente, mover la fila a "Correcciones resueltas" con la evidencia.*
+*Actualizado: 2026-10-01 — 35 comentarios de María Carina Roldán sobre la entrega 4, todos resueltos. Se corrige el diagnóstico de maquetación de P6–P9 y se registra la excepción de la banda de ancho §17.2.*

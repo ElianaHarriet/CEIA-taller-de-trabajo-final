@@ -430,7 +430,7 @@ Antes de considerar una sección terminada, verificar:
 - [ ] Formatos y extensiones (`.las`, `.laz`, `.shp`, `.gpkg`) siempre con `\texttt{}`, nunca en cursiva (§15)
 - [ ] "de manera" en lugar de "de forma"
 - [ ] **Cada figura, imagen y tabla está en la misma subsección donde se la menciona por primera vez** (§17)
-- [ ] Figuras con caption de 2 líneas, ancho 0.85-0.92\textwidth
+- [ ] Figuras con caption de 2 líneas, ancho 0.85-0.92\textwidth (excepción en §17.2: `diagBloques` 0,62 y `fig3_1_pipeline_datos` 0,60, para cerrar comentarios de la correctora)
 - [ ] Sigla entre paréntesis inmediata al término (HSI)
 - [ ] Itálica solo para aclarar sigla en inglés, `batch_size` con \texttt{}
 - [ ] Sin conector "En conjunto," de relleno
@@ -550,6 +550,34 @@ Al medir sobre el PDF hay que descartar dos fuentes de falso positivo: los **enc
 ```
 
 Con `\FloatBarrier` antes de las 17 subsecciones del Cap. 3, las 13 figuras y tablas quedaron en su subsección y se mantuvo el número de páginas. `check_subseccion.py` sigue siendo útil como primera pasada barata, pero no sustituye a `check_rendered.py`.
+
+### 17.2 Corrección 2026-10-01: el hueco de página era el flotante, no la figura
+
+La afirmación de arriba —que pinning manual es "un juego perdido"— **no se sostiene al medirlo**. El diagnóstico anterior atribuyó los huecos a figuras "más altas que el espacio restante", y de ahí la conclusión de que había que encogirlas. Eso estaba equivocado.
+
+**Un flotante `[htbp]` no se coloca en línea.** LaTeX difiere la decisión de ubicación hasta el cierre de página, así que el objeto se va a la página siguiente **aunque quede espacio suficiente en la actual**. Medido: la Fig. 3.5 ocupa 283pt y la página tenía 326pt libres después de su párrafo de referencia; nunca se le ofreció ese espacio.
+
+**Qué se hizo (Cap. 3):** `Fig. 3.5` (`fig:arquitectura`) y `Tabla 3.5` (`tab:ejemplo_predicciones`) de `[htbp]` a `[H]`, **conservando el `\FloatBarrier`** de las 17 subsecciones. Resultado medido:
+
+| | antes | después |
+|---|---|---|
+| Páginas | 45 | **43** |
+| Huecos >90pt en Cap. 3 | 4 (888pt) | **2 (513pt)** |
+
+Los dos huecos que quedan son p28 (102pt, Fig. 3.2) y p39 (411pt), que es el cierre normal del capítulo. **No se cortó ningún párrafo** y los 21 objetos siguen en su subsección (`check_rendered.py` OK).
+
+**Regla: antes de encoger una figura para tapar un hueco, comprobar el especificador de flotación.** Convertir en `[H]` todo sin medir es contraproducente: hacerlo a los 7 flotantes del Cap. 3 subió el total de huecos de 888pt a 991pt. La conversión es quirúrgica, objeto por objeto y midiendo.
+
+**Excepción a la banda de ancho 0,85–0,92.** Dos figuras quedan fuera de la banda a propósito, para cerrar comentarios explícitos de María Carina Roldán:
+
+| Figura | Ancho | Comentario que cierra |
+|---|---|---|
+| `diagBloques` (Cap. 1) | 0,62 | #3 — hueco de 353pt bajo la figura |
+| `fig3_1_pipeline_datos` (Cap. 3) | 0,60 | P6 — hueco de 360pt antes de la figura |
+
+El criterio es que **un comentario puntual de la correctora le gana a una banda de estilo interna**: la alternativa era dejar un hueco de ~350pt, que es lo que la corrección rechazaba. `fig1_1_CHM` en 0,70 no es excepción: la propia recomendación de esta sección pide CHM angosto. `fig3_6_sistema` en 0,72 es la figura de referencia de estilo y no se modifica.
+
+**No "normalizar" estos anchos sin releer este apartado.** Subirlos a la banda reabre los dos huecos de ~350pt.
 
 **Cómo se corrige:** mover el objeto a la subsección de su mención, o quitar la mención anticipada (no las dos). Las introducciones de capítulo o sección **no** referencian figuras ni tablas (§29): la referencia va en la subsección donde el objeto reside.
 
@@ -1046,7 +1074,7 @@ bash guidelines/.tmp/validate_all.sh && cd memoria && latexmk -pdf memorianueva.
 17. Resumen acotado a proyecto + vínculo + herramientas
 18. Formatos .las/.laz en regular, archivo literal con \texttt{}
 19. "de manera" en lugar de "de forma"
-20. Figuras en misma subsección que su referencia, cerca y sin pegar (párrafo entre medio), ancho 0.85-0.92\textwidth
+20. Figuras en misma subsección que su referencia, cerca y sin pegar (párrafo entre medio), ancho 0.85-0.92\textwidth (excepción en §17.2: `diagBloques` 0,62 y `fig3_1_pipeline_datos` 0,60, para cerrar comentarios de la correctora)
 21. Sigla (HSI) inmediata al término
 22. Monoespaciado reservado a literales del sistema propio (\texttt{batch\_size}); genéricos en regular
 23. Conector "En conjunto," eliminado; frases redundantes ("Todo lo propio...") eliminadas
