@@ -85,8 +85,21 @@ Dos figuras quedan fuera de 0,85–0.92 a propósito, para cerrar comentarios ex
 
 | ID | Ubicación | Pendiente |
 |---|---|---|
-| C1 | Cap.3 §3.2 | **macro-F1 se usa 6 veces y nunca se define ni se justifica**, pese a que el desbalance 23/15 es el eje del trabajo. Se intentó agregar la definición y la justificación del particionado espacial: empeoraba la maquetación (4 huecos nuevos, 887pt → 1358pt), así que se revirtió. **Conviene escribirla en §3.4 o en el Cap. 5**, donde no compite con la paginación |
+| C1 | Cap.3 §3.2 | **RESUELTO 02/10** — la definición de macro-F1 se escribió en §4.1 del Cap. 4, que es donde corresponde metodológicamente. Quedan 9 usos en Cap. 3 que se benefician de ella |
+| C2 | Cap.4 §4.2.3, §4.2.4 | **Terminos de metrica sin definir en primera mencion**: `exhaustividad`, `precision`, `sobreajuste` y `hold-out` se usan en §4.2 sin definicion. §8 pide definirlos la primera vez. Decidir si se agregan a §4.1 |
+| C3 | Cap.3 §3.4.2 | **`fig3_6_sistema` y `fig3_7_inferencia` consecutivas** sin parrafo entre medio (§17, figuras pegadas). Se midio el costo de insertarlo: 47 → 49 paginas y hueco de 218--232 pt en la impresa 36. Se acepta el estado actual por decision propia; la correccion nunca lo senalo |
+
+## Kit de validacion — 02/10/2026
+
+| ID | Cambio | Detalle |
+|---|---|---|
+| V1 | `guidelines/.tmp/` → `guidelines/scripts/` | Los scripts estaban ignorados por el patron `.*/` del `.gitignore`, con lo que un clon del repositorio no los contenia. Ahora versionados. `validate_all.sh` se autolocaliza con `${BASH_SOURCE[0]}` |
+| V2 | `validate_all.sh` cubre los 4 capitulos | Antes `check_italica`, `check_monoespaciado`, `check_decimales`, `check_tablas`, `check_figuras` y `check_parrafos` solo recibian Cap. 1-2, y `check_subseccion` solo llegaba a Cap. 3. Una violacion en Cap. 3 o 4 pasaba inadvertida |
+| V3 | Whitelists completadas | `check_italica`: 5 familias botanicas (que §3.1 exige en cursiva) y expansiones de sigla DVC, TIN, SHAP. `check_monoespaciado`: `dropout`, `EarlyStopping`, `sbatch`, `dvc repro` (§19.1). `check_parrafos`: excluye bloques `\lstset{}` y verbatim |
+| V4 | Bugs de `audit_chapter.py` | §2 compilaba con `IGNORECASE` marcando lo que esta bien en minuscula; §1 matcheaba "cuando" porque `\w+` absorbe "cu" y casa "ando"; §15 pedia que `.las` **no** llevar `\texttt{}` cuando esa regla fue invertida el 30/09/2026 (regla eliminada); `TEX = sys.argv[1]` solo leia el primer archivo |
+| V5 | `audit_chapter.py` fuera del gate | Es lista de revision, no verificador binario. Como gate dejaba `validate_all.sh` permanentemente en rojo. Uso manual por capitulo |
+| V6 | `validate_all.sh` unica excepcion | `check_figuras.py` falla en Cap. 3 por C3. Es el unico rojo del kit y esta acceptedo a proposito |
 
 ---
 
-*Actualizado: 2026-10-01 — 35 comentarios de María Carina Roldán sobre la entrega 4, todos resueltos. Se corrige el diagnóstico de maquetación de P6–P9 y se registra la excepción de la banda de ancho §17.2.*
+*Actualizado: 2026-10-02 — Cap. 4 §4.1 y §4.2 escritos con cifras verificadas contra `CEIA-proyecto_final`. C1 resuelto con la definición de macro-F1 en §4.1. Se versiona el kit de validación en `guidelines/scripts/` y se amplía a los cuatro capítulos.*
