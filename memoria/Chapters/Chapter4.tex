@@ -68,19 +68,18 @@ LightGBM y PointNet++ se comportan de manera distinta en la prueba de la franja 
 
 \begin{table}[H]
 \centering
-\setlength{\tabcolsep}{2pt}
-\caption{Conteo de individuos por combinación de clase verdadera y clase asignada.}
+\setlength{\tabcolsep}{2.5pt}
+\caption{Matriz de confusión del modelo canónico: par verdadero--asignado y conteo de individuos por escenario.}
 \label{tab:grupo-confusion}
-\begin{tabular}{>{\raggedright\arraybackslash}p{6.0cm} >{\centering\arraybackslash}p{2.8cm} >{\centering\arraybackslash}p{2.8cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{3.2cm} >{\centering\arraybackslash}p{2.5cm} >{\centering\arraybackslash}p{2.5cm}}
 \toprule
- & \multicolumn{2}{c}{\textbf{Random Forest}} \\
-\cmidrule(lr){2-3}
-\textbf{Combinación} & \textbf{Tres folds} & \textbf{Franja norte} \\
+\textbf{Clase verdadera} & \textbf{Clase asignada} & \textbf{Tres folds} & \textbf{Franja norte} \\
 \midrule
-Dominante a Dominante & 14 & 3 \\
-Dominante a Subdominante & 9 & 5 \\
-Subdominante a Dominante & 2 & 0 \\
-Subdominante a Subdominante & 13 & 4 \\
+Dominante & Dominante & 14 & 3 \\
+ & Subdominante & 9 & 5 \\
+\midrule
+Subdominante & Dominante & 2 & 0 \\
+ & Subdominante & 13 & 4 \\
 \bottomrule
 \end{tabular}
 \end{table}
