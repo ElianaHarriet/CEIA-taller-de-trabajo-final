@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# pre-commit hook — bloquea commit si validate_all.sh falla
+# Instalar: cp guidelines/scripts/hooks/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+if [ -f "$ROOT/guidelines/scripts/validate_all.sh" ]; then
+  echo "→ Validando Academic Style Guidelines..."
+  if ! bash "$ROOT/guidelines/scripts/validate_all.sh" > /tmp/validate_precommit.log 2>&1; then
+    cat /tmp/validate_precommit.log
+    echo ""
+    echo "❌ Commit bloqueado — corregir guideline errors arriba"
+    echo "   Para forzar (no recomendado): git commit --no-verify"
+    exit 1
+  fi
+  echo "✅ Guidelines OK"
+fi
+exit 0
