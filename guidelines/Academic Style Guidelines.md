@@ -768,9 +768,11 @@ grep 'Overfull \hbox' memoria/memorianueva.log
 
 ## 25. Separación por capítulos: fuente vs preparación (V2 P22 — regla crítica)
 
+**Nota (30/09/2026):** no llamar "datos de terceros" a este conjunto. Los datos los provee el INTA Yuto en el marco de la vinculación con el LSE de la FIUBA, o sea que son datos del INTA, no propios del trabajo. La corrección de María Carina Roldán márcó esta ambigüedad: la guía decía "datos de terceros" y el documento llegó a afirmar que eran de terceros y propios en la misma oración.
+
 **Regla:** Cap. 2 describe **únicamente** la fuente de los datos y sus características originales (origen, formato, tamaño, n, distribución por clase). **Toda operación de preparación sobre esos datos** (segmentación de árboles individuales, emparejamiento con etiquetas de campo, etiquetado, construcción de `tree_features.parquet`, agrupación en grupo ecológico, partición espacial) corresponde a **Cap. 3 (Diseño e implementación)**.
 
-**Por qué:** Cap. 2 responde "¿qué datos de terceros existen?", Cap. 3 responde "¿qué hice con esos datos para construir el conjunto de trabajo?".
+**Por qué:** Cap. 2 responde "¿qué datoshay y de dónde vienen?", Cap. 3 responde "¿qué hice con esos datos para construir el conjunto de trabajo?".
 
 **Ejemplos:**
 - ❌ En 2.2: "La distribución tras el empalme con 38 individuos es 22, nueve..." y "La partición espacial es contigua en y con tres pliegues..." → ✅ Mover a Cap. 3: "3.2 Preparación de datos: emparejamiento, etiquetado y partición"
