@@ -21,11 +21,13 @@ La partición de los datos no es aleatoria sino espacial. En un bosque los indiv
 
 Un reparto aleatorio situaría vecinos en el conjunto de prueba y el modelo podría reconocer el micrositio en lugar de la clase, con lo que la estimación del desempeño resultaría inflada.
 
-Por esa razón los 38 individuos con etiqueta se agruparon en tres subconjuntos disjuntos, denominados pliegues (*k-fold*), que la spatial cross-validation utiliza por turnos: en cada ronda uno de los tres subconjuntos cumple el papel de conjunto de prueba y los otros dos el de conjunto de entrenamiento, y el desempeño final resulta del promedio de las tres rondas. Cada pliegue es una franja contigua en la coordenada $y$, de modo que el sitio queda dividido en franjas sur, centro y norte. La franja norte se reserva además como *hold-out*, es decir un conjunto que no participa del entrenamiento ni del ajuste de hiperparámetros, y que aporta la única estimación disponible sobre terreno que el modelo no vio. La implementación del reparto y la verificación de la ausencia de fuga de información entre conjuntos se describen en la sección~\ref{sec:entrenamiento}.
+Por esa razón los 38 individuos con etiqueta se agruparon en tres subconjuntos disjuntos, denominados folds, que la spatial cross-validation utiliza por turnos: en cada ronda uno de los tres subconjuntos cumple el papel de conjunto de prueba y los otros dos el de conjunto de entrenamiento, y el desempeño final resulta del promedio de las tres rondas. Cada fold es una franja contigua en la coordenada $y$, de modo que el sitio queda dividido en franjas sur, centro y norte. La franja norte se reserva además como \textit{hold-out}, es decir un conjunto que no participa del entrenamiento ni del ajuste de hiperparámetros, y que aporta la única estimación disponible sobre terreno que el modelo no vio. La implementación del reparto y la verificación de la ausencia de fuga de información entre conjuntos se describen en la sección~\ref{sec:entrenamiento}.
 
-Los resultados se reportan en dos niveles taxonómicos. El primero es el grupo ecológico, con dos clases, que constituye el nivel operacional del sistema. El segundo es la especie, con cinco clases, que se mantiene como resultado en borrador. La distinción es relevante porque en este conjunto la familia botánica es uno a uno con la especie, de modo que agregar el nivel familia no aportaría resolución adicional. El Project Charter contempla reemplazarlo por el grupo ecológico por esa razón.
+Los resultados se reportan en dos niveles taxonómicos. El primero es el grupo ecológico, con dos clases, que es el nivel que el sistema entrega. El segundo es la especie, con cinco clases, que se mantiene como resultado en borrador. La distinción es relevante porque en este conjunto la familia botánica es uno a uno con la especie, de modo que agregar el nivel familia no aportaría resolución adicional.
 
-Los umbrales de aceptación se tomaron del Project Charter: un macro-F1 mínimo de 0,70 para el nivel de grupo ecológico y de 0,60 para el nivel de especie, este último aspiracional. Ninguno de los dos niveles se considera alcanzado por el solo hecho de promediar los pliegues. La spatial cross-validation produce una dispersión entre franjas relevante, y el resultado depende además de la semilla de inicialización. Por esa razón todo valor se acompaña de su desvío entre pliegues, y el modelo canónico se reentrenó con cuatro semillas para medir la varianza asociada, en cumplimiento del requisito de reporte del Charter.
+Los umbrales de aceptación adoptados en este trabajo son un macro-F1 mínimo de 0,70 para el nivel de grupo ecológico y de 0,60 para el nivel de especie, este último aspiracional. El Project Charter fija esos mismos dos valores para los niveles de familia y de especie, pero no para el grupo ecológico, que es el nivel que aquí se evalúa y que adopta por extensión el umbral de familia.
+
+Ninguno de los dos niveles se considera alcanzado por el solo hecho de promediar los folds. La spatial cross-validation produce una dispersión entre franjas relevante, y el resultado depende además de la semilla de inicialización. Por esa razón todo valor se acompaña de su desvío entre folds, y el modelo canónico se reentrenó con cuatro semillas para medir la varianza asociada, en cumplimiento del requisito de reporte del Charter.
 
 El tamaño efectivo de la evaluación es de 38 de los 48 individuos del inventario de campo. La diferencia no es un recorte arbitrario sino la consecuencia de los umbrales del segmentador, que no aísla los árboles de menor porte, según se detalla en la sección~\ref{sec:alcance}. Como la limitación afecta al denominador y no al clasificador, las cifras de este capítulo miden el desempeño sobre los árboles que la segmentación efectivamente entrega, y no sobre la población completa del predio.
 
@@ -36,12 +38,12 @@ El tamaño efectivo de la evaluación es de 38 de los 48 individuos del inventar
 \section{Evaluación del modelo}
 \label{sec:evaluacion-modelo}
 
-Los resultados se presentan primero en el nivel operacional y luego en el nivel de especie. El punto de comparación para la decisión es la prueba en la franja norte, la única estimación disponible sobre una zona que el modelo no vio en el entrenamiento.
+Los resultados se presentan primero en el nivel de grupo ecológico y luego en el nivel de especie. El punto de comparación para la decisión es la prueba en la franja norte, la única estimación disponible sobre una zona que el modelo no vio en el entrenamiento.
 
 \subsection{Nivel de grupo ecológico}
 \label{subsec:grupo}
 
-La tabla~\ref{tab:grupo-modelos} resume el desempeño de los cuatro modelos evaluados en el nivel de grupo ecológico. El Random Forest alcanza un macro-F1 de 0,705 en la spatial cross-validation, con un desvío de 0,109 entre pliegues y una exactitud balanceada de 0,774. Es el único modelo que supera el umbral de 0,70 en la media de los pliegues.
+La tabla~\ref{tab:grupo-modelos} resume el desempeño de los cuatro modelos evaluados en el nivel de grupo ecológico. El Random Forest alcanza un macro-F1 de 0,705 en la spatial cross-validation, con un desvío de 0,109 entre folds y una exactitud balanceada de 0,774. Es el único modelo que supera el umbral de 0,70 en la media de los folds.
 
 \begin{table}[H]
 \centering
@@ -62,16 +64,18 @@ LightGBM & 0,386 & 0,026 & 0,500 & 0,400 \\
 
 El desempeño del XGBoost requiere una precisión, porque el ajuste de hiperparámetros modifica la comparación. El valor de 0,576 de la tabla corresponde a la configuración por defecto; con la configuración seleccionada por la búsqueda descrita en la sección~\ref{sec:entrenamiento}, ese modelo alcanza 0,636. La distancia con Random Forest se reduce de 0,129 a 0,069, y aun así el modelo canónico del sistema es Random Forest.
 
-LightGBM y PointNet++ se comportan de manera distinta en la prueba de la franja norte. Ambos asignan la etiqueta dominante a la totalidad de los 12 individuos de prueba, con lo que su exactitud balanceada cae a 0,500 y el F1 de la clase subdominante se anula. La tabla~\ref{tab:grupo-confusion} muestra el conteo de aciertos y errores de los dos escenarios evaluados.
+LightGBM y PointNet++ se comportan de manera distinta en la prueba de la franja norte. Ambos asignan la etiqueta dominante a la totalidad de los 12 individuos de prueba, con lo que su exactitud balanceada cae a 0,500 y el F1 de la clase subdominante se anula. La tabla~\ref{tab:grupo-confusion} muestra el conteo de aciertos y errores del modelo canónico en los dos escenarios evaluados.
 
 \begin{table}[H]
 \centering
 \setlength{\tabcolsep}{2pt}
-\caption{Conteo de individuos por combinación de clase verdadera y asignada, en los dos escenarios de evaluación.}
+\caption{Conteo de individuos por combinación de clase verdadera y clase asignada.}
 \label{tab:grupo-confusion}
 \begin{tabular}{>{\raggedright\arraybackslash}p{6.0cm} >{\centering\arraybackslash}p{2.8cm} >{\centering\arraybackslash}p{2.8cm}}
 \toprule
-\textbf{Combinación} & \textbf{Tres pliegues} & \textbf{Franja norte} \\
+ & \multicolumn{2}{c}{\textbf{Random Forest}} \\
+\cmidrule(lr){2-3}
+\textbf{Combinación} & \textbf{Tres folds} & \textbf{Franja norte} \\
 \midrule
 Dominante a Dominante & 14 & 3 \\
 Dominante a Subdominante & 9 & 5 \\
@@ -85,19 +89,19 @@ En la validación cruzada, de los 23 individuos dominantes se recuperan 14 y nue
 
 El entrenamiento sobre los 38 individuos arroja un macro-F1 de 0,972, con los 23 dominantes correctamente asignados y un único error entre los subdominantes. Esa cifra no constituye un resultado de desempeño sino una referencia de sobreajuste: la diferencia de 0,392 respecto del valor del hold-out es la magnitud de la brecha de generalización que el tamaño de la muestra disponible impide cerrar.
 
-\subsection{Variabilidad entre pliegues y entre semillas}
+\subsection{Variabilidad entre folds y entre semillas}
 \label{subsec:variabilidad}
 
-El promedio de 0,705 no describe por igual a las tres franjas del sitio. La tabla~\ref{tab:grupo-pliegues} detalla la composición y el desempeño de cada una.
+El promedio de 0,705 no describe por igual a las tres franjas del sitio. La tabla~\ref{tab:grupo-folds} detalla la composición y el desempeño de cada una.
 
 \begin{table}[H]
 \centering
 \setlength{\tabcolsep}{2pt}
-\caption{Desempeño por pliegue del modelo canónico en el nivel de grupo ecológico, con su promedio.}
-\label{tab:grupo-pliegues}
+\caption{Desempeño por fold del modelo canónico en el nivel de grupo ecológico, con su promedio.}
+\label{tab:grupo-folds}
 \begin{tabular}{>{\raggedright\arraybackslash}p{1.7cm} >{\centering\arraybackslash}p{2.5cm} >{\centering\arraybackslash}p{2.0cm} >{\centering\arraybackslash}p{2.3cm} >{\centering\arraybackslash}p{2.0cm} >{\centering\arraybackslash}p{2.0cm}}
 \toprule
-\textbf{Pliegue} & \textbf{Composición} & \textbf{macro-F1} & \textbf{Exactitud balanceada} & \textbf{F1 dominante} & \textbf{F1 subdominante} \\
+\textbf{Fold} & \textbf{Composición} & \textbf{macro-F1} & \textbf{Exactitud balanceada} & \textbf{F1 dominante} & \textbf{F1 subdominante} \\
 \midrule
 0, franja sur & 9 y 4 & 0,690 & 0,778 & 0,714 & 0,667 \\
 1, franja centro & 6 y 7 & 0,845 & 0,857 & 0,857 & 0,833 \\
@@ -107,17 +111,19 @@ Media & 23 y 15 & 0,705 & 0,774 & 0,706 & 0,705 \\
 \end{tabular}
 \end{table}
 
-El pliegue central es el de mejor desempeño, con 0,845, y es también el único de composición equilibrada, con seis individuos dominantes y siete subdominantes. La franja sur alcanza 0,690 y la norte se queda en 0,580. La dificultad del pliegue norte no proviene del desbalance de clases, sino de la dirección del error, ya que concentra el patrón asimétrico observado en la prueba externa. El umbral de 0,70 se supera en el pliegue central y en ninguno de los otros dos.
+El fold central es el de mejor desempeño, con 0,845, y es también el único de composición equilibrada, con seis individuos dominantes y siete subdominantes. La franja sur alcanza 0,690 y la norte se queda en 0,580. La dificultad del fold norte no proviene del desbalance de clases, sino de la dirección del error, ya que concentra el patrón asimétrico observado en la prueba externa. El umbral de 0,70 se supera en el fold central y en ninguno de los otros dos.
 
 La varianza por semillas matiza el resultado del promedio. Con cuatro semillas el macro-F1 del modelo canónico en el nivel de grupo ecológico promedia 0,682 con un desvío de 0,037, y solo dos de las cuatro corridas superan el umbral de 0,70. El valor de 0,705 que se reporta como resultado corresponde a la semilla 42, que es la utilizada en el resto del trabajo, mientras que la corrida con la semilla 123 alcanza 0,730. El cumplimiento del umbral en la media de la validación cruzada no resulta por ello robusto ante la elección de la semilla de inicialización. La tabla~\ref{tab:grupo-semillas} muestra el detalle por semilla para los dos niveles taxonómicos.
 
 \begin{table}[H]
 \centering
 \setlength{\tabcolsep}{2pt}
-\caption{macro-F1 para cuatro semillas de inicialización, con su promedio y su desvío.}
+\caption{macro-F1 del modelo canónico para cuatro semillas de inicialización, con su promedio y su desvío.}
 \label{tab:grupo-semillas}
 \begin{tabular}{>{\raggedright\arraybackslash}p{2.9cm} *{4}{>{\centering\arraybackslash}p{1.55cm}} >{\centering\arraybackslash}p{1.6cm} >{\centering\arraybackslash}p{1.6cm}}
 \toprule
+ & \multicolumn{6}{c}{\textbf{Random Forest}} \\
+\cmidrule(lr){2-7}
  & \multicolumn{4}{c}{\textbf{macro-F1 por semilla}} & & \\
 \cmidrule(lr){2-5}
 \textbf{Nivel taxonómico} & \textbf{42} & \textbf{1} & \textbf{7} & \textbf{123} & \textbf{Media} & \textbf{Desvío} \\
@@ -136,14 +142,14 @@ El nivel de especie se evaluó con las cinco clases del inventario de campo: 22 
 \begin{table}[H]
 \centering
 \setlength{\tabcolsep}{2pt}
-\caption{Desempeño en el nivel de especie: macro-F1 promedio, su desvío entre pliegues y el F1 de cada clase.}
+\caption{Desempeño en el nivel de especie: macro-F1 promedio, su desvío entre folds y el F1 de cada clase.}
 \label{tab:especie-f1}
 \begin{tabular}{>{\raggedright\arraybackslash}p{4.6cm} >{\centering\arraybackslash}p{1.5cm} >{\centering\arraybackslash}p{2.1cm} >{\centering\arraybackslash}p{2.1cm} >{\centering\arraybackslash}p{2.1cm}}
 \toprule
 \textbf{Clase} & \textbf{n} & \textbf{Random Forest} & \textbf{XGBoost} & \textbf{LightGBM} \\
 \midrule
 Promedio (macro-F1) & 38 & 0,544 & 0,452 & 0,086 \\
-Desvío entre pliegues & & 0,059 & 0,152 & 0,122 \\
+Desvío entre folds & & 0,059 & 0,152 & 0,122 \\
 \midrule
 SCLO & 22 & 0,86 & 0,82 & 0,26 \\
 CAPA & 9 & 0,65 & 0,64 & 0,00 \\
@@ -156,7 +162,7 @@ ANCO & 1 & 0,00 & 0,00 & 0,00 \\
 
 El mejor promedio corresponde a Random Forest con 0,544 y un desvío de 0,059, por debajo del umbral aspiracional de 0,60. XGBoost alcanza 0,452 y LightGBM 0,086 con la configuración por defecto; con la configuración ajustada, XGBoost sube a 0,524 y LightGBM a 0,226. PointNet++ se queda en 0,137.
 
-El F1 por clase explica la naturaleza del resultado. HAIM y ANCO, con un solo ejemplar cada una, presentan F1 igual a cero en los tres modelos, porque ningún pliegue de validación puede contener un caso de entrenamiento de esas clases. El error no es un defecto del clasificador sino una consecuencia inevitable del tamaño muestral. ASQU, con cinco individuos, alcanza 0,30 en el mejor modelo, mientras que SCLO, con 22, llega a 0,86. El contraste entre las clases con muestra suficiente y las que carecen de ella indica que el límite actual es de datos y no de modelo.
+El F1 por clase explica la naturaleza del resultado. HAIM y ANCO, con un solo ejemplar cada una, presentan F1 igual a cero en los tres modelos, porque ningún fold de validación puede contener un caso de entrenamiento de esas clases. El error no es un defecto del clasificador sino una consecuencia inevitable del tamaño muestral. ASQU, con cinco individuos, alcanza 0,30 en el mejor modelo, mientras que SCLO, con 22, llega a 0,86. El contraste entre las clases con muestra suficiente y las que carecen de ella indica que el límite actual es de datos y no de modelo.
 
 De los 12 individuos de prueba, ocho son SCLO, tres son ASQU y uno es CAPA, y no hay ninguno de HAIM ni de ANCO. Por eso el macro-F1 de 0,611 que arroja esta prueba no es representativo: dos de las cinco clases no aportan ningún caso y las otras tres aportan ocho, tres y uno. El promedio entre semillas refuerza el punto en otro plano, con 0,457 y un desvío de 0,052, y ninguna de las cuatro corridas alcanza el umbral de 0,60. La tabla~\ref{tab:especie-confusion} muestra el conteo por clase.
 
@@ -183,7 +189,7 @@ SCLO & 0 & 1 & 0 & 0 & 7 \\
 
 Para decidir si la información de color mejoraba la clasificación se comparó un conjunto de 27 variables estructurales con el conjunto completo de 111 variables, que incorpora los 84 descriptores espectrales. El macro-F1 con solo variables estructurales fue de 0,724 y con el conjunto completo de 0,557, una diferencia de 16,63 puntos porcentuales en contra del color. El Project Charter fijaba como criterio de aporte una mejora de entre dos y tres puntos porcentuales, de manera que la incorporación del color se rechaza como vía de ganancia de desempeño.
 
-La comparación requiere una salvedad. La ablación se ejecutó con validación cruzada estratificada de cinco pliegues y no con la spatial cross-validation, y además se restringió a las tres especies con más de un individuo. Sus cifras no son por ello directamente comparables con las de la tabla~\ref{tab:grupo-modelos}, que provienen de la partición espacial. La conclusión se limita al criterio de aporte: con este volumen de datos, agregar 84 variables de color no mejora el desempeño del clasificador.
+La comparación requiere una salvedad. La ablación se ejecutó con validación cruzada estratificada de cinco folds y no con la spatial cross-validation, y además se restringió a las tres especies con más de un individuo. Sus cifras no son por ello directamente comparables con las de la tabla~\ref{tab:grupo-modelos}, que provienen de la partición espacial. La conclusión se limita al criterio de aporte: con este volumen de datos, agregar 84 variables de color no mejora el desempeño del clasificador.
 
 \subsection{Comparación con el estado del arte}
 
