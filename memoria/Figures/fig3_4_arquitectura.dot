@@ -1,0 +1,57 @@
+// Fig. 3.5 - Arquitectura PointNet++ por nube cruda (Capítulo 3.2)
+// Regenerar: dot -Tpdf fig3_4_arquitectura.dot -o fig3_4_arquitectura.pdf
+//            dot -Tpng fig3_4_arquitectura.dot -o fig3_4_arquitectura.png
+// Estilo tomado de fig3_6_sistema.dot (no modificar ese: es la referencia).
+digraph arquitectura_pointnet {
+    rankdir=TB;
+    splines=polyline;
+    nodesep=0.28;
+    ranksep=0.45;
+    fontsize=18;
+    fontname="Helvetica";
+
+    node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=16,
+          penwidth=2, margin="0.25,0.15"];
+    edge [fontname="Helvetica", fontsize=14, color="#1a5fb4", arrowsize=1.2, penwidth=2];
+
+    ent  [fillcolor="#e6f0fb", color="#1a5fb4",
+          label="Entrada\nB x 2048 x 6\nxyz + RGB norm"];
+    reg  [fillcolor="#f5e6a3", color="#b5830a",
+          label="Regularización\nLayerNorm\nDropout 0,7\nEarlyStopping\npatience 10\nweight_decay\n0,001"];
+
+    sa1  [fillcolor="#cfe3fa", color="#1a5fb4",
+          label="SA1\nMLP\n3-32-32-64\nLayerNorm"];
+    sa2  [fillcolor="#cfe3fa", color="#1a5fb4",
+          label="SA2\n64-64-64-128\nLayerNorm"];
+    sa3  [fillcolor="#cfe3fa", color="#1a5fb4",
+          label="SA3\n128-128-256-512\nLayerNorm"];
+    pool [fillcolor="#a9cdf5", color="#1a5fb4",
+          label="Max-Pool Global\n512"];
+    clf  [fillcolor="#a9cdf5", color="#1a5fb4",
+          label="Clasificador\n512 a 2/5\nDropout 0,7"];
+    out  [fillcolor="#7fb3ef", color="#1a5fb4",
+          label="Logits\n2 grupos\n5 especies"];
+
+    ent -> sa1;
+    sa1 -> sa2;
+    sa2 -> sa3;
+    sa3 -> pool;
+    pool -> clf;
+    clf -> out;
+
+    // La regularización envuelve el entrenamiento: actúa sobre la entrada y
+    // sobre el clasificador. Se dibuja punteada y sin imponer rango.
+    // Solo una flecha punteada: la del clasificador se dibuja rodeando toda la
+    // figura y no aporta, porque el Dropout 0,7 ya figura en su propia caja.
+    reg -> ent [style=dashed, color="#b5830a"];
+
+    // Disposición escalonada 2x2, la del original: dos columnas y cuatro
+    // filas en vez de una fila de siete cajas, que salía demasiado ancha.
+    // reg en fila propia: emparejarlo con ent daba una fila mas ancha que
+    // nenhuma otra, y el ancho del lienzo es lo que fija el tamaño final
+    // del texto en el documento (ver seccion 17.1 de la guia).
+    { rank=same; ent; reg; }
+    { rank=same; sa1; sa3; }
+    { rank=same; sa2; pool; }
+    { rank=same; clf; out; }
+}

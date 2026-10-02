@@ -67,7 +67,7 @@ Los enfoques clásicos muestran buen desempeño con pocos datos pero dependen cr
 \label{tab:estado-arte}
 \begin{tabular}{>{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{2.9cm}}
 \toprule
-Autor (año) & Modelo & Dataset & Métricas & Limitación relevante \\
+ \textbf{Autor (año)} & \textbf{Modelo} & \textbf{Dataset} & \textbf{Métricas} & \textbf{Limitación relevante}  \\
 \midrule
 Quan et al. (2023) \citep{quan2023tree} & Random Forest sobre rasgos LiDAR+HSI & Bosque secundario natural (China, UAV LiDAR+HSI, $\geq$5 pts/m$^2$) & OA 60,0\,\% solo LiDAR; 75,7\,\% fusión. & Solo LiDAR insuficiente; requiere fusión HSI; sin transferibilidad entre sitios. \\
 Fan et al. (2023) \citep{fan2023pointnet} & PointNet++ MSG, 2048 pts, remuestreo mejorado & 11 especies, airborne LiDAR (Fuzhou, humedales) & OA 91,82\,\%. & Requiere cardinalidad fija y mejora de nube; sensible a densidad; necesita $n$ grande por clase. \\

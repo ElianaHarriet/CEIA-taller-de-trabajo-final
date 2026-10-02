@@ -36,7 +36,7 @@ La figura~\ref{fig:pipeline_datos} presenta el flujo completo implementado en el
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{Figures/fig3_1_pipeline_datos.pdf}
+    \includegraphics[width=0.60\textwidth]{Figures/fig3_1_pipeline_datos.pdf}
     \caption{Pipeline de datos desde nube cruda hasta rasgos por árbol. Las etapas corresponden al pipeline de DVC.}
     \label{fig:pipeline_datos}
 \end{figure}
@@ -53,7 +53,7 @@ La nube cruda proviene del vuelo Yungas con 131 millones de puntos y 4,5\,GB en 
 \label{tab:transformaciones}
 \begin{tabular}{>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{4.3cm}}
 \toprule
-Etapa & Parámetro & Valor y justificación \\
+ \textbf{Etapa} & \textbf{Parámetro} & \textbf{Valor y justificación}  \\
 \midrule
 Teselado & tiling 100\,m / 15\,m solape & 54 tiles, balance entre memoria y solape para deduplicación. \\
 Normalización & hag\_neighbors 8, voxel 0,1\,m & HAG con 8 vecinos, detección automática de nube ya normalizada. \\
@@ -141,13 +141,13 @@ La agrupación en grupo ecológico se adoptó, con acuerdo con el INTA Yuto, por
 
 La tabla~\ref{tab:baselines} resume los tres modelos tabulares entrenados sobre 111 variables (27 estructurales + 84 RGB) con validación espacial de tres pliegues contiguos en $y$.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{Modelos tabulares de referencia e hiperparámetros.}
 \label{tab:baselines}
 \begin{tabular}{>{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{4.3cm}}
 \toprule
-Modelo & Librería & Hiperparámetros base & Hiperparámetros tuneados (Optuna 50 ensayos) \\
+ \textbf{Modelo} & \textbf{Librería} & \textbf{Hiperparámetros base} & \textbf{Hiperparámetros tuneados (Optuna 50 ensayos)}  \\
 \midrule
 Random Forest & scikit-learn & n\_estimators 100, max\_depth 10, class\_weight balanced & n\_estimators 275, max\_depth 16, min\_samples\_leaf 6, class\_weight balanced\_subsample. \\
 XGBoost & xgboost & n\_estimators 100, max\_depth 6, learning\_rate 0,1 & n\_estimators 250, max\_depth 8, learning\_rate 0,05, subsample 0,8, colsample\_bytree 0,8. \\
@@ -184,7 +184,7 @@ La tabla~\ref{tab:pointnet} detalla las capas y los parámetros.
 \label{tab:pointnet}
 \begin{tabular}{>{\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}p{4.5cm}}
 \toprule
-Etapa & Canales & Notas \\
+ \textbf{Etapa} & \textbf{Canales} & \textbf{Notas}  \\
 \midrule
 SA1 & 3$\rightarrow$32$\rightarrow$32$\rightarrow$64 & MLP con LayerNorm. \\
 SA2 & 64$\rightarrow$64$\rightarrow$64$\rightarrow$128 & Segundo bloque SA. \\
@@ -237,7 +237,7 @@ La búsqueda en modelos tabulares usó Optuna con sampler TPE, semilla 42 y 50 e
 \label{tab:espacios_optuna}
 \begin{tabular}{>{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{5.5cm}}
 \toprule
-Modelo & Parámetro & Espacio explorado \\
+ \textbf{Modelo} & \textbf{Parámetro} & \textbf{Espacio explorado}  \\
 \midrule
 Random Forest & n\_estimators, max\_depth, min\_samples\_leaf, class\_weight & 50--600 paso 25; 3--40; 1--15; balanced y balanced\_subsample. \\
 XGBoost y LightGBM & n\_estimators, max\_depth, learning\_rate, class\_weight & 50--400 paso 25; 2--15; 0,001--0,5 logarítmico; balanced, balanced\_subsample o ninguno. \\
@@ -268,7 +268,7 @@ En esta sección se describe la integración del modelo en el sistema final y el
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.90\textwidth]{Figures/fig3_6_sistema.pdf}
+    \includegraphics[width=0.72\textwidth]{Figures/fig3_6_sistema.pdf}
     \caption{Arquitectura del sistema completo con siete fases y expansión de la integración. La rama tabular se ejecuta en CPU y la rama PointNet++ en GPU en Mendieta.}
     \label{fig:sistema_completo}
 \end{figure}
@@ -303,7 +303,7 @@ La tabla~\ref{tab:ejemplo_predicciones} muestra cinco filas reales de \texttt{pr
 \label{tab:ejemplo_predicciones}
 \begin{tabular}{>{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{3.0cm}}
 \toprule
-treeID & Especie predicha & Prob. Dominante & Prob. Subdominante \\
+ \textbf{treeID} & \textbf{Especie predicha} & \textbf{Prob. Dominante} & \textbf{Prob. Subdominante}  \\
 \midrule
 3 & Subdominante & 0,14 & 0,86 \\
 6 & Dominante & 0,50 & 0,50 \\

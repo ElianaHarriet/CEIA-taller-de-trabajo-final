@@ -22,7 +22,7 @@ En esta sección se describen los frameworks y bibliotecas de IA y aprendizaje a
 \label{tab:frameworks}
 \begin{tabular}{>{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{1.7cm} >{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{3.8cm}}
 \toprule
-Framework & Versión & Función en el trabajo & Justificación \\
+ \textbf{Framework} & \textbf{Versión} & \textbf{Función en el trabajo} & \textbf{Justificación}  \\
 \midrule
 PyTorch \citep{paszke2019pytorch} & $\geq$2.9.1 & PointNet++ por árbol (2048 puntos) & Ecosistema torch-geometric para nubes irregulares; alternativa TensorFlow/Keras descartada por menor soporte de nubes de puntos. \\
 scikit-learn \citep{pedregosa2011scikit} & $\geq$1.6.0 & Random Forest, StratifiedKFold, balanced\_accuracy, permutation importance & Baseline interpretable y robusto con 38 muestras y 111 variables; sin GPU; class\_weight corrige desbalance. \\
@@ -62,7 +62,7 @@ La tabla \ref{tab:datasets} resume la fuente original por nivel. Todo lo referid
 \label{tab:datasets}
 \begin{tabular}{>{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{3.5cm}}
 \toprule
-Nivel & Origen / formato & Tamaño & n / distribución \\
+ \textbf{Nivel} & \textbf{Origen / formato} & \textbf{Tamaño} & \textbf{n / distribución}  \\
 \midrule
 Nube cruda & Vuelo Yungas, \texttt{.las} punto 3, EPSG:5346 & 4,5\,GB, 131\,M puntos, 54 tiles & — \\
 Etiquetas campo & INTA, \texttt{Arboles.shp}, \texttt{Copa.shp} & 10\,MB & 48 individuos (SCLO 24, CAPA 14, ASQU 6, ANCO 3, HAIM 1); 2 grupos \\
@@ -120,7 +120,7 @@ El entrenamiento de PointNet++ se realizó exclusivamente en Mendieta Fase 2, ú
 \label{tab:infra}
 \begin{tabular}{>{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{5.5cm}}
 \toprule
-Rol & Hardware & Software y uso \\
+ \textbf{Rol} & \textbf{Hardware} & \textbf{Software y uso}  \\
 \midrule
 Desarrollo CPU (local) & PC x86-64, 30--90\,min para 131\,M puntos & uv, DVC, Python 3.11, laspy, PDAL, scikit-learn, XGBoost, LightGBM; etapas sin GPU \\
 Entrenamiento GPU (Mendieta, CCAD-UNC) & 2$ imes$ Xeon E5-2680v2 + 2$ imes$ A30 24\,GB por nodo, 64\,GB RAM, CUDA 11.8, SLURM & PointNet++ (2048 puntos), --gres=gpu:1 \\

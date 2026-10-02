@@ -441,7 +441,7 @@ Antes de considerar una sección terminada, verificar:
 **Cómo reemplazar:**
 - Usar `\emph{...}` para énfasis puntual.
 - Si funciona como subtítulo dentro del texto y se desea más jerarquía, preferir `\subsection*{...}` o `\subsubsection*{...}` (sin numeración), o `\emph{...}` si no se quiere crear un título.
-- En tablas, evitar `\textbf{...}` en celdas; usar formato regular o versalitas `\textsc{...}` si se necesita distinción leve. Cabeceras: usar `booktabs` con `\toprule`/`\midrule`/`\bottomrule` y texto en regular; no dejar `\oprule extbf-` cortado (V2 P21 "corregir" y P23/P26 "arreglar").
+- En tablas, la negrita se admite **únicamente en la fila de cabecera** (30/09/2026), no en el cuerpo de las celdas. Cabeceras: usar `booktabs` con `\toprule`/`\midrule`/`\bottomrule` y cada celda de cabecera dentro de `\textbf{...}`, en frase (mayúscula solo en la inicial). No usar `\textsc{}`: Palatino no tiene versalitas reales y LaTeX las simula escalando la fuente al 80%, con lo que las cabeceras parecían otra tipografía. No dejar `\oprule extbf-` cortado (V2 P21 "corregir" y P23/P26 "arreglar").
 
 **Ejemplos:**
 - ❌ `\textbf{Alcance ajustado:}`
@@ -649,10 +649,11 @@ La figura~\ref{fig:densidad} muestra la distribución de densidad por tile (medi
 
 La redacción anterior ("cada oración en celdas finaliza con punto") era demasiado absoluta y llevaba a poner punto en celdas que solo contienen un número, que es exactamente lo que la corrector marcó en la Tabla 3.5 (columna `Prob. Subdominante`: `0,86.`, `0,50.`, `0,77.`). Criterio: si al leer la celda sola no hay una oración, no lleva punto.
 
-**Regla de cabeceras (corrección María Carina Roldán, 30/09/2026):** las cabeceras van en **frase**, con mayúscula solo en la inicial, en la misma fuente y tamaño del cuerpo. **No usar `\textsc{}`.**
+**Regla de cabeceras (corrección de María Carina Roldán, 30/09/2026):** las cabeceras van **en negrita y en frase**, con mayúscula solo en la inicial, en la misma fuente y tamaño del cuerpo. **No usar `\textsc{}`.**
 
-- ❌ `\textsc{Modelo}` → ✅ `Modelo`
-- ❌ `\textsc{Hiperparámetros tuneados}` → ✅ `Hiperparámetros tuneados`
+- ✅ `\textbf{Modelo} & \textbf{Librería} & \textbf{Hiperparámetros base}`
+- ❌ `\textsc{Modelo}` (versalitas)
+- ❌ `MODELO` en caja alta manual
 
 **Por qué (esto no es PURISMO):** el `.cls` de la tesis carga `\RequirePackage{palatino}` (`MastersDoctoralThesis.cls:205`), y Palatino **no tiene versalitas reales**. LaTeX las simula escalando la misma fuente al 80%, de modo que las cabeceras en `\textsc` se embeben como `URWPalladioL-Roma` a **8.7pt** mientras el cuerpo va a **10.9pt**. Misma familia tipográfica, distinto tamaño: el resultado se lee como una tipografía diferente y descuadró el formato de tabla respecto del resto del documento, que fue la observación de la corrector ("puede ser que sea una fuente distinta a la de la plantilla?"). Verificable con `page.get_fonts()` sobre el PDF.
 
@@ -664,11 +665,39 @@ La redacción anterior ("cada oración en celdas finaliza con punto") era demasi
 
 **Por qué es obligatoria:** la corrección de María Carina Roldán (30/09/2026) pidió cambiar el separador decimal dentro de la Fig. 3.1 (`2.0m`, `0.5m`, `0.8`, `3.0`, `7.0`, `4.5 GB`) y de la Fig. 3.5 (`Dropout 0.7`, `weight_decay 0.001`). Esos valores **no están en el `.tex`**: quedan congelados dentro del PDF de la imagen, que LaTeX no puede editar. Sin el código generador la corrección era imposible y había que redibujar la figura entera a ciegas, leyendo el contenido de la imagen para reconstruirlo. Con el código, se corrigen y se regeneran.
 
+**Protocolo del repo: Graphviz.** Las figuras del Capítulo 3 se generan con **Graphviz desde un `.dot`**, no con Python ni con matplotlib. Ya existían `fig3_5_entrenamiento.dot`, `fig3_6_sistema.dot` y `fig3_7_inferencia.dot`; se agregaron `fig3_1_pipeline_datos.dot` y `fig3_4_arquitectura.dot`.
+
+```bash
+cd memoria/Figures
+dot -Tpdf fig3_1_pipeline_datos.dot -o fig3_1_pipeline_datos.pdf
+dot -Tpng fig3_1_pipeline_datos.dot -o fig3_1_pipeline_datos.png
+```
+
+**`fig3_6_sistema.dot` es la figura de referencia de estilo** (no modificarla sin acuerdo): de ahí salen `fontname="Helvetica"`, `margin="0.25,0.15"`, `nodesep=0.45`, `ranksep=0.5`, `arrowsize=1.3`, `penwidth=2` y la paleta `#e6f0fb` / `#cfe3fa` / `#a9cdf5` / `#f5e6a3` / `#7fb3ef`. Las figuras nuevas copian esos parámetros. **Helvetica en las figuras es lo correcto**: el cuerpo del texto va en Palatino (`\RequirePackage{palatino}` en el `.cls`), pero las figuras tienen su propia convención y mezclar Palatino adentro las hace ver distintas.
+
+**El tamaño del texto en el documento lo fija el ancho del lienzo, no el `fontsize`.** Como `\includegraphics` escala la figura al ancho del texto y el lienzo crece en la misma proporción que la fuente, aumentar el `fontsize` del `.dot` no agranda la letra final. La fórmula es:
+
+```
+letra_final ≈ fontsize × (fracción × textwidth) / ancho_del_lienzo
+```
+
+Para agrandar la letra hay que **angostar el lienzo**, y eso se logra partiendo etiquetas largas en más líneas o reduciendo `margin` y `nodesep`. Ejemplo real: la Fig. 3.5 pasó de 746 pt a 538 pt de lienzo partiendo `weight_decay 0,001` en dos líneas, y la letra pasó de 7,3 pt a 10,2 pt.
+
+**Graphviz no hace boustrophedon.** Con `rank=same`, cada fila se reacomoda para minimizar cruces y el grafo se convierte en una escalera que se corre a la derecha. Medido en la Fig. 3.1:
+
+| Disposición | Lienzo | Letra a 0,92 |
+|---|---|---|
+| Cadena vertical de 8 | 530×791 | 9,3 pt |
+| Serpentina de 3 por fila | 1241×387 | 4,6 pt (ilegible) |
+| Serpentina de 2 por fila | 970×498 | 5,9 pt (ilegible) |
+| **Dos columnas de 4, filas emparejadas** | **464×498** | **12,3 pt** ← la que sirve |
+
+La que funciona es emparejar las filas dos a dos con `rank=same`, que además elimina el triángulo de espacio muerto que dejaba la cadena vertical.
+
 **Cómo se cumple:**
-1. El generador va junto a la figura: `memoria/Figures/gen_figuras_cap3.py` genera `fig3_1_pipeline_datos.pdf` y `fig3_4_arquitectura.pdf`.
-2. Sus reglas van **en el docstring**, porque son las que se rompen al regenerar: coma decimal, Palatino, tamaño de lienzo.
-3. Se versionan **el `.pdf` y el script**. El `.pdf` para que el documento compile sin depender de Python; el script para que la figura se pueda corregir.
-4. Al regenerar, comprobar el resultado: separador decimal y fuentes embebidas.
+1. El `.dot` va junto a la figura, en `memoria/Figures/`, con el comando de regeneración en las primeras líneas.
+2. Se versionan **el `.dot` y el `.pdf`**: el `.pdf` para que el documento compile sin depender de Graphviz, el `.dot` para que la figura se pueda corregir.
+3. Al regenerar, comprobar el resultado.
 
 **Verificación de una figura regenerada:**
 ```python
@@ -676,31 +705,28 @@ import pymupdf, re
 d = pymupdf.open('memoria/Figures/fig3_1_pipeline_datos.pdf')
 t = ' '.join(' '.join(p.get_text().split()) for p in d)
 print(sorted(set(re.findall(r'(?<![\d.])\d+\.\d+(?![\d])', t))))   # debe ser []
-print(sorted({x[3] for p in d for x in p.get_fonts(full=True)}))   # debe ser Palatino-*
+print(d[0].rect.width, d[0].rect.height)   # para calcular la letra final
 ```
 
-**El tamaño del lienzo importa.** Como `\includegraphics` escala la figura al ancho del texto, la tipografía dentro del archivo tiene que estar en puntos de lienzo grandes para que al escalar quede legible. La Fig. 3.1 se dibuja en 1127×1646 pt y se muestra a 0,92 del ancho de texto (~359 pt), o sea escala 0,32: un texto de 25 pt en el lienzo queda en ~8 pt en el documento. Cambiar el tamaño del lienzo sin recalcular la tipografía deja el texto ilegible o gigante.
-
-**Regla de tamaño de fuente (cátedra, 30/09/2026):** la fuente de la tabla debe ser **del mismo tamaño que la fuente principal** del documento. No usar `\small`, `\footnotesize`, `\scriptsize` ni `\tiny` dentro de `table`.
+**Regla de tamaño de fuente en tablas (cátedra, 30/09/2026):** la fuente de la tabla debe ser **del mismo tamaño que la fuente principal** del documento. No usar `\small`, `\footnotesize`, `\scriptsize` ni `\tiny` dentro de `table`.
 
 - ❌ `\begin{table}...\small\begin{tabular}...` → fuente menor que la del texto
 - ✅ sin declaración de tamaño: la tabla hereda la fuente principal
 
-**Cómo hacer entrar una tabla sin reducir la fuente:** agrandar la fuente aumenta el ancho necesario, así que la corrección es ajustar el *caja*, no la tipografía, en este orden:
+**Cómo hacer entrar una tabla sin reducir la fuente:** agrandar la fuente aumenta el ancho necesario, así que la corrección es ajustar la *caja*, no la tipografía, en este orden:
 1. **Reducir `\tabcolsep`** (padding horizontal). El default es `6pt`, que con 4 columnas suma casi 1,7 cm. `2pt`–`2.5pt` es lo que ya usan los capítulos 1 y 2. Definirlo una vez por capítulo, antes de la primera tabla: `\setlength{\tabcolsep}{2.5pt}`.
 2. **Redistribuir anchos `p{...}`** que ocupen el ancho disponible sin pasarse de `\textwidth` (con la geometría de esta tesis, ~13,7 cm útiles).
 3. **Recortar/redactar el texto de las celdas** como último recurso, no la fuente.
 
-**Verificación:** el log de LaTeX debe quedar sin `Overfull \hbox` asociado a una tabla. Compilar y greppear:
+**Verificación:** el log de LaTeX debe quedar sin `Overfull \hbox` asociado a una tabla:
 ```bash
-grep 'Overfull .hbox' memoria/memorianueva.log
+grep 'Overfull \hbox' memoria/memorianueva.log
 ```
-Si aparece, el ancho de columnas más `\tabcolsep` excede el texto útil.
 
 **LaTeX:**
 - Usar `p{...}` con `>{\raggedright\arraybackslash}p{...}` para alineación izquierda
 - Evitar `l` centrado que estira espacios
-- Cabeceras: usar `\toprule`, `\midrule`, `\bottomrule` de `booktabs`; texto en regular (no `\textbf{}`, no `\textsc{}`), en frase y con la fuente del cuerpo; sin guión suelto `-` ni `oprule` cortado. Ej: `\toprule Framework & Versión & ... \\ \midrule` (V2 P21/P26 "corregir"/"arreglar" por `oprule extbf-` cortado)
+- Cabeceras: usar `\toprule`, `\midrule`, `\bottomrule` de `booktabs`; cada celda de cabecera en `\textbf{...}`, en frase (mayúscula solo en la inicial) y con la fuente del cuerpo; **nunca `\textsc{}`**. Sin guión suelto `-` ni `oprule` cortado. Ej: `\toprule Framework & Versión & ... \\ \midrule` (V2 P21/P26 "corregir"/"arreglar" por `oprule extbf-` cortado)
 
 **Ejemplos:**
 - ❌ `p{2.6cm}` con texto justificado y sin punto
