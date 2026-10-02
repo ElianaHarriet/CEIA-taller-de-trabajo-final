@@ -532,9 +532,9 @@ Antes de considerar una sección terminada, verificar:
 
 **Regla (crítica):** Toda figura, imagen y tabla debe estar **en la misma subsección donde se la menciona por primera vez**. Aplica igual a figuras, tablas e imágenes. Una mención anticipada en otra subsección es una violación, aunque la referencia "correcta" exista después (V2 P17 + regla de Sebastián "ya pedido", 19/09/2026).
 
-**Verificación automática:** `python3 guidelines/.tmp/check_subseccion.py memoria/Chapters/Chapter*.tex` (incluido en `validate_all.sh`). Compara, para cada `\label`, la subsección de su primer `\ref` con la subsección donde está el objeto, y reporta las diferencias.
+**Verificación automática:** `python3 guidelines/scripts/check_subseccion.py memoria/Chapters/Chapter*.tex` (incluido en `validate_all.sh`). Compara, para cada `\label`, la subsección de su primer `\ref` con la subsección donde está el objeto, y reporta las diferencias.
 
-**Verificación en el PDF renderizado (obligatoria):** la comprobación anterior mira el **fuente**, y el fuente miente. Un flotante `[htbp]` puede estar en la subsección correcta en el `.tex` y renderizarse en la siguiente. Hay que verificar además sobre el PDF: `python3 guidelines/.tmp/check_rendered.py`, que compara la posición real (página + coordenada *y*) de cada pie de figura y cabecera de tabla contra el último título que la precede. Esta verificación detectó dos escapes que el chequeo de fuente daba por buenos (Fig. 3.1 y Fig. 3.8 en el Cap. 3).
+**Verificación en el PDF renderizado (obligatoria):** la comprobación anterior mira el **fuente**, y el fuente miente. Un flotante `[htbp]` puede estar en la subsección correcta en el `.tex` y renderizarse en la siguiente. Hay que verificar además sobre el PDF: `python3 guidelines/scripts/check_rendered.py`, que compara la posición real (página + coordenada *y*) de cada pie de figura y cabecera de tabla contra el último título que la precede. Esta verificación detectó dos escapes que el chequeo de fuente daba por buenos (Fig. 3.1 y Fig. 3.8 en el Cap. 3).
 
 Al medir sobre el PDF hay que descartar dos fuentes de falso positivo: los **encabezados de página** (el título de sección se repite arriba de cada hoja) y las **páginas de índice** (el índice también lista los títulos).
 
@@ -904,14 +904,14 @@ La tabla 2.2 resume la composición por nivel.
 
 ## 31. Kit de validación automática (nuevo)
 
-**Propósito:** Minimizar correcciones en la próxima entrega. Cada regla tiene un script en `guidelines/.tmp/` que falla en CI local si hay violación.
+**Propósito:** Minimizar correcciones en la próxima entrega. Cada regla tiene un script en `guidelines/scripts/` que falla en CI local si hay violación.
 
 **Uso:**
 ```bash
 # Validar todo antes de commit
-bash guidelines/.tmp/validate_all.sh
+bash guidelines/scripts/validate_all.sh
 # o regla por regla
-python3 guidelines/.tmp/check_italica.py memoria/Chapters/Chapter2.tex
+python3 guidelines/scripts/check_italica.py memoria/Chapters/Chapter2.tex
 ```
 
 **Mapa rápido (§ → script):**
@@ -932,9 +932,15 @@ python3 guidelines/.tmp/check_italica.py memoria/Chapters/Chapter2.tex
 | 28 | Longitud de párrafos (líneas reales) | `parrafos_largos.py` | mide líneas renderizadas en el PDF, agrupando por salto vertical; descarta las estimaciones por caracteres, que no son confiables |
 | Todas | Caracteres corruptos | `check_caracteres.py` | ideogramas CJK, hiragana, katakana o hangul en el texto versionado. **Es el primer check del flujo**: si hay caracteres corruptos, todo lo demás es ruido. Un trabajo en castellano nunca los lleva; aparecen al pegar texto de otro idioma o al truncar una palabra en una edición automática, y son fáciles de no ver en un diff porque se leen como si fueran parte de la palabra |
 
-**Estos scripts son locales y NO están versionados.** El directorio `guidelines/.tmp/` queda ignorado por `.gitignore` (patrón `.*/`), así que un clon del repositorio no los contiene. Hasta que se versionen, las reglas de §31 y el flujo de §32 dependen de archivos que solo existen en la máquina donde se redactó. Verificar que el script exista antes de confiar en su salida.
+**Estos scripts están versionados** en `guidelines/scripts/`. Hasta el 02/10/2026 vivían en `guidelines/.tmp/`, que el patrón `.*/` del `.gitignore` excluía: un clon del repositorio no los contenía y las reglas de §31 y el flujo de §32 dependían de archivos que solo existían en la máquina donde se redactó. `validate_all.sh` se autolocaliza con `${BASH_SOURCE[0]}`, de modo que funciona desde cualquier directorio de trabajo.
 
-Ver `guidelines/.tmp/README.md` para detalles de cada script y falsos positivos permitidos.
+**Alcance de la validación (02/10/2026).** `validate_all.sh` pasó a cubrir los cuatro capítulos del cuerpo. Antes, `check_italica`, `check_monoespaciado`, `check_decimales`, `check_tablas`, `check_figuras` y `check_parrafos` solo recibían `Chapter1.tex` y `Chapter2.tex`, y `check_subseccion` solo llegaba a `Chapter3.tex`: una violación en el Cap. 3 o en el Cap. 4 pasaba inadvertida.
+
+`audit_chapter.py` queda **fuera del gate**: es una lista de revisión (`revisar si aclara sigla`), no un verificador binario, y varias de sus reglas están pensadas para inspección manual. Como gate dejaría el validador permanentemente en rojo, que es peor que no tenerlo. Uso por capítulo: `python3 guidelines/scripts/audit_chapter.py memoria/Chapters/ChapterN.tex`.
+
+**Hallazgo conocido y aceptado (02/10/2026).** `check_figuras.py` falla en `Chapter3.tex`: `fig3_6_sistema` y `fig3_7_inferencia` son figuras consecutivas sin párrafo entre medio, que §17 marca como figuras pegadas. Se midió el costo de insertar el párrafo: el documento pasa de 47 a 49 páginas y abre un hueco de 218--232 pt en la impresa 36, contra los 205 pt que la correctora marcó una vez. El remedio resulta peor que la falta y la corrección nunca lo señaló, así que se deja como está.
+
+Ver `guidelines/scripts/README.md` para detalles de cada script y falsos positivos permitidos.
 
 ---
 
@@ -1003,7 +1009,7 @@ head -n 10 memoria/Chapters/Chapter2.tex | grep -n "tabla \\\\ref"
 grep -n -A1 "end{figure}" memoria/Chapters/Chapter2.tex | grep "begin{figure}"
 ```
 
-Para validación completa: `bash guidelines/.tmp/validate_all.sh` (ver `guidelines/.tmp/README.md`).
+Para validación completa: `bash guidelines/scripts/validate_all.sh` (ver `guidelines/scripts/README.md`).
 
 ---
 
@@ -1014,11 +1020,11 @@ Para validación completa: `bash guidelines/.tmp/validate_all.sh` (ver `guidelin
 **Flujo 3 pasos (5 min):**
 ```bash
 # 1. Validar (falla si hay violación)
-bash guidelines/.tmp/validate_all.sh
+bash guidelines/scripts/validate_all.sh
 # 2. Auto-fix mecánico donde es seguro (prefijos, decimales texto, oprule)
-bash guidelines/.tmp/validate_all.sh --fix   # o python3 guidelines/.tmp/check_prefijos.py --fix
+bash guidelines/scripts/validate_all.sh --fix   # o python3 guidelines/scripts/check_prefijos.py --fix
 # 3. Re-validar + compilar
-bash guidelines/.tmp/validate_all.sh && cd memoria && latexmk -pdf memorianueva.tex
+bash guidelines/scripts/validate_all.sh && cd memoria && latexmk -pdf memorianueva.tex
 ```
 
 **Quick Fix Table — los 16 no-corregidos del testeo → comando:**
@@ -1038,8 +1044,8 @@ bash guidelines/.tmp/validate_all.sh && cd memoria && latexmk -pdf memorianueva.
 | 16 | `5.0` texto | `5,0` (mantener `LAS 1.2`, literales `0.001`) | `sed` | `check_decimales.py --fix` |
 
 **Idea adicional propuesta (no solo más reglas):** 
-- **Pre-commit hook** `guidelines/.tmp/hooks/pre-commit` que bloquea `git commit` si `validate_all.sh` falla (ver `guidelines/.tmp/hooks/`).
-- **Checklist imprimible** `guidelines/.tmp/CHECKLIST.md` para marcar a mano antes de `git push`.
+- **Pre-commit hook** `guidelines/scripts/hooks/pre-commit` que bloquea `git commit` si `validate_all.sh` falla (ver `guidelines/scripts/hooks/`).
+- **Checklist imprimible** `guidelines/scripts/CHECKLIST.md` para marcar a mano antes de `git push`.
 - **Modo `--fix` en 4 scripts mecánicos** para que el agente corrija solo sin tocar contenido intelectual.
 
 ---
