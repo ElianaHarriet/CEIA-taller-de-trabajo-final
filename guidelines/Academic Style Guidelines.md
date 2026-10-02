@@ -101,6 +101,15 @@ Cuando después de dos puntos sigue una sigla técnica, mantener las mayúsculas
 
 **Excepción:** Cuando el término extranjero ya está ampliamente adoptado y no requiere énfasis (evaluar caso por caso).
 
+**Nombres botánicos (cátedra, 30/09/2026).** Van en `	extit{}` **tanto el binomio de la especie como el nombre de la familia**:
+
+- ✅ `\textit{Schinopsis lorentzii}`, `\textit{Apocynaceae}`
+- ❌ `Schinopsis lorentzii` en redonda, o `\textit{}` solo en el género
+- Los **nombres comunes** no van en cursiva: *quebracho colorado santiagueño*, *palo blanco*, *cebil colorado*
+- Los **códigos de especie** (SCLO, CAPA, ASQU, ANCO, HAIM) van en redonda o monoespaciada, nunca en cursiva
+
+En este trabajo hay 5 especies y 5 familias, todas en `Chapter2.tex` (distribución de campo) y `Chapter3.tex` (mapeo taxonómico).
+
 ### 3.2 Dónde NO usar itálica (V2 19 highlights)
 
 **Regla:** Todo \textit{...} debe justificar "aclara sigla en inglés". Si no, pasar a regular o a \texttt{} (§19).
