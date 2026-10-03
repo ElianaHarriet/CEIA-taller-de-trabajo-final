@@ -101,21 +101,23 @@ El entrenamiento sobre los 38 individuos arroja un macro-F1 de 0,972, con los 23
 \subsection{Variabilidad entre folds y entre semillas}
 \label{subsec:variabilidad}
 
-El promedio de 0,705 no describe por igual a las tres franjas del sitio. La tabla~\ref{tab:grupo-folds} detalla el desempeño de cada franja, con la composición del fold expresada como el número de individuos del grupo dominante seguido del subdominante.
+El promedio de 0,705 no describe por igual a las tres franjas del sitio. La tabla~\ref{tab:grupo-folds} detalla la composición y el desempeño de cada franja.
 
 \begin{table}[H]
 \centering
 \setlength{\tabcolsep}{2pt}
 \caption{Desempeño por fold del modelo canónico en el nivel de grupo ecológico, con su promedio.}
 \label{tab:grupo-folds}
-\begin{tabular}{>{\raggedright\arraybackslash}p{1.7cm} >{\centering\arraybackslash}p{2.35cm} >{\centering\arraybackslash}p{1.8cm} >{\centering\arraybackslash}p{2.3cm} >{\centering\arraybackslash}p{2.1cm} >{\centering\arraybackslash}p{2.6cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{1.3cm} >{\centering\arraybackslash}p{2.2cm} >{\centering\arraybackslash}p{2.8cm} >{\centering\arraybackslash}p{1.8cm} >{\centering\arraybackslash}p{2.1cm} >{\centering\arraybackslash}p{2.6cm}}
 \toprule
-\textbf{Fold} & \textbf{Composición} & \textbf{macro-F1} & \textbf{Exactitud balanceada} & \textbf{F1 dominante} & \textbf{F1 subdominante} \\
+ & \multicolumn{2}{c}{\textbf{Composición}} & \textbf{macro-F1} & \textbf{F1 dominante} & \textbf{F1 subdominante} \\
+\cmidrule(lr){2-3}
+\textbf{Fold} & \textbf{Dominantes} & \textbf{Subdominantes} & & & \\
 \midrule
-Sur & 9 y 4 & 0,690 & 0,778 & 0,714 & 0,667 \\
-Centro & 6 y 7 & 0,845 & 0,857 & 0,857 & 0,833 \\
-Norte & 8 y 4 & 0,580 & 0,688 & 0,545 & 0,615 \\
-Media & 23 y 15 & 0,705 & 0,774 & 0,706 & 0,705 \\
+Sur & 9 & 4 & 0,690 & 0,714 & 0,667 \\
+Centro & 6 & 7 & 0,845 & 0,857 & 0,833 \\
+Norte & 8 & 4 & 0,580 & 0,545 & 0,615 \\
+Media & 23 & 15 & 0,705 & 0,706 & 0,705 \\
 \bottomrule
 \end{tabular}
 \end{table}
