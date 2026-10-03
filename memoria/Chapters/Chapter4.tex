@@ -69,17 +69,27 @@ LightGBM y PointNet++ se comportan de manera distinta en la prueba de la franja 
 \begin{table}[H]
 \centering
 \setlength{\tabcolsep}{2.5pt}
-\caption{Matriz de confusión del modelo canónico: par verdadero--asignado y conteo de individuos por escenario.}
+\caption{Matriz de confusión del modelo canónico en el nivel de grupo ecológico; la diagonal recoge los aciertos.}
 \label{tab:grupo-confusion}
-\begin{tabular}{>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{3.2cm} >{\centering\arraybackslash}p{2.5cm} >{\centering\arraybackslash}p{2.5cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.4cm} >{\centering\arraybackslash}p{3.2cm} >{\centering\arraybackslash}p{3.2cm}}
 \toprule
-\textbf{Clase verdadera} & \textbf{Clase asignada} & \textbf{Tres folds} & \textbf{Franja norte} \\
+\multicolumn{3}{l}{\textbf{Random Forest}} \\
 \midrule
-Dominante & Dominante & 14 & 3 \\
- & Subdominante & 9 & 5 \\
+\multicolumn{3}{l}{\textbf{Tres folds}} \\
+ & \multicolumn{2}{c}{\textbf{Clase asignada}} \\
+\cmidrule(lr){2-3}
+\textbf{Clase verdadera} & \textbf{Dominante} & \textbf{Subdominante} \\
 \midrule
-Subdominante & Dominante & 2 & 0 \\
- & Subdominante & 13 & 4 \\
+Dominante & 14 & 9 \\
+Subdominante & 2 & 13 \\
+\midrule
+\multicolumn{3}{l}{\textbf{Franja norte}} \\
+ & \multicolumn{2}{c}{\textbf{Clase asignada}} \\
+\cmidrule(lr){2-3}
+\textbf{Clase verdadera} & \textbf{Dominante} & \textbf{Subdominante} \\
+\midrule
+Dominante & 3 & 5 \\
+Subdominante & 0 & 4 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -91,20 +101,20 @@ El entrenamiento sobre los 38 individuos arroja un macro-F1 de 0,972, con los 23
 \subsection{Variabilidad entre folds y entre semillas}
 \label{subsec:variabilidad}
 
-El promedio de 0,705 no describe por igual a las tres franjas del sitio. La tabla~\ref{tab:grupo-folds} detalla la composición y el desempeño de cada una.
+El promedio de 0,705 no describe por igual a las tres franjas del sitio. La tabla~\ref{tab:grupo-folds} detalla el desempeño de cada franja, con la composición del fold expresada como el número de individuos del grupo dominante seguido del subdominante.
 
 \begin{table}[H]
 \centering
 \setlength{\tabcolsep}{2pt}
 \caption{Desempeño por fold del modelo canónico en el nivel de grupo ecológico, con su promedio.}
 \label{tab:grupo-folds}
-\begin{tabular}{>{\raggedright\arraybackslash}p{1.7cm} >{\centering\arraybackslash}p{2.5cm} >{\centering\arraybackslash}p{2.0cm} >{\centering\arraybackslash}p{2.3cm} >{\centering\arraybackslash}p{2.0cm} >{\centering\arraybackslash}p{2.0cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{1.7cm} >{\centering\arraybackslash}p{2.35cm} >{\centering\arraybackslash}p{1.8cm} >{\centering\arraybackslash}p{2.3cm} >{\centering\arraybackslash}p{2.1cm} >{\centering\arraybackslash}p{2.6cm}}
 \toprule
 \textbf{Fold} & \textbf{Composición} & \textbf{macro-F1} & \textbf{Exactitud balanceada} & \textbf{F1 dominante} & \textbf{F1 subdominante} \\
 \midrule
-0, franja sur & 9 y 4 & 0,690 & 0,778 & 0,714 & 0,667 \\
-1, franja centro & 6 y 7 & 0,845 & 0,857 & 0,857 & 0,833 \\
-2, franja norte & 8 y 4 & 0,580 & 0,688 & 0,545 & 0,615 \\
+Sur & 9 y 4 & 0,690 & 0,778 & 0,714 & 0,667 \\
+Centro & 6 y 7 & 0,845 & 0,857 & 0,857 & 0,833 \\
+Norte & 8 y 4 & 0,580 & 0,688 & 0,545 & 0,615 \\
 Media & 23 y 15 & 0,705 & 0,774 & 0,706 & 0,705 \\
 \bottomrule
 \end{tabular}
@@ -168,11 +178,13 @@ De los 12 individuos de prueba, ocho son SCLO, tres son ASQU y uno es CAPA, y no
 \begin{table}[H]
 \centering
 \setlength{\tabcolsep}{2pt}
-\caption{Conteo de individuos en la prueba de la franja norte: filas verdadera, columnas asignada.}
+\caption{Conteo de individuos en la prueba de la franja norte, por nivel de especie.}
 \label{tab:especie-confusion}
 \begin{tabular}{>{\raggedright\arraybackslash}p{3.0cm} *{5}{>{\centering\arraybackslash}p{1.9cm}}}
 \toprule
- & \textbf{ANCO} & \textbf{ASQU} & \textbf{CAPA} & \textbf{HAIM} & \textbf{SCLO} \\
+ & \multicolumn{5}{c}{\textbf{Clase asignada}} \\
+\cmidrule(lr){2-6}
+\textbf{Clase verdadera} & \textbf{ANCO} & \textbf{ASQU} & \textbf{CAPA} & \textbf{HAIM} & \textbf{SCLO} \\
 \midrule
 ANCO & 0 & 0 & 0 & 0 & 0 \\
 ASQU & 0 & 1 & 2 & 0 & 0 \\
