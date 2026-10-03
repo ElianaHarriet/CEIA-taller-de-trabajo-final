@@ -124,7 +124,11 @@ Media & 23 & 15 & 0,705 & 0,706 & 0,705 \\
 
 El fold central es el de mejor desempeño, con 0,845, y es también el único de composición equilibrada, con seis individuos dominantes y siete subdominantes. La franja sur alcanza 0,690 y la norte se queda en 0,580. La dificultad del fold norte no proviene del desbalance de clases, sino de la dirección del error, ya que concentra el patrón asimétrico observado en la prueba externa. El umbral de 0,70 se supera en el fold central y en ninguno de los otros dos.
 
-La varianza por semillas matiza el resultado del promedio. Con cuatro semillas el macro-F1 del modelo canónico en el nivel de grupo ecológico promedia 0,682 con un desvío de 0,037, y solo dos de las cuatro corridas superan el umbral de 0,70. El valor de 0,705 que se reporta como resultado corresponde a la semilla 42, que es la utilizada en el resto del trabajo, mientras que la corrida con la semilla 123 alcanza 0,730. El cumplimiento del umbral en la media de la validación cruzada no resulta por ello robusto ante la elección de la semilla de inicialización. La tabla~\ref{tab:grupo-semillas} muestra el detalle por semilla para los dos niveles taxonómicos.
+La varianza por semillas matiza el resultado del promedio. Con cuatro semillas el macro-F1 del modelo canónico en el nivel de grupo ecológico promedia 0,682 con un desvío de 0,037, y solo dos de las cuatro corridas superan el umbral de 0,70. La semilla de referencia es la 42, fijada de antemano en la configuración del pipeline y utilizada en todas las etapas descritas en los capítulos anteriores.
+
+La corrida con la semilla 123 alcanza 0,730, un valor superior al que se reporta como resultado. La semilla 42 no es por tanto la que mejor desempeño produce, sino la que el trabajo declaró de antemano, de modo que el valor informado no resulta de buscar la corrida más favorable. 
+
+Lo que ese contraste sí establece es que el desempeño tiene una componente aleatoria no despreciable: entre las cuatro corridas se observa una diferencia de 0,083 y en dos de ellas el resultado cae por debajo del umbral de 0,70. El cumplimiento del umbral queda ligado a la semilla usada y no es una propiedad estable del modelo, por lo que el promedio entre semillas es la estimación más prudente del desempeño esperado. La tabla~\ref{tab:grupo-semillas} muestra el detalle por semilla para los dos niveles taxonómicos.
 
 \begin{table}[H]
 \centering
