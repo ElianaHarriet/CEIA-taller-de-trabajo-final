@@ -212,6 +212,8 @@ La comparación requiere una salvedad. La ablación se ejecutó con validación 
 
 La comparación con los trabajos revisados en la sección~\ref{sec:estado-arte} admite una lectura limitada por la métrica. Quan et al. \citep{quan2023tree} reportan 60,0\,\% de exactitud global solo con LiDAR y 75,7\,\% al fusionar información hiperespectral, y Fan et al. \citep{fan2023pointnet} alcanzan 91,82\,\% con PointNet++ sobre once especies. Ninguno de esos valores es comparable con el macro-F1 reportado aquí, porque la exactitud global no pondera las clases, porque el sitio, el sensor y el número de especies difieren, y porque la clasificación de este trabajo es binaria en lugar de multiclase.
 
+La clasificación multiclase corresponde al nivel de especie, que se mantiene como resultado en borrador por su bajo desempeño, con dos especies representadas por un solo ejemplar.
+
 Sí se transfieren las dos condiciones que ambos estudios identifican como determinantes del desempeño: la dependencia crítica de la calidad de la segmentación y la necesidad de un volumen elevado de etiquetas por clase. Este trabajo opera con 38 individuos y con un problema de dos clases. En ese régimen la clasificación se apoya en variables estructurales de la copa, mientras que el modelo que opera sobre la nube cruda permanece por debajo de los modelos tabulares.
 %----------------------------------------------------------------------------------------
 %	ANÁLISIS DE ERRORES
