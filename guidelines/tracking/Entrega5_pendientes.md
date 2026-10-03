@@ -87,6 +87,8 @@ Dos figuras quedan fuera de 0,85–0.92 a propósito, para cerrar comentarios ex
 |---|---|---|
 | C1 | Cap.3 §3.2 | **RESUELTO 02/10** — la definición de macro-F1 se escribió en §4.1 del Cap. 4, que es donde corresponde metodológicamente. Quedan 9 usos en Cap. 3 que se benefician de ella |
 | C2 | Cap.4 §4.2.3, §4.2.4 | **Terminos de metrica sin definir en primera mencion**: `exhaustividad`, `precision`, `sobreajuste` y `hold-out` se usan en §4.2 sin definicion. §8 pide definirlos la primera vez. Decidir si se agregan a §4.1 |
+| C4 | Cap.4 §4.3 | **Seccion creada, sin redactar.** Debe analizar los casos en que el modelo falla, por tipo de error, patron y causa. Insumo ya verificado en `data/06_reporting/error_analysis/`: `error_report.md` (5 Dominante->Subdominante en la franja norte, tesela (4,3) con 67 % de error), `error_by_tile.csv`, `cv_errors.csv` (38 casos), `error_map.png`, `error_scatter_height_area.png`. Ademas el analisis de Confusion por especie: SCLO<->CAPA, ASQU->CAPA |
+| C5 | Cap.4 §4.4 | **Seccion creada, sin redactar.** Debe presentar los ensayos del sistema completo integrado (modelo + capa de uso). Segun el CSV de la catedra: capturas del sistema funcionando, tabla de tiempos de inferencia y resultados en escenarios reales. Aclarar que el alcance excluye despliegue en produccion (Cap.3 §3.4.5) |
 | C3 | Cap.3 §3.4.2 | **`fig3_6_sistema` y `fig3_7_inferencia` consecutivas** sin parrafo entre medio (§17, figuras pegadas). Se midio el costo de insertarlo: 47 → 49 paginas y hueco de 218--232 pt en la impresa 36. Se acepta el estado actual por decision propia; la correccion nunca lo senalo |
 
 ## Kit de validacion — 02/10/2026
@@ -102,4 +104,4 @@ Dos figuras quedan fuera de 0,85–0.92 a propósito, para cerrar comentarios ex
 
 ---
 
-*Actualizado: 2026-10-02 — Cap. 4 §4.1 y §4.2 escritos con cifras verificadas contra `CEIA-proyecto_final`. C1 resuelto con la definición de macro-F1 en §4.1. Se versiona el kit de validación en `guidelines/scripts/` y se amplía a los cuatro capítulos.*
+*Actualizado: 2026-10-02 — Cap. 4 §4.1 y §4.2 escritos con cifras verificadas contra `CEIA-proyecto_final`. Se crean §4.3 y §4.4 como secciones vacías (C4, C5). C1 resuelto con la definición de macro-F1 en §4.1. Se versiona el kit de validación en `guidelines/scripts/` y se amplía a los cuatro capítulos.*

@@ -177,7 +177,7 @@ El mejor promedio corresponde a Random Forest con 0,544 y un desvío de 0,059, p
 
 El F1 por clase explica la naturaleza del resultado. HAIM y ANCO, con un solo ejemplar cada una, presentan F1 igual a cero en los tres modelos, porque ningún fold de validación puede contener un caso de entrenamiento de esas clases. El error no es un defecto del clasificador sino una consecuencia inevitable del tamaño muestral. ASQU, con cinco individuos, alcanza 0,30 en el mejor modelo, mientras que SCLO, con 22, llega a 0,86. El contraste entre las clases con muestra suficiente y las que carecen de ella indica que el límite actual es de datos y no de modelo.
 
-De los 12 individuos de prueba, ocho son SCLO, tres son ASQU y uno es CAPA, y no hay ninguno de HAIM ni de ANCO. Por eso el macro-F1 de 0,611 que arroja esta prueba no es representativo: dos de las cinco clases no aportan ningún caso y las otras tres aportan ocho, tres y uno. El promedio entre semillas refuerza el punto en otro plano, con 0,457 y un desvío de 0,052, y ninguna de las cuatro corridas alcanza el umbral de 0,60. La tabla~\ref{tab:especie-confusion} muestra el conteo por clase.
+De los 12 individuos de prueba, ocho son SCLO, tres son ASQU y uno es CAPA, y no hay ninguno de HAIM ni de ANCO. Por eso el macro-F1 de 0,611 que arroja esta prueba no es representativo: dos de las cinco clases no aportan ningún caso y las otras tres aportan ocho, tres y uno. El promedio entre semillas refuerza el punto en otro plano, con 0,457 y un desvío de 0,052, y ninguna de las cuatro corridas alcanza el umbral de 0,60. La tabla~\ref{tab:especie-confusion} muestra el conteo del modelo canónico por clase.
 
 \begin{table}[H]
 \centering
@@ -186,6 +186,8 @@ De los 12 individuos de prueba, ocho son SCLO, tres son ASQU y uno es CAPA, y no
 \label{tab:especie-confusion}
 \begin{tabular}{>{\raggedright\arraybackslash}p{3.0cm} *{5}{>{\centering\arraybackslash}p{1.9cm}}}
 \toprule
+\multicolumn{6}{c}{\textbf{Random Forest}} \\
+\cmidrule(lr){2-6}
  & \multicolumn{5}{c}{\textbf{Clase asignada}} \\
 \cmidrule(lr){2-6}
 \textbf{Clase verdadera} & \textbf{ANCO} & \textbf{ASQU} & \textbf{CAPA} & \textbf{HAIM} & \textbf{SCLO} \\
@@ -211,3 +213,20 @@ La comparación requiere una salvedad. La ablación se ejecutó con validación 
 La comparación con los trabajos revisados en la sección~\ref{sec:estado-arte} admite una lectura limitada por la métrica. Quan et al. \citep{quan2023tree} reportan 60,0\,\% de exactitud global solo con LiDAR y 75,7\,\% al fusionar información hiperespectral, y Fan et al. \citep{fan2023pointnet} alcanzan 91,82\,\% con PointNet++ sobre once especies. Ninguno de esos valores es comparable con el macro-F1 reportado aquí, porque la exactitud global no pondera las clases, porque el sitio, el sensor y el número de especies difieren, y porque la clasificación de este trabajo es binaria en lugar de multiclase.
 
 Sí se transfieren las dos condiciones que ambos estudios identifican como determinantes del desempeño: la dependencia crítica de la calidad de la segmentación y la necesidad de un volumen elevado de etiquetas por clase. Este trabajo opera con 38 individuos y con un problema de dos clases. En ese régimen la clasificación se apoya en variables estructurales de la copa, mientras que el modelo que opera sobre la nube cruda permanece por debajo de los modelos tabulares.
+%----------------------------------------------------------------------------------------
+%	ANÁLISIS DE ERRORES
+%----------------------------------------------------------------------------------------
+
+\section{Análisis de errores}
+\label{sec:analisis-errores}
+
+Pendiente de redacción.
+
+%----------------------------------------------------------------------------------------
+%	ENSAYOS DE INTEGRACIÓN
+%----------------------------------------------------------------------------------------
+
+\section{Ensayos de integración del sistema}
+\label{sec:ensayos-integracion}
+
+Pendiente de redacción.
