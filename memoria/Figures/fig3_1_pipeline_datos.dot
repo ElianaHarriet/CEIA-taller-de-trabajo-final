@@ -1,0 +1,55 @@
+// Fig. 3.1 - Pipeline de datos: nube cruda hasta empalme (Capítulo 3.1)
+// Regenerar: dot -Tpdf fig3_1_pipeline_datos.dot -o fig3_1_pipeline_datos.pdf
+//            dot -Tpng fig3_1_pipeline_datos.dot -o fig3_1_pipeline_datos.png
+// Estilo tomado de fig3_6_sistema.dot (no modificar ese: es la referencia).
+digraph pipeline_datos {
+    rankdir=TB;
+    splines=polyline;
+    nodesep=0.28;
+    ranksep=0.45;
+    fontsize=18;
+    fontname="Helvetica";
+
+    node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=16,
+          penwidth=2, margin="0.16,0.10"];
+    edge [fontname="Helvetica", fontsize=14, color="#1a5fb4", arrowsize=1.2, penwidth=2];
+
+    // Columna 1: ingesta y rasters
+    adq  [fillcolor="#e6f0fb", color="#1a5fb4",
+          label="Adquisición\n131M pts · 4,5 GB\nEPSG:5346"];
+    tes  [fillcolor="#e6f0fb", color="#1a5fb4",
+          label="Teselado\n54 tiles 100m\nsolape 15m\n.laz + CRS"];
+    nrm  [fillcolor="#e6f0fb", color="#1a5fb4",
+          label="Normalización\nHAG vecinos=8\nauto-detect"];
+    ras  [fillcolor="#e6f0fb", color="#1a5fb4",
+          label="Rasterización\nDTM TIN 2,0m\nDSM max-Z 2,0m\nCHM 0,5m σ=3,0"];
+
+    // Columna 2: segmentación y trabajo con los árboles
+    seg  [fillcolor="#cfe3fa", color="#1a5fb4",
+          label="Segmentación\nVWF w(h) + NMS 0,8\nWatershed hmin 3,0"];
+    ded  [fillcolor="#cfe3fa", color="#1a5fb4",
+          label="Dedup borde\n10m\n2442 árboles"];
+    ext  [fillcolor="#a9cdf5", color="#1a5fb4",
+          label="Extracción\n27 estruct. + 84 RGB\n= 111 vars\nvoxel 0,5m"];
+    emp  [fillcolor="#f5e6a3", color="#b5830a",
+          label="Empalme\n7,0m\n38 etiquetados\n23 Dom / 15 Sub"];
+
+    // Dos columnas de 4, emparejando fila por fila. La cadena vertical de 8
+    // (530x791) dejaba un triangulo de espacio muerto abajo a la izquierda y
+    // ocupaba 417 pt de alto en el documento. Con las filas emparejadas el
+    // lienzo baja a ~2 cajas de ancho, que es lo que permite achicar la figura
+    // sin que la letra se vuelva ilegible: el ancho del lienzo es lo que fija
+    // el tamano final del texto (seccion 17.1 de la guia).
+    adq -> tes;
+    tes -> nrm;
+    nrm -> ras;
+    ras -> seg [label="CHM 0,5m σ=3,0"];
+    seg -> ded;
+    ded -> ext;
+    ext -> emp;
+
+    { rank=same; adq; seg; }
+    { rank=same; tes; ded; }
+    { rank=same; nrm; ext; }
+    { rank=same; ras; emp; }
+}

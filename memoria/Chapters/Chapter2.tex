@@ -5,25 +5,24 @@
 \sloppy
 \setlength{\emergencystretch}{5em}
 
-En el presente capítulo se describen los elementos de terceros que sustentan el trabajo. Se presentan los frameworks y bibliotecas de inteligencia artificial (IA) y de procesamiento geoespacial, se detalla el origen y la composición del conjunto de datos, se aclara el uso de modelos preentrenados y se describe la infraestructura de cómputo empleada para el desarrollo.
+En el presente capítulo se describen las bibliotecas, los datos provistos por el INTA Yuto y la infraestructura que sustentan el trabajo. Se presentan los frameworks y bibliotecas de inteligencia artificial (IA) y de procesamiento geoespacial, se detalla el origen y la composición del conjunto de datos, se aclara el uso de modelos preentrenados y se describe la infraestructura de cómputo empleada para el desarrollo.
 
 %----------------------------------------------------------------------------------------
 \section{Frameworks y bibliotecas de IA/ML}
 \label{sec:frameworks}
 
-En esta sección se describen los frameworks y bibliotecas de IA y aprendizaje automático utilizados. La tabla \ref{tab:frameworks} resume las versiones declaradas en pyproject.toml y la función que cumple cada componente en el flujo de trabajo. La elección del stack se realizó con base en la comparación documentada en el proyecto entre R con lidR y Python con PDAL/laspy, y entre PyTorch y TensorFlow/Keras.
+En esta sección se describen los frameworks y bibliotecas de IA y aprendizaje automático utilizados. La tabla \ref{tab:frameworks} resume las versiones declaradas en pyproject.toml y la función que cumple cada componente en el flujo de trabajo. La elección del stack se realizó con base en la comparación documentada en el trabajo entre R con lidR y Python con PDAL/laspy, y entre PyTorch y TensorFlow/Keras.
 
 \needspace{10\baselineskip}
 \begin{table}[htbp]
 \centering
 \setlength{\tabcolsep}{2pt}
 \renewcommand{\arraystretch}{1.25}
-\scriptsize
 \caption{Frameworks y bibliotecas de IA/ML utilizados.}
 \label{tab:frameworks}
-\begin{tabular}{>{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{1.7cm} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{4.2cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{1.7cm} >{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{3.8cm}}
 \toprule
-\textsc{Framework} & \textsc{Versión} & \textsc{Función en el trabajo} & \textsc{Justificación} \\
+ \textbf{Framework} & \textbf{Versión} & \textbf{Función en el trabajo} & \textbf{Justificación}  \\
 \midrule
 PyTorch \citep{paszke2019pytorch} & $\geq$2.9.1 & PointNet++ por árbol (2048 puntos) & Ecosistema torch-geometric para nubes irregulares; alternativa TensorFlow/Keras descartada por menor soporte de nubes de puntos. \\
 scikit-learn \citep{pedregosa2011scikit} & $\geq$1.6.0 & Random Forest, StratifiedKFold, balanced\_accuracy, permutation importance & Baseline interpretable y robusto con 38 muestras y 111 variables; sin GPU; class\_weight corrige desbalance. \\
@@ -31,7 +30,7 @@ XGBoost \citep{chen2016xgboost} & $\geq$3.2.0 & Gradient boosting comparativo & 
 LightGBM \citep{ke2017lightgbm} & $\geq$4.7.0 & Gradient boosting leaf-wise & Eficiencia en memoria. \\
 Optuna \citep{akiba2019optuna} & $\geq$4.0.0 & Optimización bayesiana (50 ensayos, TPESampler) & Superior a búsqueda en grilla con pocas pruebas; reproducibilidad con seed 42. \\
 SHAP \citep{lundberg2017shap} & $\geq$0.44.0 & TreeExplainer para importancia & Supera sesgo Gini; mean|SHAP| insesgado. \\
-NumPy \citep{harris2020numpy} & $\geq$2.4.1 & Operaciones vectorizadas, voxelización 0.5\,m & Base de cómputo sin alternativa. \\
+NumPy \citep{harris2020numpy} & $\geq$2.4.1 & Operaciones vectorizadas, voxelización 0,5\,m & Base de cómputo sin alternativa. \\
 SciPy & $\geq$1.13.0 & LinearNDInterpolator (TIN), cKDTree, filtros gaussianos & Reemplaza kriging/IDW con menor costo. \\
 scikit-image & $\geq$0.25.0 & watershed con marcadores & Segmentación con marcadores. \\
 \bottomrule
@@ -39,7 +38,7 @@ scikit-image & $\geq$0.25.0 & watershed con marcadores & Segmentación con marca
 \end{table}
 \renewcommand{\arraystretch}{1}
 
-La selección general del stack se basó en tres criterios documentados en el proyecto: integración nativa con aprendizaje automático y geoespacial, grafo dirigido acíclico reproducible con DVC y tiempos de instalación con uv inferiores a Poetry o Conda. La alternativa R con lidR, aunque madura en segmentación forestal, se descartó por menor integración con PyTorch y scikit-learn.
+La selección general del stack se basó en tres criterios documentados en el trabajo: integración nativa con aprendizaje automático y geoespacial, grafo dirigido acíclico reproducible con DVC y tiempos de instalación con uv inferiores a Poetry o Conda. La alternativa R con lidR, aunque madura en segmentación forestal, se descartó por menor integración con PyTorch y scikit-learn.
 
 En el plano de aprendizaje automático, PyTorch se adoptó por su soporte para nubes de puntos irregulares mediante DataLoader y LayerNorm, y por la disponibilidad de torch-geometric. Como línea base tabular se mantuvo scikit-learn con RandomForestClassifier, que mostró robustez con 38 individuos y 111 variables y permite corregir el desbalance con class weight. XGBoost y LightGBM se incluyeron para comparación controlada bajo la misma validación espacial. Optuna \citep{akiba2019optuna} con TPESampler reemplazó la búsqueda en grilla por su eficiencia con pocos ensayos, y SHAP \citep{lundberg2017shap} con TreeExplainer se prefirió a la importancia Gini por su carácter insesgado. La limitación muestral, con 38 individuos y clases con $n<15$, condiciona la elección de bibliotecas clásicas como referencia principal.
 
@@ -47,27 +46,24 @@ En el plano de aprendizaje automático, PyTorch se adoptó por su soporte para n
 \section{Datasets y datos de entrenamiento}
 \label{sec:datasets}
 
-En esta sección se describen los conjuntos de datos de terceros utilizados. Los datos son propios del proyecto, provistos por el INTA Yuto, y corresponden a la fuente original antes de cualquier preparación.
+En esta sección se describen los conjuntos de datos utilizados. Los datos provienen de la Estación Experimental de Cultivos Tropicales del INTA Yuto, en el marco de la vinculación con el Laboratorio de Sistemas Embebidos de la FIUBA. El vuelo se realizó sobre bosque nativo de las Yungas y el primer lote entregado el 13 de abril de 2026 contiene la nube cruda con 131 millones de puntos y 4,5\,GB, en formato \texttt{.las} punto tipo 3 con intensidad, número de retorno y RGB de 16 bits, en el sistema de referencia EPSG:5346 (POSGAR 2007 / Argentina 4). El área cubierta por este lote es de aproximadamente 55 hectáreas, que forma parte del sitio ajustado de 200 a 300 hectáreas previsto con el INTA.
 
-Los datos provienen de la Estación Experimental de Cultivos Tropicales del INTA Yuto, en el marco de la vinculación con el Laboratorio de Sistemas Embebidos de la FIUBA. El vuelo se realizó sobre bosque nativo de las Yungas y el primer lote entregado el 13 de abril de 2026 contiene la nube cruda con 131 millones de puntos y 4.5\,GB, en formato .las punto tipo 3 con intensidad, número de retorno y RGB de 16 bits, en el sistema de referencia EPSG:5346 (POSGAR 2007 / Argentina 4). El área cubierta por este lote es de aproximadamente 55 hectáreas, que forma parte del sitio ajustado de 200 a 300 hectáreas previsto con el INTA.
+Los datos de campo consisten en dos capas vectoriales en formato \texttt{.shp} con 48 individuos georreferenciados y 47 copas delimitadas, del supuesto del Project Charter de 120 árboles ajustado a 48 etiquetas entregadas (38 vinculadas tras empalme de 7,0\,m, sección~\ref{sec:pipeline}). La distribución de campo comprende cinco especies: \textit{Schinopsis lorentzii} (quebracho colorado santiagueño) 24 (50,0\,\%), \textit{Calycophyllum multiflorum} (palo blanco) 14 (29,2\,\%), \textit{Aspidosperma quebracho-blanco} (quebracho blanco) seis (12,5\,\%), \textit{Anadenanthera colubrina} (cebil colorado) tres (6,3\,\%) y \textit{Handroanthus impetiginosus} (lapacho rosado) uno (2,1\,\%).
 
-Los datos de campo consisten en dos capas vectoriales en formato .shp con 48 individuos georreferenciados y 47 copas delimitadas, del supuesto Charter de 120 árboles ajustado a 48 etiquetas entregadas (38 vinculadas tras empalme de 7,0\,m, sección~\ref{sec:pipeline}). La distribución de campo comprende cinco especies: \textit{Schinopsis lorentzii} (quebracho colorado santiagueño) 24 (50.0\,\%), \textit{Calycophyllum multiflorum} (palo blanco) 14 (29.2\,\%), \textit{Aspidosperma quebracho-blanco} (quebracho blanco) seis (12.5\,\%), \textit{Anadenanthera colubrina} (cebil colorado) tres (6.3\,\%) y \textit{Handroanthus impetiginosus} (lapacho rosado) uno (2.1\,\%).
-
-La tabla \ref{tab:datasets} resume la fuente original por nivel. Todo lo referido a la preparación (segmentación, emparejamiento espacial y construcción de rasgos) se detalla en el capítulo \ref{Chapter3} (Diseño e implementación).
+La tabla \ref{tab:datasets} resume esos mismos datos por nivel. Todo lo referido a la preparación (segmentación, emparejamiento espacial y construcción de rasgos) se detalla en el capítulo \ref{Chapter3} (Diseño e implementación).
 
 \needspace{8\baselineskip}
 \begin{table}[htbp]
 \centering
 \setlength{\tabcolsep}{2.2pt}
-\scriptsize
-\caption{Composición de la fuente original.}
+\caption{Composición de los datos por nivel.}
 \label{tab:datasets}
 \begin{tabular}{>{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{3.5cm}}
 \toprule
-\textsc{Nivel} & \textsc{Origen / formato} & \textsc{Tamaño} & \textsc{n / distribución} \\
+ \textbf{Nivel} & \textbf{Origen / formato} & \textbf{Tamaño} & \textbf{n / distribución}  \\
 \midrule
-Nube cruda & Vuelo Yungas, .las punto 3, EPSG:5346 & 4.5\,GB, 131\,M puntos, 54 tiles & — \\
-Etiquetas campo & INTA, Arboles.shp, Copa.shp & 10\,MB & 48 individuos (SCLO 24, CAPA 14, ASQU 6, ANCO 3, HAIM 1); 2 grupos \\
+Nube cruda & Vuelo Yungas, \texttt{.las} punto 3, EPSG:5346 & 4,5\,GB, 131\,M puntos, 54 tiles & — \\
+Etiquetas campo & INTA, \texttt{Arboles.shp}, \texttt{Copa.shp} & 10\,MB & 48 individuos (SCLO 24, CAPA 14, ASQU 6, ANCO 3, HAIM 1); 2 grupos \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -78,17 +74,17 @@ Como se observa en la figura \ref{fig:distribucion}, la distribución de campo m
 \begin{figure}[htbp]
  \centering
  \includegraphics[width=0.88\textwidth]{Figures/fig2_1_distribucion.png}
- \caption{Distribución por especie (48) y por grupo ecológico. Detalle con 38 individuos en capítulo 3.}
+ \caption{Distribución por especie y por grupo ecológico.}
  \label{fig:distribucion}
 \end{figure}
 
-La figura \ref{fig:densidad} muestra la distribución de densidad de puntos por tile, con media 5.0 puntos/m$^2$.
+La figura \ref{fig:densidad} muestra la distribución de densidad de puntos por tile, con media 5,0 puntos/m$^2$.
 
 \needspace{8\baselineskip}
 \begin{figure}[htbp]
  \centering
  \includegraphics[width=0.75\textwidth]{Figures/fig2_2_densidad.png}
- \caption{Distribución de densidad de puntos por tile (54 tiles, media 5.0 puntos/m$^2$).}
+ \caption{Distribución de densidad de puntos por tile (54 tiles, media 5,0 puntos/m$^2$).}
  \label{fig:densidad}
 \end{figure}
 
@@ -96,34 +92,33 @@ Los datos son propiedad exclusiva del INTA, de uso académico autorizado, no red
 
 
 %----------------------------------------------------------------------------------------
-\section{Modelos preentrenados y transfer learning}
-\label{sec:pretrained}
+\section{Modelos de inteligencia artificial}
+\label{sec:modelos_ia}
 
-En esta sección se describe el uso de modelos preentrenados. No se emplearon modelos preentrenados ni técnicas de aprendizaje por transferencia o fine-tuning como punto de partida. Todos los clasificadores, tanto los clásicos Random Forest, XGBoost y LightGBM del capítulo \ref{sec:datasets} como PointNet++ por nube cruda, fueron entrenados desde cero con inicialización aleatoria sobre los 38 individuos etiquetados del bosque. La configuración de PointNet++ corresponde a 2048 puntos por árbol, definida en los parámetros del pipeline y ejecutada en el entrenamiento.
+En esta sección se describen los modelos de inteligencia artificial empleados en el trabajo. No se emplearon modelos preentrenados ni técnicas de aprendizaje por transferencia o fine-tuning como punto de partida. Todos los clasificadores, tanto los clásicos Random Forest, XGBoost y LightGBM del capítulo \ref{sec:datasets} como PointNet++ por nube cruda, fueron entrenados desde cero con inicialización aleatoria sobre los 38 individuos etiquetados del bosque. La configuración de PointNet++ corresponde a 2048 puntos por árbol, definida en los parámetros del pipeline y ejecutada en el entrenamiento.
 
-La infraestructura para fine-tuning con --checkpoint y --freeze-blocks existe como opción de línea de comandos, pero no fue utilizada en el flujo canónico del proyecto. Con un conjunto de 38 individuos y clases con $n<15$, el uso de pesos preentrenados en ModelNet o ShapeNet no se consideró adecuado, ya que el dominio LiDAR forestal difiere del de objetos sintéticos y el tamaño muestral no permite una adaptación fiable sin sobreajuste. Por ello no corresponde la tabla de modelos preentrenados con arquitectura y dataset de preentrenamiento prevista en Estructuras Memoria Tecnica.csv:12, y se deja constancia de que el entrenamiento fue íntegramente desde cero.
+La infraestructura para fine-tuning con --checkpoint y --freeze-blocks existe como opción de línea de comandos, pero no fue utilizada en el flujo canónico del trabajo. Con un conjunto de 38 individuos y clases con $n<15$, el uso de pesos preentrenados en ModelNet o ShapeNet no se consideró adecuado, ya que el dominio LiDAR forestal difiere del de objetos sintéticos y el tamaño muestral no permite una adaptación fiable sin sobreajuste. Por ello no corresponde la tabla de modelos preentrenados con arquitectura y dataset de preentrenamiento prevista en Estructuras Memoria Tecnica.csv:12, y se deja constancia de que el entrenamiento fue íntegramente desde cero.
 
 
 %----------------------------------------------------------------------------------------
 \section{Infraestructura de cómputo}
 \label{sec:infra}
 
-En esta sección se describe la infraestructura de cómputo utilizada para el desarrollo. Se distinguen dos entornos de desarrollo: la computadora personal y el clúster Mendieta del Centro de Cómputo de Alto Desempeño de la Universidad Nacional de Córdoba, integrante del Sistema Nacional de Computación de Alto Desempeño \citep{UNC2026}. La infraestructura de producción donde el INTA alojará el software entregado queda fuera del alcance del trabajo y se aborda en el capítulo \ref{Chapter3} (Diseño e implementación).
+En esta sección se describe la infraestructura de cómputo utilizada para el desarrollo, junto con las herramientas de software empleadas para la inspección de los productos. Se distinguen dos entornos de desarrollo: la computadora personal y el clúster Mendieta del Centro de Cómputo de Alto Desempeño de la Universidad Nacional de Córdoba, integrante del Sistema Nacional de Computación de Alto Desempeño \citep{UNC2026}. La infraestructura de producción donde el INTA alojará el software entregado queda fuera del alcance del trabajo y se aborda en el capítulo \ref{Chapter3} (Diseño e implementación).
 
-La computadora personal se empleó para la mayor parte del pipeline, desde el teselado y la limpieza hasta la generación de DTM/DSM, la segmentación, la extracción de variables y el entrenamiento de los modelos clásicos. Este flujo, con 131 millones de puntos y 4.5\,GB, insume entre 30 y 90 minutos en una computadora moderna y no requiere aceleración por GPU; por ello el pipeline define la ejecución sin GPU y genera un resultado provisorio que permite continuar sin GPU.
+La computadora personal se empleó para la mayor parte del pipeline, desde el teselado y la limpieza hasta la generación de DTM/DSM, la segmentación, la extracción de variables y el entrenamiento de los modelos clásicos. Este flujo, con 131 millones de puntos y 4,5\,GB, insume entre 30 y 90 minutos en una computadora moderna y no requiere aceleración por GPU; por ello el pipeline define la ejecución sin GPU y genera un resultado provisorio que permite continuar sin GPU.
 
-El entrenamiento de PointNet++ se realizó exclusivamente en Mendieta Fase 2, único clúster del proyecto con GPU \citep{UNC2026}. Cada nodo cuenta con dos procesadores Intel Xeon E5-2680v2 de diez núcleos, 64\,GB de memoria y dos placas NVIDIA A30 de 24\,GB con arquitectura Ampere, interconectadas por InfiniBand y gestionadas por SLURM con la directiva --gres=gpu:1. El entorno se provisiona con Rocky Linux 8.8, controladores 535.54.03 y CUDA 11.8, y el flujo de despliegue sincroniza código y datos con el clúster y recupera los resultados con scp. La tabla \ref{tab:infra} resume ambos entornos.
+El entrenamiento de PointNet++ se realizó exclusivamente en Mendieta Fase 2, único clúster del trabajo con GPU \citep{UNC2026}. Cada nodo cuenta con dos procesadores Intel Xeon E5-2680v2 de diez núcleos, 64\,GB de memoria y dos placas NVIDIA A30 de 24\,GB con arquitectura Ampere, interconectadas por InfiniBand y gestionadas por SLURM con la directiva --gres=gpu:1. El entorno se provisiona con Rocky Linux 8.8, controladores 535.54.03 y CUDA 11.8, y el flujo de despliegue sincroniza código y datos con el clúster y recupera los resultados con scp. La tabla \ref{tab:infra} resume ambos entornos.
 
 \needspace{10\baselineskip}
 \begin{table}[htbp]
 \centering
-\footnotesize
 \setlength{\tabcolsep}{2pt}
 \caption{Infraestructura de desarrollo por rol.}
 \label{tab:infra}
 \begin{tabular}{>{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{5.5cm}}
 \toprule
-\textsc{Rol} & \textsc{Hardware} & \textsc{Software y uso} \\
+ \textbf{Rol} & \textbf{Hardware} & \textbf{Software y uso}  \\
 \midrule
 Desarrollo CPU (local) & PC x86-64, 30--90\,min para 131\,M puntos & uv, DVC, Python 3.11, laspy, PDAL, scikit-learn, XGBoost, LightGBM; etapas sin GPU \\
 Entrenamiento GPU (Mendieta, CCAD-UNC) & 2$ imes$ Xeon E5-2680v2 + 2$ imes$ A30 24\,GB por nodo, 64\,GB RAM, CUDA 11.8, SLURM & PointNet++ (2048 puntos), --gres=gpu:1 \\
@@ -133,6 +128,8 @@ Producción INTA & Por definir (fuera de alcance) & Entregables \texttt{trees.gp
 \end{table}
 \renewcommand{\arraystretch}{1}
 
-Con esta separación, el entrenamiento de los modelos clásicos (Random Forest, XGBoost, LightGBM) insume segundos sobre los 38 individuos, mientras que el pipeline punta a punta (59 etapas, 131 millones de puntos y 4.5\,GB) insume entre 30 y 90 minutos en CPU local. PointNet++ requiere GPU y su inferencia no exige GPU en producción, salvo para un reentrenamiento, que requeriría nuevamente Mendieta.
+Con esta separación, el entrenamiento de los modelos clásicos (Random Forest, XGBoost, LightGBM) insume segundos sobre los 38 individuos, mientras que el pipeline punta a punta (59 etapas, 131 millones de puntos y 4,5\,GB) insume entre 30 y 90 minutos en CPU local. PointNet++ requiere GPU y su inferencia no exige GPU en producción, salvo para un reentrenamiento, que requeriría nuevamente Mendieta.
+
+La inspección de los productos geoespaciales se realiza con QGIS \citep{qgis2024}, que es la herramienta de escritorio prevista para que el INTA consuma los entregables sin operar sobre los archivos intermedios; el capítulo~\ref{Chapter3} detalla el trabajo con sus estilos y la forma en que se integra al flujo.
 
 

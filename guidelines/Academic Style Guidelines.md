@@ -101,6 +101,15 @@ Cuando después de dos puntos sigue una sigla técnica, mantener las mayúsculas
 
 **Excepción:** Cuando el término extranjero ya está ampliamente adoptado y no requiere énfasis (evaluar caso por caso).
 
+**Nombres botánicos (cátedra, 30/09/2026).** Van en `	extit{}` **tanto el binomio de la especie como el nombre de la familia**:
+
+- ✅ `\textit{Schinopsis lorentzii}`, `\textit{Apocynaceae}`
+- ❌ `Schinopsis lorentzii` en redonda, o `\textit{}` solo en el género
+- Los **nombres comunes** no van en cursiva: *quebracho colorado santiagueño*, *palo blanco*, *cebil colorado*
+- Los **códigos de especie** (SCLO, CAPA, ASQU, ANCO, HAIM) van en redonda o monoespaciada, nunca en cursiva
+
+En este trabajo hay 5 especies y 5 familias, todas en `Chapter2.tex` (distribución de campo) y `Chapter3.tex` (mapeo taxonómico).
+
 ### 3.2 Dónde NO usar itálica (V2 19 highlights)
 
 **Regla:** Todo \textit{...} debe justificar "aclara sigla en inglés". Si no, pasar a regular o a \texttt{} (§19).
@@ -418,15 +427,16 @@ Antes de considerar una sección terminada, verificar:
 - [ ] Fórmulas matemáticas con espaciado correcto (usar $+$ en lugar de + para operadores)
 - [ ] Sigla IA expandida la primera vez (inteligencia artificial (IA)), título sin sigla
 - [ ] Resumen limitado a proyecto + vínculo empresa + herramientas carrera
-- [ ] Formatos .las/.laz en regular, archivo literal con \texttt{}
+- [ ] Formatos y extensiones (`.las`, `.laz`, `.shp`, `.gpkg`) siempre con `\texttt{}`, nunca en cursiva (§15)
 - [ ] "de manera" en lugar de "de forma"
 - [ ] **Cada figura, imagen y tabla está en la misma subsección donde se la menciona por primera vez** (§17)
-- [ ] Figuras con caption de 2 líneas, ancho 0.85-0.92\textwidth
+- [ ] Figuras con caption de 2 líneas, ancho 0.85-0.92\textwidth (excepción en §17.2: `diagBloques` 0,62 y `fig3_1_pipeline_datos` 0,60, para cerrar comentarios de la correctora)
 - [ ] Sigla entre paréntesis inmediata al término (HSI)
 - [ ] Itálica solo para aclarar sigla en inglés, `batch_size` con \texttt{}
 - [ ] Sin conector "En conjunto," de relleno
 - [ ] Sin naranja en PDF entregado; pendientes en tracking versionado
-- [ ] Tablas con texto a la izquierda y punto final por oración; cabeceras sin "oprule" cortado y sin "-" suelto
+- [ ] Tablas con texto a la izquierda; **punto solo en celdas de texto, no en celdas numéricas**; cabeceras en **frase sin `\textsc{}`**; sin "oprule" cortado y sin "-" suelto
+- [ ] **Tablas con la fuente principal** (sin `\small`/`\footnotesize`/`\scriptsize`); log de LaTeX sin `Overfull \hbox` de tabla (§22)
 - [ ] Cap. 2 solo fuentes originales; preparación de datos (segmentación, emparejamiento, etiquetado) en Cap. 3
 - [ ] Cap. 2 sin hiperparámetros (reservados para Cap. 3)
 - [ ] Sin spoilers de resultados en Cap. 2 (comparaciones reservadas para Cap. 4)
@@ -440,7 +450,7 @@ Antes de considerar una sección terminada, verificar:
 **Cómo reemplazar:**
 - Usar `\emph{...}` para énfasis puntual.
 - Si funciona como subtítulo dentro del texto y se desea más jerarquía, preferir `\subsection*{...}` o `\subsubsection*{...}` (sin numeración), o `\emph{...}` si no se quiere crear un título.
-- En tablas, evitar `\textbf{...}` en celdas; usar formato regular o versalitas `\textsc{...}` si se necesita distinción leve. Cabeceras: usar `booktabs` con `\toprule`/`\midrule`/`\bottomrule` y texto en regular; no dejar `\oprule extbf-` cortado (V2 P21 "corregir" y P23/P26 "arreglar").
+- En tablas, la negrita se admite **únicamente en la fila de cabecera** (30/09/2026), no en el cuerpo de las celdas. Cabeceras: usar `booktabs` con `\toprule`/`\midrule`/`\bottomrule` y cada celda de cabecera dentro de `\textbf{...}`, en frase (mayúscula solo en la inicial). No usar `\textsc{}`: Palatino no tiene versalitas reales y LaTeX las simula escalando la fuente al 80%, con lo que las cabeceras parecían otra tipografía. No dejar `\oprule extbf-` cortado (V2 P21 "corregir" y P23/P26 "arreglar").
 
 **Ejemplos:**
 - ❌ `\textbf{Alcance ajustado:}`
@@ -461,6 +471,18 @@ Antes de considerar una sección terminada, verificar:
 
 **Nota portada:** En `portada.tex` el título debe ir sin siglas, con "inteligencia artificial" completo.
 
+**Criterio de qué siglas expandir (30/09/2026).** La regla de "primera vez" no aplica a todas por igual. Expandir por consenso produce ruido (nadie escribe "Unidad de Procesamiento de Gráficos"), y omitir por pereza deja siglas de proyecto sin explicar. Distinguir tres casos:
+
+| Categoría | Qué hacer | Ejemplos |
+|---|---|---|
+| **Herramienta o concepto propio del proyecto** | Expandir siempre en la primera mención | DVC (*Data Version Control*), DTM/DSM (*Digital Terrain Model*/*Digital Surface Model*), TIN (*Triangulated Irregular Network*), NMS (supresión de no máximos), SHAP (*SHapley Additive exPlanations*), macro-F1 |
+| **Sigla consagrada en el campo, de uso diario** | **No** expandir; se reconoce por la disciplina | GPU, CPU, EPSG, LAS, POSGAR, SIG, RGB |
+| **Sigla de Peak/estado (*status*) o título de figura** | No expandir | `EN CURSO`, `COMPLETO` |
+
+**Dónde expandir cuando la primera mención cae en una tabla.** Si una sigla aparece primero dentro de una tabla (por ejemplo, los parámetros de una etapa), el `caption` no alcanza: hay que expandir **en la celda** de esa tabla, porque el lector la ve antes que la prosa. En el Cap. 3, DTM, DSM, TIN y NMS se expandieron dentro de la Tabla 3.1 por esa razón.
+
+**Formato de la expansión:** el nombre en inglés va en `\textit{}` (§3.1), no en versalitas ni en negrita, porque lo que se aclara es el término en inglés del que viene la sigla.
+
 ---
 
 ## 14. Estructura del resumen
@@ -479,15 +501,18 @@ Antes de considerar una sección terminada, verificar:
 
 ## 15. Formatos de archivo
 
-**Regla:** Los formatos y extensiones de archivo se escriben con tipografía normal (regular), sin `\texttt{}` ni cursiva, cuando se mencionan como formato genérico.
+**Regla (corregida, María Carina Roldán 30/09/2026):** las extensiones de archivo van **siempre con `\texttt{}`**, se mencionen como formato genérico o como nombre literal. La cursiva queda reservada para aclarar sigla (§3.1).
 
 **Ejemplos:**
-- ❌ formato \texttt{.las}/\texttt{.laz} o \textit{.las}
-- ✅ formato .las/.laz (regular, punto incluido)
-- ❌ archivo \texttt{IA LIDAR Data 001.las} en descripción general
-- ✅ archivo \texttt{IA LIDAR Data 001.las} solo cuando es nombre literal de archivo concreto (con \texttt{}), pero formato genérico en regular
+- ✅ formato \texttt{.las}/\texttt{.laz} (LAS/LAZ)
+- ✅ formato \texttt{.shp}, \texttt{.gpkg}, \texttt{.csv}, \texttt{.parquet}
+- ✅ 2442 archivos \texttt{.laz} en formato punto 7 versión 1.4
+- ❌ "formato .las" en regular
+- ❌ \textit{.las} (cursiva sobre un formato)
 
-**Distinción:** Nombre literal de archivo concreto → \texttt{} (ej. \texttt{IA LIDAR Data 001.las}); mención del formato como concepto → regular (.las/.laz).
+**Qué cambió y por qué.** La versión anterior de esta regla, heredada de la corrección anterior, decía lo contrario: "los formatos se escriben con tipografía normal, sin `\texttt{}`... mención del formato como concepto → regular". La nueva correctora marcó **cinco menciones** de `.las`, `.laz` y `.shp` con la indicación uniforme "aplicar `\texttt{}`", sin excepciones ni distinciones. Cinco marcas concordantes y sin una sola excepción es criterio, no descuido, así que la regla se invierte.
+
+**Alcance de la inversión:** aplica a la extensión con punto (`.las`, `.laz`, `.shp`, `.gpkg`, `.csv`, `.parquet`). No aplica a las versiones de esos formatos dentro de la prosa ni a nombres de archivo concretos, que ya usaban `\texttt{}` antes.
 
 ---
 
@@ -507,7 +532,52 @@ Antes de considerar una sección terminada, verificar:
 
 **Regla (crítica):** Toda figura, imagen y tabla debe estar **en la misma subsección donde se la menciona por primera vez**. Aplica igual a figuras, tablas e imágenes. Una mención anticipada en otra subsección es una violación, aunque la referencia "correcta" exista después (V2 P17 + regla de Sebastián "ya pedido", 19/09/2026).
 
-**Verificación automática:** `python3 guidelines/.tmp/check_subseccion.py memoria/Chapters/Chapter*.tex` (incluido en `validate_all.sh`). Compara, para cada `\label`, la subsección de su primer `\ref` con la subsección donde está el objeto, y reporta las diferencias.
+**Verificación automática:** `python3 guidelines/scripts/check_subseccion.py memoria/Chapters/Chapter*.tex` (incluido en `validate_all.sh`). Compara, para cada `\label`, la subsección de su primer `\ref` con la subsección donde está el objeto, y reporta las diferencias.
+
+**Verificación en el PDF renderizado (obligatoria):** la comprobación anterior mira el **fuente**, y el fuente miente. Un flotante `[htbp]` puede estar en la subsección correcta en el `.tex` y renderizarse en la siguiente. Hay que verificar además sobre el PDF: `python3 guidelines/scripts/check_rendered.py`, que compara la posición real (página + coordenada *y*) de cada pie de figura y cabecera de tabla contra el último título que la precede. Esta verificación detectó dos escapes que el chequeo de fuente daba por buenos (Fig. 3.1 y Fig. 3.8 en el Cap. 3).
+
+Al medir sobre el PDF hay que descartar dos fuentes de falso positivo: los **encabezados de página** (el título de sección se repite arriba de cada hoja) y las **páginas de índice** (el índice también lista los títulos).
+
+**Solución estructural: `\FloatBarrier` (no pinning manual).** Fijar un flotante con `[H]` es un juego perdido: cada vez que cambia la paginación —y cambia con cada corrección de tamaño de tabla, de caption o de párrafo— los flotantes libres vuelven a escapar. La solución es impedir que crucen el límite de subsección:
+
+```latex
+% En el preámbulo:
+\usepackage{placeins}
+
+% Antes de cada \subsection:
+\FloatBarrier
+\subsection{...}
+```
+
+Con `\FloatBarrier` antes de las 17 subsecciones del Cap. 3, las 13 figuras y tablas quedaron en su subsección y se mantuvo el número de páginas. `check_subseccion.py` sigue siendo útil como primera pasada barata, pero no sustituye a `check_rendered.py`.
+
+### 17.2 Corrección 2026-10-01: el hueco de página era el flotante, no la figura
+
+La afirmación de arriba —que pinning manual es "un juego perdido"— **no se sostiene al medirlo**. El diagnóstico anterior atribuyó los huecos a figuras "más altas que el espacio restante", y de ahí la conclusión de que había que encogirlas. Eso estaba equivocado.
+
+**Un flotante `[htbp]` no se coloca en línea.** LaTeX difiere la decisión de ubicación hasta el cierre de página, así que el objeto se va a la página siguiente **aunque quede espacio suficiente en la actual**. Medido: la Fig. 3.5 ocupa 283pt y la página tenía 326pt libres después de su párrafo de referencia; nunca se le ofreció ese espacio.
+
+**Qué se hizo (Cap. 3):** `Fig. 3.5` (`fig:arquitectura`) y `Tabla 3.5` (`tab:ejemplo_predicciones`) de `[htbp]` a `[H]`, **conservando el `\FloatBarrier`** de las 17 subsecciones. Resultado medido:
+
+| | antes | después |
+|---|---|---|
+| Páginas | 45 | **43** |
+| Huecos >90pt en Cap. 3 | 4 (888pt) | **2 (513pt)** |
+
+Los dos huecos que quedan son p28 (102pt, Fig. 3.2) y p39 (411pt), que es el cierre normal del capítulo. **No se cortó ningún párrafo** y los 21 objetos siguen en su subsección (`check_rendered.py` OK).
+
+**Regla: antes de encoger una figura para tapar un hueco, comprobar el especificador de flotación.** Convertir en `[H]` todo sin medir es contraproducente: hacerlo a los 7 flotantes del Cap. 3 subió el total de huecos de 888pt a 991pt. La conversión es quirúrgica, objeto por objeto y midiendo.
+
+**Excepción a la banda de ancho 0,85–0,92.** Dos figuras quedan fuera de la banda a propósito, para cerrar comentarios explícitos de María Carina Roldán:
+
+| Figura | Ancho | Comentario que cierra |
+|---|---|---|
+| `diagBloques` (Cap. 1) | 0,62 | #3 — hueco de 353pt bajo la figura |
+| `fig3_1_pipeline_datos` (Cap. 3) | 0,60 | P6 — hueco de 360pt antes de la figura |
+
+El criterio es que **un comentario puntual de la correctora le gana a una banda de estilo interna**: la alternativa era dejar un hueco de ~350pt, que es lo que la corrección rechazaba. `fig1_1_CHM` en 0,70 no es excepción: la propia recomendación de esta sección pide CHM angosto. `fig3_6_sistema` en 0,72 es la figura de referencia de estilo y no se modifica.
+
+**No "normalizar" estos anchos sin releer este apartado.** Subirlos a la banda reabre los dos huecos de ~350pt.
 
 **Cómo se corrige:** mover el objeto a la subsección de su mención, o quitar la mención anticipada (no las dos). Las introducciones de capítulo o sección **no** referencian figuras ni tablas (§29): la referencia va en la subsección donde el objeto reside.
 
@@ -570,7 +640,8 @@ La figura~\ref{fig:densidad} muestra la distribución de densidad por tile (medi
 
 **Ejemplos:**
 - ❌ \texttt{batch size} o \textit{batch size} genérico → ✅ \texttt{batch\_size} si es el parámetro literal, o "tamaño de lote" / batch size en regular si es concepto
-- ❌ \texttt{.las}/ \textit{.las} como formato genérico → ✅ .las en regular (ver §15); solo el archivo concreto \texttt{IA LIDAR Data 001.las} con \texttt{}
+- ✅ `.las`/`.laz`/`.shp` con `\texttt{}` **también** cuando se mencionan como formato genérico (regla revisada, ver §15); nunca en cursiva
+- ❌ \textit{.las} (cursiva sobre una extensión)
 - ❌ \textit{DataLoader}, \textit{LayerNorm}, \textit{torch-geometric}, \textit{RandomForestClassifier} en itálica → ✅ regular; usar \texttt{} solo si es literal de código invocado, no como mención genérica de librería
 - ❌ \textit{point clouds} genérico → ✅ point clouds en regular
 
@@ -603,14 +674,96 @@ La figura~\ref{fig:densidad} muestra la distribución de densidad por tile (medi
 
 ---
 
-## 22. Tablas: alineación y puntuación
+## 22. Tablas: alineación, tamaño de fuente y puntuación
 
-**Regla:** Todos los textos de las filas de la tabla se alinean a la izquierda (no justificar) para evitar espacios estirados entre palabras. Cada oración en celdas finaliza con punto.
+**Regla:** Todos los textos de las filas de la tabla se alinean a la izquierda (no justificar) para evitar espacios estirados entre palabras.
+
+**Regla de punto final (corrección María Carina Roldán, 30/09/2026):** el punto final va en las celdas cuyo contenido es **texto** (una oración o una frase). **No** va en las celdas cuyo contenido es un **valor numérico**.
+
+- ✅ celda de texto: `54 tiles, balance entre memoria y solape para deduplicación.`
+- ❌ celda numérica: `0,86.` → ✅ `0,86`
+- ❌ celda numérica: `n_estimators 100, max_depth 10, class_weight balanced.` → quitar el punto: no es una oración completa
+
+La redacción anterior ("cada oración en celdas finaliza con punto") era demasiado absoluta y llevaba a poner punto en celdas que solo contienen un número, que es exactamente lo que la corrector marcó en la Tabla 3.5 (columna `Prob. Subdominante`: `0,86.`, `0,50.`, `0,77.`). Criterio: si al leer la celda sola no hay una oración, no lleva punto.
+
+**Regla de cabeceras (corrección de María Carina Roldán, 30/09/2026):** las cabeceras van **en negrita y en frase**, con mayúscula solo en la inicial, en la misma fuente y tamaño del cuerpo. **No usar `\textsc{}`.**
+
+- ✅ `\textbf{Modelo} & \textbf{Librería} & \textbf{Hiperparámetros base}`
+- ❌ `\textsc{Modelo}` (versalitas)
+- ❌ `MODELO` en caja alta manual
+
+**Por qué (esto no es PURISMO):** el `.cls` de la tesis carga `\RequirePackage{palatino}` (`MastersDoctoralThesis.cls:205`), y Palatino **no tiene versalitas reales**. LaTeX las simula escalando la misma fuente al 80%, de modo que las cabeceras en `\textsc` se embeben como `URWPalladioL-Roma` a **8.7pt** mientras el cuerpo va a **10.9pt**. Misma familia tipográfica, distinto tamaño: el resultado se lee como una tipografía diferente y descuadró el formato de tabla respecto del resto del documento, que fue la observación de la corrector ("puede ser que sea una fuente distinta a la de la plantilla?"). Verificable con `page.get_fonts()` sobre el PDF.
+
+**Nota sobre figuras:** las figuras importadas como PDF desde herramientas externas traen **Arial, Helvetica o Computer Modern** embebidos, no Palatino. Se regeneran en Palatino.
+
+### 17.1 Regla obligatoria: versionar el código que genera las figuras
+
+**Regla:** toda figura que se genere por código (script, `.dot` de Graphviz, notebook) debe tener **su archivo generador versionado junto a la figura**, en `memoria/Figures/`. El `.pdf` o `.png` que se incrusta es un *artefacto*: no se edita a mano.
+
+**Por qué es obligatoria:** la corrección de María Carina Roldán (30/09/2026) pidió cambiar el separador decimal dentro de la Fig. 3.1 (`2.0m`, `0.5m`, `0.8`, `3.0`, `7.0`, `4.5 GB`) y de la Fig. 3.5 (`Dropout 0.7`, `weight_decay 0.001`). Esos valores **no están en el `.tex`**: quedan congelados dentro del PDF de la imagen, que LaTeX no puede editar. Sin el código generador la corrección era imposible y había que redibujar la figura entera a ciegas, leyendo el contenido de la imagen para reconstruirlo. Con el código, se corrigen y se regeneran.
+
+**Protocolo del repo: Graphviz.** Las figuras del Capítulo 3 se generan con **Graphviz desde un `.dot`**, no con Python ni con matplotlib. Ya existían `fig3_5_entrenamiento.dot`, `fig3_6_sistema.dot` y `fig3_7_inferencia.dot`; se agregaron `fig3_1_pipeline_datos.dot` y `fig3_4_arquitectura.dot`.
+
+```bash
+cd memoria/Figures
+dot -Tpdf fig3_1_pipeline_datos.dot -o fig3_1_pipeline_datos.pdf
+dot -Tpng fig3_1_pipeline_datos.dot -o fig3_1_pipeline_datos.png
+```
+
+**`fig3_6_sistema.dot` es la figura de referencia de estilo** (no modificarla sin acuerdo): de ahí salen `fontname="Helvetica"`, `margin="0.25,0.15"`, `nodesep=0.45`, `ranksep=0.5`, `arrowsize=1.3`, `penwidth=2` y la paleta `#e6f0fb` / `#cfe3fa` / `#a9cdf5` / `#f5e6a3` / `#7fb3ef`. Las figuras nuevas copian esos parámetros. **Helvetica en las figuras es lo correcto**: el cuerpo del texto va en Palatino (`\RequirePackage{palatino}` en el `.cls`), pero las figuras tienen su propia convención y mezclar Palatino adentro las hace ver distintas.
+
+**El tamaño del texto en el documento lo fija el ancho del lienzo, no el `fontsize`.** Como `\includegraphics` escala la figura al ancho del texto y el lienzo crece en la misma proporción que la fuente, aumentar el `fontsize` del `.dot` no agranda la letra final. La fórmula es:
+
+```
+letra_final ≈ fontsize × (fracción × textwidth) / ancho_del_lienzo
+```
+
+Para agrandar la letra hay que **angostar el lienzo**, y eso se logra partiendo etiquetas largas en más líneas o reduciendo `margin` y `nodesep`. Ejemplo real: la Fig. 3.5 pasó de 746 pt a 538 pt de lienzo partiendo `weight_decay 0,001` en dos líneas, y la letra pasó de 7,3 pt a 10,2 pt.
+
+**Graphviz no hace boustrophedon.** Con `rank=same`, cada fila se reacomoda para minimizar cruces y el grafo se convierte en una escalera que se corre a la derecha. Medido en la Fig. 3.1:
+
+| Disposición | Lienzo | Letra a 0,92 |
+|---|---|---|
+| Cadena vertical de 8 | 530×791 | 9,3 pt |
+| Serpentina de 3 por fila | 1241×387 | 4,6 pt (ilegible) |
+| Serpentina de 2 por fila | 970×498 | 5,9 pt (ilegible) |
+| **Dos columnas de 4, filas emparejadas** | **464×498** | **12,3 pt** ← la que sirve |
+
+La que funciona es emparejar las filas dos a dos con `rank=same`, que además elimina el triángulo de espacio muerto que dejaba la cadena vertical.
+
+**Cómo se cumple:**
+1. El `.dot` va junto a la figura, en `memoria/Figures/`, con el comando de regeneración en las primeras líneas.
+2. Se versionan **el `.dot` y el `.pdf`**: el `.pdf` para que el documento compile sin depender de Graphviz, el `.dot` para que la figura se pueda corregir.
+3. Al regenerar, comprobar el resultado.
+
+**Verificación de una figura regenerada:**
+```python
+import pymupdf, re
+d = pymupdf.open('memoria/Figures/fig3_1_pipeline_datos.pdf')
+t = ' '.join(' '.join(p.get_text().split()) for p in d)
+print(sorted(set(re.findall(r'(?<![\d.])\d+\.\d+(?![\d])', t))))   # debe ser []
+print(d[0].rect.width, d[0].rect.height)   # para calcular la letra final
+```
+
+**Regla de tamaño de fuente en tablas (cátedra, 30/09/2026):** la fuente de la tabla debe ser **del mismo tamaño que la fuente principal** del documento. No usar `\small`, `\footnotesize`, `\scriptsize` ni `\tiny` dentro de `table`.
+
+- ❌ `\begin{table}...\small\begin{tabular}...` → fuente menor que la del texto
+- ✅ sin declaración de tamaño: la tabla hereda la fuente principal
+
+**Cómo hacer entrar una tabla sin reducir la fuente:** agrandar la fuente aumenta el ancho necesario, así que la corrección es ajustar la *caja*, no la tipografía, en este orden:
+1. **Reducir `\tabcolsep`** (padding horizontal). El default es `6pt`, que con 4 columnas suma casi 1,7 cm. `2pt`–`2.5pt` es lo que ya usan los capítulos 1 y 2. Definirlo una vez por capítulo, antes de la primera tabla: `\setlength{\tabcolsep}{2.5pt}`.
+2. **Redistribuir anchos `p{...}`** que ocupen el ancho disponible sin pasarse de `\textwidth` (con la geometría de esta tesis, ~13,7 cm útiles).
+3. **Recortar/redactar el texto de las celdas** como último recurso, no la fuente.
+
+**Verificación:** el log de LaTeX debe quedar sin `Overfull \hbox` asociado a una tabla:
+```bash
+grep 'Overfull \hbox' memoria/memorianueva.log
+```
 
 **LaTeX:**
 - Usar `p{...}` con `>{\raggedright\arraybackslash}p{...}` para alineación izquierda
 - Evitar `l` centrado que estira espacios
-- Cabeceras: usar `\toprule`, `\midrule`, `\bottomrule` de `booktabs`; texto en regular (no `\textbf{}`), sin guión suelto `-` ni `oprule` cortado. Ej: `\toprule \textsc{Framework} & \textsc{Versión} & ... \\ \midrule` (V2 P21/P26 "corregir"/"arreglar" por `oprule extbf-` cortado)
+- Cabeceras: usar `\toprule`, `\midrule`, `\bottomrule` de `booktabs`; cada celda de cabecera en `\textbf{...}`, en frase (mayúscula solo en la inicial) y con la fuente del cuerpo; **nunca `\textsc{}`**. Sin guión suelto `-` ni `oprule` cortado. Ej: `\toprule Framework & Versión & ... \\ \midrule` (V2 P21/P26 "corregir"/"arreglar" por `oprule extbf-` cortado)
 
 **Ejemplos:**
 - ❌ `p{2.6cm}` con texto justificado y sin punto
@@ -652,9 +805,11 @@ La figura~\ref{fig:densidad} muestra la distribución de densidad por tile (medi
 
 ## 25. Separación por capítulos: fuente vs preparación (V2 P22 — regla crítica)
 
+**Nota (30/09/2026):** no llamar "datos de terceros" a este conjunto. Los datos los provee el INTA Yuto en el marco de la vinculación con el LSE de la FIUBA, o sea que son datos del INTA, no propios del trabajo. La corrección de María Carina Roldán márcó esta ambigüedad: la guía decía "datos de terceros" y el documento llegó a afirmar que eran de terceros y propios en la misma oración.
+
 **Regla:** Cap. 2 describe **únicamente** la fuente de los datos y sus características originales (origen, formato, tamaño, n, distribución por clase). **Toda operación de preparación sobre esos datos** (segmentación de árboles individuales, emparejamiento con etiquetas de campo, etiquetado, construcción de `tree_features.parquet`, agrupación en grupo ecológico, partición espacial) corresponde a **Cap. 3 (Diseño e implementación)**.
 
-**Por qué:** Cap. 2 responde "¿qué datos de terceros existen?", Cap. 3 responde "¿qué hice con esos datos para construir el conjunto de trabajo?".
+**Por qué:** Cap. 2 responde "¿qué datoshay y de dónde vienen?", Cap. 3 responde "¿qué hice con esos datos para construir el conjunto de trabajo?".
 
 **Ejemplos:**
 - ❌ En 2.2: "La distribución tras el empalme con 38 individuos es 22, nueve..." y "La partición espacial es contigua en y con tres pliegues..." → ✅ Mover a Cap. 3: "3.2 Preparación de datos: emparejamiento, etiquetado y partición"
@@ -683,7 +838,7 @@ La figura~\ref{fig:densidad} muestra la distribución de densidad por tile (medi
 
 **Regla integrada de tablas:**
 
-1. **Cabecera sin cortar:** No dejar `\toprule` cortado (`oprule`), `extbf-` suelto ni celdas a medio partir entre páginas. Usar `longtable` o `supertabular` si la tabla ocupa >0,6 páginas; de lo contrario, ajustar `p{...}` y reducir interlineado con `\small` o `\footnotesize` sin romper filas.
+1. **Cabecera sin cortar:** No dejar `\toprule` cortado (`oprule`), `extbf-` suelto ni celdas a medio partir entre páginas. Usar `longtable` o `supertabular` si la tabla ocupa >0,6 páginas; de lo contrario, ajustar `p{...}` y `\tabcolsep` sin romper filas. **Nunca reducir el tamaño de la fuente** (ver §22, regla de cátedra 30/09/2026).
 2. **No cortar párrafo:** La tabla no debe insertarse en medio de un párrafo. Estructura obligatoria: párrafo completo → referencia → tabla → párrafo siguiente (nuevo). No: mitad de párrafo → tabla → resto del párrafo (V2 P26 "la tabla no debe cortar un párrafo").
 3. **Ajuste de altura:** Si la tabla roza el margen inferior, moverla completa a la página siguiente con `[htbp]` + `\needspace`.
 
@@ -749,14 +904,14 @@ La tabla 2.2 resume la composición por nivel.
 
 ## 31. Kit de validación automática (nuevo)
 
-**Propósito:** Minimizar correcciones en la próxima entrega. Cada regla tiene un script en `guidelines/.tmp/` que falla en CI local si hay violación.
+**Propósito:** Minimizar correcciones en la próxima entrega. Cada regla tiene un script en `guidelines/scripts/` que falla en CI local si hay violación.
 
 **Uso:**
 ```bash
 # Validar todo antes de commit
-bash guidelines/.tmp/validate_all.sh
+bash guidelines/scripts/validate_all.sh
 # o regla por regla
-python3 guidelines/.tmp/check_italica.py memoria/Chapters/Chapter2.tex
+python3 guidelines/scripts/check_italica.py memoria/Chapters/Chapter2.tex
 ```
 
 **Mapa rápido (§ → script):**
@@ -771,9 +926,21 @@ python3 guidelines/.tmp/check_italica.py memoria/Chapters/Chapter2.tex
 | 27 | Tablas cabecera rota | `check_tablas.py` | `oprule`, `extbf` sin `\`, tabla que corta párrafo |
 | 10/29 | Intro sin citas | `check_intro_citas.py` | `(tabla \ref` en primeros 8 líneas de cada `\chapter` |
 | 7/28 | Viudas/párrafo largo | `check_parrafos.py` | párrafos >10 líneas, última línea <10 chars |
-| 17 | Figura en su subsección | `check_subseccion.py` | objeto en subsección distinta de su primer `\ref` |
+| 17 | Figura en su subsección (fuente) | `check_subseccion.py` | objeto en subsección distinta de su primer `\ref` |
+| 17 | Figura en su subsección (**PDF renderizado**) | `check_rendered.py` | posición real (página + *y*) del pie de figura contra el último título que la precede; detecta escapes de `[htbp]` que el fuente no muestra |
+| Todas | Auditoría genérica de reglas | `audit_chapter.py` | aplica ~20 reglas mecánicas (§1, §2, §3, §4, §5, §6, §9, §10, §12, §15, §16, §19, §20, §21, §22) y lista hallazgos con línea |
+| 28 | Longitud de párrafos (líneas reales) | `parrafos_largos.py` | mide líneas renderizadas en el PDF, agrupando por salto vertical; descarta las estimaciones por caracteres, que no son confiables |
+| Todas | Caracteres corruptos | `check_caracteres.py` | ideogramas CJK, hiragana, katakana o hangul en el texto versionado. **Es el primer check del flujo**: si hay caracteres corruptos, todo lo demás es ruido. Un trabajo en castellano nunca los lleva; aparecen al pegar texto de otro idioma o al truncar una palabra en una edición automática, y son fáciles de no ver en un diff porque se leen como si fueran parte de la palabra |
 
-Ver `guidelines/.tmp/README.md` para detalles de cada script y falsos positivos permitidos.
+**Estos scripts están versionados** en `guidelines/scripts/`. Hasta el 02/10/2026 vivían en `guidelines/.tmp/`, que el patrón `.*/` del `.gitignore` excluía: un clon del repositorio no los contenía y las reglas de §31 y el flujo de §32 dependían de archivos que solo existían en la máquina donde se redactó. `validate_all.sh` se autolocaliza con `${BASH_SOURCE[0]}`, de modo que funciona desde cualquier directorio de trabajo.
+
+**Alcance de la validación (02/10/2026).** `validate_all.sh` pasó a cubrir los cuatro capítulos del cuerpo. Antes, `check_italica`, `check_monoespaciado`, `check_decimales`, `check_tablas`, `check_figuras` y `check_parrafos` solo recibían `Chapter1.tex` y `Chapter2.tex`, y `check_subseccion` solo llegaba a `Chapter3.tex`: una violación en el Cap. 3 o en el Cap. 4 pasaba inadvertida.
+
+`audit_chapter.py` queda **fuera del gate**: es una lista de revisión (`revisar si aclara sigla`), no un verificador binario, y varias de sus reglas están pensadas para inspección manual. Como gate dejaría el validador permanentemente en rojo, que es peor que no tenerlo. Uso por capítulo: `python3 guidelines/scripts/audit_chapter.py memoria/Chapters/ChapterN.tex`.
+
+**Hallazgo conocido y aceptado (02/10/2026).** `check_figuras.py` falla en `Chapter3.tex`: `fig3_6_sistema` y `fig3_7_inferencia` son figuras consecutivas sin párrafo entre medio, que §17 marca como figuras pegadas. Se midió el costo de insertar el párrafo: el documento pasa de 47 a 49 páginas y abre un hueco de 218--232 pt en la impresa 36, contra los 205 pt que la correctora marcó una vez. El remedio resulta peor que la falta y la corrección nunca lo señaló, así que se deja como está.
+
+Ver `guidelines/scripts/README.md` para detalles de cada script y falsos positivos permitidos.
 
 ---
 
@@ -842,7 +1009,7 @@ head -n 10 memoria/Chapters/Chapter2.tex | grep -n "tabla \\\\ref"
 grep -n -A1 "end{figure}" memoria/Chapters/Chapter2.tex | grep "begin{figure}"
 ```
 
-Para validación completa: `bash guidelines/.tmp/validate_all.sh` (ver `guidelines/.tmp/README.md`).
+Para validación completa: `bash guidelines/scripts/validate_all.sh` (ver `guidelines/scripts/README.md`).
 
 ---
 
@@ -853,11 +1020,11 @@ Para validación completa: `bash guidelines/.tmp/validate_all.sh` (ver `guidelin
 **Flujo 3 pasos (5 min):**
 ```bash
 # 1. Validar (falla si hay violación)
-bash guidelines/.tmp/validate_all.sh
+bash guidelines/scripts/validate_all.sh
 # 2. Auto-fix mecánico donde es seguro (prefijos, decimales texto, oprule)
-bash guidelines/.tmp/validate_all.sh --fix   # o python3 guidelines/.tmp/check_prefijos.py --fix
+bash guidelines/scripts/validate_all.sh --fix   # o python3 guidelines/scripts/check_prefijos.py --fix
 # 3. Re-validar + compilar
-bash guidelines/.tmp/validate_all.sh && cd memoria && latexmk -pdf memorianueva.tex
+bash guidelines/scripts/validate_all.sh && cd memoria && latexmk -pdf memorianueva.tex
 ```
 
 **Quick Fix Table — los 16 no-corregidos del testeo → comando:**
@@ -877,8 +1044,8 @@ bash guidelines/.tmp/validate_all.sh && cd memoria && latexmk -pdf memorianueva.
 | 16 | `5.0` texto | `5,0` (mantener `LAS 1.2`, literales `0.001`) | `sed` | `check_decimales.py --fix` |
 
 **Idea adicional propuesta (no solo más reglas):** 
-- **Pre-commit hook** `guidelines/.tmp/hooks/pre-commit` que bloquea `git commit` si `validate_all.sh` falla (ver `guidelines/.tmp/hooks/`).
-- **Checklist imprimible** `guidelines/.tmp/CHECKLIST.md` para marcar a mano antes de `git push`.
+- **Pre-commit hook** `guidelines/scripts/hooks/pre-commit` que bloquea `git commit` si `validate_all.sh` falla (ver `guidelines/scripts/hooks/`).
+- **Checklist imprimible** `guidelines/scripts/CHECKLIST.md` para marcar a mano antes de `git push`.
 - **Modo `--fix` en 4 scripts mecánicos** para que el agente corrija solo sin tocar contenido intelectual.
 
 ---
@@ -913,7 +1080,7 @@ bash guidelines/.tmp/validate_all.sh && cd memoria && latexmk -pdf memorianueva.
 17. Resumen acotado a proyecto + vínculo + herramientas
 18. Formatos .las/.laz en regular, archivo literal con \texttt{}
 19. "de manera" en lugar de "de forma"
-20. Figuras en misma subsección que su referencia, cerca y sin pegar (párrafo entre medio), ancho 0.85-0.92\textwidth
+20. Figuras en misma subsección que su referencia, cerca y sin pegar (párrafo entre medio), ancho 0.85-0.92\textwidth (excepción en §17.2: `diagBloques` 0,62 y `fig3_1_pipeline_datos` 0,60, para cerrar comentarios de la correctora)
 21. Sigla (HSI) inmediata al término
 22. Monoespaciado reservado a literales del sistema propio (\texttt{batch\_size}); genéricos en regular
 23. Conector "En conjunto," eliminado; frases redundantes ("Todo lo propio...") eliminadas

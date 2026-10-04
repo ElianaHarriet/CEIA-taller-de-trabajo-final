@@ -1,15 +1,234 @@
-% Chapter Template
+\chapter{Ensayos y resultados}
 
-\chapter{Ensayos y resultados} % Main chapter title
+\label{Chapter4}
 
-\label{Chapter4} % Change X to a consecutive number; for referencing this chapter elsewhere, use \ref{ChapterX}
-Todos los capítulos deben comenzar con un breve párrafo introductorio que indique cuál es el contenido que se encontrará al leerlo.  La redacción sobre el contenido de la memoria debe hacerse en presente y todo lo referido al proyecto en pasado, siempre de modo impersonal.
+\setlength{\intextsep}{8pt}
+
+En este capítulo se presenta la evaluación del sistema implementado. Se describe primero el plan de evaluación, con las decisiones metodológicas que gobiernan la medición del desempeño; después se exponen los resultados en los dos niveles taxonómicos evaluados, el aporte de la información espectral y la comparación con el estado del arte. Todos los modelos se evalúan bajo un mismo esquema de partición espacial, de manera que las diferencias observadas entre ellos no dependan del reparto de los datos.
 
 %----------------------------------------------------------------------------------------
-%	SECTION 1
+%	PLAN DE EVALUACIÓN
 %----------------------------------------------------------------------------------------
 
-\section{Pruebas funcionales del hardware}
-\label{sec:pruebasHW}
+\section{Plan de evaluación}
+\label{sec:plan-evaluacion}
 
-La idea de esta sección es explicar cómo se hicieron los ensayos, qué resultados se obtuvieron y analizarlos.
+La evaluación se apoya en una métrica primaria, el macro-F1, definido como el promedio no ponderado de la medida F1 calculada de manera independiente para cada clase. Se eligió como métrica primaria, y no la exactitud global, porque la distribución de las 38 etiquetas evaluables es desigual, con 23 individuos del grupo dominante y 15 del subdominante. Con una distribución de ese tipo la exactitud global premia a la clase mayoritaria y oculta el desempeño en la minoritaria, mientras que el macro-F1 da igual peso a las dos clases.
+
+Como métricas secundarias se reportan la exactitud balanceada, que es el promedio de la exhaustividad por clase; el micro-F1, que es el promedio ponderado por la cantidad de casos de cada clase; el F1 de cada clase por separado; y la matriz de confusión, que registra los cruces entre la clase verdadera y la clase asignada y permite distinguir el error por exceso del error por defecto.
+
+La partición de los datos no es aleatoria sino espacial. En un bosque los individuos próximos comparten micrositio, especie dominante y estructura de dosel, y generan por ello valores muy próximos en las variables derivadas del punto y de la copa.
+
+Un reparto aleatorio situaría vecinos en el conjunto de prueba y el modelo podría reconocer el micrositio en lugar de la clase, con lo que la estimación del desempeño resultaría inflada.
+
+Por esa razón los 38 individuos con etiqueta se agruparon en tres subconjuntos disjuntos, denominados folds, que la spatial cross-validation utiliza por turnos: en cada ronda uno de los tres subconjuntos cumple el papel de conjunto de prueba y los otros dos el de conjunto de entrenamiento, y el desempeño final resulta del promedio de las tres rondas. Cada fold es una franja contigua en la coordenada $y$, de modo que el sitio queda dividido en franjas sur, centro y norte. La franja norte se reserva además como \textit{hold-out}, es decir un conjunto que no participa del entrenamiento ni del ajuste de hiperparámetros, y que aporta la única estimación disponible sobre terreno que el modelo no vio. La implementación del reparto y la verificación de la ausencia de fuga de información entre conjuntos se describen en la sección~\ref{sec:entrenamiento}.
+
+Los resultados se reportan en dos niveles taxonómicos. El primero es el grupo ecológico, con dos clases, que es el nivel que el sistema entrega. El segundo es la especie, con cinco clases, que se mantiene como resultado en borrador. La distinción es relevante porque en este conjunto la familia botánica es uno a uno con la especie, de modo que agregar el nivel familia no aportaría resolución adicional.
+
+Los umbrales de aceptación adoptados en este trabajo son un macro-F1 mínimo de 0,70 para el nivel de grupo ecológico y de 0,60 para el nivel de especie, este último aspiracional. El Project Charter fija esos mismos dos valores para los niveles de familia y de especie, pero no para el grupo ecológico, que es el nivel que aquí se evalúa y que adopta por extensión el umbral de familia.
+
+Ninguno de los dos niveles se considera alcanzado por el solo hecho de promediar los folds. La spatial cross-validation produce una dispersión entre franjas relevante, y el resultado depende además de la semilla de inicialización. Por esa razón todo valor se acompaña de su desvío entre folds, y el modelo canónico se reentrenó con cuatro semillas para medir la varianza asociada, en cumplimiento del requisito de reporte del Charter.
+
+El tamaño efectivo de la evaluación es de 38 de los 48 individuos del inventario de campo. La diferencia no es un recorte arbitrario sino la consecuencia de los umbrales del segmentador, que no aísla los árboles de menor porte, según se detalla en la sección~\ref{sec:alcance}. Como la limitación afecta al denominador y no al clasificador, las cifras de este capítulo miden el desempeño sobre los árboles que la segmentación efectivamente entrega, y no sobre la población completa del predio.
+
+%----------------------------------------------------------------------------------------
+%	EVALUACIÓN DEL MODELO
+%----------------------------------------------------------------------------------------
+
+\section{Evaluación del modelo}
+\label{sec:evaluacion-modelo}
+
+Los resultados se presentan primero en el nivel de grupo ecológico y luego en el nivel de especie. El punto de comparación para la decisión es la prueba en la franja norte, la única estimación disponible sobre una zona que el modelo no vio en el entrenamiento.
+
+\subsection{Nivel de grupo ecológico}
+\label{subsec:grupo}
+
+La tabla~\ref{tab:grupo-modelos} resume el desempeño de los cuatro modelos evaluados en el nivel de grupo ecológico. El Random Forest alcanza un macro-F1 de 0,705 en la spatial cross-validation, con un desvío de 0,109 entre folds y una exactitud balanceada de 0,774. Es el único modelo que supera el umbral de 0,70 en la media de los folds.
+
+\begin{table}[H]
+\centering
+\setlength{\tabcolsep}{2pt}
+\caption{Desempeño en el nivel de grupo ecológico.}
+\label{tab:grupo-modelos}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.1cm} >{\centering\arraybackslash}p{1.8cm} >{\centering\arraybackslash}p{1.9cm} >{\centering\arraybackslash}p{2.4cm} >{\centering\arraybackslash}p{2.2cm}}
+\toprule
+\textbf{Modelo} & \textbf{macro-F1} & \textbf{Desvío} & \textbf{Exactitud balanceada} & \textbf{macro-F1 en la franja norte} \\
+\midrule
+Random Forest & 0,705 & 0,109 & 0,774 & 0,580 \\
+XGBoost (por defecto) & 0,576 & 0,188 & 0,667 & 0,485 \\
+PointNet++ & 0,567 & 0,044 & 0,585 & 0,400 \\
+LightGBM & 0,386 & 0,026 & 0,500 & 0,400 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El desempeño del XGBoost requiere una precisión, porque el ajuste de hiperparámetros modifica la comparación. El valor de 0,576 de la tabla corresponde a la configuración por defecto; con la configuración seleccionada por la búsqueda descrita en la sección~\ref{sec:entrenamiento}, ese modelo alcanza 0,636. La distancia con Random Forest se reduce de 0,129 a 0,069, y aun así el modelo canónico del sistema es Random Forest.
+
+LightGBM y PointNet++ se comportan de manera distinta en la prueba de la franja norte. Ambos asignan la etiqueta dominante a la totalidad de los 12 individuos de prueba, con lo que su exactitud balanceada cae a 0,500 y el F1 de la clase subdominante se anula. La tabla~\ref{tab:grupo-confusion} muestra el conteo de aciertos y errores del modelo canónico en los dos escenarios evaluados.
+
+\begin{table}[H]
+\centering
+\setlength{\tabcolsep}{2.5pt}
+\caption{Matriz de confusión del modelo canónico en el nivel de grupo ecológico; la diagonal recoge los aciertos.}
+\label{tab:grupo-confusion}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.4cm} >{\centering\arraybackslash}p{3.2cm} >{\centering\arraybackslash}p{3.2cm}}
+\toprule
+\multicolumn{3}{l}{\textbf{Random Forest}} \\
+\midrule
+\multicolumn{3}{l}{\textbf{Tres folds}} \\
+ & \multicolumn{2}{c}{\textbf{Clase asignada}} \\
+\cmidrule(lr){2-3}
+\textbf{Clase verdadera} & \textbf{Dominante} & \textbf{Subdominante} \\
+\midrule
+Dominante & 14 & 9 \\
+Subdominante & 2 & 13 \\
+\midrule
+\multicolumn{3}{l}{\textbf{Franja norte}} \\
+ & \multicolumn{2}{c}{\textbf{Clase asignada}} \\
+\cmidrule(lr){2-3}
+\textbf{Clase verdadera} & \textbf{Dominante} & \textbf{Subdominante} \\
+\midrule
+Dominante & 3 & 5 \\
+Subdominante & 0 & 4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+En la validación cruzada, de los 23 individuos dominantes se recuperan 14 y nueve pasan al subdominante, mientras que el error inverso es mucho menor, con 2 de 15 casos. En la prueba de la franja norte el desequilibrio se acentúa: la precisión de la clase dominante es 1,000 pero su exhaustividad baja a 0,375, es decir el modelo recupera tres de ocho individuos y asigna los cinco restantes al subdominante. Ninguno de los cuatro subdominantes fue clasificado como dominante. El modelo resulta por ello conservador con la clase dominante y rechaza de manera sistemática a los individuos que la superan.
+
+El entrenamiento sobre los 38 individuos arroja un macro-F1 de 0,972, con los 23 dominantes correctamente asignados y un único error entre los subdominantes. Esa cifra no constituye un resultado de desempeño sino una referencia de sobreajuste: la diferencia de 0,392 respecto del valor del hold-out es la magnitud de la brecha de generalización que el tamaño de la muestra disponible impide cerrar.
+
+\subsection{Variabilidad entre folds y entre semillas}
+\label{subsec:variabilidad}
+
+El promedio de 0,705 no describe por igual a las tres franjas del sitio. La tabla~\ref{tab:grupo-folds} detalla la composición y el desempeño de cada franja.
+
+\begin{table}[H]
+\centering
+\setlength{\tabcolsep}{2pt}
+\caption{Desempeño por fold del modelo canónico en el nivel de grupo ecológico, con su promedio.}
+\label{tab:grupo-folds}
+\begin{tabular}{>{\raggedright\arraybackslash}p{1.3cm} >{\centering\arraybackslash}p{2.2cm} >{\centering\arraybackslash}p{2.8cm} >{\centering\arraybackslash}p{1.8cm} >{\centering\arraybackslash}p{2.1cm} >{\centering\arraybackslash}p{2.6cm}}
+\toprule
+ & \multicolumn{2}{c}{\textbf{Composición}} & \textbf{macro-F1} & \textbf{F1 dominante} & \textbf{F1 subdominante} \\
+\cmidrule(lr){2-3}
+\textbf{Fold} & \textbf{Dominantes} & \textbf{Subdominantes} & & & \\
+\midrule
+Sur & 9 & 4 & 0,690 & 0,714 & 0,667 \\
+Centro & 6 & 7 & 0,845 & 0,857 & 0,833 \\
+Norte & 8 & 4 & 0,580 & 0,545 & 0,615 \\
+Media & 23 & 15 & 0,705 & 0,706 & 0,705 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El fold central es el de mejor desempeño, con 0,845, y es también el único de composición equilibrada, con seis individuos dominantes y siete subdominantes. La franja sur alcanza 0,690 y la norte se queda en 0,580. La dificultad del fold norte no proviene del desbalance de clases, sino de la dirección del error, ya que concentra el patrón asimétrico observado en la prueba externa. El umbral de 0,70 se supera en el fold central y en ninguno de los otros dos.
+
+La varianza por semillas matiza el resultado del promedio. Con cuatro semillas el macro-F1 del modelo canónico en el nivel de grupo ecológico promedia 0,682 con un desvío de 0,037, y solo dos de las cuatro corridas superan el umbral de 0,70. La semilla de referencia es la 42, fijada de antemano en la configuración del pipeline y utilizada en todas las etapas descritas en los capítulos anteriores, de modo que el valor informado no resulta de elegir la corrida más favorable.
+
+El cumplimiento del umbral queda ligado a la semilla usada y no es una propiedad estable del modelo, por lo que el promedio entre semillas es la estimación más prudente del desempeño esperado. La tabla~\ref{tab:grupo-semillas} muestra el detalle por semilla para los dos niveles taxonómicos.
+
+\begin{table}[H]
+\centering
+\setlength{\tabcolsep}{2pt}
+\caption{macro-F1 del modelo canónico para cuatro semillas de inicialización, con su promedio y su desvío.}
+\label{tab:grupo-semillas}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.9cm} *{4}{>{\centering\arraybackslash}p{1.55cm}} >{\centering\arraybackslash}p{1.6cm} >{\centering\arraybackslash}p{1.6cm}}
+\toprule
+ & \multicolumn{6}{c}{\textbf{Random Forest}} \\
+\cmidrule(lr){2-7}
+ & \multicolumn{4}{c}{\textbf{macro-F1 por semilla}} & & \\
+\cmidrule(lr){2-5}
+\textbf{Nivel taxonómico} & \textbf{42} & \textbf{1} & \textbf{7} & \textbf{123} & \textbf{Media} & \textbf{Desvío} \\
+\midrule
+Grupo ecológico & 0,705 & 0,647 & 0,647 & 0,730 & 0,682 & 0,037 \\
+Especie, cinco clases & 0,544 & 0,441 & 0,403 & 0,441 & 0,457 & 0,052 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Nivel de especie}
+\label{subsec:especie}
+
+El nivel de especie se evaluó con las cinco clases del inventario de campo: 22 individuos de SCLO, nueve de CAPA, cinco de ASQU y uno de cada una de las dos especies restantes, HAIM y ANCO. La tabla~\ref{tab:especie-f1} reporta el macro-F1 y el F1 de cada clase.
+
+\begin{table}[H]
+\centering
+\setlength{\tabcolsep}{2pt}
+\caption{Desempeño en el nivel de especie: macro-F1 promedio, su desvío entre folds y el F1 de cada clase.}
+\label{tab:especie-f1}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.6cm} >{\centering\arraybackslash}p{1.5cm} >{\centering\arraybackslash}p{2.1cm} >{\centering\arraybackslash}p{2.1cm} >{\centering\arraybackslash}p{2.1cm}}
+\toprule
+\textbf{Clase} & \textbf{n} & \textbf{Random Forest} & \textbf{XGBoost} & \textbf{LightGBM} \\
+\midrule
+Promedio (macro-F1) & 38 & 0,544 & 0,452 & 0,086 \\
+Desvío entre folds & & 0,059 & 0,152 & 0,122 \\
+\midrule
+SCLO & 22 & 0,86 & 0,82 & 0,26 \\
+CAPA & 9 & 0,65 & 0,64 & 0,00 \\
+ASQU & 5 & 0,30 & 0,13 & 0,00 \\
+HAIM & 1 & 0,00 & 0,00 & 0,00 \\
+ANCO & 1 & 0,00 & 0,00 & 0,00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El mejor promedio corresponde a Random Forest con 0,544 y un desvío de 0,059, por debajo del umbral aspiracional de 0,60. XGBoost alcanza 0,452 y LightGBM 0,086 con la configuración por defecto; con la configuración ajustada, XGBoost sube a 0,524 y LightGBM a 0,226. PointNet++ se queda en 0,137.
+
+El F1 por clase explica la naturaleza del resultado. HAIM y ANCO, con un solo ejemplar cada una, presentan F1 igual a cero en los tres modelos, porque ningún fold de validación puede contener un caso de entrenamiento de esas clases. El error no es un defecto del clasificador sino una consecuencia inevitable del tamaño muestral. ASQU, con cinco individuos, alcanza 0,30 en el mejor modelo, mientras que SCLO, con 22, llega a 0,86. El contraste entre las clases con muestra suficiente y las que carecen de ella indica que el límite actual es de datos y no de modelo.
+
+De los 12 individuos de prueba, ocho son SCLO, tres son ASQU y uno es CAPA, y no hay ninguno de HAIM ni de ANCO. Por eso el macro-F1 de 0,611 que arroja esta prueba no es representativo: dos de las cinco clases no aportan ningún caso y las otras tres aportan ocho, tres y uno. El promedio entre semillas refuerza el punto en otro plano, con 0,457 y un desvío de 0,052, y ninguna de las cuatro corridas alcanza el umbral de 0,60. La tabla~\ref{tab:especie-confusion} muestra el conteo del modelo canónico por clase.
+
+\begin{table}[H]
+\centering
+\setlength{\tabcolsep}{2pt}
+\caption{Conteo de individuos en la prueba de la franja norte, por nivel de especie.}
+\label{tab:especie-confusion}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.0cm} *{5}{>{\centering\arraybackslash}p{1.9cm}}}
+\toprule
+\multicolumn{6}{c}{\textbf{Random Forest}} \\
+\cmidrule(lr){2-6}
+ & \multicolumn{5}{c}{\textbf{Clase asignada}} \\
+\cmidrule(lr){2-6}
+\textbf{Clase verdadera} & \textbf{ANCO} & \textbf{ASQU} & \textbf{CAPA} & \textbf{HAIM} & \textbf{SCLO} \\
+\midrule
+ANCO & 0 & 0 & 0 & 0 & 0 \\
+ASQU & 0 & 1 & 2 & 0 & 0 \\
+CAPA & 0 & 0 & 1 & 0 & 0 \\
+HAIM & 0 & 0 & 0 & 0 & 0 \\
+SCLO & 0 & 1 & 0 & 0 & 7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Aporte de la información espectral}
+\label{subsec:rgb}
+
+Para decidir si la información de color mejoraba la clasificación se comparó un conjunto de 27 variables estructurales con el conjunto completo de 111 variables, que incorpora los 84 descriptores espectrales. El macro-F1 con solo variables estructurales fue de 0,724 y con el conjunto completo de 0,557, una diferencia de 16,63 puntos porcentuales en contra del color. El Project Charter fijaba como criterio de aporte una mejora de entre dos y tres puntos porcentuales, de manera que la incorporación del color se rechaza como vía de ganancia de desempeño.
+
+La comparación requiere una salvedad. La ablación se ejecutó con validación cruzada estratificada de cinco folds y no con la spatial cross-validation, y además se restringió a las tres especies con más de un individuo. Sus cifras no son por ello directamente comparables con las de la tabla~\ref{tab:grupo-modelos}, que provienen de la partición espacial. La conclusión se limita al criterio de aporte: con este volumen de datos, agregar 84 variables de color no mejora el desempeño del clasificador.
+
+\subsection{Comparación con el estado del arte}
+
+La comparación con los trabajos revisados en la sección~\ref{sec:estado-arte} admite una lectura limitada por la métrica. Quan et al. \citep{quan2023tree} reportan 60,0\,\% de exactitud global solo con LiDAR y 75,7\,\% al fusionar información hiperespectral, y Fan et al. \citep{fan2023pointnet} alcanzan 91,82\,\% con PointNet++ sobre once especies. Ninguno de esos valores es comparable con el macro-F1 reportado aquí, porque la exactitud global no pondera las clases, porque el sitio, el sensor y el número de especies difieren, y porque la clasificación de este trabajo es binaria en lugar de multiclase.
+
+La clasificación multiclase corresponde al nivel de especie, que se mantiene como resultado en borrador por su bajo desempeño, con dos especies representadas por un solo ejemplar.
+
+Sí se transfieren las dos condiciones que ambos estudios identifican como determinantes del desempeño: la dependencia crítica de la calidad de la segmentación y la necesidad de un volumen elevado de etiquetas por clase. Este trabajo opera con 38 individuos y con un problema de dos clases. En ese régimen la clasificación se apoya en variables estructurales de la copa, mientras que el modelo que opera sobre la nube cruda permanece por debajo de los modelos tabulares.
+%----------------------------------------------------------------------------------------
+%	ANÁLISIS DE ERRORES
+%----------------------------------------------------------------------------------------
+
+\section{Análisis de errores}
+\label{sec:analisis-errores}
+
+Pendiente de redacción.
+
+%----------------------------------------------------------------------------------------
+%	ENSAYOS DE INTEGRACIÓN
+%----------------------------------------------------------------------------------------
+
+\section{Ensayos de integración del sistema}
+\label{sec:ensayos-integracion}
+
+Pendiente de redacción.

@@ -1,0 +1,128 @@
+Uso de \texttt{} en documentos académicos
+1. Propósito de esta guía
+El comando \texttt{} se utiliza para representar identificadores literales de una implementación: elementos que deben leerse exactamente como aparecen en el código fuente, en los archivos, en una base de datos, en una configuración o en la estructura interna del sistema desarrollado.
+No debe utilizarse para destacar cualquier término técnico ni para indicar que una palabra pertenece al ámbito de la informática, la inteligencia artificial, la electrónica o los sistemas embebidos. Las tecnologías, herramientas, plataformas, sensores, microcontroladores, modelos, algoritmos, bibliotecas externas y conjuntos de datos forman parte del discurso académico y se escriben con tipografía normal.
+Idea central: \texttt{} no significa «esto es técnico», sino «este es el nombre literal de un elemento de la implementación».
+2. Regla práctica para decidir
+Antes de aplicar \texttt{}, conviene preguntarse:
+¿Este término podría encontrarse exactamente igual en el código, en un archivo, en una configuración, en una base de datos o en la implementación desarrollada?
+Si la respuesta es sí, probablemente corresponda usar \texttt{}. Si el término nombra una tecnología, un producto, un componente, una biblioteca externa, un algoritmo, un modelo, una métrica, una herramienta o un conjunto de datos externo, debe escribirse con tipografía normal y referenciarse cuando corresponda.
+3. ¿Dónde sí corresponde usar \texttt{}?
+nombres de variables, constantes y parámetros;
+funciones, métodos, clases y estructuras definidas en el código;
+nombres de archivos, carpetas, rutas y extensiones;
+comandos, opciones de línea de comandos y variables de entorno;
+campos, tablas, colecciones y claves de bases de datos;
+endpoints, rutas de API, servicios y procesos propios;
+módulos, paquetes o bibliotecas desarrollados específicamente para el proyecto;
+identificadores de nodos, dispositivos, señales o recursos definidos por los autores; tópicos MQTT, claves JSON, nombres de mensajes y valores de configuración; columnas, etiquetas, particiones y variables objetivo de un conjunto de datos; hiperparámetros cuando se menciona el nombre literal utilizado en la implementación; archivos de modelos, pesos, checkpoints, experimentos y configuraciones.
+Ejemplo correcto: la variable temperatura_ctual almacena la última medición.
+Ejemplo incorrecto: la variable temperatura actual almacena la última medición.
+Ejemplo correcto: los resultados se guardan en el archivo metricas.csv.
+Ejemplo correcto: el servicio recibe datos mediante el endpoint POST /api/mediciones.
+4. ¿Dónde no corresponde usar \texttt{}?
+No corresponde aplicarlo a elementos externos al proyecto ni a conceptos técnicos generales, aunque sean importantes para la implementación. Estos nombres forman parte del texto académico y, cuando corresponde, deben acompañarse de una referencia bibliográfica, técnica o institucional.
+lenguajes de programación, sistemas operativos y tecnologías;
+plataformas, herramientas de desarrollo y servicios en la nube;
+sensores, microcontroladores, placas, módulos y componentes comerciales;
+protocolos y tecnologías de comunicación;
+bibliotecas y frameworks externos;
+algoritmos, modelos, arquitecturas, técnicas y métricas;
+conjuntos de datos externos;
+nombres propios de productos o servicios.
+5. Tecnologías, herramientas y plataformas
+Los nombres de tecnologías, herramientas y plataformas externas se escriben con tipografía normal. Son denominaciones propias de productos o recursos existentes y no identificadores creados por los autores.
+Sí corresponde usar \texttt{}: entrenamiento_modelo.ipynb, requirements.txt, config.yaml, modelo_api, MODEL_PATH, /app/modelos/modelo.pkl
+No corresponde usar \texttt{}: Jupyter Notebook, Python, Google Colab, FastAPI, Docker, Amazon Web Services
+Ejemplo correcto: el modelo fue desarrollado en Python y entrenado en Google Colab mediante el notebook entrenamiento_modelo.ipynb.
+Ejemplo incorrecto: el modelo fue desarrollado en Python y entrenado en Google Colab.
+6. Sensores, microcontroladores y componentes electrónicos
+Los nombres de sensores, microcontroladores, placas, módulos y componentes comerciales no llevan \texttt{}.
+Sí corresponde usar \texttt{}: SENSOR_PIN, ADC_CHANNEL, sensor_corriente_01, temperatura_panel, config_sensores.json, leer_tension_rms()
+No corresponde usar \texttt{}: ESP32-C3, STM32, SCT-013, PT1000, ZMPT101B, ADS1115
+Ejemplo correcto: el nodo estacion_01 utiliza un microcontrolador ESP32-C3 y un sensor PT1000.
+Ejemplo incorrecto: el nodo estacion_01 utiliza un microcontrolador ESP32-C3 y un sensor PT1000.
+7. Protocolos y tecnologías de comunicación
+Los protocolos se escriben con tipografía normal. En cambio, sí llevan \texttt{} los nombres concretos de tópicos, rutas, puertos simbólicos, claves o identificadores definidos en la configuración del proyecto.
+Sí corresponde usar \texttt{}: sensores/temperatura, dispositivos/nodo_01/estado, POST /api/mediciones, WIFI_SSID, UART_PORT_2, i2c_master_init()
+No corresponde usar \texttt{}: MQTT, LoRaWAN, HTTP, Wi-Fi, UART, I2C
+Ejemplo correcto: el dispositivo utiliza MQTT y publica en el tópico sensores/ambiente.
+Ejemplo incorrecto: el dispositivo utiliza MQTT y publica en el tópico sensores/ambiente.
+8. Bibliotecas externas
+Cuando una biblioteca se menciona como una herramienta o dependencia del proyecto, su nombre se escribe con tipografía normal: NumPy, pandas, Matplotlib, scikit-learn, TensorFlow, PyTorch, OpenCV, XGBoost, FastAPI o FreeRTOS, entre otras.
+Sí corresponde usar \texttt{} cuando se menciona el nombre literal de un paquete, módulo, función, clase o método tal como aparece en el código.
+Sí corresponde: pandas.read_csv(), numpy.array(), sklearn.model_selection, torch.utils.data.DataLoader, cv2.imread(), xgboost.XGBClassifier
+No corresponde: pandas, NumPy, scikit-learn, PyTorch, OpenCV, XGBoost
+Ejemplo correcto: la lectura del archivo se realizó con la función pandas.read_csv().
+Ejemplo incorrecto: la lectura del archivo se realizó con la biblioteca pandas.
+9. Algoritmos, modelos, arquitecturas y métricas
+Los algoritmos, modelos, arquitecturas, técnicas y métricas forman parte del desarrollo conceptual y metodológico del trabajo. No son identificadores creados dentro de la implementación y, por lo tanto, no llevan \texttt{}.
+Sí corresponde: learning_rate, batch_size, confidence_threshold, best_model.pt, clase_objetivo, metricas_validacion.csv
+No corresponde: XGBoost, random forest, YOLO, RF-DETR, BERT, F1-score
+Ejemplo correcto: se comparó XGBoost con un modelo de random forest mediante la métrica F1-score.
+Ejemplo incorrecto: se comparó XGBoost con un modelo de random forest mediante la métrica F1-score.
+10. Conjuntos de datos externos
+Los nombres de conjuntos de datos externos tampoco llevan \texttt{}. Deben escribirse con su nombre oficial, respetar las mayúsculas y siglas originales, indicar su procedencia e incluir una referencia.
+Ejemplos: MNIST, CIFAR-10, ImageNet, COCO, Iris, UCI Heart Disease, NYPD Complaint Data y Fashion-MNIST.
+Para diferenciarlos correctamente, se recomienda: 1. escribir el nombre oficial con tipografía normal; 2. explicar brevemente su contenido y origen la primera vez que se menciona; 3. incorporar la referencia bibliográfica, institucional o al repositorio oficial; 4. usar \texttt{} solo para archivos, carpetas, columnas, claves o etiquetas literales asociados con ese conjunto.
+Sí corresponde: instances_train2017.json, NYPD_Complaint_Data.csv, OFNS_DESC, train, validation, clase_incidente
+No corresponde: COCO, NYPD Complaint Data, UCI Heart Disease, ImageNet, CIFAR-10, MNIST
+Ejemplo correcto: el conjunto de datos COCO se procesó a partir del archivo instances_train2017.json.
+Ejemplo incorrecto: para el entrenamiento se utilizó el conjunto de datos COCO.
+11. Conjuntos de datos creados en el proyecto
+Cuando el conjunto de datos fue construido por los autores, su nombre general tampoco necesita \texttt{} si funciona como título o denominación del conjunto. Puede escribirse como un nombre propio en tipografía normal.
+Ejemplo correcto: se construyó un conjunto de datos propio denominado Imágenes Urbanas CABA. Las imágenes se organizaron en las carpetas train, validation y test.
+Sí llevan \texttt{} los nombres literales de archivos, particiones, columnas, carpetas, etiquetas o variables objetivo que integran ese conjunto.
+12. Nombres propios definidos por el proyecto
+Los nombres de sistemas, plataformas, aplicaciones o prototipos creados por los autores no necesariamente llevan \texttt{}. Si funcionan como nombre propio del producto o del sistema, pueden escribirse con tipografía normal y mayúsculas iniciales.
+Ejemplo correcto: se desarrolló una plataforma denominada Sistema Inteligente de Monitoreo Urbano. En el código, el servicio principal se identifica como sistema_monitoreo.
+13. Ejemplos para proyectos de IoT
+Sí corresponde: sensores/temperatura, dispositivos/nodo_01/estado, device_id, timestamp, estacion_01, humedad_relativa, config.json, POST /api/mediciones, SENSOR_PIN, gestor_mqtt, mediciones, valor_rms
+No corresponde: MQTT, LoRaWAN, ESP32, DHT22, ZMPT101B, SCT-013, ADS1115, HTTP, I2C, Ubuntu, MySQL, AWS
+Ejemplo correcto: el nodo estacion_01 obtiene mediciones con un sensor DHT22 y las publica mediante MQTT en el tópico sensores/ambiente.
+14. Ejemplos específicos para la CEIA
+14.1. Notebooks, archivos y configuración
+Sí corresponde: exploracion_datos.ipynb, entrenamiento_modelo.ipynb, requirements.txt, config.yaml, modelo_final.pkl, metricas.csv
+No corresponde: Jupyter Notebook, Google Colab, Python, Kaggle, GitHub, MLflow
+14.2. Preprocesamiento de datos
+Sí corresponde: descripcion_incidente, clase_objetivo, limpiar_texto(), TextPreprocessor, max_length, dataset_limpio.csv
+No corresponde: tokenización, lematización, normalización, procesamiento del lenguaje natural, análisis de componentes principales, estandarización
+14.3. Entrenamiento y validación
+Sí corresponde: learning_rate, batch_size, num_epochs, random_state, n_estimators, exp_05
+No corresponde: XGBoost, random forest, red neuronal convolucional, validación cruzada, búsqueda en grilla, optimización bayesiana
+14.4. Visión artificial
+Sí corresponde: imagenes_entrenamiento, annotations.json, vehiculo, detectar_objetos(), confidence_threshold, best.pt
+No corresponde: YOLO, RF-DETR, DINO, OpenCV, segmentación semántica, intersección sobre unión
+14.5. Procesamiento del lenguaje natural
+Sí corresponde: texto, sentimiento, positivo, tokenizar_texto(), max_tokens, vocabulario.json
+No corresponde: BERT, transformers, análisis de sentimientos, embeddings, mecanismo de atención, Hugging Face
+14.6. Sistemas de recomendación y despliegue
+Sí corresponde: user_id, item_id, generar_recomendaciones(), POST /predict, prediction, MODEL_PATH
+No corresponde: filtrado colaborativo, factorización matricial, similitud coseno, FastAPI, Gradio, Docker
+Ejemplo correcto: se entrenó un modelo XGBoost con la biblioteca scikit-learn. El hiperparámetro learning_rate se configuró en 0,01 y el modelo se guardó en modelo_final.pkl.
+15. Ejemplos específicos para la CESE
+15.1. Firmware, archivos y módulos propios
+Sí corresponde: main.c, sensor_driver.c, board_config.h, app_main(), control_temperatura, firmware_v2.bin
+No corresponde: C, ESP-IDF, FreeRTOS, STM32CubeIDE, Zephyr, Git
+15.2. Tareas, colas, semáforos e interrupciones
+Sí corresponde: vTaskSensado, cola_mediciones, semaforo_adc, ISR_GPIO, TAREA_CONTROL_PRIORITY, xQueueSend()
+No corresponde: FreeRTOS, sistema operativo en tiempo real, semáforo binario, interrupción externa, planificación apropiativa, cola FIFO
+15.3. Pines, periféricos y registros
+Sí corresponde: LED_STATUS_PIN, ADC_CHANNEL_3, UART_DEBUG_PORT, I2C_SENSOR_ADDR, TIM2_PERIOD, registro_estado
+No corresponde: GPIO, conversor analógico-digital, UART, I2C, temporizador, STM32F4
+15.4. Máquinas de estados y control
+Sí corresponde: ESTADO_INICIAL, MODO_ERROR, actualizar_estado(), setpoint_temperatura, kp, control_loop()
+No corresponde: máquina de estados finita, control PID, diagrama de estados, modulación por ancho de pulso, ganancia proporcional, lazo cerrado
+15.5. Interfaces, protocolos y buses
+Sí corresponde: uart_rx_buffer, can_message_id, spi_transfer(), mqtt_client_id, topic_telemetria, ble_service_uuid
+No corresponde: UART, CAN, SPI, MQTT, Wi-Fi, Bluetooth Low Energy
+Ejemplo correcto: la tarea vTaskSensado obtiene datos mediante el periférico ADC y envía las muestras a la cola cola_mediciones. El firmware fue desarrollado con FreeRTOS sobre un microcontrolador STM32.
+16. Tabla general de consulta rápida
+Sí corresponde: temperatura_actual, procesar_datos(), SensorManager, config.json, /home/proyecto/modelos, fecha_medicion, sensores/temperatura, device_id, learning_rate, modelo_final.pkl, clase_objetivo, best_model.pt, pandas.read_csv(), sklearn.model_selection, POST /api/mediciones, POST /predict, instances_train2017.json, OFNS_DESC, train, confidence_threshold, vTaskSensado, ADC_CHANNEL_3
+No corresponde: ESP32, DHT22, ZMPT101B, Ubuntu, Docker, MQTT, LoRaWAN, Python, TensorFlow, PyTorch, XGBoost, random forest, pandas, scikit-learn, FastAPI, Gradio, COCO, NYPD Complaint Data, validación cruzada, F1-score, FreeRTOS, STM32
+17. Errores frecuentes
+Usar \texttt{} como recurso de énfasis. Escribir con \texttt{} todo término en inglés. Aplicarlo a marcas, productos o modelos comerciales. Usarlo de manera inconsistente. Confundir una biblioteca con una función. Confundir un conjunto de datos con uno de sus archivos.
+18. Síntesis final
+Sí corresponde usar \texttt{} para nombres literales de la implementación: variables, funciones, clases, archivos, carpetas, rutas, campos, tablas, claves, tópicos, endpoints, identificadores, módulos propios, configuraciones, columnas, etiquetas, parámetros y archivos de modelos.
+No corresponde usar \texttt{} para sensores, microcontroladores, tecnologías, sistemas operativos, lenguajes, plataformas, herramientas, bibliotecas externas, protocolos, algoritmos, modelos, arquitecturas, métricas, conjuntos de datos externos o conceptos teóricos.
+En definitiva: \texttt{} no se utiliza porque un término sea técnico, sino porque representa un identificador literal que debe leerse exactamente como aparece en el sistema.
