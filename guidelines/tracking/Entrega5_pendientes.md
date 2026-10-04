@@ -75,6 +75,17 @@ Dos figuras quedan fuera de 0,85–0.92 a propósito, para cerrar comentarios ex
 
 **No normalizar estos anchos sin releer §17.2**: subirlos reabre los dos huecos de ~350pt.
 
+## Decisiones tomadas por la alumna (2026-10-02)
+
+| ID | Asunto | Decisión |
+|---|---|---|
+| D1 | Número principal del desempeño en grupo ecológico | **Se informa 0,705**, el de la corrida con la semilla 42 fijada de antemano en `params.yaml`. La salvedad por varianza de semillas ya está escrita en §4.2.2: el promedio de las cuatro corridas es 0,682 con desvío 0,037, el umbral se supera en 1 de 3 folds y en 2 de 4 semillas, y el hold-out norte queda en 0,580 |
+| D2 | Capítulo 5 | **Fuera del alcance de este bloque.** Sigue con el texto de la plantilla. Antes de la entrega hay que redactarlo: es el único punto que impide entregar tal cual |
+| D3 | Términos `precisión` y `sobreajuste` sin definir (C2) | **No se definen.** Decisión de la alumna |
+| D4 | `references.bib` con 15 entradas de plantilla sin citar | **Se deja así.** No entran en la bibliografía porque biblatex solo imprime las citadas |
+| D5 | Huecos de página | **Se dejan.** p40 (116 pt) y p43 (146 pt) por debajo del umbral de 90 pt que se venía usando; p45 (589 pt) es el cierre del capítulo y se llena al escribir §4.3 |
+| D6 | Capítulo 1 §1.4 dice "≤6 clases" | **Se deja así.** No es falso, solo desalineado con el resultado |
+
 ## Pregunta abierta para la cátedra
 
 | ID | Asunto | Estado |
@@ -104,4 +115,4 @@ Dos figuras quedan fuera de 0,85–0.92 a propósito, para cerrar comentarios ex
 
 ---
 
-*Actualizado: 2026-10-02 — Cap. 4 §4.1 y §4.2 escritos con cifras verificadas contra `CEIA-proyecto_final`. Se crean §4.3 y §4.4 como secciones vacías (C4, C5). C1 resuelto con la definición de macro-F1 en §4.1. Se versiona el kit de validación en `guidelines/scripts/` y se amplía a los cuatro capítulos.*
+*Actualizado: 2026-10-02 — Cap. 4 §4.1 y §4.2 escritos con cifras verificadas contra `CEIA-proyecto_final`. Se crean §4.3 y §4.4 como secciones vacías (C4, C5). V5 sincronizada con el documento de trabajo (49 páginas). Decisiones D1–D6 registradas. C1 resuelto con la definición de macro-F1 en §4.1. Se versiona el kit de validación en `guidelines/scripts/` y se amplía a los cuatro capítulos.*
