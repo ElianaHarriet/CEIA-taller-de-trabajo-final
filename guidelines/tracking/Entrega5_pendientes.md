@@ -75,6 +75,23 @@ Dos figuras quedan fuera de 0,85–0.92 a propósito, para cerrar comentarios ex
 
 **No normalizar estos anchos sin releer §17.2**: subirlos reabre los dos huecos de ~350pt.
 
+## Integracion de la captura QGIS (2026-10-04)
+
+Se incorpora `memoria/Figures/qgis_proyecto.png` al Cap. 3 §3.4.3 como Figura 3.9. La captura se usa **tal cual**, sin recorte, por decision de la alumna.
+
+| ID | Detalle |
+|---|---|
+| Q1 | Original `2272×1608` preservado; no se aplica ningun recorte ni ajuste de contraste |
+| Q2 | Ancho `0.88\textwidth`, dentro de la banda §17 (0,85–0,92) |
+| Q3 | Caption de 2 lineas (§11). Los conteos 1062 dominante / 1380 subdominante van en el parrafo de referencia, no en el caption, para no exceder el limite |
+| Q4 | `check_rendered` confirma que la figura cae en §3.4.3 "Capa de uso para el usuario final" |
+| Q5 | Suma verificada: 1062 + 1380 = 2442 arboles segmentados, coherente con Cap. 3 |
+| Q6 | **No agrava C3.** C3 sigue siendo `fig:sistema_completo` (lin. 274) seguido de `fig:flujo_inferencia` (lin. 281); la Fig. 3.9 esta en la lin. 333, con parrafo de referencia intermedio |
+
+**Consecuencia en la paginacion:** el documento pasa de 49 a 51 paginas. Aparece un hueco de 357 pt al cierre del Cap. 3 (p39) y una pagina en blanco (p40). La pagina en blanco **no es un defecto nuevo**: el documento ya tenia este patron en p20, p26, p48 y p50, producido por la interaccion `\FloatBarrier` + `\clearpage` en los limites de seccion. Se deja como esta.
+
+**Decision D7:** elCap. 5 permanece fuera de alcance. §4.3 y §4.4 quedan como `Pendiente de redaccion.` por decision de la alumna.
+
 ## Decisiones tomadas por la alumna (2026-10-02)
 
 | ID | Asunto | Decisión |
@@ -115,4 +132,4 @@ Dos figuras quedan fuera de 0,85–0.92 a propósito, para cerrar comentarios ex
 
 ---
 
-*Actualizado: 2026-10-02 — Cap. 4 §4.1 y §4.2 escritos con cifras verificadas contra `CEIA-proyecto_final`. Se crean §4.3 y §4.4 como secciones vacías (C4, C5). V5 sincronizada con el documento de trabajo (49 páginas). Decisiones D1–D6 registradas. C1 resuelto con la definición de macro-F1 en §4.1. Se versiona el kit de validación en `guidelines/scripts/` y se amplía a los cuatro capítulos.*
+*Actualizado: 2026-10-04 — Figura 3.9 (captura QGIS) integrada en §3.4.3, sin recorte. Documento en 51 páginas. V5 pendiente de resincronizar. Anterior: 2026-10-02 — Cap. 4 §4.1 y §4.2 escritos con cifras verificadas contra `CEIA-proyecto_final`. Se crean §4.3 y §4.4 como secciones vacías (C4, C5). V5 sincronizada con el documento de trabajo (49 páginas). Decisiones D1–D6 registradas. C1 resuelto con la definición de macro-F1 en §4.1. Se versiona el kit de validación en `guidelines/scripts/` y se amplía a los cuatro capítulos.*

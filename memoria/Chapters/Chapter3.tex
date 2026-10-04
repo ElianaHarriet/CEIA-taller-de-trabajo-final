@@ -323,7 +323,15 @@ Como muestra la figura~\ref{fig:flujo_inferencia}, los formatos de exportación 
 
 Sobre los entregables se construyó una capa de herramientas de línea de comandos que evita operar directamente sobre los archivos intermedios. Un inventario por árbol permite inspeccionar variables y predicciones de un individuo elegido; un filtro por especie, altura o confianza permite seleccionar subconjuntos y exportarlos en los formatos geoespaciales; un resumen por sitio reporta densidad de individuos y cobertura de copa; y una comparación de modelos consolida las métricas de las cuatro alternativas entrenadas.
 
-El paquete incluye además una prueba de humo que verifica la cadena completa sobre un subconjunto reducido y un proyecto QGIS con estilos preconfigurados para las dos categorías ecológicas, de modo que el usuario final pueda consumir los productos sin conocer las herramientas de desarrollo.
+El paquete incluye además una prueba de humo que verifica la cadena completa sobre un subconjunto reducido y un proyecto QGIS con estilos preconfigurados para las dos categorías ecológicas, de modo que el usuario final pueda consumir los productos sin conocer las herramientas de desarrollo. La figura~\ref{fig:qgis_proyecto} muestra ese proyecto ya configurado, con la ortofoto del predio y los 2442 árboles clasificados, 1062 del grupo dominante y 1380 del subdominante.
+
+\FloatBarrier
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{Figures/qgis_proyecto.png}
+    \caption{Proyecto QGIS del INTA Yuto con los estilos de las dos categorías ecológicas sobre la ortofoto del predio.}
+    \label{fig:qgis_proyecto}
+\end{figure}
 
 \FloatBarrier
 \subsection{Reproducibilidad y despliegue}

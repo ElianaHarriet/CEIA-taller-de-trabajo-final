@@ -12,10 +12,10 @@
 \contentsline {table}{\numberline {3.4}{\ignorespaces Espacios de búsqueda de Optuna para modelos tabulares y PointNet++.}}{21}{table.caption.24}%
 \contentsline {table}{\numberline {3.5}{\ignorespaces Ejemplo de predicciones por árbol con valores ilustrativos redondeados.}}{23}{table.caption.27}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {4.1}{\ignorespaces Desempeño en el nivel de grupo ecológico.}}{27}{table.caption.28}%
-\contentsline {table}{\numberline {4.2}{\ignorespaces Matriz de confusión del modelo canónico en el nivel de grupo ecológico; la diagonal recoge los aciertos.}}{27}{table.caption.29}%
-\contentsline {table}{\numberline {4.3}{\ignorespaces Desempeño por fold del modelo canónico en el nivel de grupo ecológico, con su promedio.}}{28}{table.caption.30}%
-\contentsline {table}{\numberline {4.4}{\ignorespaces macro-F1 del modelo canónico para cuatro semillas de inicialización, con su promedio y su desvío.}}{28}{table.caption.31}%
-\contentsline {table}{\numberline {4.5}{\ignorespaces Desempeño en el nivel de especie: macro-F1 promedio, su desvío entre folds y el F1 de cada clase.}}{29}{table.caption.32}%
-\contentsline {table}{\numberline {4.6}{\ignorespaces Conteo de individuos en la prueba de la franja norte, por nivel de especie.}}{30}{table.caption.33}%
+\contentsline {table}{\numberline {4.1}{\ignorespaces Desempeño en el nivel de grupo ecológico.}}{29}{table.caption.29}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Matriz de confusión del modelo canónico en el nivel de grupo ecológico; la diagonal recoge los aciertos.}}{29}{table.caption.30}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Desempeño por fold del modelo canónico en el nivel de grupo ecológico, con su promedio.}}{30}{table.caption.31}%
+\contentsline {table}{\numberline {4.4}{\ignorespaces macro-F1 del modelo canónico para cuatro semillas de inicialización, con su promedio y su desvío.}}{30}{table.caption.32}%
+\contentsline {table}{\numberline {4.5}{\ignorespaces Desempeño en el nivel de especie: macro-F1 promedio, su desvío entre folds y el F1 de cada clase.}}{31}{table.caption.33}%
+\contentsline {table}{\numberline {4.6}{\ignorespaces Conteo de individuos en la prueba de la franja norte, por nivel de especie.}}{32}{table.caption.34}%
 \addvspace {10\p@ }
