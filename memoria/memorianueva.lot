@@ -18,4 +18,12 @@
 \contentsline {table}{\numberline {4.4}{\ignorespaces macro-F1 del modelo canónico para cuatro semillas de inicialización, con su promedio y su desvío.}}{30}{table.caption.32}%
 \contentsline {table}{\numberline {4.5}{\ignorespaces Desempeño en el nivel de especie: macro-F1 promedio, su desvío entre folds y el F1 de cada clase.}}{31}{table.caption.33}%
 \contentsline {table}{\numberline {4.6}{\ignorespaces Conteo de individuos en la prueba de la franja norte, por nivel de especie.}}{32}{table.caption.34}%
+\contentsline {table}{\numberline {4.7}{\ignorespaces Conteo de individuos en la prueba externa del nivel de grupo ecológico, con el desglose de los errores por dirección.}}{33}{table.caption.35}%
+\contentsline {table}{\numberline {4.8}{\ignorespaces Errores de la prueba externa agrupados por tesela de segmentación, con su tasa de error.}}{34}{table.caption.37}%
+\contentsline {table}{\numberline {4.9}{\ignorespaces Errores de la prueba externa agrupados por intervalo de altura y de densidad de la copa.}}{35}{table.caption.39}%
+\contentsline {table}{\numberline {4.10}{\ignorespaces Etapas del pipeline por módulo, con el número declarado en la definición del grafo.}}{38}{table.caption.41}%
+\contentsline {table}{\numberline {4.11}{\ignorespaces Ejecución de la suite de verificación automática sobre el repositorio sin datos procesados.}}{38}{table.caption.42}%
+\contentsline {table}{\numberline {4.12}{\ignorespaces Volumen de datos por directorio en una ejecución completa del pipeline.}}{39}{table.caption.43}%
+\contentsline {table}{\numberline {4.13}{\ignorespaces Entregables verificados en disco tras la ejecución completa del pipeline.}}{40}{table.caption.44}%
+\contentsline {table}{\numberline {4.14}{\ignorespaces Duración del entrenamiento de PointNet++ por fold, en un procesador con GPU, según los registros de ejecución.}}{40}{table.caption.45}%
 \addvspace {10\p@ }
