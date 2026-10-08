@@ -255,7 +255,7 @@ La tabla~\ref{tab:errores-confusion} admite una lectura en términos de dos tasa
 \subsection{Distribución espacial del error}
 \label{subsec:error-espacial}
 
-El error no se distribuye de forma homogénea sobre el predio. La figura~\ref{fig:error-mapa} representa la ubicación de los 12 individuos de la prueba externa y marca los cinco que fueron mal asignados.
+El error no se distribuye de manera homogénea sobre el predio. La figura~\ref{fig:error-mapa} representa la ubicación de los 12 individuos de la prueba externa y marca los cinco que fueron mal asignados.
 
 \begin{figure}[H]
     \centering
@@ -338,9 +338,11 @@ La diferencia entre los dos niveles es informativa. En el nivel de grupo ecológ
 \subsection{Límites del análisis}
 \label{subsec:limites-error}
 
-El análisis sostiene una conclusión principal y varias secundarias, con alcances distintos. La conclusión principal es que la franja de altura de $(15,20]$ metros concentra los cinco errores: al reunir la totalidad de los casos, el hallazgo no depende de cómo se reparta el resto de los cortes. Las conclusiones secundarias, la tasa por tesela y la tasa por densidad, se calculan sobre celdas de entre uno y nueve individuos, donde un solo caso altera la tasa de forma sustancial, y por lo tanto se leen como indicativas. Esta asimetría entre un hallazgo firme y varios secundarios es consecuencia directa del volumen de la prueba externa, compuesta de doce individuos.
+El análisis sostiene una conclusión principal y varias secundarias, con alcances distintos. La conclusión principal es que la franja de altura de $(15,20]$ metros concentra los cinco errores: al reunir la totalidad de los casos, el hallazgo no depende de cómo se reparta el resto de los cortes. Las conclusiones secundarias, la tasa por tesela y la tasa por densidad, se calculan sobre celdas de entre uno y nueve individuos, donde un solo caso altera la tasa de manera sustancial, y por lo tanto se leen como indicativas. Esta asimetría entre un hallazgo firme y varios secundarios es consecuencia directa del volumen de la prueba externa, compuesta de doce individuos.
 
-El umbral de decisión se aplicó sin ajuste post-hoc: la clasificación se obtiene del máximo de las probabilidades del clasificador con un valor fijo de 0,5, sin recalibración por Platt ni por isotónica. A este volumen, esa es además la opción más defendible. Una calibración estimada sobre los mismos 38 individuos no aportaría información que la prueba no contenga, y un umbral optimizado sobre esos mismos datos mejoraría el desempeño a costa de la independencia de la prueba, es decir de manera circular. La ausencia de ajuste responde entonces a una decisión metodológica y no a una simplificación, y es la que el Project Charter contempla para este tipo de corrección.
+El umbral de decisión se aplicó sin ajuste post-hoc: la clasificación se obtiene del máximo de las probabilidades del clasificador con un valor fijo de 0,5, sin recalibración por Platt ni por isotónica.
+
+A este volumen, esa es además la opción más defendible. Una calibración estimada sobre los mismos 38 individuos no aportaría información que la prueba no aporta, y un umbral optimizado sobre esos mismos datos mejoraría el desempeño a costa de la independencia de la prueba, es decir de manera circular. La ausencia de ajuste responde entonces a una decisión metodológica y no a una simplificación, y es la que el Project Charter contempla para este tipo de corrección.
 
 %----------------------------------------------------------------------------------------
 %	VERIFICACIÓN Y REQUISITOS DE DESPLIEGUE
@@ -349,7 +351,9 @@ El umbral de decisión se aplicó sin ajuste post-hoc: la clasificación se obti
 \section{Verificación del pipeline completo y requisitos de despliegue}
 \label{sec:verificacion-despliegue}
 
-Las secciones anteriores evaluan el desempeño del modelo. Esta sección se ocupa de la otra mitad del problema: qué puede afirmarse sobre el sistema como pieza de software y qué queda fuera de su alcance. El trabajo entrega código reproducible y verificado, no infraestructura. No se ejecutó el sistema en los servidores del INTA ni se ejecutó ningún despliegue en producción, de manera que toda afirmación sobre capacidad instalada o sobre recursos de la institución sería una conjetura. Lo que sigue se apoya en evidencia que puede rastrearse hasta el repositorio: la definición de las etapas, la suite de verificación automática, la configuración del entorno, los volúmenes de datos y los entregables presentes en disco.
+Las secciones anteriores evaluan el desempeño del modelo. Esta sección se ocupa de la otra mitad del problema: qué puede afirmarse sobre el sistema como pieza de software y qué queda fuera de su alcance.
+
+El trabajo entrega código reproducible y verificado, no infraestructura. No se ejecutó el sistema en los servidores del INTA ni se realizó ningún despliegue en producción, de manera que toda afirmación sobre capacidad instalada o sobre recursos de la institución sería una conjetura. Lo que sigue se apoya en evidencia que puede rastrearse hasta el repositorio: la definición de las etapas, la suite de verificación automática, la configuración del entorno, los volúmenes de datos y los entregables presentes en disco.
 
 \subsection{Organización y resolución del pipeline}
 \label{subsec:organizacion}
@@ -404,14 +408,16 @@ Total recolectado & 83 & 55 funciones parametrizadas \\
 \end{tabular}
 \end{table}
 
-Las pruebas omitidas corresponden a las que verifican la cadena de extremo a extremo y fallan con el mensaje de ausencia de datos del pipeline. Esa distinción es informativa y no una deficiencia del código: indica exactamente qué queda por comprobar cuando el pipeline no se ha ejecutado. La suite emplea marcadores obligatorios, de manera que la Slow suite no puede degradar en una prueba decorativa sin que la configuración lo advierta. Entre las verificaciones se cuentan la ayuda de la interfaz, el rechazo de extensiones de archivo no soportadas, la coincidencia del sistema de referencia entre productos, el fallo explícito ante especies desconocidas y la correspondencia entre la paleta del proyecto QGIS y la definición común de estilos.
+Las pruebas omitidas corresponden a las que verifican la cadena de extremo a extremo y fallan con el mensaje de ausencia de datos del pipeline. Esa distinción es informativa y no una deficiencia del código: indica exactamente qué queda por comprobar cuando el pipeline no se ha ejecutado.
+
+La suite emplea marcadores obligatorios, de manera que la Slow suite no puede degradar en una prueba decorativa sin que la configuración lo advierta. Entre las verificaciones se cuentan la ayuda de la interfaz, el rechazo de extensiones de archivo no soportadas, la coincidencia del sistema de referencia entre productos, el fallo explícito ante especies desconocidas y la correspondencia entre la paleta del proyecto QGIS y la definición común de estilos.
 
 \subsection{Entorno de ejecución y dependencias}
 \label{subsec:entorno}
 
 El proyecto declara Python 3.11 o superior y se instala con el gestor \texttt{uv}. No requiere ningún servicio externo: no hay contenedores, ni configuración de base de datos, ni servicios de teselado, ni credenciales de API. El acceso geoespacial se resuelve mediante GDAL a través de las bibliotecas \texttt{rasterio} y \texttt{pyogrio}, que operates como librerías locales y no como servicios que deban ser administrados. Esta característica reduce la dependencia de infraestructura y la superficie de despliegue.
 
-El sistema operativo de referencia todavía no está declarado como requisito en el repositorio, aunque el desarrollo se realizó sobre macOS y el cálculo de PointNet++ sobre Linux en el clúster Mendieta, de modo que ambos sistemas se han utilizado. Su consolidación acompaña a los requisitos de hardware de la subsección~\ref{subsec:despliegue}; el efecto de la omisión es acotado, porque el pipeline y sus dependencias ya se ejecutaron en ambos sistemas sin adaptaciones. El proyecto QGIS que acompaña a los entregables requiere QGIS 3.44 o superior, version que se declara de forma consistente en la documentación del repositorio.
+El sistema operativo de referencia todavía no está declarado como requisito en el repositorio, aunque el desarrollo se realizó sobre macOS y el cálculo de PointNet++ sobre Linux en el clúster Mendieta, de modo que ambos sistemas se han utilizado. Su consolidación acompaña a los requisitos de hardware de la subsección~\ref{subsec:despliegue}; el efecto de la omisión es acotado, porque el pipeline y sus dependencias ya se ejecutaron en ambos sistemas sin adaptaciones. El proyecto QGIS que acompaña a los entregables requiere QGIS 3.44 o superior, version que se declara de manera consistente en la documentación del repositorio.
 
 \subsection{Volumen de datos y entregables}
 \label{subsec:volumenes}
@@ -480,7 +486,7 @@ Grupo, 38 etiquetados & 73,3 s & 23,2 s & 21,6 s & 118,4 s & GPU \\
 \end{tabular}
 \end{table}
 
-Las duraciones de la tabla~\ref{tab:tiemposgpu} corresponden a tres rondas sobre 34 a 38 entradas etiquetadas, con detenimiento temprano entre la época novena y la decimoséptima. Son tiempos de modelado y no de inference, y no incluyen la extracción de variables ni la segmentación. Un cuarto registro del mismo módulo no es utilizable, porque acumula varias corridas intercaladas a lo largo de cuatro días y sus marcas de tiempo no admiten un cálculo de duración por fold.
+Las duraciones de la tabla~\ref{tab:tiemposgpu} corresponden a tres rondas sobre 34 a 38 entradas etiquetadas, con early stopping entre la época novena y la decimoséptima. Son tiempos de modelado y no de inference, y no incluyen la extracción de variables ni la segmentación. Un cuarto registro del mismo módulo no es utilizable, porque acumula varias corridas intercaladas a lo largo de cuatro días y sus marcas de tiempo no admiten un cálculo de duración por fold.
 
 Existe una discrepancia entre la configuración y los resultados que debe declararse. Los cuatro registros de PointNet++ consignan el uso de GPU, pero el archivo de configuración del pipeline fija la disponibilidad de GPU en falso, que corresponde al modo local en CPU. En consecuencia, una ejecución de la reproducción con la configuración vigente no reconstruye los pesos del modelo sobre nube cruda: esos pesos son un artefacto ingresado y no un producto de la configuración publicada. La observación no invalida los resultados de la sección~\ref{sec:evaluacion-modelo}, porque el desempeño del modelo PointNet++ sigue siendo marginal respecto de los modelos tabulares, pero sí condiciona cualquier afirmación sobre reproducibilidad de esa rama.
 
@@ -498,4 +504,4 @@ Lo que sí puede establecerse es el segundo componente de la frontera. El acceso
 
 Dos verificaciones quedan identificadas y su ejecución corresponde a la institución receptora o a una corrida instrumentada del pipeline. La primera es el tiempo acumulado por etapa y el consumo máximo de memoria, que se obtienen instrumentando la ejecución con las utilidades de cronometraje del sistema operativo. La segunda es la reconstrucción completa del pipeline desde los datos crudos en una máquina limpia, que es la condición que convierte la declara reproducible en un hecho comprobado: en el estado actual, la secuencia está especificada pero no existe transcripción de una corrida completa que la respalde.
 
-Registrar estas dos verificaciones convertiría la frontera de despliegue en un requisito verificable.
+Registrar ambas mediciones convertiría la frontera de despliegue en un requisito verificable, y con ello la reproducibilidad dejaría de ser una propiedad declarada para pasar a ser una propiedad comprobada.
