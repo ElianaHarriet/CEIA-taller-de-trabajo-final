@@ -69,24 +69,26 @@ LightGBM y PointNet++ se comportan de manera distinta en la prueba de la franja 
 \begin{table}[H]
 \centering
 \setlength{\tabcolsep}{2.5pt}
-\caption{Matriz de confusión del modelo canónico en el nivel de grupo ecológico; la diagonal recoge los aciertos.}
+\caption{Matriz de confusión del modelo canónico en el nivel de grupo ecológico, agregado sobre los tres folds; la diagonal recoge los aciertos.}
 \label{tab:grupo-confusion}
 \begin{tabular}{>{\raggedright\arraybackslash}p{3.4cm} >{\centering\arraybackslash}p{3.2cm} >{\centering\arraybackslash}p{3.2cm}}
 \toprule
-\multicolumn{3}{l}{\textbf{Random Forest}} \\
-\midrule
-\multicolumn{3}{l}{\textbf{Tres folds}} \\
- & \multicolumn{2}{c}{\textbf{Clase asignada}} \\
-\cmidrule(lr){2-3}
-\textbf{Clase verdadera} & \textbf{Dominante} & \textbf{Subdominante} \\
+\textbf{Clase verdadera} & \textbf{Clase asignada: Dominante} & \textbf{Clase asignada: Subdominante} \\
 \midrule
 Dominante & 14 & 9 \\
 Subdominante & 2 & 13 \\
-\midrule
-\multicolumn{3}{l}{\textbf{Franja norte}} \\
- & \multicolumn{2}{c}{\textbf{Clase asignada}} \\
-\cmidrule(lr){2-3}
-\textbf{Clase verdadera} & \textbf{Dominante} & \textbf{Subdominante} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\setlength{\tabcolsep}{2.5pt}
+\caption{Misma matriz de confusión sobre la franja norte, que fue reservada como hold-out externo.}
+\label{tab:grupo-confusion-norte}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.4cm} >{\centering\arraybackslash}p{3.2cm} >{\centering\arraybackslash}p{3.2cm}}
+\toprule
+\textbf{Clase verdadera} & \textbf{Clase asignada: Dominante} & \textbf{Clase asignada: Subdominante} \\
 \midrule
 Dominante & 3 & 5 \\
 Subdominante & 0 & 4 \\
@@ -110,8 +112,7 @@ El promedio de 0,705 no describe por igual a las tres franjas del sitio. La tabl
 \label{tab:grupo-folds}
 \begin{tabular}{>{\raggedright\arraybackslash}p{1.3cm} >{\centering\arraybackslash}p{2.2cm} >{\centering\arraybackslash}p{2.8cm} >{\centering\arraybackslash}p{1.8cm} >{\centering\arraybackslash}p{2.1cm} >{\centering\arraybackslash}p{2.6cm}}
 \toprule
- & \multicolumn{2}{c}{\textbf{Composición}} & \textbf{macro-F1} & \textbf{F1 dominante} & \textbf{F1 subdominante} \\
-\cmidrule(lr){2-3}
+\textbf{Fold} & \textbf{Dominantes} & \textbf{Subdominantes} & \textbf{macro-F1} & \textbf{F1 dominante} & \textbf{F1 subdominante} \\
 \textbf{Fold} & \textbf{Dominantes} & \textbf{Subdominantes} & & & \\
 \midrule
 Sur & 9 & 4 & 0,690 & 0,714 & 0,667 \\
@@ -124,7 +125,7 @@ Media & 23 & 15 & 0,705 & 0,706 & 0,705 \\
 
 El fold central es el de mejor desempeño, con 0,845, y es también el único de composición equilibrada, con seis individuos dominantes y siete subdominantes. La franja sur alcanza 0,690 y la norte se queda en 0,580. La dificultad del fold norte no proviene del desbalance de clases, sino de la dirección del error, ya que concentra el patrón asimétrico observado en la prueba externa. El umbral de 0,70 se supera en el fold central y en ninguno de los otros dos.
 
-La varianza por semillas matiza el resultado del promedio. Con cuatro semillas el macro-F1 del modelo canónico en el nivel de grupo ecológico promedia 0,682 con un desvío de 0,037, y solo dos de las cuatro corridas superan el umbral de 0,70. La semilla de referencia es la 42, fijada de antemano en la configuración del pipeline y utilizada en todas las etapas descritas en los capítulos anteriores, de modo que el valor informado no resulta de elegir la corrida más favorable.
+La varianza por semillas matiza el resultado del promedio. Con cuatro semillas el macro-F1 del modelo canónico en el nivel de grupo ecológico promedia 0,682 con un desvío de 0,037, y solo dos de las cuatro ejecuciones superan el umbral de 0,70. La semilla de referencia es la 42, fijada de antemano en la configuración del pipeline y utilizada en todas las etapas descritas en los capítulos anteriores, de modo que el valor informado no resulta de elegir la corrida más favorable.
 
 El cumplimiento del umbral queda ligado a la semilla usada y no es una propiedad estable del modelo, por lo que el promedio entre semillas es la estimación más prudente del desempeño esperado. La tabla~\ref{tab:grupo-semillas} muestra el detalle por semilla para los dos niveles taxonómicos.
 
@@ -135,11 +136,7 @@ El cumplimiento del umbral queda ligado a la semilla usada y no es una propiedad
 \label{tab:grupo-semillas}
 \begin{tabular}{>{\raggedright\arraybackslash}p{2.9cm} *{4}{>{\centering\arraybackslash}p{1.55cm}} >{\centering\arraybackslash}p{1.6cm} >{\centering\arraybackslash}p{1.6cm}}
 \toprule
- & \multicolumn{6}{c}{\textbf{Random Forest}} \\
-\cmidrule(lr){2-7}
- & \multicolumn{4}{c}{\textbf{macro-F1 por semilla}} & & \\
-\cmidrule(lr){2-5}
-\textbf{Nivel taxonómico} & \textbf{42} & \textbf{1} & \textbf{7} & \textbf{123} & \textbf{Media} & \textbf{Desvío} \\
+\textbf{Nivel taxonómico} & \textbf{Semilla 42} & \textbf{Semilla 1} & \textbf{Semilla 7} & \textbf{Semilla 123} & \textbf{Media} & \textbf{Desvío} \\
 \midrule
 Grupo ecológico & 0,705 & 0,647 & 0,647 & 0,730 & 0,682 & 0,037 \\
 Especie, cinco clases & 0,544 & 0,441 & 0,403 & 0,441 & 0,457 & 0,052 \\
@@ -182,14 +179,10 @@ De los 12 individuos de prueba, ocho son SCLO, tres son ASQU y uno es CAPA, y no
 \begin{table}[H]
 \centering
 \setlength{\tabcolsep}{2pt}
-\caption{Conteo de individuos en la prueba de la franja norte, por nivel de especie.}
+\caption{Conteo de individuos en la prueba de la franja norte para el modelo canónico, con las columnas de clase asignada.}
 \label{tab:especie-confusion}
 \begin{tabular}{>{\raggedright\arraybackslash}p{3.0cm} *{5}{>{\centering\arraybackslash}p{1.9cm}}}
 \toprule
-\multicolumn{6}{c}{\textbf{Random Forest}} \\
-\cmidrule(lr){2-6}
- & \multicolumn{5}{c}{\textbf{Clase asignada}} \\
-\cmidrule(lr){2-6}
 \textbf{Clase verdadera} & \textbf{ANCO} & \textbf{ASQU} & \textbf{CAPA} & \textbf{HAIM} & \textbf{SCLO} \\
 \midrule
 ANCO & 0 & 0 & 0 & 0 & 0 \\
@@ -204,7 +197,7 @@ SCLO & 0 & 1 & 0 & 0 & 7 \\
 \subsection{Aporte de la información espectral}
 \label{subsec:rgb}
 
-Para decidir si la información de color mejoraba la clasificación se comparó un conjunto de 27 variables estructurales con el conjunto completo de 111 variables, que incorpora los 84 descriptores espectrales. El macro-F1 con solo variables estructurales fue de 0,724 y con el conjunto completo de 0,557, una diferencia de 16,63 puntos porcentuales en contra del color. El Project Charter fijaba como criterio de aporte una mejora de entre dos y tres puntos porcentuales, de manera que la incorporación del color se rechaza como vía de ganancia de desempeño.
+Para decidir si la información de color mejoraba la clasificación se comparó un conjunto de 27 variables únicamente estructurales con el conjunto completo de 111 variables, que incorpora los 84 descriptores espectrales. El macro-F1 con solo variables estructurales fue de 0,724 y con el conjunto completo de 0,557, una diferencia de 16,63 puntos porcentuales en contra del color. El Project Charter fijaba como criterio de aporte una mejora de entre dos y tres puntos porcentuales, de manera que la incorporación del color se rechaza como vía de ganancia de desempeño.
 
 La comparación requiere una salvedad. La ablación se ejecutó con validación cruzada estratificada de cinco folds y no con la spatial cross-validation, y además se restringió a las tres especies con más de un individuo. Sus cifras no son por ello directamente comparables con las de la tabla~\ref{tab:grupo-modelos}, que provienen de la partición espacial. La conclusión se limita al criterio de aporte: con este volumen de datos, agregar 84 variables de color no mejora el desempeño del clasificador.
 
@@ -236,9 +229,7 @@ La matriz de confusión de la prueba externa muestra un error claramente asimét
 \label{tab:errores-confusion}
 \begin{tabular}{>{\raggedright\arraybackslash}p{3.4cm} >{\centering\arraybackslash}p{2.8cm} >{\centering\arraybackslash}p{3.0cm} >{\centering\arraybackslash}p{2.4cm}}
 \toprule
- & \multicolumn{2}{c}{\textbf{Clase asignada}} & \textbf{Total} \\
-\cmidrule(lr){2-3}
-\textbf{Clase verdadera} & \textbf{Dominante} & \textbf{Subdominante} & \\
+\textbf{Clase verdadera} & \textbf{Dominante} & \textbf{Subdominante} & \textbf{Total} \\
 \midrule
 Dominante & 3 & 5 & 8 \\
 Subdominante & 0 & 4 & 4 \\
@@ -402,7 +393,7 @@ El repositorio incorpora una suite de verificación que se ejecuta sobre el cód
 \textbf{Categoría} & \textbf{Casos} & \textbf{Observación} \\
 \midrule
 Pruebas superadas & 60 & verificaciones sobre el código de línea de comandos \\
-Pruebas omitidas & 23 & requieren una corrida completa del pipeline \\
+Pruebas omitidas & 23 & requieren una ejecución completa del pipeline \\
 Total recolectado & 83 & 55 funciones parametrizadas \\
 \bottomrule
 \end{tabular}
@@ -486,7 +477,7 @@ Grupo, 38 etiquetados & 73,3 s & 23,2 s & 21,6 s & 118,4 s & GPU \\
 \end{tabular}
 \end{table}
 
-Las duraciones de la tabla~\ref{tab:tiemposgpu} corresponden a tres rondas sobre 34 a 38 entradas etiquetadas, con early stopping entre la época novena y la decimoséptima. Son tiempos de modelado y no de inference, y no incluyen la extracción de variables ni la segmentación. Un cuarto registro del mismo módulo no es utilizable, porque acumula varias corridas intercaladas a lo largo de cuatro días y sus marcas de tiempo no admiten un cálculo de duración por fold.
+Las duraciones de la tabla~\ref{tab:tiemposgpu} corresponden a tres ejecuciones sobre 34 a 38 entradas etiquetadas, con early stopping entre la época novena y la decimoséptima. Son tiempos de modelado y no de inference, y no incluyen la extracción de variables ni la segmentación. Un cuarto registro del mismo módulo no es utilizable, porque acumula varias corridas intercaladas a lo largo de cuatro días y sus marcas de tiempo no admiten un cálculo de duración por fold.
 
 Existe una discrepancia entre la configuración y los resultados que debe declararse. Los cuatro registros de PointNet++ consignan el uso de GPU, pero el archivo de configuración del pipeline fija la disponibilidad de GPU en falso, que corresponde al modo local en CPU. En consecuencia, una ejecución de la reproducción con la configuración vigente no reconstruye los pesos del modelo sobre nube cruda: esos pesos son un artefacto ingresado y no un producto de la configuración publicada. La observación no invalida los resultados de la sección~\ref{sec:evaluacion-modelo}, porque el desempeño del modelo PointNet++ sigue siendo marginal respecto de los modelos tabulares, pero sí condiciona cualquier afirmación sobre reproducibilidad de esa rama.
 
@@ -502,6 +493,6 @@ Lo que sí puede establecerse es el segundo componente de la frontera. El acceso
 \subsection{Verificaciones pendientes}
 \label{subsec:pendientes}
 
-Dos verificaciones quedan identificadas y su ejecución corresponde a la institución receptora o a una corrida instrumentada del pipeline. La primera es el tiempo acumulado por etapa y el consumo máximo de memoria, que se obtienen instrumentando la ejecución con las utilidades de cronometraje del sistema operativo. La segunda es la reconstrucción completa del pipeline desde los datos crudos en una máquina limpia, que es la condición que convierte la declara reproducible en un hecho comprobado: en el estado actual, la secuencia está especificada pero no existe transcripción de una corrida completa que la respalde.
+Dos verificaciones quedan identificadas y su ejecución corresponde a la institución receptora o a una ejecución instrumentada del pipeline. La primera es el tiempo acumulado por etapa y el consumo máximo de memoria, que se obtienen instrumentando la ejecución con las utilidades de cronometraje del sistema operativo. La segunda es la reconstrucción completa del pipeline desde los datos crudos en una máquina limpia, que es la condición que convierte la declara reproducible en un hecho comprobado: en el estado actual, la secuencia está especificada pero no existe transcripción de una corrida completa que la respalde.
 
 Registrar ambas mediciones convertiría la frontera de despliegue en un requisito verificable, y con ello la reproducibilidad dejaría de ser una propiedad declarada para pasar a ser una propiedad comprobada.
