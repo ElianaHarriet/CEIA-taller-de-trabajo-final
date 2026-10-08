@@ -18,7 +18,7 @@ ALLOW_PATTERNS = [
 
 def is_allowed(line):
     # versiones con \geq o Python/CUDA son permitidas con punto
-    if "\\geq" in line or "$\\geq" in line or "Python 3." in line or "CUDA 11." in line:
+    if "\\geq" in line or "$\\geq" in line or "Python 3." in line or "CUDA 11." in line or "QGIS 3." in line:
         return True
     if "\\definecolor" in line or "rgb" in line:
         return True
