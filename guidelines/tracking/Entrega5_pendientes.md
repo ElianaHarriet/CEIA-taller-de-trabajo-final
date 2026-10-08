@@ -244,4 +244,17 @@ Las tres figuras de §4.3 se regeneran **byte a byte** idénticas a las compilad
 **Pendiente si se quiere cerrar del todo:** reconstruir el generador del CHM requiere que el pipeline persista el raster, cambio que corresponde al dev y no a la tesis.
 
 
+## Autonomia del repositorio de figuras (2026-10-04)
+
+Verificado con un clon limpio (`git clone --branch entrega6`): el repositorio compila **las 59 paginas sin el repositorio hermano**, con 35 artefactos de figuras presentes y las 16 figuras referenciadas por el `.tex` trackeadas.
+
+**Lo que quedo autonomo:** las Figuras 2.1, 2.2 y 3.3 se regeneran desde `memoria/Figures/` sin nada externo. Para la 2.2 se versiono `data/densidad_tiles.json`, copia de las 54 densidades por tile. Para la 2.1 y la 3.3 los conteos ya estaban en el script.
+
+**Lo que sigue dependiendo del pipeline:** las Figuras 4.1, 4.2 y 4.3, porque las coordenadas vienen de `trees.gpkg` y las variables de copa del parquet de features. Es una dependencia real e inevitable, no una carencia. Se declara en `memoria/Figures/README.md`.
+
+**Lo que no se metio, por decision:** el submódulo `CEIA-trabajo_final` clona vacio sin `--recursive`, y los 20 GB de `data/` del pipeline no pertenecen al repositorio de tesis.
+
+El `README.md` de `memoria/Figures/` documenta, figura por figura, si se regenera desde aqui o si necesita el pipeline.
+
+
 *Actualizado: 2026-10-04 — Figura 3.9 (captura QGIS) integrada en §3.4.3, sin recorte. Documento en 51 páginas. V5 pendiente de resincronizar. Anterior: 2026-10-02 — Cap. 4 §4.1 y §4.2 escritos con cifras verificadas contra `CEIA-proyecto_final`. Se crean §4.3 y §4.4 como secciones vacías (C4, C5). V5 sincronizada con el documento de trabajo (49 páginas). Decisiones D1–D6 registradas. C1 resuelto con la definición de macro-F1 en §4.1. Se versiona el kit de validación en `guidelines/scripts/` y se amplía a los cuatro capítulos.*

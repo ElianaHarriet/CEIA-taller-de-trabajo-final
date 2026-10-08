@@ -9,11 +9,15 @@ Reemplaza a una versión anterior de esta figura cuyos datos eran sintéticos
 tomada del umbral de la literatura y no de una medición. La media real del
 predio es 270,7 puntos/m² sobre 54 tiles.
 
-Regenerar:
+Regenerar, sin depender de ningun repositorio externo:
+    python3 fig2_2_densidad_figures.py
+
+Opcionalmente, para recalcular desde el pipeline si los datos cambiaron:
     python3 fig2_2_densidad_figures.py --pipeline <ruta>/forest_lidar_pipeline
 
 Fuente de los datos:
-    data/06_reporting/eda_report.json -> tiles[].density_points_per_sqm
+    data/densidad_tiles.json  (copia versionada de las 54 densidades, en este repo)
+    pipeline: data/06_reporting/eda_report.json -> tiles[].density_points_per_sqm
 """
 from __future__ import annotations
 
@@ -33,14 +37,24 @@ COMA = FuncFormatter(lambda v, _: f"{v:.1f}".replace(".", ","))
 UMBRAL_QUAN = 5.0
 
 
-def densidades(pipeline: Path) -> list[float]:
-    rep = json.load(open(pipeline / "data" / "06_reporting" / "eda_report.json"))
-    return [t["density_points_per_sqm"] for t in rep["tiles"] if "density_points_per_sqm" in t]
+def densidades(pipeline: Path | None) -> list[float]:
+    """Lee las densidades por tile.
+
+    Sin argumento usa la copia versionada en data/densidad_tiles.json, de modo
+    que la figura se regenera sin el repositorio del pipeline. Con --pipeline
+    recalcula desde eda_report.json.
+    """
+    if pipeline is not None:
+        rep = json.load(open(pipeline / "data" / "06_reporting" / "eda_report.json"))
+        return [t["density_points_per_sqm"] for t in rep["tiles"] if "density_points_per_sqm" in t]
+    local = Path(__file__).parent / "data" / "densidad_tiles.json"
+    return json.load(open(local, encoding="utf-8"))["density_points_per_sqm"]
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Figura 2.2 — densidad de puntos por tile")
-    ap.add_argument("--pipeline", type=Path, required=True, help="ruta a forest_lidar_pipeline")
+    ap.add_argument("--pipeline", type=Path, default=None,
+                    help="ruta a forest_lidar_pipeline (opcional; sin esto usa data/densidad_tiles.json)")
     ap.add_argument("--out", type=Path, default=Path(__file__).parent)
     args = ap.parse_args()
 
