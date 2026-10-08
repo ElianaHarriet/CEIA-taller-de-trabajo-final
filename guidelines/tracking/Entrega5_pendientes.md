@@ -164,4 +164,84 @@ M1, M2 y M4 se resuelven en una sola corrida instrumentada. M3 se deriva de ella
 
 ---
 
+## Figuras de §4.3: generador versionado (2026-10-04)
+
+Las tres figuras de §4.3 se generan con `memoria/Figures/fig4_error_figures.py`, conforme a §17.1. Antes eran artefactos sin generador, lo cual dejaba la sección sin trazabilidad: si el pipeline cambia un umbral, §4.3 no se actualizaba.
+
+```bash
+python3 memoria/Figures/fig4_error_figures.py \
+    --pipeline <ruta>/forest_lidar_pipeline
+```
+
+| Figura | Datos que lee |
+|---|---|
+| `fig4_1_error_map.png` | `trees.gpkg` (capa apices) para x/y |
+| `fig4_2_error_altura_area.png` | `tree_features_with_rgb.parquet` para `height_m` y `area_m2` |
+| `fig4_3_error_estratos.png` | `error_analysis/error_report.json` para las tasas |
+
+La composición de la prueba externa se reconstruye desde `labeled_features.parquet`, `holdout_assignments.csv` y `holdout_grupo_111_tuned.json`, con la misma logica que `error_analysis.py`.
+
+**Verificado:** las tres figuras se regeneran byte a byte idénticas a las compiladas. El script es determinista.
+
+**Aun sin versionar:** las figuras de codigo (no matplotlib) de los capitulos 1 a 3. Los `.dot` si estan versionados, pero `fig1_1_CHM_*`, `fig2_1_distribucion`, `fig2_2_densidad`, `fig3_2a_tile_crudo`, `fig3_2b_chm_segmentado`, `fig3_3_distribucion_antes_despues` y `qgis_proyecto.png` son PNG sin `.dot` ni `.py` que los genere. Queda pendiente localizarlos o documentarlos como artefactos externos.
+
+
+## Generadores de figuras del Cap. 2 y 3 (2026-10-04)
+
+Se escribieron tres generadores conforme a §17.1. En el camino aparecio un problema de datos que no era de tooling.
+
+### Correccion de fondo: la Figura 2.2 usaba datos sinteticos
+
+La version anterior de `fig2_2_densidad.png` lo declaraba en su propio titulo —"(54 tiles, sintetico)"— pero el caption y el texto de Chapter2 informaban **"media 5,0 puntos/m²"** como si fuera una medicion. El 5,0 coincide con el umbral de referencia de Quan et al. (2023), no con el predio.
+
+Dato real, de `eda_report.json` → `tiles[].density_points_per_sqm`:
+
+| | Antes (sintetico) | Real |
+|---|---|---|
+| Media | 5,0 pts/m² | **270,7 pts/m²** |
+| Mediana | — | **313,5 pts/m²** |
+| Rango | 3,8 a 6,5 | 8,1 a 346,6 |
+| Total | — | 217.296.512 puntos en 54 tiles, 73,30 ha |
+
+La figura y el texto se regeneraron con la distribucion real, que es bimodal: 23 de los 54 tiles se concentran entre 318 y 347 pts/m² y una cola baja llega a 8. La referencia de Quan et al. se conserva en el gráfico, pero etiquetada como *umbral de referencia* y no como media. El texto de §2.2 ahora contrasta las dos magnitudes.
+
+### Mapeo especie a grupo: mi primer intento era incorrecto
+
+Al escribir el generador de la Fig. 2.1 hardcodeé el mapeo y obtuve 32 Dominante / 6 Subdominante, en contradiccion con las 23/15 que declara el texto. La fuente real es `config/taxonomy.yaml` → `species_to_group`:
+
+| Especie | Grupo |
+|---|---|
+| HAIM (lapacho, emergente) | Dominante |
+| SCLO (quebracho colorado, emergente) | Dominante |
+| ASQU (quebracho blanco) | Subdominante |
+| ANCO (cebil) | Subdominante |
+| CAPA (palo blanco) | Subdominante |
+
+Con el mapeo correcto: **23 Dominante y 15 Subdominante**, que es lo que dice el documento. El error era mio, no del texto.
+
+### Generadores escritos
+
+| Script | Figuras | Datos |
+|---|---|---|
+| `fig2_2_densidad_figures.py` | 2.2 | `eda_report.json` |
+| `fig2_figuras_distribucion.py` | 2.1, 3.3 | Conteos del inventario, verificables contra `taxonomy.yaml` |
+| `fig4_error_figures.py` | 4.1, 4.2, 4.3 | `error_report.json`, `trees.gpkg`, features |
+
+Las tres figuras de §4.3 se regeneran **byte a byte** idénticas a las compiladas.
+
+### Figuras sin generador, por decision
+
+| Figura | Motivo |
+|---|---|
+| `fig1_1_CHM_real.png` | El CHM no se persiste en disco; se calcula en memoria. No hay raster del que regenerar |
+| `fig3_2a_tile_crudo.png` | Vista 3D de un tile. El codigo original no esta y el resultado no seria identico |
+| `qgis_proyecto.png` | Captura de pantalla de QGIS. No es una figura por codigo (§17.1 no aplica) |
+
+### Duplicado eliminado
+
+`fig1_1_CHM_copas.png` era **byte a byte identico** a `fig1_1_CHM_real.png` (mismo md5 `0f498293`). No lo usaba ningun capitulo. Eliminado.
+
+**Pendiente si se quiere cerrar del todo:** reconstruir el generador del CHM requiere que el pipeline persista el raster, cambio que corresponde al dev y no a la tesis.
+
+
 *Actualizado: 2026-10-04 — Figura 3.9 (captura QGIS) integrada en §3.4.3, sin recorte. Documento en 51 páginas. V5 pendiente de resincronizar. Anterior: 2026-10-02 — Cap. 4 §4.1 y §4.2 escritos con cifras verificadas contra `CEIA-proyecto_final`. Se crean §4.3 y §4.4 como secciones vacías (C4, C5). V5 sincronizada con el documento de trabajo (49 páginas). Decisiones D1–D6 registradas. C1 resuelto con la definición de macro-F1 en §4.1. Se versiona el kit de validación en `guidelines/scripts/` y se amplía a los cuatro capítulos.*
