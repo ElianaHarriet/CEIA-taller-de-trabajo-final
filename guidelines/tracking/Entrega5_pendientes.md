@@ -272,4 +272,65 @@ Ninguna de las tres esta resuelta. Se anotan para que queden en la lista, no par
 **Fuera de alcance por decisión de la alumna:** `diagBloques.pdf` no requiere atención. `qgis_proyecto.png` (Fig. 3.9) queda sin generador por ser captura de pantalla: §17.1 aplica a figuras por codigo.
 
 
+## Correcciones de la catedra sobre la V5 (2026-10-04)
+
+Fuente: `entregas/correcciones/TI_Harriet_Eliana_V5_annotada_por_catedra.pdf` (14 anotaciones de Maria Carina Roldan en 10 paginas).
+
+### Cap. 1 y 2 — APROBADOS
+
+| ID | Comentario | Estado |
+|---|---|---|
+| K1 | "Con el tema del monoespaciado, S. se habra confundido. Todas las extensiones de archivo van con monoespaciado, tal como esta ahora" (p15) | **Cerrado.** El alumno respondio "Genial, gracias!" |
+
+### Cap. 3 — 4 comentarios
+
+| ID | Correccion | Que hay que hacer |
+|---|---|---|
+| K2 | "la tabla no debe cortar el parrafo" (p22) | Revisar la Tabla 3.1 y el parrafo que la referencia |
+| K3 | "se puede ensanchar mas la tabla para darle mas espacio a esta columna que esta muy apretada" (p28) | Ensanchar Tabla 3.1 |
+| K4 | "se describiran en" (p35) | Frase incompleta: falta completar a donde se describen |
+| K5 | "aprovechar el ancho de la pagina para que esta columna no quede tan apretada" (p35) | Ensanchar Tabla 3.4 |
+| K6 | Sugerencia: "Las figuras 3.7 y 3.8 las moveria a las secciones 3.4.1 y 3.4.2" (p36) | **Aceptada.** Rompe C3 al separar las dos figuras pegadas |
+
+### Cap. 4 — 8 comentarios, mayoria de formato de tablas
+
+| ID | Correccion | Que hay que hacer |
+|---|---|---|
+| K7 | "revisar que todas las tablas respeten el formato de la plantilla: no debe haber subsecciones, solo 1 nivel de titulos, negritas solo en el titulo de la tabla" (p42) | Auditoria general de las 14 tablas |
+| K8 | "la tabla debe respetar la plantilla, por ej. no poner subsecciones. Opciones: formatearla de otra manera, subdividir en dos tablas" (p43) | Tabla 4.2 (matrices de confusion) |
+| K9 | "la tabla debe respetar la plantilla. solo poner 1 nivel de titulos" (p44) | Tabla 4.4 |
+| K10 | "ejecuciones" (p44) | Lexico: preferir "ejecuciones" |
+| K11 | "'ejecucion' ('corrida' es muy informal)" (p44) | Reemplazar "corrida" por "ejecucion" |
+| K12 | "ejecuciones" (p45) | Lexico |
+| K13 | "'con solo variables estructurales' suena raro. tal vez: 'con variables unicamente estructurales'" (p46) | Reformular la frase |
+
+### Decision de alcance
+
+**K7 a K9 se resuelven con ancho de columna completo y encabezado en una sola linea**, no dividiendo tablas. Motivo: la guia §17 ya pide aprovechar la banda 0,85–0,92 y la catedra lo pide explicitamente en p35; dividir 14 tablas duplicaria los objetos flotantes; y no altera ningun dato, solo el layout.
+
+**El diagnostico del problema:** Chapter3 tiene 5 tablas y **0** lineas con `\multicolumn` o `\cmidrule`. Chapter4 tiene 14 tablas y **19** lineas de ese tipo. El problema es exclusivo del Chapter4, donde se agruparon columnas con dos y tres niveles de encabezado.
+
+**K6 tiene efecto secundarioavorable:** separar las Fig. 3.7 y 3.8 en subsecciones distintas elimina C3, el unico rojo del kit de validacion, que estaba aceptado por decision propia con un costo medido de 2 paginas y un hueco de 218--232 pt.
+
+
+### Aplicacion de K1 a K13 (2026-10-04)
+
+Las 13 correcciones quedaron aplicadas. Detalle de las de formato:
+
+| ID | Como se resolvio |
+|---|---|
+| K2 | Se elimino el `needspace{10\baselineskip}` de la Tabla 2.1, que empujaba la tabla y partia el parrafo. El parrafo de apertura cierra en p21 y la tabla arranca en p22 |
+| K3, K5 | Tablas 3.1 y 3.4 ensanchadas al ancho util. Se fijo `tabcolsep` en 2pt porque usaban el default de 6pt |
+| K6 | Las Fig. 3.7 y 3.8 se movieron a las subsecciones 3.4.1 y 3.4.2, cada una dentro de la subseccion que la discute. **Elimino C3**, el ultimo rojo del kit, que veniamos arrastrando con un costo medido de 2 paginas |
+| K7, K8, K9 | Las 5 tablas con encabezado de dos o tres niveles quedaron en uno solo: `tab:grupo-confusion` se **dividio en dos tablas** —agregado de tres folds y franja norte—, y `tab:grupo-folds`, `tab:grupo-semillas`, `tab:especie-confusion` y `tab:errores-confusion` quedaron con encabezado de una fila. **Cero `\multicolumn` y `\cmidrule` en el Capitulo 4** |
+| K10 a K12 | "corrida" → "ejecucion" (4 casos, uno se habia escapado) y "rondas" → "ejecuciones" |
+| K13 | "con solo variables estructurales" → "con unicamente variables estructurales" |
+
+**Diagnostico corregido:** el problema de formato no afectaba a 14 tablas sino a **5**. Las otras 9 ya tenian un solo nivel de encabezado. Chapter3 nunca tuvo subsecciones en tablas.
+
+**Nota tecnica:** los Overfull de las tablas del Cap. 3 no se resolvieron mutilando los literales `hag_neighbors` ni `learning_rate`, que son parametros reales del pipeline. Se resolvieron con `tabcolsep`, que es layout puro. Quedan en 0,6 y 4,6 pt.
+
+**Estado:** `VALIDACIÓN OK`, 35 checks sin rojos, 59 paginas, 0 errores, 0 `??`, 3 Overfull (uno preexistente del Cap. 1 y dos de 0,6 y 4,6 pt).
+
+
 *Actualizado: 2026-10-04 — Figura 3.9 (captura QGIS) integrada en §3.4.3, sin recorte. Documento en 51 páginas. V5 pendiente de resincronizar. Anterior: 2026-10-02 — Cap. 4 §4.1 y §4.2 escritos con cifras verificadas contra `CEIA-proyecto_final`. Se crean §4.3 y §4.4 como secciones vacías (C4, C5). V5 sincronizada con el documento de trabajo (49 páginas). Decisiones D1–D6 registradas. C1 resuelto con la definición de macro-F1 en §4.1. Se versiona el kit de validación en `guidelines/scripts/` y se amplía a los cuatro capítulos.*
