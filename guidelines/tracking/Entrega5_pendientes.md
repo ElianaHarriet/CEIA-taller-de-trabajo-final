@@ -130,6 +130,38 @@ Se incorpora `memoria/Figures/qgis_proyecto.png` al Cap. 3 §3.4.3 como Figura 3
 | V5 | `audit_chapter.py` fuera del gate | Es lista de revision, no verificador binario. Como gate dejaba `validate_all.sh` permanentemente en rojo. Uso manual por capitulo |
 | V6 | `validate_all.sh` unica excepcion | `check_figuras.py` falla en Cap. 3 por C3. Es el unico rojo del kit y esta acceptedo a proposito |
 
+## Pendientes de medicion para §4.4 (2026-10-04)
+
+La seccion 4.4 quedo escrita con lo que el repositorio acredita. Estas mediciones no estan registradas y quedan anotadas para que no se pierdan.
+
+| ID | Pendiente | Como se resuelve | Impacto |
+|---|---|---|---|
+| M1 | Tiempo acumulado por etapa | Instrumentar la corrida con las utilidades de cronometraje del sistema operativo | Habilita el requisito minimo de hardware (M3) |
+| M2 | Consumo maximo de memoria por etapa | Igual que M1, en la misma corrida instrumentada | Habilita M3 |
+| M3 | Hardware minimo para el INTA | Se deriva de M1 y M2. Hoy **no** se afirma en la tesis | Es el punto donde un corrector puede presionar |
+| M4 | Tiempo de puesta en marcha | Se registra junto con M1 y M2 | Complementa M3 |
+| M5 | Modelo de GPU y VRAM | No existe en el repo. Resolvable consultando el sbatch del cluster de Mendieta | Contextualiza los 94-118 s de PointNet++ |
+| M6 | Tiempos por semilla | No existen. Los logs no son por semilla. La varianza de **metricas** por semilla ya esta en §4.2 | Bajo: afecta solo a §4.4 |
+| M7 | Transcripcion de una corrida completa | Reconstruir el pipeline desde los datos crudos en una maquina limpia | Convierte "reproducible" en comprobado |
+
+M1, M2 y M4 se resuelven en una sola corrida instrumentada. M3 se deriva de ellas. M7 depende de tiempo de maquina del dev.
+
+**Lo que ya NO esta pendiente** (verificado contra el repositorio el 04/10/2026):
+
+| ID | Verificado |
+|---|---|
+| V-a | 59 etapas DVC con comando literal. Es especificacion, no transcripcion (ver M7) |
+| V-b | Suite: 83 casos recolectados, **60 pasan y 23 se omiten** sin datos del pipeline. No son "83 tests que pasan" |
+| V-c | Python >= 3.11. Sin Docker, sin PostGIS, sin Redis, sin credenciales: standalone |
+| V-d | 20 GB en `data/`: `04_features` 11 GB, `01_raw` 4,2 GB, `06_reporting` 3,3 GB |
+| V-e | QGIS 3.44+ declarado de forma consistente en cuatro documentos |
+| V-f | Tiempos de PointNet++ por fold en GPU: 94,0 s / 102,7 s / 118,4 s |
+| V-g | Discrepancia confirmada: los 4 logs registran `cuda`, pero `params.yaml:70` fija `gpu_available: false` |
+
+**Correccion al informe del dev:** `error_map.png` SI es reproducible. `error_analysis.py:87-95` enriquece con x/y desde `trees.gpkg`, y `errors.csv` lo confirma con 12 filas y x/y en 12/12. El unico bug real de esa etapa es el `plt.title()` hardcodeado de la linea 313.
+
+**Encuadre de la V6:** la V6 sera el Capitulo 4 completo mas las correcciones que llegue de la catedra. El Capitulo 5 queda para otra entrega. No sincronizar V6 antes de eso.
+
 ---
 
 *Actualizado: 2026-10-04 — Figura 3.9 (captura QGIS) integrada en §3.4.3, sin recorte. Documento en 51 páginas. V5 pendiente de resincronizar. Anterior: 2026-10-02 — Cap. 4 §4.1 y §4.2 escritos con cifras verificadas contra `CEIA-proyecto_final`. Se crean §4.3 y §4.4 como secciones vacías (C4, C5). V5 sincronizada con el documento de trabajo (49 páginas). Decisiones D1–D6 registradas. C1 resuelto con la definición de macro-F1 en §4.1. Se versiona el kit de validación en `guidelines/scripts/` y se amplía a los cuatro capítulos.*
