@@ -49,7 +49,7 @@ dot -Tpng fig3_1_pipeline_datos.dot -o fig3_1_pipeline_datos.png
 
 ## Figuras sin generador
 
-Tres artefactos que no se reconstruyen desde código en este repositorio. Se documentan aquí para que la trazabilidad sea explícita.
+Cuatro artefactos que no se reconstruyen desde código en este repositorio. Se documentan aquí para que la trazabilidad sea explícita.
 
 | Archivo | Figura | Motivo |
 |---|---|---|

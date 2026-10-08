@@ -549,7 +549,7 @@ Al medir sobre el PDF hay que descartar dos fuentes de falso positivo: los **enc
 \subsection{...}
 ```
 
-Con `\FloatBarrier` antes de las 17 subsecciones del Cap. 3, las 13 figuras y tablas quedaron en su subsección y se mantuvo el número de páginas. `check_subseccion.py` sigue siendo útil como primera pasada barata, pero no sustituye a `check_rendered.py`.
+Con `\FloatBarrier` antes de las 17 subsecciones del Cap. 3, las 14 figuras y tablas del capítulo (9 figuras y 5 tablas) quedaron en su subsección y se mantuvo el número de páginas. `check_subseccion.py` sigue siendo útil como primera pasada barata, pero no sustituye a `check_rendered.py`.
 
 ### 17.2 Corrección 2026-10-01: el hueco de página era el flotante, no la figura
 
@@ -693,6 +693,15 @@ La redacción anterior ("cada oración en celdas finaliza con punto") era demasi
 - ❌ `MODELO` en caja alta manual
 
 **Por qué (esto no es PURISMO):** el `.cls` de la tesis carga `\RequirePackage{palatino}` (`MastersDoctoralThesis.cls:205`), y Palatino **no tiene versalitas reales**. LaTeX las simula escalando la misma fuente al 80%, de modo que las cabeceras en `\textsc` se embeben como `URWPalladioL-Roma` a **8.7pt** mientras el cuerpo va a **10.9pt**. Misma familia tipográfica, distinto tamaño: el resultado se lee como una tipografía diferente y descuadró el formato de tabla respecto del resto del documento, que fue la observación de la corrector ("puede ser que sea una fuente distinta a la de la plantilla?"). Verificable con `page.get_fonts()` sobre el PDF.
+
+**Regla de encabezado de un solo nivel (corrección de María Carina Roldán, 04/10/2026, sobre la V5).** La plantilla admite **un solo nivel de títulos** en el encabezado de una tabla. No usar `\multicolumn` ni `\cmidrule` para agrupar columnas en dos o tres niveles.
+
+- ❌ Cabecera de dos niveles: `& \multicolumn{2}{c}{\textbf{Clase asignada}} \\` seguido de `\cmidrule(lr){2-3}`
+- ✅ Cabecera de una fila: `\textbf{Clase verdadera} & \textbf{Clase asignada: Dominante} & \textbf{Clase asignada: Subdominante} \\`
+
+Cuando el grupo tiene nombre propio y el nombre es necesario, hay dos salidas, ambas aceptadas por la catedra: **ensanchar la tabla** para que los encabezados quepan en una línea, o **dividirla en dos tablas**. La segunda es la indicada cuando cada bloque tiene encabezado repetido: una tabla para el agregado y otra para cada corte.
+
+*Por qué importa:* el Cap. 4 tenía 14 tablas y solo 5 usaban encabezado multinivel. Grouping columnas con `\multicolumn` se hizo por comodidad al escribir, no porque la plantilla lo pidiera, y nadie lo detectó hasta la devolución.
 
 **Nota sobre figuras:** las figuras importadas como PDF desde herramientas externas traen **Arial, Helvetica o Computer Modern** embebidos, no Palatino. Se regeneran en Palatino.
 
@@ -938,7 +947,11 @@ python3 guidelines/scripts/check_italica.py memoria/Chapters/Chapter2.tex
 
 `audit_chapter.py` queda **fuera del gate**: es una lista de revisión (`revisar si aclara sigla`), no un verificador binario, y varias de sus reglas están pensadas para inspección manual. Como gate dejaría el validador permanentemente en rojo, que es peor que no tenerlo. Uso por capítulo: `python3 guidelines/scripts/audit_chapter.py memoria/Chapters/ChapterN.tex`.
 
-**Hallazgo conocido y aceptado (02/10/2026).** `check_figuras.py` falla en `Chapter3.tex`: `fig3_6_sistema` y `fig3_7_inferencia` son figuras consecutivas sin párrafo entre medio, que §17 marca como figuras pegadas. Se midió el costo de insertar el párrafo: el documento pasa de 47 a 49 páginas y abre un hueco de 218--232 pt en la impresa 36, contra los 205 pt que la correctora marcó una vez. El remedio resulta peor que la falta y la corrección nunca lo señaló, así que se deja como está.
+**Hallazgo resuelto por la catedra (04/10/2026).** Este bloque declaraba una excepción aceptada y ya no aplica. La correctora sugirió en la V5 mover las Fig. 3.7 y 3.8 a las secciones 3.4.1 y 3.4.2, sugerencia que además **elimina** el problema: cada figura queda dentro de la subsección que la discute, con su párrafo de referencia intermedio. `check_figuras.py` pasa en `Chapter3.tex` y el validador completo queda en `VALIDACIÓN OK`.
+
+La lección es que la excepción se sostenía por una medición —insertar el párrafo costaba 2 páginas y un hueco de 218--232 pt— que era correcta pero no era el único remedio posible. Mover las figuras a subsecciones propias resuelve lo mismo sin costo de paginación, y además mejora la estructura: cada figura queda donde se discute. **Ante un hallazgo "aceptado", conviene reevaluar si la estructura del documento ofrece una salida que la medición inicial no contempló.**
+
+**Nota sobre Overfull en tablas.** Un `Overfull \hbox` de pocos puntos dentro de una celda no se corrige partiendo el literal que la desborda. Si el literal es un parámetro real del pipeline —`hag_neighbors`, `learning_rate`— partirlo falsea el contenido. La vía correcta es `tabcolsep`: es layout puro y no altera el dato. Las tablas del Cap. 3 que no fijaban `tabcolsep` usaban el default de 6 pt; bajarlo a 2 pt resolvió los excedentes.
 
 Ver `guidelines/scripts/README.md` para detalles de cada script y falsos positivos permitidos.
 
@@ -1043,6 +1056,22 @@ bash guidelines/scripts/validate_all.sh && cd memoria && latexmk -pdf memorianue
 | 13-15 | Figs pegadas | insertar párrafo `\ref` entre Fig 2.1/2.2 | manual | `check_figuras.py` |
 | 16 | `5.0` texto | `5,0` (mantener `LAS 1.2`, literales `0.001`) | `sed` | `check_decimales.py --fix` |
 
+**Estado actual tras las correcciones de la V5 (04/10/2026).** La tabla anterior documenta el testeo ciego del 16/19 y se conserva como histórico. El estado vigente del repositorio:
+
+| Ítem | Estado |
+|---|---|
+| Filas 1 a 16 | Cerradas o resueltas en rondas anteriores |
+| Figuras pegadas (filas 13-15) | **Resueltas sin costo**: §3.4.1 y §3.4.2 separan las Fig. 3.7 y 3.8 |
+| Validación completa | `VALIDACIÓN OK`, 35 checks, cero rojos |
+| Páginas | 59, 0 errores, 0 `??` |
+| Overfull | 3: uno preexistente del Cap. 1 y dos de 0,6 y 4,6 pt |
+
+**Dos hallazgos de esta ronda que conviene recordar:**
+
+*Los Overfull de tablas no se corrigen partiendo el literal.* Ver la nota añadida en §31.
+
+*Un artefacto con datos sintéticos puede pasar inadvertido mucho tiempo.* La Fig. 2.2 declaraba en su propio título interno que los datos eran sintéticos, mientras el caption y el texto informaban la cifra como si fuera una medición. La cifra coincidía con un umbral de la literatura, no con el predio, y difiere en un factor 54 de la real. **Al regenerar una figura o al heredar una, hay que contrastar sus cifras contra el dato de origen, no contra el texto que ya la describe** — el texto y el caption se copiaron del mismo error y por eso se validaban mutuamente.
+
 **Idea adicional propuesta (no solo más reglas):** 
 - **Pre-commit hook** `guidelines/scripts/hooks/pre-commit` que bloquea `git commit` si `validate_all.sh` falla (ver `guidelines/scripts/hooks/`).
 - **Checklist imprimible** `guidelines/scripts/CHECKLIST.md` para marcar a mano antes de `git push`.
@@ -1058,7 +1087,9 @@ bash guidelines/scripts/validate_all.sh && cd memoria && latexmk -pdf memorianue
 
 ---
 
-**Última actualización:** 14 de septiembre de 2026 — v3.2: §32 flujo pre-entrega + Quick Fix 16 errores + --fix en 4 scripts + pre-commit hook; testeo ciego 16/19 → 0 con flujo
+**Última actualización:** 4 de octubre de 2026 — v3.3: se cierra la excepción de C3 (figuras pegadas del Cap. 3, resueltas moviendo las Fig. 3.7 y 3.8 a §3.4.1 y §3.4.2); §22 incorpora la regla de encabezado de tabla de un solo nivel; nota sobre Overfull en tablas y sobre artefactos con datos sintéticos; estado de validación tras las correcciones de la V5.
+
+v3.2: §32 flujo pre-entrega + Quick Fix 16 errores + --fix en 4 scripts + pre-commit hook; testeo ciego 16/19 → 0 con flujo
 
 **Resumen de correcciones aplicadas:**
 1. Gerundios → infinitivos/construcciones alternativas
