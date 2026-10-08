@@ -257,4 +257,19 @@ Verificado con un clon limpio (`git clone --branch entrega6`): el repositorio co
 El `README.md` de `memoria/Figures/` documenta, figura por figura, si se regenera desde aqui o si necesita el pipeline.
 
 
+## Generadores de figuras que faltan (2026-10-04)
+
+Ninguna de las tres esta resuelta. Se anotan para que queden en la lista, no parapectrum cerrarlas ahora: la V6 es el Cap. 4 completo mas las correcciones de la catedra.
+
+| ID | Figura | Que falta | Por que no se cierra aca |
+|---|---|---|---|
+| G1 | **Fig. 1.1** CHM con copas (Cap. 1 §1.1) | El raster CHM del predio completo | El pipeline no lo persiste: solo hay DTM por tile en `data/04_features/dtm/`. Reconstruirlo desde la nube cruda de 4,2 GB es trabajo de maquina y **corresponde al dev** |
+| G2 | **Fig. 3.2a** tile crudo (Cap. 3) | El codigo de la vista 3D | El original no esta versionado. Se puede reimplementar desde `data/01_raw/IA_LIDAR_Data_001.las`, pero daria una imagen equivalente y no identica |
+| G3 | **Fig. 3.2b** CHM segmentado (Cap. 3) | El codigo y el raster del CHM ya segmentado | Mismo origen que G2, y además el CHM segmentado es un producto intermedio que tampoco se persiste |
+
+**Restricción para cuando se aborden:** el PNG commiteado no debe cambiar. Si el generador nuevo produce una imagen visualmente equivalente pero no identica, se conserva el artefacto actual y el generador queda como base para futuras correcciones. El criterio de §17.1 es que las cifras congeladas en la imagen puedan editarse, no que la imagen se regenere identica.
+
+**Fuera de alcance por decisión de la alumna:** `diagBloques.pdf` no requiere atención. `qgis_proyecto.png` (Fig. 3.9) queda sin generador por ser captura de pantalla: §17.1 aplica a figuras por codigo.
+
+
 *Actualizado: 2026-10-04 — Figura 3.9 (captura QGIS) integrada en §3.4.3, sin recorte. Documento en 51 páginas. V5 pendiente de resincronizar. Anterior: 2026-10-02 — Cap. 4 §4.1 y §4.2 escritos con cifras verificadas contra `CEIA-proyecto_final`. Se crean §4.3 y §4.4 como secciones vacías (C4, C5). V5 sincronizada con el documento de trabajo (49 páginas). Decisiones D1–D6 registradas. C1 resuelto con la definición de macro-F1 en §4.1. Se versiona el kit de validación en `guidelines/scripts/` y se amplía a los cuatro capítulos.*
