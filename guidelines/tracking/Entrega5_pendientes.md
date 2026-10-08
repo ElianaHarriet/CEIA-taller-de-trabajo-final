@@ -333,4 +333,24 @@ Las 13 correcciones quedaron aplicadas. Detalle de las de formato:
 **Estado:** `VALIDACIÓN OK`, 35 checks sin rojos, 59 paginas, 0 errores, 0 `??`, 3 Overfull (uno preexistente del Cap. 1 y dos de 0,6 y 4,6 pt).
 
 
+## V6 generada (2026-10-04)
+
+`entregas/versiones/TI_Harriet_Eliana_V6.pdf`, **59 paginas** frente a las 51 de la V5.
+
+Contenido, segun lo definido: Capitulo 4 completo (§4.1 a §4.4) mas las 13 correcciones de la catedra sobre la V5.
+
+**Sin diff contra la V5**, por decision de la alumna.
+
+| Cambio | Efecto |
+|---|---|
+| §4.3 Análisis de errores | Seccion nueva, con tres figuras generadas desde el pipeline |
+| §4.4 Verificacion y despliegue | Seccion nueva, con cinco tablas |
+| Fig. 2.2 densidad | Regenerada con datos reales: media 270,7 pts/m² en lugar de 5,0 sinteticos |
+| Tablas del Cap. 4 | 5 tablas a encabezado de un solo nivel; `tab:grupo-confusion` dividida en dos |
+| Fig. 3.7 y 3.8 | Movidas a §3.4.1 y §3.4.2, lo que elimino C3 |
+| Tabla 2.1 | Deja de cortar el parrafo de apertura |
+
+**Pendiente conocido:** el Capitulo 5 sigue siendo el texto de plantilla. Va para otra entrega, segun definicion de la alumna.
+
+
 *Actualizado: 2026-10-04 — Figura 3.9 (captura QGIS) integrada en §3.4.3, sin recorte. Documento en 51 páginas. V5 pendiente de resincronizar. Anterior: 2026-10-02 — Cap. 4 §4.1 y §4.2 escritos con cifras verificadas contra `CEIA-proyecto_final`. Se crean §4.3 y §4.4 como secciones vacías (C4, C5). V5 sincronizada con el documento de trabajo (49 páginas). Decisiones D1–D6 registradas. C1 resuelto con la definición de macro-F1 en §4.1. Se versiona el kit de validación en `guidelines/scripts/` y se amplía a los cuatro capítulos.*
