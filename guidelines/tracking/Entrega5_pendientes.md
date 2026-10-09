@@ -368,4 +368,24 @@ La verificacion posterior encontro que **K4 no se aplico donde correspondia** y 
 **Consecuencia:** el documento paso de 59 a 61 paginas y la V6 se regenero.
 
 
+## Segunda verificacion de las correcciones (2026-10-04)
+
+Se releyeron las 14 anotaciones y se verifico cada una contra el PDF renderizado, no contra el fuente. Aparecieron **tres faltantes reales** en la primera pasada:
+
+| ID | Faltante | Como se detecto |
+|---|---|---|
+| K10 | Quedaban **4** "corrida" y **1** "rondas" | La primera pasada cambio 3 casos visibles, pero el grep posteriorOverride 7. Se encontro una en §4.2 sobre "elegir la corrida mas favorable" y otra en §4.4 sobre la transcripcion |
+| K5 | La Tabla 3.4 ocupaba **84 %** del ancho util | Se midio el ancho real en el PDF renderizado (328 pt de 389,8) en vez de sumar los `p{}` del fuente |
+| K4 | Ademas de la tabla equivocada, el parrafo §3.3.4 quedaba en **13 lineas** | Violaba §28 al restoreslo |
+
+**Correcciones aplicadas.** Las siete ocurrencias de "corrida" y "rondas" a "ejecucion" y "ejecuciones". La Tabla 3.4 de 11,5 a 13,0 cm, que en el PDF pasa de 328 a 388 pt: 99 % del ancho util. El parrafo §3.3.4 dividido en tres, por el limite de 10 lineas de §28.
+
+**Dos falsos positivos que conviene registrar**, porque hacen perder tiempo si no se identifican:
+
+- *K6 aparecia como no corregida* siendo correcta. El test buscaba el orden de los labels en el fuente, pero `subsec:arquitectura` y `subsec:flujo-inferencia` aparecen tambien en el parrafo de apertura, antes de las figuras. La verificacion real es en el PDF renderizado: Fig. 3.7 bajo §3.4.1 y Fig. 3.8 bajo §3.4.2.
+- *K10 aparecia como no corregida* con "0 restantes". El script comparaba mal la tupla de posiciones.
+
+**Criterio que queda.** Verificar contra el PDF renderizado, no contra el fuente. El fuente dice lo que se quiso escribir; el PDF dice lo que quedo impreso. Los tres faltantes aparecieron solo al medir el PDF.
+
+
 *Actualizado: 2026-10-04 — Figura 3.9 (captura QGIS) integrada en §3.4.3, sin recorte. Documento en 51 páginas. V5 pendiente de resincronizar. Anterior: 2026-10-02 — Cap. 4 §4.1 y §4.2 escritos con cifras verificadas contra `CEIA-proyecto_final`. Se crean §4.3 y §4.4 como secciones vacías (C4, C5). V5 sincronizada con el documento de trabajo (49 páginas). Decisiones D1–D6 registradas. C1 resuelto con la definición de macro-F1 en §4.1. Se versiona el kit de validación en `guidelines/scripts/` y se amplía a los cuatro capítulos.*
