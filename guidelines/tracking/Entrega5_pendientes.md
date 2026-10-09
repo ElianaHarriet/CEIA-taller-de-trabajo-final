@@ -388,4 +388,22 @@ Se releyeron las 14 anotaciones y se verifico cada una contra el PDF renderizado
 **Criterio que queda.** Verificar contra el PDF renderizado, no contra el fuente. El fuente dice lo que se quiso escribir; el PDF dice lo que quedo impreso. Los tres faltantes aparecieron solo al medir el PDF.
 
 
+## Revision de completitud de §4.3 y §4.4 (2026-10-04)
+
+**§4.3 — hallazgo sustantivo.** La seccion usaba solo el holdout de 12 individuos y el `error_report.json`. Nunca habia usado `cv_errors.csv`, con los 11 errores de la validacion cruzada de 38. Al incorporarlo aparece que **la unidireccionalidad del error no es una propiedad del modelo sino de la franja evaluada**:
+
+| Conjunto | Errores | Dom. a Sub. | Sub. a Dom. |
+|---|---|---|---|
+| Holdout de 12 (franja norte) | 5 | 5 | 0 |
+| Validacion cruzada de 38 | 11 | 9 | 2 |
+
+Las franjas sur y norte no registran ningun subdominante clasificado como dominante; la franja centro concentra los dos errores de direccion opuesta y ninguno del otro tipo. La franja norte es ademas la de peor macro-F1 (0,580) y la de mas errores (5).
+
+Se agrego la Tabla 4.9 con el desglose por fold y se matizo la afirmacion: el sesgo unidireccional es propio de la prueba externa, no del modelo en general. **Sin este matiz, un corrector con los datos a la vista podria cuestionar la seccion.**
+
+**§4.3 y §4.4 — sin placeholders.** 5 subsecciones y 7 respectivamente, 3 figuras + 4 tablas y 5 tablas. Todos los objetos referenciados desde el texto.
+
+**Defecto menor corregido:** `tab:suite` no era referenciada en ningun parrafo; el texto daba las cifras 60/23 sin nombrar la tabla (§26).
+
+
 *Actualizado: 2026-10-04 — Figura 3.9 (captura QGIS) integrada en §3.4.3, sin recorte. Documento en 51 páginas. V5 pendiente de resincronizar. Anterior: 2026-10-02 — Cap. 4 §4.1 y §4.2 escritos con cifras verificadas contra `CEIA-proyecto_final`. Se crean §4.3 y §4.4 como secciones vacías (C4, C5). V5 sincronizada con el documento de trabajo (49 páginas). Decisiones D1–D6 registradas. C1 resuelto con la definición de macro-F1 en §4.1. Se versiona el kit de validación en `guidelines/scripts/` y se amplía a los cuatro capítulos.*
