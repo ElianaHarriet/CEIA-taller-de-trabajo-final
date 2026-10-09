@@ -27,5 +27,5 @@
 \contentsline {table}{\numberline {4.13}{\ignorespaces Ejecución de la suite de verificación automática sobre el repositorio sin datos procesados.}}{40}{table.caption.44}%
 \contentsline {table}{\numberline {4.14}{\ignorespaces Volumen de datos por directorio en una ejecución completa del pipeline.}}{41}{table.caption.45}%
 \contentsline {table}{\numberline {4.15}{\ignorespaces Entregables verificados en disco tras la ejecución completa del pipeline.}}{42}{table.caption.46}%
-\contentsline {table}{\numberline {4.16}{\ignorespaces Duración del entrenamiento de PointNet++ por fold, en un procesador con GPU, según los registros de ejecución.}}{42}{table.caption.47}%
+\contentsline {table}{\numberline {4.16}{\ignorespaces Duración del entrenamiento de PointNet++ por fold en GPU NVIDIA A30, según los registros de ejecución.}}{42}{table.caption.47}%
 \addvspace {10\p@ }

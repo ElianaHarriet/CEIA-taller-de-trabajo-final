@@ -479,20 +479,20 @@ El predio contiene 2442 árboles segmentados sobre 48 individuos de inventario d
 \subsection{Costo computacional registrado}
 \label{subsec:costeo}
 
-El único costo computacional que puede citarse con respaldo documental es el del entrenamiento de PointNet++. Sus registros de ejecución incluyen marcas de tiempo por fold y consignan el uso de GPU. La tabla~\ref{tab:tiemposgpu} detalla la duración de las tres ejecuciones de validación cruzada para los tres registros disponibles.
+El único costo computacional que puede citarse con respaldo documental es el del entrenamiento de PointNet++. Sus registros de ejecución incluyen marcas de tiempo por fold y consignan el uso de GPU. El equipo empleados es el descrito en la sección~\ref{subsec:infraestructura}: un nodo del clúster Mendieta con dos placas NVIDIA A30 de 24\,GB, controlado por SLURM con una GPU por trabajo. La tabla~\ref{tab:tiemposgpu} detalla la duración de las tres ejecuciones de validación cruzada para los tres registros disponibles.
 
 \begin{table}[H]
 \centering
 \setlength{\tabcolsep}{2pt}
-\caption{Duración del entrenamiento de PointNet++ por fold, en un procesador con GPU, según los registros de ejecución.}
+\caption{Duración del entrenamiento de PointNet++ por fold en GPU NVIDIA A30, según los registros de ejecución.}
 \label{tab:tiemposgpu}
 \begin{tabular}{>{\raggedright\arraybackslash}p{4.4cm} >{\centering\arraybackslash}p{1.55cm} >{\centering\arraybackslash}p{1.55cm} >{\centering\arraybackslash}p{1.55cm} >{\centering\arraybackslash}p{1.55cm} >{\centering\arraybackslash}p{1.9cm}}
 \toprule
 \textbf{Registro} & \textbf{Fold 1} & \textbf{Fold 2} & \textbf{Fold 3} & \textbf{Total} & \textbf{Disp.} \\
 \midrule
-Grupo, ajuste fino & 53,4 s & 14,1 s & 26,3 s & 94,0 s & GPU \\
-Especie & 60,2 s & 26,1 s & 16,2 s & 102,7 s & GPU \\
-Grupo, 38 etiquetados & 73,3 s & 23,2 s & 21,6 s & 118,4 s & GPU \\
+Grupo, ajuste fino & 53,4 s & 14,1 s & 26,3 s & 94,0 s & A30 \\
+Especie & 60,2 s & 26,1 s & 16,2 s & 102,7 s & A30 \\
+Grupo, 38 etiquetados & 73,3 s & 23,2 s & 21,6 s & 118,4 s & A30 \\
 \bottomrule
 \end{tabular}
 \end{table}
