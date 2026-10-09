@@ -241,7 +241,27 @@ Errores & & 5 & \\
 \end{tabular}
 \end{table}
 
-La tabla~\ref{tab:errores-confusion} admite una lectura en términos de dos tasas de error que son complementarias. Cinco de los ocho individuos verdaderos del grupo dominante se clasifican mal, lo que constituye un falso positivo del subdominante. Ninguno de los cuatro individuos verdaderos del subdominante se clasifica mal, de modo que el modelo no pierde ninguna clase dominante por error. El modelo opera, en esta prueba, con un sesgo hacia el subdominante: reconoce menos de la mitad de los dominantes y conserva la totalidad de los subdominantes.
+La tabla~\ref{tab:errores-confusion} admite una lectura en términos de dos tasas de error que son complementarias. Cinco de los ocho individuos verdaderos del grupo dominante se clasifican mal, lo que constituye un falso positivo del subdominante. Ninguno de los cuatro individuos verdaderos del subdominante se clasifica mal. El modelo opera, en esta prueba, con un sesgo hacia el subdominante: reconoce menos de la mitad de los dominantes y conserva la totalidad de los subdominantes.
+
+Ese sesgo no es una propiedad del modelo sino de la franja evaluada. La tabla~\ref{tab:errores-folds} repite el conteo sobre los 38 individuos de la validación cruzada, y allí el error aparece en las dos direcciones: nueve casos de dominante a subdominante y solo dos a la inversa. La asiduidad del error en un solo sentido es propia de las franjas sur y norte, que no registran ningún subdominante clasificado como dominante, mientras que la franja centro se comporta al revés y concentra los dos errores de dirección opuesta.
+
+\begin{table}[H]
+\centering
+\setlength{\tabcolsep}{3pt}
+\caption{Errores de la validación cruzada por fold y dirección, con el sentido de la clase verdadera a la asignada.}
+\label{tab:errores-folds}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.4cm} >{\centering\arraybackslash}p{2.0cm} >{\centering\arraybackslash}p{2.7cm} >{\centering\arraybackslash}p{2.7cm} >{\centering\arraybackslash}p{2.3cm}}
+\toprule
+\textbf{Franja} & \textbf{Individuos} & \textbf{Dom. a Sub.} & \textbf{Sub. a Dom.} & \textbf{Errores} \\
+\midrule
+Sur & 13 & 4 & 0 & 4 \\
+Centro & 13 & 0 & 2 & 2 \\
+Norte & 12 & 5 & 0 & 5 \\
+\midrule
+Total & 38 & 9 & 2 & 11 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Distribución espacial del error}
 \label{subsec:error-espacial}
@@ -381,7 +401,7 @@ La tabla~\ref{tab:etapas} refleja una propiedad de diseño relevante para la ver
 \subsection{Cubierta de verificación automática}
 \label{subsec:cobertura}
 
-El repositorio incorpora una suite de verificación que se ejecuta sobre el código de línea de comandos. La suite contiene 55 funciones de prueba que, por parametrización, producen 83 casos. Al ejecutarla sobre una copia del código sin los datos del pipeline procesados, 60 casos pasan y 23 se omiten.
+El repositorio incorpora una suite de verificación que se ejecuta sobre el código de línea de comandos. La suite contiene 55 funciones de prueba que, por parametrización, producen 83 casos. Al ejecutarla sobre una copia del código sin los datos del pipeline procesados, 60 casos pasan y 23 se omiten, según la tabla~\ref{tab:suite}.
 
 \begin{table}[H]
 \centering
