@@ -476,10 +476,36 @@ Nubes por árbol & 38 & archivos LAZ, uno por individuo \\
 
 El predio contiene 2442 árboles segmentados sobre 48 individuos de inventario de campo, de los cuales 38 alcanzan etiqueta utilizable. La diferencia entre esas dos cifras es una fuente conocida de sesgo de evaluación, ya tratada en la sección~\ref{sec:analisis-errores}, y la razón por la que el desempeño se informa sobre el subconjunto etiquetado y no sobre el total segmentado.
 
+\begin{table}[H]
+\centering
+\setlength{\tabcolsep}{2pt}
+\caption{Tiempo acumulado y pico de memoria por grupo de etapas del pipeline, sobreprocessor local.}
+\label{tab:costo-etapas}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.6cm} >{\centering\arraybackslash}p{1.5cm} >{\centering\arraybackslash}p{2.4cm} >{\centering\arraybackslash}p{2.6cm}}
+\toprule
+\textbf{Grupo de etapas} & \textbf{Etapas} & \textbf{Tiempo total} & \textbf{Pico de memoria} \\
+\midrule
+Ingesta y preparación espacial & 4 & 2,7 s & 160 MB \\
+Entrenamiento de modelos tabulares & 3 & 6,8 s & 227 MB \\
+Evaluación sobre hold-out y folds & 12 & 21,1 s & 223 MB \\
+Predicción y exportación & 4 & 4,2 s & 228 MB \\
+Consolidación y análisis & 4 & 22,3 s & 433 MB \\
+\midrule
+Total medido & 27 & 57,1 s & 433 MB \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Costo computacional registrado}
 \label{subsec:costeo}
 
-El único costo computacional que puede citarse con respaldo documental es el del entrenamiento de PointNet++. Sus registros de ejecución incluyen marcas de tiempo por fold y consignan el uso de GPU. El equipo empleados es el descrito en la sección~\ref{subsec:infraestructura}: un nodo del clúster Mendieta con dos placas NVIDIA A30 de 24\,GB, controlado por SLURM con una GPU por trabajo. La tabla~\ref{tab:tiemposgpu} detalla la duración de las tres ejecuciones de validación cruzada para los tres registros disponibles.
+La medición del costo computacional se realizó sobre 27 de las 59 etapas del grafo, cronometrando cada una con la herramienta de cronometraje del sistema operativo y registrando el pico de memoria residente. La tabla~\ref{tab:costo-etapas} agrupa esas etapas por función. El resultado es que **la mitad del pipeline es barata**: las 27 etapas medidas suman 57,1 segundos y su pico de memoria es de 433 MB.
+
+La lectura relevante para el despliegue es que el costo no se concentra en el aprendizaje automático. El entrenamiento de los tres modelos tabulares tarda 6,8 segundos y las doce etapas de evaluación, 21,1. Las etapas que dominan el total son las de consolidación y análisis, que incluyen la explicación de importancia de variables. En conjunto, el pipeline de modelado es trivial en costo de cómputo y no requiere potencia dedicada para ejecutarse.
+
+Esta medición no cubre el costo real del pipeline. Las 29 etapas omitidas son precisamente las que leen los volúmenes grandes: la nube cruda de 4,2 GB, las teselas segmentadas de 3,1 GB y la extracción de variables de 2442 árboles. Los 433 MB y los 57,1 segundos son un piso y no un máximo, y no permiten derivar el hardware mínimo sin medir esas etapas.
+
+El único costo computacional adicional que puede citarse con respaldo documental es el del entrenamiento de PointNet++ en GPU. Sus registros de ejecución incluyen marcas de tiempo por fold y consignan el uso de GPU. El equipo empleado es el descrito en la sección~\ref{subsec:infraestructura}: un nodo del clúster Mendieta con dos placas NVIDIA A30 de 24\,GB, controlado por SLURM con una GPU por trabajo. La tabla~\ref{tab:tiemposgpu} detalla la duración de las tres ejecuciones de validación cruzada para los tres registros disponibles.
 
 \begin{table}[H]
 \centering
@@ -499,7 +525,9 @@ Grupo, 38 etiquetados & 73,3 s & 23,2 s & 21,6 s & 118,4 s & A30 \\
 
 Las duraciones de la tabla~\ref{tab:tiemposgpu} corresponden a tres ejecuciones sobre 34 a 38 entradas etiquetadas, con early stopping entre la época novena y la decimoséptima. Son tiempos de modelado y no de inference, y no incluyen la extracción de variables ni la segmentación. Un cuarto registro del mismo módulo no es utilizable, porque acumula varias corridas intercaladas a lo largo de cuatro días y sus marcas de tiempo no admiten un cálculo de duración por fold.
 
-Existe una discrepancia entre la configuración y los resultados que debe declararse. Los cuatro registros de PointNet++ consignan el uso de GPU, pero el archivo de configuración del pipeline fija la disponibilidad de GPU en falso, que corresponde al modo local en CPU. En consecuencia, una ejecución de la reproducción con la configuración vigente no reconstruye los pesos del modelo sobre nube cruda: esos pesos son un artefacto ingresado y no un producto de la configuración publicada. La observación no invalida los resultados de la sección~\ref{sec:evaluacion-modelo}, porque el desempeño del modelo PointNet++ sigue siendo marginal respecto de los modelos tabulares, pero sí condiciona cualquier afirmación sobre reproducibilidad de esa rama.
+Existe una discrepancia entre la configuración y los resultados que debe declararse. Los cuatro registros de PointNet++ consignan el uso de GPU, pero el archivo de configuración del pipeline fija la disponibilidad de GPU en falso, que corresponde al modo local en CPU.
+
+En consecuencia, una ejecución de la reproducción con la configuración vigente no reconstruye los pesos del modelo sobre nube cruda: esos pesos son un artefacto ingresado y no un producto de la configuración publicada. La observación no invalida los resultados de la sección~\ref{sec:evaluacion-modelo}, porque el desempeño del modelo PointNet++ sigue siendo marginal respecto de los modelos tabulares, pero sí condiciona cualquier afirmación sobre reproducibilidad de esa rama.
 
 \subsection{Requisitos de despliegue en el INTA}
 \label{subsec:despliegue}
