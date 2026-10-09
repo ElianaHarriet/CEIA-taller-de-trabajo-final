@@ -353,4 +353,19 @@ Contenido, segun lo definido: Capitulo 4 completo (§4.1 a §4.4) mas las 13 cor
 **Pendiente conocido:** el Capitulo 5 sigue siendo el texto de plantilla. Va para otra entrega, segun definicion de la alumna.
 
 
+## K4 mal resuelta en la primera pasada (2026-10-04)
+
+La verificacion posterior encontro que **K4 no se aplico donde correspondia** y que la anotacion apuntaba a un parrafo distinto del que se modifico.
+
+**Que paso.** La correctora escribio "se describiran en" junto al parrafo de §3.3.4 que decia *"las metricas completas y la comparacion entre modelos corresponden al capitulo 4"*. Se completo la Tabla 3.4 de hiperparametros, que esta en §3.3.3. Al buscar el texto correcto se discoverio algo mas grave: **esa frase ya no existia en el documento**. En la V5, §3.3.4 tenia cuatro oraciones; tras la reescritura de §4.4 solo conservaba una. Tres oraciones se habían perdido sin que nadie lo advirtiese.
+
+**Restaurado.** §3.3.4 vuelve a tener su contenido completo, con la indicacion que pedia la correctora: *"las metricas completas y la comparacion entre modelos se describen en la seccion~\ref{sec:evaluacion-modelo}"*. Se repusieron tambien la frase del `class_weight` y entropia cruzada ponderada, y la del modelo canonico.
+
+**Leccion.** Al aplicar correcciones hay que localizar el texto **anotado en el PDF**, no un tema parecido. Y al buscarlo, hay que tratar su ausencia como senal de alarma: una frase que estaba y no esta, es contenido perdido.
+
+**Verificacion de contenido perdido.** Se comparo la prosa de la V5 anotada contra el documento actual, con coincidencia de fragmentos de 14 palabras: **0 fragmentos de la V5 ausentes del documento actual**. La V5 tiene 663 lineas de prosa y el documento actual 880, de modo que no hay perdida de contenido y si crecimiento.
+
+**Consecuencia:** el documento paso de 59 a 61 paginas y la V6 se regenero.
+
+
 *Actualizado: 2026-10-04 — Figura 3.9 (captura QGIS) integrada en §3.4.3, sin recorte. Documento en 51 páginas. V5 pendiente de resincronizar. Anterior: 2026-10-02 — Cap. 4 §4.1 y §4.2 escritos con cifras verificadas contra `CEIA-proyecto_final`. Se crean §4.3 y §4.4 como secciones vacías (C4, C5). V5 sincronizada con el documento de trabajo (49 páginas). Decisiones D1–D6 registradas. C1 resuelto con la definición de macro-F1 en §4.1. Se versiona el kit de validación en `guidelines/scripts/` y se amplía a los cuatro capítulos.*
