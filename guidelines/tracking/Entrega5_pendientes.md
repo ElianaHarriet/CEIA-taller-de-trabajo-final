@@ -406,4 +406,19 @@ Se agrego la Tabla 4.9 con el desglose por fold y se matizo la afirmacion: el se
 **Defecto menor corregido:** `tab:suite` no era referenciada en ningun parrafo; el texto daba las cifras 60/23 sin nombrar la tabla (§26).
 
 
+## Mediciones recibidas del dev (2026-10-04)
+
+`instrumented_run.csv` con 59 filas: **27 medidas, 29 omitidas, 3 frozen**. Las 3 frozen son `param_sweep`, `tune_baselines` y `tune_baselines_especie`, correctamente identificadas (se verificó contra el `frozen: true` del `dvc.yaml`).
+
+**Resultado de las 27 medidas: 57,1 s y un pico de 433 MB.** Se integro como Tabla 4.16, agrupada por funcion.
+
+**Lo que si establece la medicion.** El costo del pipeline **no esta en el aprendizaje automatico**: entrenar los tres modelos tabulares tarda 6,8 s y las doce etapas de evaluacion, 21,1 s. Las que dominan son consolidacion y analisis (22,3 s). Para INTA el mensaje es accionable: el pipeline de modelado no requiere potencia dedicada.
+
+**Lo que NO establece, y es el punto importante.** Las 29 etapas omitidas son **precisamente las que leen los volumenes grandes**: la nube cruda de 4,2 GB, `segmented_tiles` de 3,1 GB y la extraccion de variables de 2442 arboles. Por eso **433 MB es un piso y no un maximo**, y 57,1 s tampoco es el tiempo total. Los artefactos de salida de esas etapas son chicos —`labeled_features.parquet` pesa 96 KB y `tree_features_with_rgb.parquet` 1,8 MB—, de modo que el techo medido corresponde a etapas que trabajan sobre tablas pequenas.
+
+**Consecuencia:** M3 (hardware minimo) sigue sin poder derivarse. Es un requerimiento explicito del Charter —"especificaciones tecnicas de requerimientos de hardware/software"—, y §4.4 lo declara como pendiente en vez de estimarlo. Esa es la posicion correcta.
+
+**Pedido al dev, en curso:** medir 7 etapas individuales —`denoise`, `normalize_heights`, `segment_trees`, `extract_features`, `integrate_rgb`, `generate_tree_outputs`, `export_predicted_las`— con `INSTRUMENT_STAGES=`. No requieren reconstruir la cadena de 10 GB porque sus dependencias ya existen.
+
+
 *Actualizado: 2026-10-04 — Figura 3.9 (captura QGIS) integrada en §3.4.3, sin recorte. Documento en 51 páginas. V5 pendiente de resincronizar. Anterior: 2026-10-02 — Cap. 4 §4.1 y §4.2 escritos con cifras verificadas contra `CEIA-proyecto_final`. Se crean §4.3 y §4.4 como secciones vacías (C4, C5). V5 sincronizada con el documento de trabajo (49 páginas). Decisiones D1–D6 registradas. C1 resuelto con la definición de macro-F1 en §4.1. Se versiona el kit de validación en `guidelines/scripts/` y se amplía a los cuatro capítulos.*
