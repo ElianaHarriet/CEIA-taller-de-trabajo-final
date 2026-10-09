@@ -125,7 +125,7 @@ Media & 23 & 15 & 0,705 & 0,706 & 0,705 \\
 
 El fold central es el de mejor desempeño, con 0,845, y es también el único de composición equilibrada, con seis individuos dominantes y siete subdominantes. La franja sur alcanza 0,690 y la norte se queda en 0,580. La dificultad del fold norte no proviene del desbalance de clases, sino de la dirección del error, ya que concentra el patrón asimétrico observado en la prueba externa. El umbral de 0,70 se supera en el fold central y en ninguno de los otros dos.
 
-La varianza por semillas matiza el resultado del promedio. Con cuatro semillas el macro-F1 del modelo canónico en el nivel de grupo ecológico promedia 0,682 con un desvío de 0,037, y solo dos de las cuatro ejecuciones superan el umbral de 0,70. La semilla de referencia es la 42, fijada de antemano en la configuración del pipeline y utilizada en todas las etapas descritas en los capítulos anteriores, de modo que el valor informado no resulta de elegir la corrida más favorable.
+La varianza por semillas matiza el resultado del promedio. Con cuatro semillas el macro-F1 del modelo canónico en el nivel de grupo ecológico promedia 0,682 con un desvío de 0,037, y solo dos de las cuatro ejecuciones superan el umbral de 0,70. La semilla de referencia es la 42, fijada de antemano en la configuración del pipeline y utilizada en todas las etapas descritas en los capítulos anteriores, de modo que el valor informado no resulta de elegir la ejecución más favorable.
 
 El cumplimiento del umbral queda ligado a la semilla usada y no es una propiedad estable del modelo, por lo que el promedio entre semillas es la estimación más prudente del desempeño esperado. La tabla~\ref{tab:grupo-semillas} muestra el detalle por semilla para los dos niveles taxonómicos.
 
@@ -459,7 +459,7 @@ El predio contiene 2442 árboles segmentados sobre 48 individuos de inventario d
 \subsection{Costo computacional registrado}
 \label{subsec:costeo}
 
-El único costo computacional que puede citarse con respaldo documental es el del entrenamiento de PointNet++. Sus registros de ejecución incluyen marcas de tiempo por fold y consignan el uso de GPU. La tabla~\ref{tab:tiemposgpu} detalla la duración de las tres rondas de validación cruzada para los tres registros disponibles.
+El único costo computacional que puede citarse con respaldo documental es el del entrenamiento de PointNet++. Sus registros de ejecución incluyen marcas de tiempo por fold y consignan el uso de GPU. La tabla~\ref{tab:tiemposgpu} detalla la duración de las tres ejecuciones de validación cruzada para los tres registros disponibles.
 
 \begin{table}[H]
 \centering
@@ -493,6 +493,6 @@ Lo que sí puede establecerse es el segundo componente de la frontera. El acceso
 \subsection{Verificaciones pendientes}
 \label{subsec:pendientes}
 
-Dos verificaciones quedan identificadas y su ejecución corresponde a la institución receptora o a una ejecución instrumentada del pipeline. La primera es el tiempo acumulado por etapa y el consumo máximo de memoria, que se obtienen instrumentando la ejecución con las utilidades de cronometraje del sistema operativo. La segunda es la reconstrucción completa del pipeline desde los datos crudos en una máquina limpia, que es la condición que convierte la declara reproducible en un hecho comprobado: en el estado actual, la secuencia está especificada pero no existe transcripción de una corrida completa que la respalde.
+Dos verificaciones quedan identificadas y su ejecución corresponde a la institución receptora o a una ejecución instrumentada del pipeline. La primera es el tiempo acumulado por etapa y el consumo máximo de memoria, que se obtienen instrumentando la ejecución con las utilidades de cronometraje del sistema operativo. La segunda es la reconstrucción completa del pipeline desde los datos crudos en una máquina limpia, que es la condición que convierte la declara reproducible en un hecho comprobado: en el estado actual, la secuencia está especificada pero no existe transcripción de una ejecución completa que la respalde.
 
 Registrar ambas mediciones convertiría la frontera de despliegue en un requisito verificable, y con ello la reproducibilidad dejaría de ser una propiedad declarada para pasar a ser una propiedad comprobada.

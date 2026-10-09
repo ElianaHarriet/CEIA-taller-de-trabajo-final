@@ -238,7 +238,8 @@ La búsqueda en modelos tabulares usó Optuna con sampler TPE, semilla 42 y 50 e
 \centering
 \caption{Espacios de búsqueda de Optuna para modelos tabulares y PointNet++.}
 \label{tab:espacios_optuna}
-\begin{tabular}{>{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{5.5cm}}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}p{6.6cm}}
 \toprule
  \textbf{Modelo} & \textbf{Parámetro} & \textbf{Espacio explorado}  \\
 \midrule
@@ -256,7 +257,11 @@ El ajuste de PointNet++ se realizó con 12 ensayos de 60 épocas en GPU mediante
 
 La regularización combina layer normalization, \texttt{dropout} 0,7 en el clasificador, weight decay 0,001 y early stopping con paciencia de 10 épocas sobre macro-F1.
 
-El desbalance se corrige con \texttt{class\_weight} en los modelos tabulares y con entropía cruzada ponderada en PointNet++, como se describe en la sección~\ref{sec:arquitectura}. El criterio de selección es el mejor macro-F1 de spatial cross-validation, consolidado en \texttt{consolidated\_report.json}; las métricas completas y la comparación entre modelos se describen en la sección~\ref{sec:evaluacion-modelo}. El modelo canónico del sistema es Random Forest como mejor macro-F1, mientras que PointNet++ permanece como rama experimental. El desbalance se corrige con class\_weight en los modelos tabulares y con entropía cruzada ponderada en PointNet++, como se describe en la sección~\ref{sec:arquitectura}. El criterio de selección es el mejor macro-F1 de spatial cross-validation, consolidado en \texttt{consolidated\_report.json}; las métricas completas y la comparación entre modelos corresponden al capítulo~\ref{Chapter4}. El modelo canónico del sistema es Random Forest como mejor macro-F1; PointNet++ permanece como rama experimental.
+El desbalance se corrige con \texttt{class\_weight} en los modelos tabulares y con entropía cruzada ponderada en PointNet++, como se describe en la sección~\ref{sec:arquitectura}.
+
+El criterio de selección es el mejor macro-F1 de spatial cross-validation, consolidado en \texttt{consolidated\_report.json}; las métricas completas y la comparación entre modelos se describen en la sección~\ref{sec:evaluacion-modelo}.
+
+El modelo canónico del sistema es Random Forest como mejor macro-F1, mientras que PointNet++ permanece como rama experimental. El desbalance se corrige con class\_weight en los modelos tabulares y con entropía cruzada ponderada en PointNet++, como se describe en la sección~\ref{sec:arquitectura}. El criterio de selección es el mejor macro-F1 de spatial cross-validation, consolidado en \texttt{consolidated\_report.json}; las métricas completas y la comparación entre modelos corresponden al capítulo~\ref{Chapter4}. El modelo canónico del sistema es Random Forest como mejor macro-F1; PointNet++ permanece como rama experimental.
 
 \FloatBarrier
 \subsection{Infraestructura de ejecución}
