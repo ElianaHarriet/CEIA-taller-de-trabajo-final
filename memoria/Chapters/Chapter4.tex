@@ -268,34 +268,43 @@ Total & 38 & 9 & 2 & 11 \\
 \subsection{Distribución espacial del error}
 \label{subsec:error-espacial}
 
-El error no se distribuye de manera homogénea sobre el predio. La figura~\ref{fig:error-mapa} representa la ubicación de los 12 individuos de la prueba externa y marca los cinco que fueron mal asignados.
+La figura~\ref{fig:error-mapa} ubica los doce individuos de la prueba externa dentro del predio y marca los cinco que se clasifican mal. Su distribución es la que corresponde a la franja norte, que fue reservada como hold-out y ocupa la parte superior del terreno.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.85\textwidth]{Figures/fig4_1_error_map.png}
-    \caption{Ubicación en coordenadas del predio de los individuos de la prueba externa, con los cinco errores señalados.}
+    \caption{Ubicación de los individuos de la prueba externa, con los cinco errores señalados.}
     \label{fig:error-mapa}
 \end{figure}
 
-La agrupación de los errores por tesela de segmentación acota la zona afectada a tres celdas, detalladas en la tabla~\ref{tab:errores-tesela}. La tesela $(4,3)$ concentra dos de los cinco errores sobre tres individuos, con una tasa de 67\,\%, la más alta del sitio. Las teselas $(3,5)$ y $(4,4)$ aportan un y dos errores respectivamente, sobre tres y seis individuos, con tasas de 33\,\% en ambos casos.
+La resolución espacial no permite sostener una afirmación sobre la distribución del error. La tabla~\ref{tab:errores-tesela} reparte los 38 individuos etiquetados y sus 11 errores entre las ocho teselas de segmentación que los contienen.
 
 \begin{table}[H]
 \centering
 \setlength{\tabcolsep}{2pt}
-\caption{Errores de la prueba externa agrupados por tesela de segmentación, con su tasa de error.}
+\caption{Individuos y errores de la validación cruzada por tesela de segmentación, sobre los 38 etiquetados.}
 \label{tab:errores-tesela}
-\begin{tabular}{>{\raggedright\arraybackslash}p{2.4cm} >{\centering\arraybackslash}p{2.7cm} >{\centering\arraybackslash}p{2.2cm} >{\centering\arraybackslash}p{2.8cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.6cm} >{\centering\arraybackslash}p{2.9cm} >{\centering\arraybackslash}p{2.9cm}}
 \toprule
-\textbf{Tesela} & \textbf{Individuos} & \textbf{Errores} & \textbf{Tasa de error} \\
+\textbf{Tesela} & \textbf{Individuos} & \textbf{Errores} \\
 \midrule
-$(3,5)$ & 3 & 1 & 33\,\% \\
-$(4,4)$ & 6 & 2 & 33\,\% \\
-$(4,3)$ & 3 & 2 & 67\,\% \\
+$(3,5)$ & 3 & 1 \\
+$(4,1)$ & 2 & 0 \\
+$(4,2)$ & 7 & 1 \\
+$(4,3)$ & 8 & 3 \\
+$(4,4)$ & 6 & 2 \\
+$(5,0)$ & 2 & 2 \\
+$(5,1)$ & 6 & 1 \\
+$(5,2)$ & 4 & 1 \\
 \midrule
-Total & 12 & 5 & 42\,\% \\
+Total & 38 & 11 \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+Ninguna tesela reúne volumen suficiente para estimar una tasa de error interpretable: la más poblada contiene ocho individuos y la menos poblada dos. Una tesela con dos individuos y dos errores arroja una tasa del 100\,\%, y otra con dos individuos y ninguno, una del 0\,\%; ambas cifras son artefactos del tamaño de la muestra y no describen el comportamiento del modelo en ese sector. Por esa razón la tabla reporta conteos y no tasas.
+
+Lo que sí puede afirmarse es que la tesela $(4,3)$ concentra tres de los once errores y es, a la vez, la mejor poblada, con ocho individuos. El contraste entre la tasa observada y el tamaño muestral es el motivo por el que el corte por franja resulta más informativo: con trece, trece y doce individuos, las tres franjas sí permiten comparar su comportamiento.
 
 \subsection{Estratificación del error por variables de la copa}
 \label{subsec:error-altura}

@@ -21,14 +21,14 @@
 \contentsline {table}{\numberline {4.7}{\ignorespaces Conteo de individuos en la prueba de la franja norte para el modelo canónico. Las filas indican la especie verdadera y las columnas la asignada.}}{34}{table.caption.35}%
 \contentsline {table}{\numberline {4.8}{\ignorespaces Conteo de individuos en la prueba externa del nivel de grupo ecológico. Las filas indican la clase verdadera y las columnas la asignada.}}{35}{table.caption.36}%
 \contentsline {table}{\numberline {4.9}{\ignorespaces Errores de la validación cruzada por fold y dirección, con el sentido de la clase verdadera a la asignada.}}{36}{table.caption.37}%
-\contentsline {table}{\numberline {4.10}{\ignorespaces Errores de la prueba externa agrupados por tesela de segmentación, con su tasa de error.}}{37}{table.caption.39}%
+\contentsline {table}{\numberline {4.10}{\ignorespaces Individuos y errores de la validación cruzada por tesela de segmentación, sobre los 38 etiquetados.}}{37}{table.caption.39}%
 \contentsline {table}{\numberline {4.11}{\ignorespaces Errores de la prueba externa agrupados por intervalo de altura y de densidad de la copa.}}{38}{table.caption.41}%
 \contentsline {table}{\numberline {4.12}{\ignorespaces Etapas del pipeline por módulo, con el número declarado en la definición del grafo.}}{41}{table.caption.43}%
-\contentsline {table}{\numberline {4.13}{\ignorespaces Ejecución de la suite de verificación automática sobre el repositorio sin datos procesados.}}{41}{table.caption.44}%
-\contentsline {table}{\numberline {4.14}{\ignorespaces Volumen de datos por directorio en una ejecución completa del pipeline.}}{42}{table.caption.45}%
+\contentsline {table}{\numberline {4.13}{\ignorespaces Ejecución de la suite de verificación automática sobre el repositorio sin datos procesados.}}{42}{table.caption.44}%
+\contentsline {table}{\numberline {4.14}{\ignorespaces Volumen de datos por directorio en una ejecución completa del pipeline.}}{43}{table.caption.45}%
 \contentsline {table}{\numberline {4.15}{\ignorespaces Entregables verificados en disco tras la ejecución completa del pipeline.}}{43}{table.caption.46}%
-\contentsline {table}{\numberline {4.16}{\ignorespaces Tiempo acumulado y pico de memoria de las etapas que operan sobre tablas, agrupadas por función.}}{43}{table.caption.47}%
+\contentsline {table}{\numberline {4.16}{\ignorespaces Tiempo acumulado y pico de memoria de las etapas que operan sobre tablas, agrupadas por función.}}{44}{table.caption.47}%
 \contentsline {table}{\numberline {4.17}{\ignorespaces Tiempo y pico de memoria de las etapas que operan sobre la nube de puntos y los rasters derivados.}}{44}{table.caption.48}%
 \contentsline {table}{\numberline {4.18}{\ignorespaces Duración del entrenamiento de PointNet++ por fold en GPU NVIDIA A30, según los registros de ejecución.}}{45}{table.caption.49}%
-\contentsline {table}{\numberline {4.19}{\ignorespaces Requisito de recursos derivado para ejecutar el pipeline completo, derivado de las etapas medidas.}}{45}{table.caption.50}%
+\contentsline {table}{\numberline {4.19}{\ignorespaces Requisito de recursos derivado para ejecutar el pipeline completo, derivado de las etapas medidas.}}{46}{table.caption.50}%
 \addvspace {10\p@ }
