@@ -482,4 +482,13 @@ La alumna senalo que la seccion de distribucion espacial "parece tirada de los p
 **Accidente registrado:** al reescribir con `splitlines()` sobre un archivo con saltos literales, el `.tex` quedo destruido en 2937 lineas. Se restauro con `git checkout` y se rehizo con reemplazo de texto sobre el contenido. `main` estaba sano y el trabajo previo no se perdio.
 
 
+## Tabla por franja con tasa (2026-10-04)
+
+La alumna senalo que la frase de §4.3.2 que remite al corte por franja la dejaba "con ganas de ver una tabla". Tenia razon: la frase no llevaba referencia cruzada y la tabla existia pero sin la tasa, que es justamente lo que vuelve comparables a las franjas.
+
+**Cambios:** se agrego la columna de tasa a la Tabla 4.9 —Sur 30,8 %, Centro 15,4 %, Norte 41,7 %, total 28,9 %— y la frase ahora cita la tabla y enuncia las tres cifras. El cierre destaca que la franja centro es la unica con errores en las dos direcciones.
+
+**Ajustes de maquetacion:** la tabla paso de 5 a 6 columnas. Se fijo `tabcolsep` en 2 pt —no lo tenia, usaba el default de 6 pt— y se redistribuyeron los anchos. El encabezado "Individuos" se abrevio a `n`, que el caption aclara.
+
+
 *Actualizado: 2026-10-04 — Figura 3.9 (captura QGIS) integrada en §3.4.3, sin recorte. Documento en 51 páginas. V5 pendiente de resincronizar. Anterior: 2026-10-02 — Cap. 4 §4.1 y §4.2 escritos con cifras verificadas contra `CEIA-proyecto_final`. Se crean §4.3 y §4.4 como secciones vacías (C4, C5). V5 sincronizada con el documento de trabajo (49 páginas). Decisiones D1–D6 registradas. C1 resuelto con la definición de macro-F1 en §4.1. Se versiona el kit de validación en `guidelines/scripts/` y se amplía a los cuatro capítulos.*
