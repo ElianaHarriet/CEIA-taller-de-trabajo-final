@@ -250,17 +250,18 @@ Ese sesgo no es una propiedad del modelo sino de la franja evaluada. La tabla~\r
 \begin{table}[H]
 \centering
 \setlength{\tabcolsep}{3pt}
-\caption{Errores de la validación cruzada por fold y dirección, con el sentido de la clase verdadera a la asignada.}
+\caption{Errores de la validación cruzada por franja, con el sentido de la clase verdadera a la asignada y la tasa sobre los individuos de cada franja.}
 \label{tab:errores-folds}
-\begin{tabular}{>{\raggedright\arraybackslash}p{2.4cm} >{\centering\arraybackslash}p{2.0cm} >{\centering\arraybackslash}p{2.7cm} >{\centering\arraybackslash}p{2.7cm} >{\centering\arraybackslash}p{2.3cm}}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.0cm} >{\centering\arraybackslash}p{1.8cm} >{\centering\arraybackslash}p{2.2cm} >{\centering\arraybackslash}p{2.2cm} >{\centering\arraybackslash}p{1.8cm} >{\centering\arraybackslash}p{2.2cm}}
 \toprule
-\textbf{Franja} & \textbf{Individuos} & \textbf{Dom. a Sub.} & \textbf{Sub. a Dom.} & \textbf{Errores} \\
+\textbf{Franja} & \textbf{n} & \textbf{Dom. a Sub.} & \textbf{Sub. a Dom.} & \textbf{Errores} & \textbf{Tasa} \\
 \midrule
-Sur & 13 & 4 & 0 & 4 \\
-Centro & 13 & 0 & 2 & 2 \\
-Norte & 12 & 5 & 0 & 5 \\
+Sur & 13 & 4 & 0 & 4 & 30,8\,\% \\
+Centro & 13 & 0 & 2 & 2 & 15,4\,\% \\
+Norte & 12 & 5 & 0 & 5 & 41,7\,\% \\
 \midrule
-Total & 38 & 9 & 2 & 11 \\
+Total & 38 & 9 & 2 & 11 & 28,9\,\% \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -304,7 +305,7 @@ Total & 38 & 11 \\
 
 Ninguna tesela reúne volumen suficiente para estimar una tasa de error interpretable: la más poblada contiene ocho individuos y la menos poblada dos. Una tesela con dos individuos y dos errores arroja una tasa del 100\,\%, y otra con dos individuos y ninguno, una del 0\,\%; ambas cifras son artefactos del tamaño de la muestra y no describen el comportamiento del modelo en ese sector. Por esa razón la tabla reporta conteos y no tasas.
 
-Lo que sí puede afirmarse es que la tesela $(4,3)$ concentra tres de los once errores y es, a la vez, la mejor poblada, con ocho individuos. El contraste entre la tasa observada y el tamaño muestral es el motivo por el que el corte por franja resulta más informativo: con trece, trece y doce individuos, las tres franjas sí permiten comparar su comportamiento.
+Lo que sí puede afirmarse es que la tesela $(4,3)$ concentra tres de los once errores y es, a la vez, la mejor poblada, con ocho individuos. El contraste entre la tasa observada y el tamaño muestral es el motivo por el que el corte por franja resulta más informativo. La tabla~\ref{tab:errores-folds} muestra que con trece, trece y doce individuos las tres franjas sí permiten comparar su comportamiento: la franja norte acumula una tasa de 41,7\,\%, la sur 30,8\,\% y la centro 15,4\,\%. Esta última es además la única que concentra errores en las dos direcciones.
 
 \subsection{Estratificación del error por variables de la copa}
 \label{subsec:error-altura}
