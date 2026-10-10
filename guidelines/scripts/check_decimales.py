@@ -24,6 +24,9 @@ def is_allowed(line):
         return True
     if "Sección 3." in line or "Sección~3." in line:
         return True
+    # Referencias cruzadas a secciones y tablas: "tabla~\\ref{tab:4.9}" no es un decimal.
+    if re.search(r"~?\\ref\{(?:tab|fig|subsec|sec|Chapter)", line):
+        return True
     if "\\renewcommand" in line or "\\caption" in line:
         return True  # Cap.1/2 congelados (aprobados), no validar decimales en captions/comandos
     for pat in ALLOW_PATTERNS:
