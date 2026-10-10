@@ -27,6 +27,8 @@
 \contentsline {table}{\numberline {4.13}{\ignorespaces Ejecución de la suite de verificación automática sobre el repositorio sin datos procesados.}}{40}{table.caption.44}%
 \contentsline {table}{\numberline {4.14}{\ignorespaces Volumen de datos por directorio en una ejecución completa del pipeline.}}{41}{table.caption.45}%
 \contentsline {table}{\numberline {4.15}{\ignorespaces Entregables verificados en disco tras la ejecución completa del pipeline.}}{42}{table.caption.46}%
-\contentsline {table}{\numberline {4.16}{\ignorespaces Tiempo acumulado y pico de memoria por grupo de etapas del pipeline, sobreprocessor local.}}{42}{table.caption.47}%
-\contentsline {table}{\numberline {4.17}{\ignorespaces Duración del entrenamiento de PointNet++ por fold en GPU NVIDIA A30, según los registros de ejecución.}}{43}{table.caption.48}%
+\contentsline {table}{\numberline {4.16}{\ignorespaces Tiempo acumulado y pico de memoria de las etapas que operan sobre tablas, agrupadas por función.}}{42}{table.caption.47}%
+\contentsline {table}{\numberline {4.17}{\ignorespaces Tiempo y pico de memoria de las etapas que operan sobre la nube de puntos y los rasters derivados.}}{43}{table.caption.48}%
+\contentsline {table}{\numberline {4.18}{\ignorespaces Duración del entrenamiento de PointNet++ por fold en GPU NVIDIA A30, según los registros de ejecución.}}{44}{table.caption.49}%
+\contentsline {table}{\numberline {4.19}{\ignorespaces Requisito de recursos derivado para ejecutar el pipeline completo, derivado de las etapas medidas.}}{44}{table.caption.50}%
 \addvspace {10\p@ }

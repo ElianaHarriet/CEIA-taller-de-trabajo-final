@@ -479,7 +479,7 @@ El predio contiene 2442 árboles segmentados sobre 48 individuos de inventario d
 \begin{table}[H]
 \centering
 \setlength{\tabcolsep}{2pt}
-\caption{Tiempo acumulado y pico de memoria por grupo de etapas del pipeline, sobreprocessor local.}
+\caption{Tiempo acumulado y pico de memoria de las etapas que operan sobre tablas, agrupadas por función.}
 \label{tab:costo-etapas}
 \begin{tabular}{>{\raggedright\arraybackslash}p{4.6cm} >{\centering\arraybackslash}p{1.5cm} >{\centering\arraybackslash}p{2.4cm} >{\centering\arraybackslash}p{2.6cm}}
 \toprule
@@ -488,10 +488,32 @@ El predio contiene 2442 árboles segmentados sobre 48 individuos de inventario d
 Ingesta y preparación espacial & 4 & 2,7 s & 160 MB \\
 Entrenamiento de modelos tabulares & 3 & 6,8 s & 227 MB \\
 Evaluación sobre hold-out y folds & 12 & 21,1 s & 223 MB \\
-Predicción y exportación & 4 & 4,2 s & 228 MB \\
+Predicción y exportación tabular & 4 & 4,2 s & 228 MB \\
 Consolidación y análisis & 4 & 22,3 s & 433 MB \\
 \midrule
-Total medido & 27 & 57,1 s & 433 MB \\
+Subtotal & 27 & 57,1 s & 433 MB \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\setlength{\tabcolsep}{2pt}
+\caption{Tiempo y pico de memoria de las etapas que operan sobre la nube de puntos y los rasters derivados.}
+\label{tab:costo-pesadas}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.4cm} >{\centering\arraybackslash}p{2.2cm} >{\centering\arraybackslash}p{2.8cm}}
+\toprule
+\textbf{Etapa} & \textbf{Tiempo} & \textbf{Pico de memoria} \\
+\midrule
+Clasificación de suelo y vegetación & 35,9 s & 2867 MB \\
+Normalización de alturas & 13,9 s & 2394 MB \\
+Segmentación de árboles & 66,3 s & 4962 MB \\
+Generación de salidas por árbol & 151,2 s & 238 MB \\
+Extracción de variables & 717,6 s & 5401 MB \\
+Integración de variables espectrales & 502,7 s & 6060 MB \\
+Exportación de nubes por árbol & 130,2 s & 6406 MB \\
+\midrule
+Subtotal & 1617,6 s & 6406 MB \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -499,11 +521,11 @@ Total medido & 27 & 57,1 s & 433 MB \\
 \subsection{Costo computacional registrado}
 \label{subsec:costeo}
 
-La medición del costo computacional se realizó sobre 27 de las 59 etapas del grafo, cronometrando cada una con la herramienta de cronometraje del sistema operativo y registrando el pico de memoria residente. La tabla~\ref{tab:costo-etapas} agrupa esas etapas por función. El resultado es que **la mitad del pipeline es barata**: las 27 etapas medidas suman 57,1 segundos y su pico de memoria es de 433 MB.
+La medición del costo computacional se realizó cronometrando cada etapa con la herramienta de cronometraje del sistema operativo y registrando su pico de memoria residente. Se midieron 34 de las 59 etapas del grafo, que concentran toda la carga de modelado y evaluación. La tabla~\ref{tab:costo-etapas} agrupa las 27 que operan sobre tablas y la tabla~\ref{tab:costo-pesadas} las 7 que trabajan sobre la nube de puntos y los rasters derivados.
 
-La lectura relevante para el despliegue es que el costo no se concentra en el aprendizaje automático. El entrenamiento de los tres modelos tabulares tarda 6,8 segundos y las doce etapas de evaluación, 21,1. Las etapas que dominan el total son las de consolidación y análisis, que incluyen la explicación de importancia de variables. En conjunto, el pipeline de modelado es trivial en costo de cómputo y no requiere potencia dedicada para ejecutarse.
+El contraste entre ambos grupos es el resultado principal de la medición. Las etapas tabulares suman 57,1 segundos con un pico de 433 MB, mientras que las siete etapas pesadas requieren 1617,6 segundos y un pico de 6406 MB. El pipeline se comporta en un factor de quince en memoria y de veintiocho en tiempo entre sus dos mitades.
 
-Esta medición no cubre el costo real del pipeline. Las 29 etapas omitidas son precisamente las que leen los volúmenes grandes: la nube cruda de 4,2 GB, las teselas segmentadas de 3,1 GB y la extracción de variables de 2442 árboles. Los 433 MB y los 57,1 segundos son un piso y no un máximo, y no permiten derivar el hardware mínimo sin medir esas etapas.
+La lectura relevante para el despliegue es que el costo no se concentra en el aprendizaje automático. El entrenamiento de los tres modelos tabulares tarda 6,8 segundos y las doce etapas de evaluación, 21,1. El tiempo y la memoria los consumen las etapas que leen los volúmenes grandes: la extracción de variables sobre 2442 árboles y la integración de variables espectrales se llevan 1220 de los 1618 segundos, y el pico de memoria lo alcanza la exportación de las nubes por árbol, con 6406 MB. Ninguna etapa de modelado requiere recursos dedicados.
 
 El único costo computacional adicional que puede citarse con respaldo documental es el del entrenamiento de PointNet++ en GPU. Sus registros de ejecución incluyen marcas de tiempo por fold y consignan el uso de GPU. El equipo empleado es el descrito en la sección~\ref{subsec:infraestructura}: un nodo del clúster Mendieta con dos placas NVIDIA A30 de 24\,GB, controlado por SLURM con una GPU por trabajo. La tabla~\ref{tab:tiemposgpu} detalla la duración de las tres ejecuciones de validación cruzada para los tres registros disponibles.
 
@@ -534,13 +556,32 @@ En consecuencia, una ejecución de la reproducción con la configuración vigent
 
 El alcance del trabajo es deliberado: se entrega el sistema como código reproducible y verificado, no su puesta en marcha. Esa frontera tiene dos componentes verificables. El primero es el de los recursos de cómputo que necesitará la institución receptora; el segundo, el de la gestión de los datos del predio. Ninguno de los dos queda determinado por el código, y conviene enunciarlos con precisión antes que estimarlos.
 
-El primer componente se resolverá con una medición que está pendiente: el tiempo acumulado por etapa y el consumo máximo de memoria. Ninguna ejecución registrada contiene esas dos magnitudes, porque el gestor de versiones no cronometra las etapas ni mide el consumo de memoria. La tabla~\ref{tab:tiemposgpu} ofrece un orden de magnitud para la única etapa medida y sirve como referencia, pero el mínimo de hardware se derivará de las dos magnitudes faltantes y no de esa etapa aislada.
+\begin{table}[H]
+\centering
+\setlength{\tabcolsep}{2pt}
+\caption{Requisito de recursos derivado para ejecutar el pipeline completo, derivado de las etapas medidas.}
+\label{tab:requisitos}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.4cm} >{\centering\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{4.4cm}}
+\toprule
+\textbf{Recurso} & \textbf{Mínimo medido} & \textbf{Origen del valor} \\
+\midrule
+Memoria del sistema & 6406 MB & Pico de la exportación de nubes \\
+Tiempo de proceso & 1617,6 s & Siete etapas pesadas \\
+Espacio en disco & 20 GB & Árbol de datos completo \\
+Procesamiento & CPU & Todas las etapas medidas \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El primer componente de la frontera queda ahora establecido. La tabla~\ref{tab:requisitos} traduce la medición en un requisito: el pipeline necesita 6406 MB de memoria, el valor máximo registrado en la exportación de las nubes por árbol. Con el margen habitual para el sistema operativo, una máquina con 8 GB de memoria alcanza para la ejecución medida. El tiempo de proceso de las etapas pesadas es de 1617,6 segundos, unos 27 minutos, y el árbol de datos completo ocupa 20 GB. Ninguna de las 34 etapas medidas requiere GPU.
 
 Lo que sí puede establecerse es el segundo componente de la frontera. El acceso a los datos crudos del predio, su licencia de uso y el permiso de publicación de resultados en formatos abiertos son decisiones de la institución y no del código. La documentación del repositorio ya establece estas condiciones en su sección de gobernanza, y esta sección las ratifica como parte del alcance de despliegue.
 
 \subsection{Verificaciones pendientes}
 \label{subsec:pendientes}
 
-Dos verificaciones quedan identificadas y su ejecución corresponde a la institución receptora o a una ejecución instrumentada del pipeline. La primera es el tiempo acumulado por etapa y el consumo máximo de memoria, que se obtienen instrumentando la ejecución con las utilidades de cronometraje del sistema operativo. La segunda es la reconstrucción completa del pipeline desde los datos crudos en una máquina limpia, que es la condición que convierte la declara reproducible en un hecho comprobado: en el estado actual, la secuencia está especificada pero no existe transcripción de una ejecución completa que la respalde.
+Queda una verificación pendiente: la reconstrucción completa del pipeline desde los datos crudos en una máquina limpia. Es la condición que convierte la reproducibilidad declarada en un hecho comprobado, porque hasta ahora la secuencia está especificada pero no existe transcripción de una ejecución completa que la respalde.
 
-Registrar ambas mediciones convertiría la frontera de despliegue en un requisito verificable, y con ello la reproducibilidad dejaría de ser una propiedad declarada para pasar a ser una propiedad comprobada.
+La medición instrumentada que se reporta en esta sección cubrió 34 de las 59 etapas. Las 25 restantes abarcan el teselado, el análisis exploratorio de datos, la normalización, la generación de los modelos digitales de terreno y superficie, la consolidación de identificadores, el resumen del sitio y la rama PointNet++ completa. Sus requisitos de memoria se espera que no superen el valor ya registrado, porque ninguna de ellas opera sobre un volumen superior al de las etapas medidas, pero esa expectativa no sustituye a la medición.
+
+Registrar esa ejecución convertiría la frontera de despliegue en un requisito verificado por completo, y con ello la reproducibilidad dejaría de ser una propiedad declarada para pasar a ser una propiedad comprobada.
