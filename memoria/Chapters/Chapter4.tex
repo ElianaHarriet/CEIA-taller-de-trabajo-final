@@ -69,7 +69,7 @@ LightGBM y PointNet++ se comportan de manera distinta en la prueba de la franja 
 \begin{table}[H]
 \centering
 \setlength{\tabcolsep}{2.5pt}
-\caption{Matriz de confusión del modelo canónico en el nivel de grupo ecológico, agregado sobre los tres folds; la diagonal recoge los aciertos.}
+\caption{Matriz de confusión del modelo canónico en el nivel de grupo ecológico, agregada sobre los tres folds.}
 \label{tab:grupo-confusion}
 \begin{tabular}{>{\raggedright\arraybackslash}p{3.4cm} >{\centering\arraybackslash}p{3.2cm} >{\centering\arraybackslash}p{3.2cm}}
 \toprule
@@ -95,6 +95,8 @@ Subdominante & 0 & 4 \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+Las tablas~\ref{tab:grupo-confusion} y \ref{tab:grupo-confusion-norte} recogen la matriz de confusión agregada sobre los tres folds y su restricción a la franja norte, respectivamente.
 
 En la validación cruzada, de los 23 individuos dominantes se recuperan 14 y nueve pasan al subdominante, mientras que el error inverso es mucho menor, con 2 de 15 casos. En la prueba de la franja norte el desequilibrio se acentúa: la precisión de la clase dominante es 1,000 pero su exhaustividad baja a 0,375, es decir el modelo recupera tres de ocho individuos y asigna los cinco restantes al subdominante. Ninguno de los cuatro subdominantes fue clasificado como dominante. El modelo resulta por ello conservador con la clase dominante y rechaza de manera sistemática a los individuos que la superan.
 
