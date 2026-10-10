@@ -573,7 +573,9 @@ Procesamiento & CPU & Todas las etapas medidas \\
 \end{tabular}
 \end{table}
 
-El primer componente de la frontera queda ahora establecido. La tabla~\ref{tab:requisitos} traduce la medición en un requisito: el pipeline necesita 6406 MB de memoria, el valor máximo registrado en la exportación de las nubes por árbol. Con el margen habitual para el sistema operativo, una máquina con 8 GB de memoria alcanza para la ejecución medida. El tiempo de proceso de las etapas pesadas es de 1617,6 segundos, unos 27 minutos, y el árbol de datos completo ocupa 20 GB. Ninguna de las 34 etapas medidas requiere GPU.
+El primer componente de la frontera queda ahora establecido. La tabla~\ref{tab:requisitos} traduce la medición en un requisito: el pipeline necesita 6406 MB de memoria, el valor máximo registrado en la exportación de las nubes por árbol. Con el margen habitual para el sistema operativo, una máquina con 8 GB de memoria alcanza para la ejecución medida. El tiempo de proceso de las etapas pesadas es de 1617,6 segundos, unos 27 minutos, y el árbol de datos completo ocupa 20 GB.
+
+El requisito de CPU corresponde a las 34 etapas medidas. La rama de PointNet++ sobre nube cruda es la excepción y sí requiere GPU: se entrenó en una NVIDIA A30 de 24\,GB, en el nodo del clúster Mendieta descrito en la sección~\ref{subsec:infraestructura}. El equipo mínimo para el pipeline completo incluye, por tanto, una GPU de esa clase, mientras que la rama tabular y toda la parte geoespacial se ejecutan en CPU.
 
 Lo que sí puede establecerse es el segundo componente de la frontera. El acceso a los datos crudos del predio, su licencia de uso y el permiso de publicación de resultados en formatos abiertos son decisiones de la institución y no del código. La documentación del repositorio ya establece estas condiciones en su sección de gobernanza, y esta sección las ratifica como parte del alcance de despliegue.
 
