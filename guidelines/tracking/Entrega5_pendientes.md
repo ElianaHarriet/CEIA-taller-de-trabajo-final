@@ -465,4 +465,21 @@ La causa de los tres primeros fue leer los rangos de una tabla que incluía los 
 **Verificado ademas:** `height_m` es "Maximum height above ground (apex)" segun `features_dictionary.yaml`, variable distinta de `h_mean` (media de la nube). Los bins de §4.3 usan `height_m` y son correctos. Hubo una falsa alarma al confundir ambas.
 
 
+## §4.3.2 reescrita: la distribucion espacial no era sustainable (2026-10-04)
+
+La alumna senalo que la seccion de distribucion espacial "parece tirada de los pelos" por tener muy pocos arboles. **Tenia razon, y el problema era mayor de lo que parecia.**
+
+**Dos defectos:**
+
+1. **Las tasas por tesela no son interpretables.** Aun usando los 38 arboles etiquetados en lugar de los 12 del holdout, cada tesela contiene entre 2 y 8 individuos. La tesela $(5,0)$ tiene 2 individuos y 2 errores, o sea 100 %; la $(4,1)$ tiene 2 y ninguno, o sea 0 %. Ambas cifras son artefactos del tamano muestral.
+
+2. **La tabla anterior mostraba solo 3 de las 8 teselas** del predio, porque las otras 5 contienen unicamente arboles de entrenamiento. La seccion afirmaba que "el error no se distribuye de manera homogenia sobre el predio" cuando en realidad describia solo la franja norte, que es la que ocupa el hold-out.
+
+**Correccion aplicada.** La tabla ahora reparte los 38 etiquetados y sus 11 errores entre las 8 teselas, y reporta **conteos y no tasas**. El texto declara la limitacion de forma explicita y explica por que el corte por franja de la Tabla 4.9 es el mas informativo: con 13, 13 y 12 individuos las tres franjas si son comparables.
+
+**Conclusion que queda:** la localizacion espacial del error no es sustainable a resolucion de tesela con este volumen etiquetado. Afirmarlo seria justo lo que la alumna detecto.
+
+**Accidente registrado:** al reescribir con `splitlines()` sobre un archivo con saltos literales, el `.tex` quedo destruido en 2937 lineas. Se restauro con `git checkout` y se rehizo con reemplazo de texto sobre el contenido. `main` estaba sano y el trabajo previo no se perdio.
+
+
 *Actualizado: 2026-10-04 — Figura 3.9 (captura QGIS) integrada en §3.4.3, sin recorte. Documento en 51 páginas. V5 pendiente de resincronizar. Anterior: 2026-10-02 — Cap. 4 §4.1 y §4.2 escritos con cifras verificadas contra `CEIA-proyecto_final`. Se crean §4.3 y §4.4 como secciones vacías (C4, C5). V5 sincronizada con el documento de trabajo (49 páginas). Decisiones D1–D6 registradas. C1 resuelto con la definición de macro-F1 en §4.1. Se versiona el kit de validación en `guidelines/scripts/` y se amplía a los cuatro capítulos.*
