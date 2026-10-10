@@ -71,9 +71,9 @@ LightGBM y PointNet++ se comportan de manera distinta en la prueba de la franja 
 \setlength{\tabcolsep}{2.5pt}
 \caption{Matriz de confusión del modelo canónico en el nivel de grupo ecológico, agregada sobre los tres folds.}
 \label{tab:grupo-confusion}
-\begin{tabular}{>{\raggedright\arraybackslash}p{3.4cm} >{\centering\arraybackslash}p{3.2cm} >{\centering\arraybackslash}p{3.2cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.9cm} >{\centering\arraybackslash}p{2.9cm} >{\centering\arraybackslash}p{2.9cm}}
 \toprule
-\textbf{Clase verdadera} & \textbf{Clase asignada: Dominante} & \textbf{Clase asignada: Subdominante} \\
+\textbf{Verdadera / Asignada} & \textbf{Dominante} & \textbf{Subdominante} \\
 \midrule
 Dominante & 14 & 9 \\
 Subdominante & 2 & 13 \\
@@ -88,7 +88,7 @@ Subdominante & 2 & 13 \\
 \label{tab:grupo-confusion-norte}
 \begin{tabular}{>{\raggedright\arraybackslash}p{3.4cm} >{\centering\arraybackslash}p{3.2cm} >{\centering\arraybackslash}p{3.2cm}}
 \toprule
-\textbf{Clase verdadera} & \textbf{Clase asignada: Dominante} & \textbf{Clase asignada: Subdominante} \\
+\textbf{Verdadera / Asignada} & \textbf{Dominante} & \textbf{Subdominante} \\
 \midrule
 Dominante & 3 & 5 \\
 Subdominante & 0 & 4 \\
@@ -181,11 +181,11 @@ De los 12 individuos de prueba, ocho son SCLO, tres son ASQU y uno es CAPA, y no
 \begin{table}[H]
 \centering
 \setlength{\tabcolsep}{2pt}
-\caption{Conteo de individuos en la prueba de la franja norte para el modelo canónico, con las columnas de clase asignada.}
+\caption{Conteo de individuos en la prueba de la franja norte para el modelo canónico. Las filas indican la especie verdadera y las columnas la asignada.}
 \label{tab:especie-confusion}
-\begin{tabular}{>{\raggedright\arraybackslash}p{3.0cm} *{5}{>{\centering\arraybackslash}p{1.9cm}}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.4cm} *{5}{>{\centering\arraybackslash}p{1.85cm}}}
 \toprule
-\textbf{Clase verdadera} & \textbf{ANCO} & \textbf{ASQU} & \textbf{CAPA} & \textbf{HAIM} & \textbf{SCLO} \\
+\textbf{Verdadera / Asignada} & \textbf{ANCO} & \textbf{ASQU} & \textbf{CAPA} & \textbf{HAIM} & \textbf{SCLO} \\
 \midrule
 ANCO & 0 & 0 & 0 & 0 & 0 \\
 ASQU & 0 & 1 & 2 & 0 & 0 \\
@@ -227,11 +227,11 @@ La matriz de confusión de la prueba externa muestra un error claramente asimét
 \begin{table}[H]
 \centering
 \setlength{\tabcolsep}{2pt}
-\caption{Conteo de individuos en la prueba externa del nivel de grupo ecológico, con el desglose de los errores por dirección.}
+\caption{Conteo de individuos en la prueba externa del nivel de grupo ecológico. Las filas indican la clase verdadera y las columnas la asignada.}
 \label{tab:errores-confusion}
-\begin{tabular}{>{\raggedright\arraybackslash}p{3.4cm} >{\centering\arraybackslash}p{2.8cm} >{\centering\arraybackslash}p{3.0cm} >{\centering\arraybackslash}p{2.4cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.9cm} >{\centering\arraybackslash}p{2.7cm} >{\centering\arraybackslash}p{2.7cm} >{\centering\arraybackslash}p{2.4cm}}
 \toprule
-\textbf{Clase verdadera} & \textbf{Dominante} & \textbf{Subdominante} & \textbf{Total} \\
+\textbf{Verdadera / Asignada} & \textbf{Dominante} & \textbf{Subdominante} & \textbf{Total} \\
 \midrule
 Dominante & 3 & 5 & 8 \\
 Subdominante & 0 & 4 & 4 \\
