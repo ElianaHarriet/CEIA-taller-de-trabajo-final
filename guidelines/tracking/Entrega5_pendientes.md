@@ -443,4 +443,26 @@ Segunda tanda del dev: 7 etapas pesadas medidas. El total es **34 de 59 etapas**
 **Pendiente: M7 unicamente.** La reconstruccion completa desde los datos crudos. Quedan 25 etapas sin medir: teselado, EDA, normalizacion, DTM/DSM, consolidacion de identificadores, resumen del sitio y la rama PointNet++ completa. Ninguna opera sobre volumenes mayores que los ya medidos, pero eso es una expectativa y no una medicion. §4.4 lo declara asi.
 
 
+## §4.3.5 Casos individuales (2026-10-04)
+
+La catedra pide en §4.3 "ejemplos de predicciones incorrectas" y "analisis de casos limite". Se agrego la subseccion **4.3.5 Casos individuales que fallan**, con los 11 arboles nombrados y la referencia al caso limite de 0,50/0,50.
+
+**Hallazgo al bajar del agregado al caso:** los nueve errores de dominante a subdominante son **ocho SCLO y un HAIM**, y los dos de direccion opuesta un CAPA y un ASQU. Ninguno de los dos es de la clase dominante, lo que confirma la Tabla 4.9 instancia por instancia.
+
+**Tres errores propios en la primera redaccion, detectados al recalcular:**
+
+| Cifra | Primera redaccion | Verificado |
+|---|---|---|
+| Rango de alturas de los 11 | 13,3 a 21,3 m | **12,6 a 19,2 m** |
+| Casos con altura <= 15 m | dos | **cuatro** |
+| Errores de la franja norte en tesela (3,5) | dos de cinco | **uno de cinco** |
+| Densidad del arbol 1525 | "la mediana" | **percentil 74; la mediana real es 209** |
+
+La causa de los tres primeros fue leer los rangos de una tabla que incluía los 38 casos en lugar de los 11 errores. El cuarto se detecto al verificar la cifra por separado.
+
+**Leccion reaffirmed:** releer el texto ya escrito no es verificacion. Las cifras se recalculan desde la fuente, siempre.
+
+**Verificado ademas:** `height_m` es "Maximum height above ground (apex)" segun `features_dictionary.yaml`, variable distinta de `h_mean` (media de la nube). Los bins de §4.3 usan `height_m` y son correctos. Hubo una falsa alarma al confundir ambas.
+
+
 *Actualizado: 2026-10-04 — Figura 3.9 (captura QGIS) integrada en §3.4.3, sin recorte. Documento en 51 páginas. V5 pendiente de resincronizar. Anterior: 2026-10-02 — Cap. 4 §4.1 y §4.2 escritos con cifras verificadas contra `CEIA-proyecto_final`. Se crean §4.3 y §4.4 como secciones vacías (C4, C5). V5 sincronizada con el documento de trabajo (49 páginas). Decisiones D1–D6 registradas. C1 resuelto con la definición de macro-F1 en §4.1. Se versiona el kit de validación en `guidelines/scripts/` y se amplía a los cuatro capítulos.*
