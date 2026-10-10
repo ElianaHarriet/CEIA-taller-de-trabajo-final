@@ -421,4 +421,26 @@ Se agrego la Tabla 4.9 con el desglose por fold y se matizo la afirmacion: el se
 **Pedido al dev, en curso:** medir 7 etapas individuales —`denoise`, `normalize_heights`, `segment_trees`, `extract_features`, `integrate_rgb`, `generate_tree_outputs`, `export_predicted_las`— con `INSTRUMENT_STAGES=`. No requieren reconstruir la cadena de 10 GB porque sus dependencias ya existen.
 
 
+## Mediciones completas: M1, M2 y M3 cerrados (2026-10-04)
+
+Segunda tanda del dev: 7 etapas pesadas medidas. El total es **34 de 59 etapas**, **1674,7 s** y un pico de **6406 MB**.
+
+**Estructura del CSV:** `instrumented_run_heavy.csv` es una copia de las 7 pesadas que ya estan en `instrumented_run.csv`. Sumar ambos duplica. El total correcto sale de leer solo el principal: 34 etapas, 1674,7 s, 6406 MB.
+
+| | Etapas | Tiempo | Pico de memoria |
+|---|---|---|---|
+| Tabulares | 27 | 57,1 s | 433 MB |
+| Pesadas | 7 | 1617,6 s | 6406 MB |
+
+**Factor de 15 en memoria y 28 en tiempo** entre las dos mitades del pipeline.
+
+**M3 cerrado.** El hardware minimo queda derivado de la medicion y no estimado: **6406 MB de memoria** —el pico lo alcanza `export_predicted_las`—, 20 GB de disco y CPU solamente. SeAgrego la Tabla 4.18 con el requisito y su origen. Es el requerimiento explicito del Charter que quedaba incumplido.
+
+**El resultado con mas valor para INTA:** el pico de memoria **no** lo alcanza ninguna etapa de modelado sino la exportacion de las nubes por arbol. Las etapas de aprendizaje automatico son las baratas: 6,8 s para entrenar tres modelos y 433 MB.
+
+**Correccion del dev:** se midio `classify_ground_veg` en lugar de `denoise` porque el `raw_tiles` de este ultimo estaba vacio y el primero es su prerequisito.
+
+**Pendiente: M7 unicamente.** La reconstruccion completa desde los datos crudos. Quedan 25 etapas sin medir: teselado, EDA, normalizacion, DTM/DSM, consolidacion de identificadores, resumen del sitio y la rama PointNet++ completa. Ninguna opera sobre volumenes mayores que los ya medidos, pero eso es una expectativa y no una medicion. §4.4 lo declara asi.
+
+
 *Actualizado: 2026-10-04 — Figura 3.9 (captura QGIS) integrada en §3.4.3, sin recorte. Documento en 51 páginas. V5 pendiente de resincronizar. Anterior: 2026-10-02 — Cap. 4 §4.1 y §4.2 escritos con cifras verificadas contra `CEIA-proyecto_final`. Se crean §4.3 y §4.4 como secciones vacías (C4, C5). V5 sincronizada con el documento de trabajo (49 páginas). Decisiones D1–D6 registradas. C1 resuelto con la definición de macro-F1 en §4.1. Se versiona el kit de validación en `guidelines/scripts/` y se amplía a los cuatro capítulos.*
