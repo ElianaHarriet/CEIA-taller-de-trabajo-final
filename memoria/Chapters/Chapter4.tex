@@ -21,7 +21,7 @@ La partición de los datos no es aleatoria sino espacial. En un bosque los indiv
 
 Un reparto aleatorio situaría vecinos en el conjunto de prueba y el modelo podría reconocer el micrositio en lugar de la clase, con lo que la estimación del desempeño resultaría inflada.
 
-Por esa razón los 38 individuos con etiqueta se agruparon en tres subconjuntos disjuntos, denominados folds, que la spatial cross-validation utiliza por turnos: en cada ronda uno de los tres subconjuntos cumple el papel de conjunto de prueba y los otros dos el de conjunto de entrenamiento, y el desempeño final resulta del promedio de las tres rondas. Cada fold es una franja contigua en la coordenada $y$, de modo que el sitio queda dividido en franjas sur, centro y norte. La franja norte se reserva además como \textit{hold-out}, es decir un conjunto que no participa del entrenamiento ni del ajuste de hiperparámetros, y que aporta la única estimación disponible sobre terreno que el modelo no vio. La implementación del reparto y la verificación de la ausencia de fuga de información entre conjuntos se describen en la sección~\ref{sec:entrenamiento}.
+Por esa razón los 38 individuos con etiqueta se agruparon en tres subconjuntos disjuntos, denominados folds, que la spatial cross-validation utiliza por turnos: en cada ejecución uno de los tres subconjuntos cumple el papel de conjunto de prueba y los otros dos el de conjunto de entrenamiento, y el desempeño final resulta del promedio de las tres ejecuciones. Cada fold es una franja contigua en la coordenada $y$, de modo que el sitio queda dividido en franjas sur, centro y norte. La franja norte se reserva además como \textit{hold-out}, es decir un conjunto que no participa del entrenamiento ni del ajuste de hiperparámetros, y que aporta la única estimación disponible sobre terreno que el modelo no vio. La implementación del reparto y la verificación de la ausencia de fuga de información entre conjuntos se describen en la sección~\ref{sec:entrenamiento}.
 
 Los resultados se reportan en dos niveles taxonómicos. El primero es el grupo ecológico, con dos clases, que es el nivel que el sistema entrega. El segundo es la especie, con cinco clases, que se mantiene como resultado en borrador. La distinción es relevante porque en este conjunto la familia botánica es uno a uno con la especie, de modo que agregar el nivel familia no aportaría resolución adicional.
 
@@ -115,7 +115,6 @@ El promedio de 0,705 no describe por igual a las tres franjas del sitio. La tabl
 \begin{tabular}{>{\raggedright\arraybackslash}p{1.3cm} >{\centering\arraybackslash}p{2.2cm} >{\centering\arraybackslash}p{2.8cm} >{\centering\arraybackslash}p{1.8cm} >{\centering\arraybackslash}p{2.1cm} >{\centering\arraybackslash}p{2.6cm}}
 \toprule
 \textbf{Fold} & \textbf{Dominantes} & \textbf{Subdominantes} & \textbf{macro-F1} & \textbf{F1 dominante} & \textbf{F1 subdominante} \\
-\textbf{Fold} & \textbf{Dominantes} & \textbf{Subdominantes} & & & \\
 \midrule
 Sur & 9 & 4 & 0,690 & 0,714 & 0,667 \\
 Centro & 6 & 7 & 0,845 & 0,857 & 0,833 \\
@@ -176,7 +175,7 @@ El mejor promedio corresponde a Random Forest con 0,544 y un desvío de 0,059, p
 
 El F1 por clase explica la naturaleza del resultado. HAIM y ANCO, con un solo ejemplar cada una, presentan F1 igual a cero en los tres modelos, porque ningún fold de validación puede contener un caso de entrenamiento de esas clases. El error no es un defecto del clasificador sino una consecuencia inevitable del tamaño muestral. ASQU, con cinco individuos, alcanza 0,30 en el mejor modelo, mientras que SCLO, con 22, llega a 0,86. El contraste entre las clases con muestra suficiente y las que carecen de ella indica que el límite actual es de datos y no de modelo.
 
-De los 12 individuos de prueba, ocho son SCLO, tres son ASQU y uno es CAPA, y no hay ninguno de HAIM ni de ANCO. Por eso el macro-F1 de 0,611 que arroja esta prueba no es representativo: dos de las cinco clases no aportan ningún caso y las otras tres aportan ocho, tres y uno. El promedio entre semillas refuerza el punto en otro plano, con 0,457 y un desvío de 0,052, y ninguna de las cuatro corridas alcanza el umbral de 0,60. La tabla~\ref{tab:especie-confusion} muestra el conteo del modelo canónico por clase.
+De los 12 individuos de prueba, ocho son SCLO, tres son ASQU y uno es CAPA, y no hay ninguno de HAIM ni de ANCO. Por eso el macro-F1 de 0,611 que arroja esta prueba no es representativo: dos de las cinco clases no aportan ningún caso y las otras tres aportan ocho, tres y uno. El promedio entre semillas refuerza el punto en otro plano, con 0,457 y un desvío de 0,052, y ninguna de las cuatro ejecuciones alcanza el umbral de 0,60. La tabla~\ref{tab:especie-confusion} muestra el conteo del modelo canónico por clase.
 
 \begin{table}[H]
 \centering
@@ -314,7 +313,7 @@ El estrato más informativo es el de la altura. La figura~\ref{fig:error-altura}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.88\textwidth]{Figures/fig4_2_error_altura_area.png}
+    \includegraphics[width=0.6\textwidth]{Figures/fig4_2_error_altura_area.png}
     \caption{Individuos de la prueba externa según altura y área de copa, con los errores señalados.}
     \label{fig:error-altura}
 \end{figure}
@@ -345,25 +344,27 @@ El comportamiento de la densidad es más débil y menos concluyente que el de la
 \subsection{Estratificación del error y comparación con el nivel de especie}
 \label{subsec:error-estratos}
 
-La figura~\ref{fig:error-estratos} resume las tasas de error de los dos estratos con mayor señal del análisis, el intervalo de altura y la tesela de segmentación, indicando el número de individuos de cada celda.
+La figura~\ref{fig:error-estratos} resume la tasa de error por intervalo de altura e indica el número de individuos de cada celda.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.88\textwidth]{Figures/fig4_3_error_estratos.png}
-    \caption{Tasa de error por intervalo de altura y por tesela, con el tamaño muestral de cada celda.}
+    \includegraphics[width=0.62\textwidth]{Figures/fig4_3_error_estratos.png}
+    \caption{Tasa de error por intervalo de altura, con el tamaño muestral de cada intervalo.}
     \label{fig:error-estratos}
 \end{figure}
 
-El nivel de especie presenta un volumen de error menor sobre la misma prueba externa. De los 12 individuos evaluados, nueve se clasifican correctamente, lo que produce una exactitud de 0,75. Los tres errores tienen lugar entre especies de la familia, con dos casos de ASQU asignados a CAPA y un caso de SCLO asignado a ASQU, según el recuento de la tabla~\ref{tab:especie-confusion}.
+El recuento de errores, sin embargo, no equivale a una comparación entre los dos niveles. Los 12 individuos de la prueba externa incluyen solo tres de las cinco especies, con ocho SCLO, tres ASQU y un CAPA, y ninguno de HAIM ni de ANCO. La exactitud de 0,75 queda determinada por el desempenho sobre SCLO, que la validación cruzada ya identifica como la clase más fácil, mientras que las dos especies ausentes no aportan ningún error porque no son evaluadas.
 
-La diferencia entre los dos niveles es informativa. En el nivel de grupo ecológico el modelo comete cinco errores, mientras que en el nivel de especie comete tres sobre los mismos doce individuos, pese a que el problema de especie comprende cinco clases en lugar de dos. La reducción del error al aumentar el número de clases indica que los fallos del nivel binario no se deben a una dificultad intrínseca de separar ambas categorías, sino a la construcción de la etiqueta de grupo.
+La magnitud comparable es el macro-F1 de spatial cross-validation en tres folds sobre los 38 individuos, con el mismo modelo y el mismo conjunto de variables en los dos niveles. El grupo ecológico alcanza 0,705 con un desvío de 0,109, frente a 0,544 de la especie con un desvío de 0,059, de modo que el nivel de especie rinde peor y no mejor. La ventaja aparente de la prueba externa es un efecto de la composición de clases del conjunto reservado.
+
+Lo que la prueba externa sí aporta es el detalle de las confusiones. Los tres errores se concentran en dos direcciones, ASQU asignada a CAPA y SCLO asignada a ASQU. En los tres casos la confusión cae entre especies de familias distintas, porque en este predio la familia es uno a uno con la especie y no agrupa ninguna. El F1 por clase de la validación cruzada confirma la misma asimetría: 0,86 para SCLO y 0,65 para CAPA, frente a 0,30 para ASQU y cero para las dos especies con un solo ejemplar. El modelo separa bien las especies frecuentes y no las escasas.
 
 \subsection{Casos individuales que fallan}
 \label{subsec:casos}
 
 La tabla~\ref{tab:errores-folds} agrega los errores de la validación cruzada por franja. Identificar cuáles son los árboles concretos permite observar qué tienen en común.
 
-Once de los 38 individuos se clasifican mal en alguna de las tres rondas. Los nueve casos de dominante a subdominante corresponden a ocho SCLO (quebracho colorado) y un HAIM (lapacho rosado), y los dos de dirección opuesta a un CAPA (palo blanco) y un ASQU (quebracho blanco). Ninguno de los dos casos de dirección opuesta pertenece a la clase dominante, de modo que la lectura de la tabla~\ref{tab:errores-folds} se confirma instancia por instancia.
+Once de los 38 individuos se clasifican mal en alguna de las tres ejecuciones. Los nueve casos de dominante a subdominante corresponden a ocho SCLO (quebracho colorado) y un HAIM (lapacho rosado), y los dos de dirección opuesta a un CAPA (palo blanco) y un ASQU (quebracho blanco). Ninguno de los dos casos de dirección opuesta pertenece a la clase dominante, de modo que la lectura de la tabla~\ref{tab:errores-folds} se confirma instancia por instancia.
 
 Tres características distinguen a los nueve árboles clasificados como dominantes. La primera es la especie: ocho de los once casos del conjunto completo son SCLO, la más numerosa del inventario. La segunda es la altura: sus alturas totales van de 13,3 a 19,2 m, y cuatro de los once quedan por debajo de los 15 m.
 
@@ -386,7 +387,7 @@ A este volumen, esa es además la opción más defendible. Una calibración esti
 %	VERIFICACIÓN Y REQUISITOS DE DESPLIEGUE
 %----------------------------------------------------------------------------------------
 
-\section{Verificación del pipeline completo y requisitos de despliegue}
+\section{Ensayos de integración del sistema}
 \label{sec:verificacion-despliegue}
 
 Las secciones anteriores evaluan el desempeño del modelo. Esta sección se ocupa de la otra mitad del problema: qué puede afirmarse sobre el sistema como pieza de software y qué queda fuera de su alcance.
@@ -403,20 +404,20 @@ El pipeline se declara como un grafo de 59 etapas definido en \texttt{dvc.yaml},
 \setlength{\tabcolsep}{2pt}
 \caption{Etapas del pipeline por módulo, con el número declarado en la definición del grafo.}
 \label{tab:etapas}
-\begin{tabular}{>{\raggedright\arraybackslash}p{3.4cm} >{\centering\arraybackslash}p{1.8cm} >{\raggedright\arraybackslash}p{5.6cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.0cm} >{\centering\arraybackslash}p{1.5cm} >{\raggedright\arraybackslash}p{7.4cm}}
 \toprule
 \textbf{Módulo} & \textbf{Etapas} & \textbf{Función} \\
 \midrule
-Ingesta & 5 & teselado, exploración,filtrado y carga de etiquetas \\
-Clasificación & 1 & separación de suelo y vegetación \\
-Normalización & 2 & referencia altimétrica y modelo de referencia \\
-Rasterización & 2 & modelos digitales de terreno y de superficie \\
-Segmentación & 5 & watershed, validación y consolidador \\
-Resumen del sitio & 1 & agregados del predio \\
-Extracción de variables & 2 & variables estructurales y espectrales \\
-Modelado & 30 & entrenamiento, ajuste, evaluación y predicción \\
-PointNet++ & 9 & entrenamiento y evaluación sobre nube cruda \\
-Otras & 2 & limpieza y barrido de parámetros \\
+Ingesta & 5 & Taselado, exploración, filtrado y carga de etiquetas. \\
+Clasificación & 1 & Separación de suelo y vegetación. \\
+Normalización & 2 & Referencia altimétrica y modelo de referencia. \\
+Rasterización & 2 & Modelos digitales de terreno y de superficie. \\
+Segmentación & 5 & Watershed, validación y consolidador. \\
+Resumen del sitio & 1 & Agregados del predio. \\
+Extracción de variables & 2 & Variables estructurales y espectrales. \\
+Modelado & 30 & Entrenamiento, ajuste, evaluación y predicción. \\
+PointNet++ & 9 & Entrenamiento y evaluación sobre nube cruda. \\
+Otras & 2 & Limpieza y barrido de parámetros. \\
 \midrule
 Total & 59 & \\
 \bottomrule
@@ -439,9 +440,9 @@ El repositorio incorpora una suite de verificación que se ejecuta sobre el cód
 \toprule
 \textbf{Categoría} & \textbf{Casos} & \textbf{Observación} \\
 \midrule
-Pruebas superadas & 60 & verificaciones sobre el código de línea de comandos \\
-Pruebas omitidas & 23 & requieren una ejecución completa del pipeline \\
-Total recolectado & 83 & 55 funciones parametrizadas \\
+Pruebas superadas & 60 & Verificaciones sobre el código de línea de comandos. \\
+Pruebas omitidas & 23 & Requieren una ejecución completa del pipeline. \\
+Total recolectado & 83 & 55 funciones parametrizadas. \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -455,7 +456,7 @@ La suite emplea marcadores obligatorios, de manera que la Slow suite no puede de
 
 El proyecto declara Python 3.11 o superior y se instala con el gestor \texttt{uv}. No requiere ningún servicio externo: no hay contenedores, ni configuración de base de datos, ni servicios de teselado, ni credenciales de API. El acceso geoespacial se resuelve mediante GDAL a través de las bibliotecas \texttt{rasterio} y \texttt{pyogrio}, que operates como librerías locales y no como servicios que deban ser administrados. Esta característica reduce la dependencia de infraestructura y la superficie de despliegue.
 
-El sistema operativo de referencia todavía no está declarado como requisito en el repositorio, aunque el desarrollo se realizó sobre macOS y el cálculo de PointNet++ sobre Linux en el clúster Mendieta, de modo que ambos sistemas se han utilizado. Su consolidación acompaña a los requisitos de hardware de la subsección~\ref{subsec:despliegue}; el efecto de la omisión es acotado, porque el pipeline y sus dependencias ya se ejecutaron en ambos sistemas sin adaptaciones. El proyecto QGIS que acompaña a los entregables requiere QGIS 3.44 o superior, version que se declara de manera consistente en la documentación del repositorio.
+El sistema operativo de referencia todavía no está declarado como requisito en el repositorio, aunque el desarrollo se realizó sobre macOS y el cálculo de PointNet++ sobre Linux en el clúster Mendieta, de modo que ambos sistemas se han utilizado. Su consolidación acompaña a los requisitos de hardware de la subsección~\ref{subsec:despliegue}; el efecto de la omisión es acotado, porque el pipeline y sus dependencias ya se ejecutaron en ambos sistemas sin adaptaciones. El proyecto QGIS que acompaña a los entregables requiere QGIS 3.44 o superior, versión que se declara de manera consistente en la documentación del repositorio.
 
 \subsection{Volumen de datos y entregables}
 \label{subsec:volumenes}
@@ -471,10 +472,10 @@ El pipeline opera sobre 20 GB de datos, distribuidos entre la nube cruda, los pr
 \toprule
 \textbf{Directorio} & \textbf{Volumen} & \textbf{Contenido} \\
 \midrule
-\texttt{01\_raw} & 4,2 GB & nube de puntos cruda y teselas \\
-\texttt{02\_external} & 76 KB & capas de referencia externas \\
-\texttt{04\_features} & 11 GB & variables por árbol, etapa más voluminosa \\
-\texttt{06\_reporting} & 3,3 GB & métricas, entregables y análisis \\
+\texttt{01\_raw} & 4,2 GB & Nube de puntos cruda y teselas. \\
+\texttt{02\_external} & 76 KB & Capas de referencia externas. \\
+\texttt{04\_features} & 11 GB & Variables por árbol, etapa más voluminosa. \\
+\texttt{06\_reporting} & 3,3 GB & Métricas, entregables y análisis. \\
 \midrule
 Total & 20 GB & \\
 \bottomrule
@@ -492,91 +493,31 @@ El volumen intermedio de 11 GB en la etapa de variables es el mayor del conjunto
 \toprule
 \textbf{Producto} & \textbf{Cantidad} & \textbf{Descripción} \\
 \midrule
-\texttt{trees.gpkg} & 2442 & copas segmentadas del predio \\
-\texttt{species\_predictions}\allowbreak\texttt{.gpkg} & 2 & predicciones por árbol, dos niveles \\
-Predicciones tabulares & 9 & una por modelo y nivel taxonómico \\
-Árboles etiquetados & 38 & Individuos con etiqueta de campo \\
-Nubes por árbol & 38 & archivos LAZ, uno por individuo \\
+\texttt{trees.gpkg} & 2442 & Copas segmentadas del predio. \\
+\texttt{species\_predictions}\allowbreak\texttt{.gpkg} & 2 & Predicciones por árbol, dos niveles. \\
+Predicciones tabulares & 9 & Una por modelo y nivel taxonómico. \\
+Árboles etiquetados & 38 & Individuos con etiqueta de campo. \\
+Nubes por árbol & 38 & Archivos LAZ, uno por individuo. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 El predio contiene 2442 árboles segmentados sobre 48 individuos de inventario de campo, de los cuales 38 alcanzan etiqueta utilizable. La diferencia entre esas dos cifras es una fuente conocida de sesgo de evaluación, ya tratada en la sección~\ref{sec:analisis-errores}, y la razón por la que el desempeño se informa sobre el subconjunto etiquetado y no sobre el total segmentado.
 
-\begin{table}[H]
-\centering
-\setlength{\tabcolsep}{2pt}
-\caption{Tiempo acumulado y pico de memoria de las etapas que operan sobre tablas, agrupadas por función.}
-\label{tab:costo-etapas}
-\begin{tabular}{>{\raggedright\arraybackslash}p{4.6cm} >{\centering\arraybackslash}p{1.5cm} >{\centering\arraybackslash}p{2.4cm} >{\centering\arraybackslash}p{2.6cm}}
-\toprule
-\textbf{Grupo de etapas} & \textbf{Etapas} & \textbf{Tiempo total} & \textbf{Pico de memoria} \\
-\midrule
-Ingesta y preparación espacial & 4 & 2,7 s & 160 MB \\
-Entrenamiento de modelos tabulares & 3 & 6,8 s & 227 MB \\
-Evaluación sobre hold-out y folds & 12 & 21,1 s & 223 MB \\
-Predicción y exportación tabular & 4 & 4,2 s & 228 MB \\
-Consolidación y análisis & 4 & 22,3 s & 433 MB \\
-\midrule
-Subtotal & 27 & 57,1 s & 433 MB \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{table}[H]
-\centering
-\setlength{\tabcolsep}{2pt}
-\caption{Tiempo y pico de memoria de las etapas que operan sobre la nube de puntos y los rasters derivados.}
-\label{tab:costo-pesadas}
-\begin{tabular}{>{\raggedright\arraybackslash}p{4.4cm} >{\centering\arraybackslash}p{2.2cm} >{\centering\arraybackslash}p{2.8cm}}
-\toprule
-\textbf{Etapa} & \textbf{Tiempo} & \textbf{Pico de memoria} \\
-\midrule
-Clasificación de suelo y vegetación & 35,9 s & 2867 MB \\
-Normalización de alturas & 13,9 s & 2394 MB \\
-Segmentación de árboles & 66,3 s & 4962 MB \\
-Generación de salidas por árbol & 151,2 s & 238 MB \\
-Extracción de variables & 717,6 s & 5401 MB \\
-Integración de variables espectrales & 502,7 s & 6060 MB \\
-Exportación de nubes por árbol & 130,2 s & 6406 MB \\
-\midrule
-Subtotal & 1617,6 s & 6406 MB \\
-\bottomrule
-\end{tabular}
-\end{table}
 
 \subsection{Costo computacional registrado}
 \label{subsec:costeo}
 
-La medición del costo computacional se realizó cronometrando cada etapa con la herramienta de cronometraje del sistema operativo y registrando su pico de memoria residente. Se midieron 34 de las 59 etapas del grafo, que concentran toda la carga de modelado y evaluación. La tabla~\ref{tab:costo-etapas} agrupa las 27 que operan sobre tablas y la tabla~\ref{tab:costo-pesadas} las 7 que trabajan sobre la nube de puntos y los rasters derivados.
+La duración de una ejecución está documentada en el repositorio del proyecto, a partir de la ejecución del 10 de septiembre de 2026 sobre los 131 millones de puntos del vuelo: el pipeline completo demora varias horas con ajuste de hiperparámetros, y la ejecución incremental sin ajuste es de 30 a 90 minutos. Ninguna de las dos cifras es reproducible desde el código, porque dependen del estado de la caché de la herramienta de versionado.
 
-El contraste entre ambos grupos es el resultado principal de la medición. Las etapas tabulares suman 57,1 segundos con un pico de 433 MB, mientras que las siete etapas pesadas requieren 1617,6 segundos y un pico de 6406 MB. El pipeline se comporta en un factor de quince en memoria y de veintiocho en tiempo entre sus dos mitades.
+A esa duración se suma una dependencia externa. La rama de PointNet++ se ejecuta en el clúster Mendieta: sus archivos de trabajo solicitan la partición breve del gestor de trabajos con un límite de 55 minutos, y el script de despliegue espera el trabajo, sondea el estado cada minuto y descarga los resultados, hasta tres horas. El entrenamiento completo sobre la partición larga admite un límite de un día. El tiempo de una ejecución completa es, por tanto, una propiedad de la infraestructura disponible y no una propiedad del pipeline.
 
-La lectura relevante para el despliegue es que el costo no se concentra en el aprendizaje automático. El entrenamiento de los tres modelos tabulares tarda 6,8 segundos y las doce etapas de evaluación, 21,1. El tiempo y la memoria los consumen las etapas que leen los volúmenes grandes: la extracción de variables sobre 2442 árboles y la integración de variables espectrales se llevan 1220 de los 1618 segundos, y el pico de memoria lo alcanza la exportación de las nubes por árbol, con 6406 MB. Ninguna etapa de modelado requiere recursos dedicados.
+La medición directa por etapas existe pero es parcial, y se usa aquí solo para la memoria. El registro cronometrado cubre 34 de las 59 etapas: 22 fueron omitidas porque la herramienta de versionado encontró sus salidas ya calculadas y las tres de búsqueda de hiperparámetros quedaron congeladas. De esa medición se conserva el pico de memoria de 6406 MB, alcanzado en la exportación de las nubes por árbol. Las duraciones individuales por etapa no se consignan porque no describen una ejecución y su lectura induce a error.
 
-El único costo computacional adicional que puede citarse con respaldo documental es el del entrenamiento de PointNet++ en GPU. Sus registros de ejecución incluyen marcas de tiempo por fold y consignan el uso de GPU. El equipo empleado es el descrito en la sección~\ref{subsec:infraestructura}: un nodo del clúster Mendieta con dos placas NVIDIA A30 de 24\,GB, controlado por SLURM con una GPU por trabajo. La tabla~\ref{tab:tiemposgpu} detalla la duración de las tres ejecuciones de validación cruzada para los tres registros disponibles.
+El entrenamiento de PointNet++ sí cuenta con registros de duración por fold, collected en tres ejecuciones sobre 34 a 38 entradas etiquetadas con early stopping entre la época novena y la decimoséptima. Son tiempos de modelado y no de inferencia, y no incluyen la extracción de variables ni la segmentación. Un cuarto registro del mismo módulo no es utilizable, porque acumula varias ejecuciones intercaladas a lo largo de cuatro días y sus marcas de tiempo no admiten un cálculo de duración por fold.
 
-\begin{table}[H]
-\centering
-\setlength{\tabcolsep}{2pt}
-\caption{Duración del entrenamiento de PointNet++ por fold en GPU NVIDIA A30, según los registros de ejecución.}
-\label{tab:tiemposgpu}
-\begin{tabular}{>{\raggedright\arraybackslash}p{4.4cm} >{\centering\arraybackslash}p{1.55cm} >{\centering\arraybackslash}p{1.55cm} >{\centering\arraybackslash}p{1.55cm} >{\centering\arraybackslash}p{1.55cm} >{\centering\arraybackslash}p{1.9cm}}
-\toprule
-\textbf{Registro} & \textbf{Fold 1} & \textbf{Fold 2} & \textbf{Fold 3} & \textbf{Total} & \textbf{Disp.} \\
-\midrule
-Grupo, ajuste fino & 53,4 s & 14,1 s & 26,3 s & 94,0 s & A30 \\
-Especie & 60,2 s & 26,1 s & 16,2 s & 102,7 s & A30 \\
-Grupo, 38 etiquetados & 73,3 s & 23,2 s & 21,6 s & 118,4 s & A30 \\
-\bottomrule
-\end{tabular}
-\end{table}
+\
 
-Las duraciones de la tabla~\ref{tab:tiemposgpu} corresponden a tres ejecuciones sobre 34 a 38 entradas etiquetadas, con early stopping entre la época novena y la decimoséptima. Son tiempos de modelado y no de inference, y no incluyen la extracción de variables ni la segmentación. Un cuarto registro del mismo módulo no es utilizable, porque acumula varias corridas intercaladas a lo largo de cuatro días y sus marcas de tiempo no admiten un cálculo de duración por fold.
-
-Existe una discrepancia entre la configuración y los resultados que debe declararse. Los cuatro registros de PointNet++ consignan el uso de GPU, pero el archivo de configuración del pipeline fija la disponibilidad de GPU en falso, que corresponde al modo local en CPU.
-
-En consecuencia, una ejecución de la reproducción con la configuración vigente no reconstruye los pesos del modelo sobre nube cruda: esos pesos son un artefacto ingresado y no un producto de la configuración publicada. La observación no invalida los resultados de la sección~\ref{sec:evaluacion-modelo}, porque el desempeño del modelo PointNet++ sigue siendo marginal respecto de los modelos tabulares, pero sí condiciona cualquier afirmación sobre reproducibilidad de esa rama.
 
 \subsection{Requisitos de despliegue en el INTA}
 \label{subsec:despliegue}
@@ -586,31 +527,24 @@ El alcance del trabajo es deliberado: se entrega el sistema como código reprodu
 \begin{table}[H]
 \centering
 \setlength{\tabcolsep}{2pt}
-\caption{Requisito de recursos derivado para ejecutar el pipeline completo, derivado de las etapas medidas.}
+\caption{Recursos de cómputo necesarios para una ejecución completa.}
 \label{tab:requisitos}
-\begin{tabular}{>{\raggedright\arraybackslash}p{4.4cm} >{\centering\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{4.4cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.9cm} >{\centering\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{5.3cm}}
 \toprule
-\textbf{Recurso} & \textbf{Mínimo medido} & \textbf{Origen del valor} \\
+\textbf{Recurso} & \textbf{Valor} & \textbf{Origen} \\
 \midrule
-Memoria del sistema & 6406 MB & Pico de la exportación de nubes \\
-Tiempo de proceso & 1617,6 s & Siete etapas pesadas \\
-Espacio en disco & 20 GB & Árbol de datos completo \\
-Procesamiento & CPU & Todas las etapas medidas \\
+Memoria del sistema & 8 GB & Mínimo, en el pico de una etapa. \\
+Espacio en disco & 20 GB & Árbol de datos completo. \\
+Procesamiento & CPU & Ramas tabular y geoespacial, sin PointNet++. \\
+Ejecución incremental & 30 a 90 min & Documentada en el repositorio. \\
+Ejecución con búsqueda & Varias horas & Búsqueda de 50 ensayos. \\
+Rama de PointNet++ & GPU & Una GPU con memoria suficiente. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-El primer componente de la frontera queda ahora establecido. La tabla~\ref{tab:requisitos} traduce la medición en un requisito: el pipeline necesita 6406 MB de memoria, el valor máximo registrado en la exportación de las nubes por árbol. Con el margen habitual para el sistema operativo, una máquina con 8 GB de memoria alcanza para la ejecución medida. El tiempo de proceso de las etapas pesadas es de 1617,6 segundos, unos 27 minutos, y el árbol de datos completo ocupa 20 GB.
+El primer componente de la frontera queda establecido. La tabla~\ref{tab:requisitos} reúne el mínimo medido con el valor documentado. El pico de memoria registrado alcanza 6406 MB en una sola etapa y, como no se midió el consumo acumulado entre etapas, la cifra funciona como suelo y no como techo; los ocho gigabytes de la tabla son el mínimo que la documentación del proyecto fija para planificar. El árbol de datos completo ocupa 20 GB. El tiempo es el recurso menos determinado de los tres: la ejecución incremental documentada es de 30 a 90 minutos y el ajuste de hiperparámetros lleva el total a varias horas.
 
-El requisito de CPU corresponde a las 34 etapas medidas. La rama de PointNet++ sobre nube cruda es la excepción y sí requiere GPU: se entrenó en una NVIDIA A30 de 24\,GB, en el nodo del clúster Mendieta descrito en la sección~\ref{subsec:infraestructura}. El equipo mínimo para el pipeline completo incluye, por tanto, una GPU de esa clase, mientras que la rama tabular y toda la parte geoespacial se ejecutan en CPU.
+El requisito de CPU vale para la ejecución sin PointNet++, es decir para las ramas tabular y geoespacial. La rama de PointNet++ sobre nube cruda es la excepción y requiere una GPU: en este trabajo se entrenó sobre una NVIDIA A30 de 24\,GB, en la infraestructura descrita en la sección~\ref{subsec:infraestructura}. Ese hardware no es un requisito para la institución receptora, que puede resolver esa rama con cualquier GPU con memoria suficiente, o dejarla fuera si acepta el resultado en borrador del nivel de especie.
 
 Lo que sí puede establecerse es el segundo componente de la frontera. El acceso a los datos crudos del predio, su licencia de uso y el permiso de publicación de resultados en formatos abiertos son decisiones de la institución y no del código. La documentación del repositorio ya establece estas condiciones en su sección de gobernanza, y esta sección las ratifica como parte del alcance de despliegue.
-
-\subsection{Verificaciones pendientes}
-\label{subsec:pendientes}
-
-Queda una verificación pendiente: la reconstrucción completa del pipeline desde los datos crudos en una máquina limpia. Es la condición que convierte la reproducibilidad declarada en un hecho comprobado, porque hasta ahora la secuencia está especificada pero no existe transcripción de una ejecución completa que la respalde.
-
-La medición instrumentada que se reporta en esta sección cubrió 34 de las 59 etapas. Las 25 restantes abarcan el teselado, el análisis exploratorio de datos, la normalización, la generación de los modelos digitales de terreno y superficie, la consolidación de identificadores, el resumen del sitio y la rama PointNet++ completa. Sus requisitos de memoria se espera que no superen el valor ya registrado, porque ninguna de ellas opera sobre un volumen superior al de las etapas medidas, pero esa expectativa no sustituye a la medición.
-
-Registrar esa ejecución convertiría la frontera de despliegue en un requisito verificado por completo, y con ello la reproducibilidad dejaría de ser una propiedad declarada para pasar a ser una propiedad comprobada.
