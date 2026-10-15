@@ -41,3 +41,4 @@ for f in sys.argv[1:]:
         if not ok:
             print(f"          mención L{lr} en '{sr[:46]}'  |  objeto L{lo} en '{so[:46]}'")
 print(f"\n{'TODO OK' if mal==0 else str(mal)+' VIOLACIONES'}")
+sys.exit(mal)

@@ -13,7 +13,6 @@ En el presente capítulo se describen las bibliotecas, los datos provistos por e
 
 En esta sección se describen los frameworks y bibliotecas de IA y aprendizaje automático utilizados. La tabla \ref{tab:frameworks} resume las versiones declaradas en pyproject.toml y la función que cumple cada componente en el flujo de trabajo. La elección del stack se realizó con base en la comparación documentada en el trabajo entre R con lidR y Python con PDAL/laspy, y entre PyTorch y TensorFlow/Keras.
 
-\needspace{10\baselineskip}
 \begin{table}[htbp]
 \centering
 \setlength{\tabcolsep}{2pt}
@@ -42,6 +41,7 @@ La selección general del stack se basó en tres criterios documentados en el tr
 
 En el plano de aprendizaje automático, PyTorch se adoptó por su soporte para nubes de puntos irregulares mediante DataLoader y LayerNorm, y por la disponibilidad de torch-geometric. Como línea base tabular se mantuvo scikit-learn con RandomForestClassifier, que mostró robustez con 38 individuos y 111 variables y permite corregir el desbalance con class weight. XGBoost y LightGBM se incluyeron para comparación controlada bajo la misma validación espacial. Optuna \citep{akiba2019optuna} con TPESampler reemplazó la búsqueda en grilla por su eficiencia con pocos ensayos, y SHAP \citep{lundberg2017shap} con TreeExplainer se prefirió a la importancia Gini por su carácter insesgado. La limitación muestral, con 38 individuos y clases con $n<15$, condiciona la elección de bibliotecas clásicas como referencia principal.
 
+\clearpage
 %----------------------------------------------------------------------------------------
 \section{Datasets y datos de entrenamiento}
 \label{sec:datasets}
@@ -78,13 +78,15 @@ Como se observa en la figura \ref{fig:distribucion}, la distribución de campo m
  \label{fig:distribucion}
 \end{figure}
 
-La figura \ref{fig:densidad} muestra la distribución de densidad de puntos por tile, con media 5,0 puntos/m$^2$.
+La figura \ref{fig:densidad} muestra la distribución de densidad de puntos por tile. La media del predio es de 270,7 puntos/m$^2$ y la mediana de 313,5, muy por encima del umbral de 5 puntos/m$^2$ que Quan et al. \citep{quan2023tree} reportan como referencia para bosque templado.
+
+La distribución es bimodal. La mitad de los tiles se concentra entre 290 y 347 puntos/m$^2$, mientras que una cola baja llega hasta los 8 puntos/m$^2$. Esa dispersión señala heterogeneidad espacial en la densidad del vuelo LiDAR, y conviene tenerla presente al interpretar los resultados por tesela del capítulo~\ref{Chapter4}.
 
 \needspace{8\baselineskip}
 \begin{figure}[htbp]
  \centering
  \includegraphics[width=0.75\textwidth]{Figures/fig2_2_densidad.png}
- \caption{Distribución de densidad de puntos por tile (54 tiles, media 5,0 puntos/m$^2$).}
+ \caption{Distribución de densidad de puntos por tile (54 tiles, media 270,7 puntos/m$^2$).}
  \label{fig:densidad}
 \end{figure}
 

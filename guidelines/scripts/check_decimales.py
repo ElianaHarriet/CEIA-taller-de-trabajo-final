@@ -18,11 +18,14 @@ ALLOW_PATTERNS = [
 
 def is_allowed(line):
     # versiones con \geq o Python/CUDA son permitidas con punto
-    if "\\geq" in line or "$\\geq" in line or "Python 3." in line or "CUDA 11." in line:
+    if "\\geq" in line or "$\\geq" in line or "Python 3." in line or "CUDA 11." in line or "QGIS 3." in line:
         return True
     if "\\definecolor" in line or "rgb" in line:
         return True
     if "Sección 3." in line or "Sección~3." in line:
+        return True
+    # Referencias cruzadas a secciones y tablas: "tabla~\\ref{tab:4.9}" no es un decimal.
+    if re.search(r"~?\\ref\{(?:tab|fig|subsec|sec|Chapter)", line):
         return True
     if "\\renewcommand" in line or "\\caption" in line:
         return True  # Cap.1/2 congelados (aprobados), no validar decimales en captions/comandos

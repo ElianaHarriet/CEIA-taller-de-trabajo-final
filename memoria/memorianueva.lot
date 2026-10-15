@@ -4,7 +4,7 @@
 \addvspace {10\p@ }
 \contentsline {table}{\numberline {2.1}{\ignorespaces Frameworks y bibliotecas de IA/ML utilizados.}}{8}{table.caption.10}%
 \contentsline {table}{\numberline {2.2}{\ignorespaces Composición de los datos por nivel.}}{9}{table.caption.11}%
-\contentsline {table}{\numberline {2.3}{\ignorespaces Infraestructura de desarrollo por rol.}}{11}{table.caption.14}%
+\contentsline {table}{\numberline {2.3}{\ignorespaces Infraestructura de desarrollo por rol.}}{12}{table.caption.14}%
 \addvspace {10\p@ }
 \contentsline {table}{\numberline {3.1}{\ignorespaces Transformaciones principales del pipeline y parámetros.}}{14}{table.caption.16}%
 \contentsline {table}{\numberline {3.2}{\ignorespaces Modelos tabulares de referencia e hiperparámetros.}}{18}{table.caption.20}%
@@ -13,9 +13,19 @@
 \contentsline {table}{\numberline {3.5}{\ignorespaces Ejemplo de predicciones por árbol con valores ilustrativos redondeados.}}{23}{table.caption.27}%
 \addvspace {10\p@ }
 \contentsline {table}{\numberline {4.1}{\ignorespaces Desempeño en el nivel de grupo ecológico.}}{29}{table.caption.29}%
-\contentsline {table}{\numberline {4.2}{\ignorespaces Matriz de confusión del modelo canónico en el nivel de grupo ecológico; la diagonal recoge los aciertos.}}{29}{table.caption.30}%
-\contentsline {table}{\numberline {4.3}{\ignorespaces Desempeño por fold del modelo canónico en el nivel de grupo ecológico, con su promedio.}}{30}{table.caption.31}%
-\contentsline {table}{\numberline {4.4}{\ignorespaces macro-F1 del modelo canónico para cuatro semillas de inicialización, con su promedio y su desvío.}}{30}{table.caption.32}%
-\contentsline {table}{\numberline {4.5}{\ignorespaces Desempeño en el nivel de especie: macro-F1 promedio, su desvío entre folds y el F1 de cada clase.}}{31}{table.caption.33}%
-\contentsline {table}{\numberline {4.6}{\ignorespaces Conteo de individuos en la prueba de la franja norte, por nivel de especie.}}{32}{table.caption.34}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Matriz de confusión del modelo canónico en el nivel de grupo ecológico, agregada sobre los tres folds.}}{29}{table.caption.30}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Misma matriz de confusión sobre la franja norte, que fue reservada como hold-out externo.}}{29}{table.caption.31}%
+\contentsline {table}{\numberline {4.4}{\ignorespaces Desempeño por fold del modelo canónico en el nivel de grupo ecológico, con su promedio.}}{30}{table.caption.32}%
+\contentsline {table}{\numberline {4.5}{\ignorespaces macro-F1 del modelo canónico para cuatro semillas de inicialización, con su promedio y su desvío.}}{30}{table.caption.33}%
+\contentsline {table}{\numberline {4.6}{\ignorespaces Desempeño en el nivel de especie: macro-F1 promedio, su desvío entre folds y el F1 de cada clase.}}{31}{table.caption.34}%
+\contentsline {table}{\numberline {4.7}{\ignorespaces Conteo de individuos en la prueba de la franja norte para el modelo canónico. Las filas indican la especie verdadera y las columnas la asignada.}}{32}{table.caption.35}%
+\contentsline {table}{\numberline {4.8}{\ignorespaces Conteo de individuos en la prueba externa del nivel de grupo ecológico. Las filas indican la clase verdadera y las columnas la asignada.}}{33}{table.caption.36}%
+\contentsline {table}{\numberline {4.9}{\ignorespaces Errores de la validación cruzada por franja, con el sentido de la clase verdadera a la asignada y la tasa sobre los individuos de cada franja.}}{34}{table.caption.37}%
+\contentsline {table}{\numberline {4.10}{\ignorespaces Individuos y errores de la validación cruzada por tesela de segmentación, sobre los 38 etiquetados.}}{35}{table.caption.39}%
+\contentsline {table}{\numberline {4.11}{\ignorespaces Errores de la prueba externa agrupados por intervalo de altura y de densidad de la copa.}}{36}{table.caption.41}%
+\contentsline {table}{\numberline {4.12}{\ignorespaces Etapas del pipeline por módulo, con el número declarado en la definición del grafo.}}{39}{table.caption.43}%
+\contentsline {table}{\numberline {4.13}{\ignorespaces Ejecución de la suite de verificación automática sobre el repositorio sin datos procesados.}}{39}{table.caption.44}%
+\contentsline {table}{\numberline {4.14}{\ignorespaces Volumen de datos por directorio en una ejecución completa del pipeline.}}{40}{table.caption.45}%
+\contentsline {table}{\numberline {4.15}{\ignorespaces Entregables verificados en disco tras la ejecución completa del pipeline.}}{41}{table.caption.46}%
+\contentsline {table}{\numberline {4.16}{\ignorespaces Recursos de cómputo necesarios para una ejecución completa.}}{42}{table.caption.47}%
 \addvspace {10\p@ }
