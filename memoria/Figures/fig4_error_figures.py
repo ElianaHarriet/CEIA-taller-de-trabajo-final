@@ -10,7 +10,7 @@ data/06_reporting/error_analysis/error_report.json del pipeline.
 Genera las tres figuras de código del análisis de errores:
   fig4_1_error_map.png          coordenadas de los individuos de la prueba externa
   fig4_2_error_altura_area.png  altura frente a área de copa
-  fig4_3_error_estratos.png     tasa de error por intervalo de altura y por tesela
+  fig4_3_error_estratos.png     tasa de error por intervalo de altura
 
 Regenerar:
     python3 fig4_error_figures.py \
@@ -115,53 +115,47 @@ def fig_altura_area(test, out: Path):
 
 
 def fig_estratos(pipeline: Path, out: Path):
-    """Tasas por intervalo de altura y por tesela, con el tamaño muestral."""
+    """Tasa de error por intervalo de altura, con el tamaño muestral.
+
+    Se reporta solo el corte por altura. El corte por tesela de segmentacion
+    quedo fuera: con 2 a 8 individuos por tesela, la tasa no es interpretable.
+    El corte que si resulta informativo es por franja, en la tabla de errores.
+    """
     rep = json.load(open(pipeline / "data" / "06_reporting" / "error_analysis" / "error_report.json"))
     coma = FuncFormatter(lambda v, _: f"{v:.1f}".replace(".", ","))
-    # Estilo solo de este panel: 4.1 y 4.2 conservan la convención del pipeline.
-    with plt.rc_context({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False}):
-        _fig_estratos(rep, out, coma)
 
-
-def _fig_estratos(rep, out: Path, coma):
-
-    # El JSON declara los intervalos como "(12, 15]"; la figura los muestra "12–15".
     def _bin(b):
-        # "(12, 15]" -> "12–15"
-        return b.replace("(", "").replace(")", "").replace("[", "").replace("]", "").replace(", ", "–")
+        # "(12, 15]" -> "12-15"
+        return b.replace("(", "").replace(")", "").replace("[", "").replace("]", "").replace(", ", "-")
 
     altura = [(_bin(b["height_bin"]), b["n"], int(round(b["err"] * b["n"])), b["err"]) for b in rep["by_height"]]
-    tesela = [(f"({b['tile_i']},{b['tile_j']})", b["n"], b["errors"], b["error_rate"]) for b in rep["by_tile"]]
 
-    fig, axes = plt.subplots(2, 1, figsize=(6, 5.2))
-    for ax, datos, xt, titulo in (
-        (axes[0], altura, "Intervalo de altura (m)", "a) Tasa de error por intervalo de altura"),
-        (axes[1], tesela, "Tesela de segmentación", "b) Tasa de error por tesela"),
-    ):
-        labs = [d[0] for d in datos]
-        ns = [d[1] for d in datos]
-        errs = [d[2] for d in datos]
-        rate = [d[3] for d in datos]
+    fig, ax = plt.subplots(figsize=(6, 3.8))
+    with plt.rc_context({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False}):
+        labs = [d[0] for d in altura]
+        ns = [d[1] for d in altura]
+        errs = [d[2] for d in altura]
+        rate = [d[3] for d in altura]
         maxr = max(rate)
         colors = [BAR_WARN if abs(r - maxr) < 1e-9 else BAR_BASE for r in rate]
-        bars = ax.bar(range(len(datos)), rate, color=colors, width=0.6)
-        ax.set_xticks(range(len(datos)))
+        bars = ax.bar(range(len(altura)), rate, color=colors, width=0.55)
+        ax.set_xticks(range(len(altura)))
         ax.set_xticklabels(labs)
         for rect, n, e, r in zip(bars, ns, errs, rate):
             txt = f"{r * 100:.1f} %".replace(".", ",")
             txt += f"\nn={n} · {e} error" + ("es" if e != 1 else "")
             ax.annotate(txt, (rect.get_x() + rect.get_width() / 2, rect.get_height()),
-                        ha="center", va="bottom", fontsize=8, linespacing=1.35)
+                        ha="center", va="bottom", fontsize=8.5, linespacing=1.35)
         ax.set_ylim(0, max(max(rate) * 1.45, 0.2))
         ax.set_ylabel("Tasa de error")
-        ax.set_xlabel(xt)
-        ax.set_title(titulo, loc="left", fontsize=9.5)
+        ax.set_xlabel("Intervalo de altura (m)")
+        ax.set_title("Tasa de error por intervalo de altura", loc="left", fontsize=10)
         ax.yaxis.set_major_formatter(coma)
         ax.grid(axis="y", color="0.9", linewidth=0.6)
         ax.set_axisbelow(True)
 
-    fig.suptitle("Errores de la prueba externa por estrato (n = 12)", fontsize=10.5, y=0.995)
-    fig.tight_layout(rect=[0, 0, 1, 0.975])
+        fig.suptitle("Errores de la prueba externa por estrato de altura (n = 12)", fontsize=10.5, y=0.99)
+        fig.tight_layout(rect=[0, 0, 1, 0.96])
     fig.savefig(out / "fig4_3_error_estratos.png", dpi=180)
     plt.close(fig)
 
