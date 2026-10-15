@@ -160,9 +160,6 @@ LightGBM & lightgbm & n\_estimators 100, max\_depth -1, learning\_rate0,1 & n\_e
 \end{tabular}
 \end{table}
 
-
-\needspace{8\baselineskip}
-\FloatBarrier
 \subsection{PointNet++ sobre nube cruda}
 
 La figura~\ref{fig:arquitectura} presenta la arquitectura de PointNet++ para nubes de puntos por árbol.
@@ -274,25 +271,26 @@ Los modelos tabulares se entrenaron en CPU local. PointNet++ se entrenó en una 
 \label{sec:integracion}
 %----------------------------------------------------------------------------------------
 
-En esta sección se describe la integración del modelo en el sistema final y el flujo de inferencia en producción. La arquitectura completa y el flujo batch,que se resume en la figura~\ref{fig:flujo_inferencia}, corresponden a las etapas finales del pipeline de DVC y se presentan, respectivamente, en las subsecciones~\ref{subsec:arquitectura} y \ref{subsec:flujo-inferencia}.
+En esta sección se describe la integración del modelo en el sistema final y el flujo de inferencia en producción. La arquitectura completa y el flujo batch, que se describen en detalle mas adelante, corresponden a las etapas finales del pipeline de DVC y se presentan, respectivamente, en las subsecciones~\ref{subsec:arquitectura} y \ref{subsec:flujo-inferencia}.
 
 \FloatBarrier
 \subsection{Arquitectura del sistema integrado}
 \label{subsec:arquitectura}
 
+La figura~\ref{fig:sistema_completo} presenta la arquitectura del sistema completo, con la rama tabular en CPU y la de PointNet++ en GPU en Mendieta. Integra las siete fases del pipeline. El flujo inicia con la ingesta de la nube cruda y las etiquetas, continúa con clasificación, normalización y rasterización, segmentación de 2442 árboles y extracción de 27 variables estructurales y 84 espectrales, y finaliza con modelado, predicción y exportación. La capa de integración consolida ambos mediante \texttt{organize\_results.py}, que copia métricas y modelos a \texttt{model\_results/} y genera \texttt{comparison.json} con la selección del mejor modelo por macro-F1. La exportación produce entregables para el INTA en formatos abiertos.
+
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.72\textwidth]{Figures/fig3_6_sistema.pdf}
+    \includegraphics[width=0.6\textwidth]{Figures/fig3_6_sistema.pdf}
     \caption{Arquitectura del sistema completo con siete fases y expansión de la integración.}
     \label{fig:sistema_completo}
 \end{figure}
 
-La figura~\ref{fig:sistema_completo} presenta la arquitectura del sistema completo, con la rama tabular en CPU y la de PointNet++ en GPU en Mendieta. Integra las siete fases del pipeline. El flujo inicia con la ingesta de la nube cruda y las etiquetas, continúa con clasificación, normalización y rasterización, segmentación de 2442 árboles y extracción de 27 variables estructurales y 84 espectrales, y finaliza con modelado, predicción y exportación. El modelado bifurca en rama tabular en CPU local (Random Forest, XGBoost, LightGBM) y rama PointNet++ en GPU en Mendieta. La capa de integración consolida ambos mediante \texttt{organize\_results.py}, que copia métricas y modelos a \texttt{model\_results/} y genera \texttt{comparison.json} con la selección del mejor modelo por macro-F1. La exportación produce entregables para el INTA en formatos abiertos.
-
-
 \FloatBarrier
 \subsection{Flujo de inferencia y formatos de exportación}
 \label{subsec:flujo-inferencia}
+
+La inferencia tabular es suficiente en CPU. La figura~\ref{fig:flujo_inferencia} detalla el flujo de inferencia en producción, que opera en modo batch por línea de comandos sin requerir servicio en línea. El punto de entrada es \texttt{tree\_features\_with\_rgb.parquet} con 2442 filas y 111 columnas. El mejor modelo tabular, \texttt{rf\_model.joblib} con 275 estimadores y profundidad 16, se carga con \texttt{joblib.load} previa importación de \texttt{train\_model} para resolver \texttt{\_XGBWrapper} en el caso de XGBoost.
 
 \begin{figure}[H]
     \centering
@@ -301,7 +299,6 @@ La figura~\ref{fig:sistema_completo} presenta la arquitectura del sistema comple
     \label{fig:flujo_inferencia}
 \end{figure}
 
-La inferencia tabular es suficiente en CPU. La figura~\ref{fig:flujo_inferencia} detalla el flujo de inferencia en producción, que opera en modo batch por línea de comandos sin requerir servicio en línea. El punto de entrada es \texttt{tree\_features\_with\_rgb.parquet} con 2442 filas y 111 columnas. El mejor modelo tabular, \texttt{rf\_model.joblib} con 275 estimadores y profundidad 16, se carga con \texttt{joblib.load} previa importación de \texttt{train\_model} para resolver \texttt{\_XGBWrapper} en el caso de XGBoost.
 
 La inferencia con \texttt{predict\_species.py} genera \texttt{predictions.csv} y \texttt{predictions.parquet} con identificador de árbol, especie predicha y probabilidades por clase. La variante PointNet++ usa \texttt{predict.py} con \texttt{tree\_clouds\_labeled/} y \texttt{fold\_assignments.csv} para producir \texttt{pointnet\_predictions/} de manera análoga.
 
