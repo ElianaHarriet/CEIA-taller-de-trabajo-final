@@ -491,4 +491,85 @@ La alumna senalo que la frase de §4.3.2 que remite al corte por franja la dejab
 **Ajustes de maquetacion:** la tabla paso de 5 a 6 columnas. Se fijo `tabcolsep` en 2 pt —no lo tenia, usaba el default de 6 pt— y se redistribuyeron los anchos. El encabezado "Individuos" se abrevio a `n`, que el caption aclara.
 
 
-*Actualizado: 2026-10-04 — Figura 3.9 (captura QGIS) integrada en §3.4.3, sin recorte. Documento en 51 páginas. V5 pendiente de resincronizar. Anterior: 2026-10-02 — Cap. 4 §4.1 y §4.2 escritos con cifras verificadas contra `CEIA-proyecto_final`. Se crean §4.3 y §4.4 como secciones vacías (C4, C5). V5 sincronizada con el documento de trabajo (49 páginas). Decisiones D1–D6 registradas. C1 resuelto con la definición de macro-F1 en §4.1. Se versiona el kit de validación en `guidelines/scripts/` y se amplía a los cuatro capítulos.*
+*Actualizado: 2026-10-09 — Figura 3.9 (captura QGIS) integrada en §3.4.3, sin recorte. Documento en 51 páginas. V5 pendiente de resincronizar. Anterior: 2026-10-02 — Cap. 4 §4.1 y §4.2 escritos con cifras verificadas contra `CEIA-proyecto_final`. Se crean §4.3 y §4.4 como secciones vacías (C4, C5). V5 sincronizada con el documento de trabajo (49 páginas). Decisiones D1–D6 registradas. C1 resuelto con la definición de macro-F1 en §4.1. Se versiona el kit de validación en `guidelines/scripts/` y se amplía a los cuatro capítulos.*
+
+
+## Figura 4.3 sin panel por tesela y comparacion entre niveles por CV (2026-10-04)
+
+La alumna pidio quitar de la Figura 4.3 todo lo que es por tesela. El generador `fig4_error_figures.py` ahora produce un unico panel con el intervalo de altura; la figura paso de 0,88 a 0,62 de ancho de texto para no dejar espacio vacio, y el caption se acorto a una linea. El texto que introduce la figura ya no menciona la tesela.
+
+**Decision de fondo.** El conteo de errores de la prueba externa —cinco en grupo, tres en especie— se estaba usando como si comparara los dos niveles. No lo hace: los 12 individuos de prueba incluyen solo tres de las cinco especies, con ocho SCLO, tres ASQU y un CAPA, y ninguno de HAIM ni de ANCO. La exactitud de 0,75 queda determinada por SCLO, la clase mas facil segun la propia validacion cruzada.
+
+**La metrica comparable.** Ambos niveles salen del mismo script `train_baselines.py` con validacion cruzada espacial de tres folds, las mismas 111 variables y el mismo Random Forest. Grupo: macro-F1 0,705 con desvío 0,109. Especie: 0,544 con desvío 0,059. El nivel de especie rinde peor, no mejor, asi que se elimino la conclusion anterior de que la reduccion de errores indicaba una dificultad intrinseca de separar las dos categorias. Lo que la prueba externa si aporta es el detalle de las confusiones: ASQU asignada a CAPA dos veces y SCLO asignada a ASQU una vez, ambas dentro de la familia.
+
+**Violaciones de §17 corregidas.** `tab:costo-etapas` y `tab:costo-pesadas` estaban en §4.4.4 pero se mencionaban en §4.4.5; se movieron a la subseccion que las introduce. `fig:flujo_inferencia` se mencionaba en §4.3.0, antes de su subseccion; se movio el parrafo que la introduce a §4.3.2, antes de la figura. Eso dejo sin referencia previa a `fig:sistema_completo`, asi que su parrafo tambien se movio antes de la figura y se elimino una frase que repetia la bifurcacion del modelado.
+
+**Estado:** 63 paginas, 0 errores, 0 `??`, `VALIDACIÓN OK`.
+
+
+## Revision de 4.3, 4.4 y de la Tabla 4.12 (2026-10-09)
+
+**Taxonomia.** `config/taxonomy.yaml` declara que familia es uno a uno con especie en este predio: ASQU es Apocynaceae, CAPA Rubiaceae, SCLO Anacardiaceae. El Cap. 3 ya lo consignaba en 3.1 y 3.4; el Cap. 4 no. Se elimino de 4.3.4 la afirmacion de que los tres errores ocurrian "dentro de la familia" y la de que "ninguna cruza el limite de especie", que era doblemente falsa: los tres errores son justamente entre especies de familias distintas.
+
+**Comparacion entre niveles.** El conteo de errores de la prueba externa no compara los niveles, porque los 12 individuos de prueba incluyen solo tres de las cinco especies y la exactitud de 0,75 la determina SCLO. La magnitud comparable es el macro-F1 de la CV espacial de tres folds, mismo modelo y mismas 111 variables: grupo 0,705 con desvío 0,109 frente a especie 0,544 con desvío 0,059. El nivel de especie rinde peor.
+
+**Costo computacional.** `instrumented_run.csv` tiene 59 filas y 34 con tiempo. Las 25 sin tiempo son 22 omitidas por cache de DVC y 3 congeladas: `param_sweep`, `tune_baselines` y `tune_baselines_especie`. La medicion es de una ejecucion incremental y excluye justo la busqueda de hiperparametros, contradiciendo la afirmacion de que las 34 etapas concentran toda la carga de modelado. La wiki del proyecto (`CEIA-trabajo_final/docs/quickstart.md`, ejecucion completa del 10/09/2026) registra varias horas con 50 ensayos y 30 a 90 minutos en incremental sin ajuste; los 1674,7 s medidos equivalen a 27,9 minutos. La cifra queda declarada como minimo.
+
+**Memoria.** El pico de 6406 MB es de una sola etapa y no hay medicion acumulada, asi que se marco como minimo y se elimino la derivacion de que 8 GB alcanzan. El valor de ocho gigabytes es el que fija la documentacion del proyecto y el que debe usarse para planificar.
+
+**Tablas del Cap. 4.** 26 celdas de las columnas descriptivas de 4.12, 4.13, 4.14, 4.15 y 4.19 receberam mayuscula inicial y punto final, siguiendo la convencion de `tab:pointnet` y `tab:transformaciones` del Cap. 3 y la regla de punto final en celdas de texto. La 4.12 paso de 3,4+1,8+5,6 a 4,0+1,5+7,4 cm porque la columna Funcion se partia en tres lineas; la 4.19 a 3,9+2,7+5,3 cm.
+
+**Violaciones de §17.** `tab:costo-etapas` y `tab:costo-pesadas` estaban en 4.4.4 pero se mencionaban en 4.4.5; se movieron. `fig:flujo_inferencia` se mencionaba fuera de su subseccion; su parrafo de introduction se movio antes de la figura, y lo mismo con `fig:sistema_completo`, cuya frase duplicada sobre la bifurcacion del modelado se elimino.
+
+**Estado:** 65 paginas, 0 errores, 0 `??`, `VALIDACIÓN OK`.
+
+## Tiempos: recorte de 4.4.5 con las cifras del repositorio (2026-10-09)
+
+La alumna objected: la medicion por etapa no tiene proposito y ademas ignora la dependencia con Mendieta. Se elimino el desglose: las tablas de tiempo por etapa y la de duraciones de PointNet++ por fold. 4.4.5 queda en cuatro parrafos y la tabla de recursosabsorbe lo unico que la medicion sostiene, que es el pico de memoria.
+
+**Cifras verificadas en el repositorio del proyecto, no estimadas:**
+- `README.md:74` y `docs/quickstart.md:4`, con la corrida del 10/09/2026 sobre 131 millones de puntos: "El pipeline completo demora varias horas con ajuste de hiperparametros. La ejecucion incremental sin ajuste es de 30 a 90 minutos."
+- `unc/*.slurm`: `train_pointnet`, `train_pointnet_especie`, `tune_pointnet` y `tune_pointnet_especie` piden la particion `short` con `#SBATCH --time=00:55:00`. `finetune_pointnet_grupo` pide 45 min. `setup_and_train.slurm` pide la particion `multi` con `--time=1-00:00:00`.
+- `unc/deploy_pointnet.sh:103`: `MAX_WAIT=${MAX_WATCH_MIN:-180}`, con `sleep 60` en el bucle de espera.
+- `docs/operacion.md:41`: describe `train_pointnet.slurm` como "ejecucion corta de menos de una hora".
+
+Con eso la Tabla 4.16 queda con tres filas de tiempo documentadas: incremental 30 a 90 min, con busqueda varias horas, y rama de PointNet++ 55 min como limite del trabajo en el cluster. Se eliminaron las estimaciones "alrededor de 1 h" y "hasta 1 dia", que no tenian respaldo documental.
+
+**Eliminado por decision de la alumna (2026-10-09):** el parrafo de §4.4.5 que declaraba la discrepancia entre la configuracion publicada y los registros de PointNet++. El argumento: `train.gpu_available` es un parametro configurable y no la ultima palabra; que hoy figure en falso reflects como se uso el pipeline en alguna ejecucion, no una limitacion del sistema. La memoria no debe afirmar que los pesos son un artefacto ingresado ni que la rama no es reproducible. Tambien se elimino el detalle de `docs/operacion.md:28` sobre el overwrite del artefacto canonico con `macro_f1: 0.0`.
+
+**Estado:** 63 paginas, 0 errores, 0 `??`, `VALIDACIÓN OK`.
+
+## Analisis del Cap. 4 contra la guia y la estructura de la catedra (2026-10-09)
+
+**Defecto del kit de validacion.** `check_subseccion.py` era el unico verificador sin `sys.exit`, asi que imprimia "N VIOLACIONES" y devolvia 0. `validate_all.sh` lo|reportaba como aprobado: la regla §17 nunca estuvo enforcing en el gate. Corregido con `sys.exit(mal)`. Al repairarlo aparecio de inmediato `tab:requisitos` SIN MENCION, porque el recorte de §4.4.5 habia eliminado la referencia; se restituyo.
+
+**Incumplimientos del Cap. 4 corregidos:**
+- Calco prohibido por §3.3: "validacion cruzada espacial" en §4.3.4, escrita hoy. Ahora "spatial cross-validation", como ya usaba §4.1 y el Cap. 3.
+- Lexico K10-K12 de la catedra: "corrida" y "ronda" reintroducidas hoy en §4.4.5 y nunca corregidas en §4.1 y §4.3.5. Seis casos a "ejecucion".
+- Gerundios §1: "consultando el estado" y "sigue siendo marginal" en §4.4.5.
+
+**Falsos positivos de `audit_chapter.py`** (no son deuda del capitulo): la regex de decimales marca "QGIS 3.44", que es version; la de "el cual" marca "los cuales" y "el mismo"; la de gerundios marca "comando" y "cuando"; la de prefijos marca "post-hoc", que no esta en la lista de `intra-/inter-/multi-/sub-` de §9.
+
+**Estructura frente a la catedra.** El capitulo real ocupa 19 paginas (p44-p62 del PDF) contra las 10-15 estimadas. Los cuatro secciones del CSV estan presentes y en orden, con 18 subsecciones, 3 figuras y 16 tablas.
+
+| CSV | Estimado | Real | Observacion |
+|---|---|---|---|
+| 4.1 Plan de evaluacion | 1 | 1 | folds y hold-out de franja norte |
+| 4.2 Evaluacion del modelo | 3-4 | 8 | 7 tablas, 4 matrices de confusion |
+| 4.3 Analisis de errores | 2-3 | 7 | 4 tablas, 3 figuras |
+| 4.4 Ensayos de integracion | 2-3 | 9 | titulo del CSV, con el alcance declarado en el texto |
+
+§4.4 lleva el titulo del CSV, "Ensayos de integracion del sistema". Se evaluo titularlo "Verificacion del pipeline completo y requisitos de despliegue", que describia mejor el contenido, y la alumna decidio priorizar el titulo de la catedra. La tension entre el titulo del CSV y el alcance real del capitulo queda resuelta dentro del texto: el parrafo de apertura declara que el trabajo entrega codigo verificado y no infraestructura, y que no hubo despliegue en los servidores del INTA.
+
+**Estado:** 63 paginas, 0 errores, 0 `??`, `VALIDACIÓN OK` con el gate ya corregido.
+
+
+## Eliminacion de §4.4.7 Verificaciones pendientes (2026-10-09)
+
+La seccion decia que quedaba pendiente la reconstruccion completa del pipeline desde los datos crudos en una maquina limpia, y que esa era la condicion que convertia la reproducibilidad declarada en un hecho comprobado. Rechazado por la alumna: no es una verificacion pendiente porque no es necesaria. Una transcripcion de ese tipo queda atada a la maquina de quien la ejecuta, y la institucion receptora no va a correr el pipeline en el equipo del trabajo.
+
+La seccion estaba ademas huerfana: ningun \\\ref apuntaba a \\label{subsec:pendientes}. Y su segundo parrafo repetia la cobertura de 34 de 59 etapas que ya declara §4.4.5, que es donde vive la medicion. La tercera reiteraba la misma premisa.
+
+El cierre de §4.4 queda en §4.4.6 Requisitos de despliegue en el INTA. El alcance de la afirmacion de reproducibilidad ya queda acotado en el parrafo de apertura de §4.4: se entrega codigo verificado, no infraestructura, y lo que se afirma puede rastrearse hasta el repositorio.
+
+**Estado:** 63 paginas, 0 errores, 0 `??`, `VALIDACIÓN OK`.
