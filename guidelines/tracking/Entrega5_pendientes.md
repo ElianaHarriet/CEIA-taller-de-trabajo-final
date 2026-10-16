@@ -573,3 +573,225 @@ La seccion estaba ademas huerfana: ningun \\\ref apuntaba a \\label{subsec:pendi
 El cierre de §4.4 queda en §4.4.6 Requisitos de despliegue en el INTA. El alcance de la afirmacion de reproducibilidad ya queda acotado en el parrafo de apertura de §4.4: se entrega codigo verificado, no infraestructura, y lo que se afirma puede rastrearse hasta el repositorio.
 
 **Estado:** 63 paginas, 0 errores, 0 `??`, `VALIDACIÓN OK`.
+
+
+## Correcciones de la catedra sobre la V6 (2026-10-15) — ronda 2
+
+Devolucion sobre la V6 de 59 paginas. Quince resaltados en el PDF anotado, sin notas de texto: todos son marcas
+sobre fragmentos concretos. Reparto: 2 en Cap. 2, 1 en Cap. 3, 10 en Cap. 4, y 2 que abarcan paginas mixtas.
+
+### Prioridad segun el mensaje de la catedra
+
+> "En el capitulo 2 nuevamente te deje un comentario menor para ajustar. Igual lo mas importante es el capitulo 3.
+> Tiene 12 paginas y media. Se espera una extension de entre 15 y 20. [...] Por otro lado, en el capitulo 4 te dejo
+> algunas correcciones de formato. Por ahora podes dejarlas a un lado y enfocarte en el capitulo 3, ya que este debe
+> ser aprobado para pasar a TTFB."
+
+Prioridad: Cap. 3 debe llegar al rango. Cap. 4 se acumulan a notas.
+
+### Cap. 2 — aplicado
+
+| ID | Pagina | Resaltado | Aplicacion |
+|---|---|---|---|
+| K14 | 22 | `TABLA 2.1.` | La tabla flotaba sola en su pagina con medio folio en blanco y ocupaba 12,06 cm de los 13,70 utiles. |
+| K15 | 26 | `TABLA 2.3.` | Mismo sintoma que K14. |
+
+Las tres tablas del capitulo 2 pasan a `[H]`, se ensanchan al ancho util y se reparte en anchos de columna. La 2.1
+queda en 13,66 cm, la 2.2 en 13,66 cm y la 2.3 en 13,62 cm.
+
+Ademas se encontro y corrigio un defecto que la catedra noDy senalo: la Tabla 2.3 renderizaba `2$ imes$ Xeon` en
+lugar de `2$\times$ Xeon`. El caracter de control de tabulador habia comido la secuencia `\t` de `\times`, de modo
+que el PDF imprimia la palabra "imes" en cursiva mathematica. Corregido en las dos ocurrencias.
+
+### Cap. 3 — aplicado
+
+| ID | Pagina | Resaltado | Aplicacion |
+|---|---|---|---|
+| K16 | 28 | `de copas por watershed.` | "copas por watershed" pasa a "copas por el metodo de cuencas". |
+
+Ademas, al ampliar el capitulo aparecieron tres contradicciones entre la memoria y el codigo que conviene
+registrar porque no eran visibles en la revision de formato:
+
+1. **La Tabla 3.3 no describia la arquitectura implementada.** Declaraba bloques de abstraccion de conjunto SA1, SA2
+   y SA3 con canales 3→32→32→64, 64→64→64→128 y 128→128→256→512. `steps/09_pointnet/model.py` implementa cuatro
+   bloques `_MLPBlock`, cada uno lineal mas normalizacion por capa mas ReLU, con los anchos declarados en
+   `params.yaml` (32, 64, 128, 256). La tabla se reescribio con la arquitectura real.
+2. **La justificacion (iii) contradedia al propio texto.** Decia "arquitectura jerarquica SA que captura estructura
+   local a multiple escalas" cuando el parrafo anterior reconocia que no se implementa el agrupamiento jerarquico.
+   Se elimino el punto (iii) y se sustituyo por una explicitacion de que el modelo es de la familia PointNet y no
+   PointNet++ completo.
+3. **El protocolo declaraba 100 epocas.** Ningun camino del codigo usa ese valor: `unc/train_pointnet.slurm` pide 60
+   y `steps/09_pointnet/train.py` tiene 50 por defecto. Corregido a 60.
+
+Se elimino ademas un parrafo duplicado en 3.3.4, donde cuatro oraciones sobre desbalance, criterio de seleccion y
+modelo canonico aparecian dos veces seguidas con redaccion invertida.
+
+La funcion de perdida no estaba explicada en ningun lado, pese a que la estructura de la catedra la pide para 3.2.
+Ahora se describe la entropia cruzada con pesos de clase, el calculo del peso como inverso de la frecuencia
+normalizado a suma uno y su efecto cuantificado: 0,36 para la clase mayoritaria y 0,64 para la minoritaria.
+
+### Ampliacion del Cap. 3 a 16 paginas
+
+| Seccion | Antes | Ahora | CSV |
+|---|---|---|---|
+| 3.1 Pipeline de datos | 3 | 3 | 3-4 |
+| 3.2 Arquitectura del modelo | 2 | 4 | 3-4 |
+| 3.3 Entrenamiento y optimizacion | 3 | 2 | 2-3 |
+| 3.4 Integracion e implementacion | 5 | 7 | 3-4 |
+| **Total** | **13** | **16** | **15-20** |
+
+El deficit estaba en 3.2, que era la unica por debajo del rango del CSV. La ampliacion cubre el muestreo
+determinista con semilla por arbol, las dos normalizaciones geometricas, el reparto entre sin y con reemplazo
+contrastado con `tree_outputs_report.json` (mediana de 51 124 puntos, percentil 95 de 123 822, minimo de 432), la
+funcion de perdida, el optimizador, el corte temprano y las tres razones de trabajar sobre nube cruda.
+
+### Cap. 4 — acumulado a notas, sin cambios
+
+| ID | Pagina | Resaltado |
+|---|---|---|
+| K17 | 43 | `TABLA 4.3.` |
+| K18 | 45 | `Promedio (macro-F1) 38 0,544 0,452 0,086` / `Desvio entre folds` |
+| K19 | 45 | `canonico por clase.` |
+| K20 | 50 | `FIGURA 4.3. Tasa de error por intervalo de altura` |
+| K21 | 53 | `TABLA 4.12.` |
+| K22 | 54 | `a traves de las bibliotecas locales y no como servicios` (tres marcas) |
+| K23 | 55 | `collected` |
+| K24 | 56 | `lo de duracion por fold.` |
+| K25 | 56 | `gobernanza, y` y `el codigo, y` |
+
+Observacion: K17, K21 y parte de K22 son el mismo reclamo de formato de tablas que K7, K8 y K9 de la ronda
+anterior. K23 es un anglicismo residual. El capitulo 4 no se toca en esta ronda.
+
+### Nota sobre el PDF anotado
+
+Los comentarios no son notas de texto sino resaltados: el archivo tiene 266 anotaciones, de las cuales 251 son
+enlaces internos de hyperref y 15 son `/Highlight`. Para leerlos hay que recortar la region del resaltado, porque
+la extraccion por texto devuelve fragmentos de las lineas vecinas.
+
+### Figura 3.5 regenerada con la fuente versionada
+
+Al corregir la Tabla 3.3 aparecio el mismo defecto en la Figura 3.5: el `.dot` de `memoria/Figures/` declaraba los
+bloques SA1, SA2 y SA3 que el codigo no implementa. Se reescribio `fig3_4_arquitectura.dot` con la arquitectura real
+y se regenero con `dot -Tpdf` y `dot -Tpng`.
+
+Dos ajustes de maquetacion hicieron falta. El primero, agrupar los cuatro bloques identicos en una sola caja: al
+detallarlos uno por uno la figura natural midio 33,65 cm de ancho y al escalarla al ancho de texto el interior quedo
+ilegible. El segundo, acortar las etiquetas para bajar el ancho natural de 33,65 a 22,33 cm, con lo que la escala
+pasa de 0,36 a 0,54 y el texto queda legible. El detalle bloque por bloque sigue en la Tabla 3.3; la figura muestra
+el flujo, que es lo que le corresponde.
+
+### Maquetacion de la Tabla 2.1 tras la correccion
+
+La Tabla 2.1 paso a `[H]` con el resto de las del capitulo, y eso rompio la primera pagina: los dos parrafos que
+venian despues de la tabla pasaron a despues de ella, con lo que la pagina de apertura del Cap. 2 quedo con dos
+parrafos y medio folio en blanco. Peor todavia, la tabla seguia mediendo unos 20 cm, y LaTeX exige que una pagina
+lleve un 20 % de texto, asi que la tabla ocupaba una pagina sola y quedaba centrada verticalmente.
+
+La solucion combina tres cosas:
+
+1. La tabla se **reordeno en el fuente**, despues del tercer parrafo de 2.1, y quedo en `[H]`. Asi reproduce el
+   orden de lectura de la V6 —que es como se veia antes— sin saltar a una pagina propia.
+2. Se quito el `\renewcommand{\arraystretch}{1}` que seguia a la tabla.
+3. Se repartieron los anchos a 2,0 + 1,4 + 3,8 + 5,9 cm y se recortaron las dos justificaciones mas largas.
+
+Con eso la tabla baja de 20,2 a 15,3 cm, entra en la parte alta de la pagina 22 y el texto de 2.2 continua debajo.
+La pagina 21 vuelve a tener los tres parrafos, igual que en la V6.
+
+Nota sobre medicion: el ancho de una tabla no se debe estimar a ojo sobre una imagen renderizada. La Tabla 2.1
+parecia de 11 cm en la captura pero el PDF mide 13,70 cm exactos, que es el ancho util completo. Conviene leer
+las reglas horizontales del PDF con una biblioteca.
+
+### Licencia y titularidad de los datos en §2.2 (2026-10-15)
+
+La frase que había en §2.2 —"Los datos son propiedad exclusiva del INTA, de uso académico autorizado, no
+redistribuibles y sin DOI"— era inexacta en un punto: confondía el régimen de los datos crudos con el de todo lo
+demás. El `LICENSE` del repositorio del proyecto distingue tres planos:
+
+| Plano | Régimen |
+|---|---|
+| Datos crudos (LAS/LAZ, shapefiles, ortomosaico) | Titularidad del INTA Yuto, sin redistribución sin autorización |
+| Código | MIT |
+| Documentación y resultados derivados | CC BY 4.0, con atribución y permiso previo del INTA Yuto |
+
+Es decir, los resultados derivados sí se publican de forma abierta. La frase anterior daba a entender lo
+contrario, y eso afecta al alcance de la declaración de reproducibilidad: lo que no se puede redistribuir es el
+insumo, no los entregables.
+
+Se desarrolló el párrafo en cuatro: titularidad y los tres planos; la consecuencia práctica para este trabajo,
+que la reproducibilidad se apoya en el grafo de etapas y no en la redistribución del insumo; la ausencia de DOI
+ compensada por la referencia persistente de la wiki en GitHub Pages, la cadena de atribución acordada y los límites
+de uso, con la constancia de que no hubo datos personales ni comité de ética; y el cierre que enlaza con el alcance
+del capítulo 1.
+
+También se agregó una fila de titularidad y licencia a la Tabla 2.2, porque el texto remitía a esa tabla como
+resumen del régimen y la tabla no decía nada de licencias. Ahora la remisión es cierta.
+
+`audit_chapter.py` marca once decimales con punto en el Cap. 2, y son once falsos positivos: 3.2, 4.7, 0.44 y
+1.13 son versiones de librerías, 4.0 es el identificador de la licencia CC BY, y 8.8, 535.54 y 11.8 son la versión del
+sistema, la frecuencia del procesador y la de CUDA. `check_decimales.py`, que sí conoce las exenciones, da el
+capítulo por bueno.
+
+### Inventario de huecos blancos y que se puede hacer sin reescribir
+
+Medicion: para cada pagina, la distancia entre el ultimo bloque de texto y el borde inferior, sobre un alto de
+29,7 cm. Se listan solo los huecos de mas de 6 cm en el cuerpo del documento.
+
+| Pagina | Hueco | Causa | Accion |
+|---|---|---|---|
+| 19 | 16,5 cm | fin del Cap. 1 | inherente |
+| 21 | 6,6 cm | apertura del Cap. 2 | se deja como en la V6, por indicacion expresa |
+| 25 | 7,7 cm | la Tabla 2.3 mide 10 cm y no entra | probado y descartado, ver abajo |
+| 26 | 14,6 cm | ultima pagina del Cap. 2 | inherente |
+| 28 | 7,6 cm | la Figura 3.7 no entra | ver abajo |
+| 37 | 10,0 cm | la Figura 3.7 no entra | ver abajo |
+| 39 | 6,9 cm | contenido variable | ver abajo |
+| 41 | 24,9 cm | el ultimo parrafo de 3.4.5 se corta en 4 lineas | ver abajo |
+| 44, 47, 54, 59 | 6 a 8 cm | Cap. 4 y 5 | el Cap. 4 esta congelado en esta ronda |
+
+**Lo que se probo y se descarto.** La Tabla 2.3 con `[!htbp]` deja la p25 llena pero manda la tabla a una pagina
+propia donde LaTeX la centra verticalmente, que es exactamente lo que la catedra marco en las Tablas 2.1 y 2.3 de
+la V6. Con `[!b]` el resultado es el mismo. Se volvio a `[H]`, que deja la tabla al tope de la pagina.
+
+**Lo que no se puede arreglar sin reescribir.** Los huecos de las paginas 28, 37, 39 y 41 provienen de floats con
+`[H]`: si el float no entra en el espacio que queda, LaTeX salta de pagina y deja el hueco. Hacerlos flotantes no
+los arregla, los centra. La unica via que quedaba era angostar la Figura 3.9 de 0,88 a 0,70 para que cupieran cuatro
+lineas mas, pero la guia fija la banda de anchos de figura entre 0,85 y 0,92 de \textwidth y esa banda existe
+porque una correccion de la catedra la fijo. Angostarla abriria un problema peor del que resuelve.
+
+Conclusion: los huecos que quedan son el precio de `[H]`, y `[H]` es lo que produce la colocacion al tope que la
+catedra si acepto. Quitarlos exige reescribir o angostar figuras, y ninguna de las dos cosas entra en lo pedido.
+
+### Watershed restaurado en el Cap. 3 (2026-10-15)
+
+La correccion K16 de la ronda 2 habia reemplazado "copas por watershed" por "copas por el metodo de cuencas", y en la
+subseccion contigua habia hecho lo mismo con "segmentacion watershed". La alumna decidio que **watershed no se reemplaza**:
+es el nombre del metodo y asi debe aparecer.
+
+Los dos casos quedaron restaurados. Queda registrado que el texto restituido es exactamente el que la catedra
+resalto en la pagina 28 de la V6, de modo que si vuelve a marcarlo la discusion parte de ahi y no de una lectura
+distinta del mismo resaltado.
+
+Con esto el termino "watershed" aparece tres veces en el documento: la Tabla 2.1 del Cap. 2, que nombra la funcion de
+scikit-image; y las dos subsecciones del Cap. 3 que describen la segmentacion.
+
+### El hueco de la pagina 28 no se puede cerrar sin romper la regla 17 (2026-10-15)
+
+Detras de los dos parrafos que presentan las Figuras 3.2 y 3.3 quedan 7,6 cm en blanco al pie de la pagina 28. Se
+probaron tres salidas y las tres quedaron descartadas.
+
+1. **Quitar el `\FloatBarrier`** que sigue a la Figura 3.3. Llena la pagina 28, pero deja el texto de 3.1.4
+   subiendo por delante de las figuras, con lo que las Figuras 3.2 y 3.3 pasan a renderizar bajo el encabezado de
+   3.1.3 en vez de 3.1.2. `check_rendered.py` reporta tres violaciones de la regla 17.
+2. **Ademas de eso, dejar flotante la Tabla 3.2.** Con las dos cosas juntas la pagina 28 queda llena y la 31 tambien,
+   pero la comprobacion sigue dando las mismas tres violaciones: el problema no es de paginacion sino de a que
+   subseccion pertenece cada objeto cuando se lo deja circular.
+3. **Angostar las figuras.** Las dos imagenes son apaisadas, 1,22 y 1,50 de relacion, y a 0,88 de ancho de texto
+   ocupan 9,9 cm y 8,0 cm de alto. Necesitarian 19 cm los dos y solo hay 7,6 cm. Ademas la guia fija la banda de
+   anchos de figura entre 0,85 y 0,92 de \textwidth.
+
+Conclusion: con las figuras fijas con `[H]`, si no entran en el espacio que queda LaTeX salta de pagina, y el
+`\FloatBarrier` impide que el texto siguiente suba a tapar el hueco. Ese es el mecanismo, y es el mismo que produce
+los huecos de las paginas 37 y 41. Cerrarlo exigiria agregar texto antes de las figuras, con lo que la parrafada se
+mueve hacia adelante y el hueco reaparece igual.
+
+Se deja como esta y queda registrado.
