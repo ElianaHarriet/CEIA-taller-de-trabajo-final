@@ -34,6 +34,7 @@ En esta sección se describe el pipeline de datos desde la recolección hasta la
 
 La figura~\ref{fig:pipeline_datos} presenta el flujo completo implementado en el pipeline de DVC (\textit{Data Version Control}).
 
+
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.60\textwidth]{Figures/fig3_1_pipeline_datos.pdf}
@@ -74,16 +75,20 @@ La clasificación reutilizó las clases de proveedor 0 (vegetación), 2 (suelo) 
 
 La figura~\ref{fig:ejemplo_preproceso} muestra un ejemplo visual del preproceso: tile crudo RGB. 
 
-\begin{figure}[htbp]
+
+La figura~\ref{fig:chm_segmentado} muestra el CHM segmentado correspondiente, con la delimitación de copas por watershed.
+
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.88\textwidth]{Figures/fig3_2a_tile_crudo.png}
     \caption{Ejemplo de tile crudo RGB (Taller UNJu).}
     \label{fig:ejemplo_preproceso}
 \end{figure}
 
-La figura~\ref{fig:chm_segmentado} muestra el CHM segmentado correspondiente, con la delimitación de copas por watershed.
 
-\begin{figure}[htbp]
+
+
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.88\textwidth]{Figures/fig3_2b_chm_segmentado.png}
     \caption{CHM segmentado con copas delimitadas (ese tile).}
@@ -94,7 +99,7 @@ La figura~\ref{fig:chm_segmentado} muestra el CHM segmentado correspondiente, co
 \subsection{Segmentación de árboles individuales}
 \label{sec:segmentacion}
 
-El modelo de altura de dosel (CHM) se construyó con resolución de 0,5\,m y suavizado gaussiano con sigma 3,0 (aprox. 1,5\,m). El CHM correspondiente se muestra en la figura~\ref{ch1-fig:chm-copas} del capítulo~\ref{Chapter1}. La detección de ápices aplicó ventana variable por píxel $w(h)=\max(3,\lfloor(3+0{,}75h)/(4\cdot0{,}5)\rfloor\cdot4+1)$ con supresión de no máximos de 0,8\,m y segmentación watershed con altura mínima 3,0\,m y copa mínima de 10\,m$^2$. La validación contra 47 copas de campo obtuvo F1 de 0,82, con deduplicación de borde de 10\,m que redujo 2671 candidatos a 2442 árboles finales.
+El modelo de altura de dosel (CHM) se construyó con resolución de 0,5\,m y suavizado gaussiano con sigma 3,0 (aprox. 1,5\,m). El CHM correspondiente se muestra en la figura~\ref{ch1-fig:chm-copas} del capítulo~\ref{Chapter1}. La detección de ápices aplicó ventana variable por píxel $w(h)=\max(3,\lfloor(3+0{,}75h)/(4\cdot0{,}5)\rfloor\cdot4+1)$ con supresión de no máximos de 0,8\,m y segmentación watershed con altura mínima 3,0\,m y copa mínima de 10\,m$^2$. La validación contra 47 copas de campo obtuvo F1 de 0,82.
 
 \FloatBarrier
 \subsection{Deduplicación de borde}
@@ -144,7 +149,7 @@ La tabla~\ref{tab:baselines} resume los tres modelos tabulares entrenados sobre 
 
 La elección de Random Forest como referencia principal se justifica por su robustez con $n\ll p$ (38 individuos y 111 variables) y la corrección de desbalance con class\_weight balanced\_subsample, sin requerir GPU. La optimización bayesiana con Optuna (50 ensayos, TPE sampler, seed 42) favoreció a Random Forest (macro-F1 0,705 $\pm$ 0,109) sobre XGBoost (0,576 $\pm$ 0,188) y LightGBM (0,386 $\pm$ 0,026) en validación espacial de tres folds contiguos en $y$. LightGBM mostró sobreajuste severo con num\_leaves 31 y min\_child\_samples 5, mientras que XGBoost mostró mayor varianza entre folds. Estos resultados, reportados en \texttt{consolidated\_report.json}, motivan la elección de Random Forest como baseline principal.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Modelos tabulares de referencia e hiperparámetros.}
 \label{tab:baselines}
@@ -160,46 +165,62 @@ LightGBM & lightgbm & n\_estimators 100, max\_depth -1, learning\_rate0,1 & n\_e
 \end{tabular}
 \end{table}
 
+\FloatBarrier
+
 \subsection{PointNet++ sobre nube cruda}
 
-La figura~\ref{fig:arquitectura} presenta la arquitectura de PointNet++ para nubes de puntos por árbol.
+La figura~\ref{fig:arquitectura} presenta el flujo completo de la arquitectura, desde la nube por árbol hasta los logits.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.86\textwidth]{Figures/fig3_4_arquitectura.pdf}
-    \caption{Arquitectura PointNet++ para clasificación por árbol. Entrada $B\times2048\times6$, tres bloques MLP y clasificador.}
+    \includegraphics[width=0.88\textwidth]{Figures/fig3_4_arquitectura.pdf}
+    \caption{Arquitectura del clasificador de nube cruda. Entrada $B\times2048\times6$, cuatro bloques lineales con normalización por capa, agrupamiento global y cabeza clasificador; a la derecha, el esquema de ajuste.}
     \label{fig:arquitectura}
 \end{figure}
 
-Cada nube por árbol se muestrea a 2048 puntos con o sin reemplazo, con centrado en media cero y escalado a norma unitaria, y con seis canales (xyz + RGB normalizado 0--1) cuando use\_rgb es verdadero.
+Cada nube por árbol se muestrea a 2048 puntos, con los valores declarados en \texttt{params.yaml}. La selección de puntos es determinista: el generador se inicializa con el identificador del árbol, de modo que dos ejecuciones sobre el mismo individuo toman exactamente los mismos puntos. Cuando la nube tiene al menos 2048 puntos la muestra se hace sin reemplazo; cuando tiene menos, se hace con reemplazo para completar el tensor. El registro de salidas por árbol muestra que el muestreo sin reemplazo es el caso habitual: sobre los 2442 individuos segmentados la mediana es de 51\,124 puntos y el percentil 95 alcanza los 123\,822, muy por encima de las 2048 muestras requeridas. El muestreo con reemplazo solo afecta a las copas más pequeñas, cuyo mínimo registrado es de 432 puntos, y en ellas consiste en repetir vértices hasta completar el tensor.
 
-El valor 2048 se eligió como compromiso entre resolución geométrica y eficiencia computacional, basado en la literatura de PointNet++ y la capacidad de memoria de las GPUs A30 (24 GB). La arquitectura aplica tres bloques de perceptrones multicapa compartidos con layer normalization, seguidos de max-pooling global y clasificador lineal (aproximación a PointNet con tres bloques MLP; no implementa agrupamiento jerárquico con muestreo y agrupamiento de PointNet++ completo, ver \texttt{model.py}). Se usó layer normalization en lugar de batch normalization, dada la variabilidad del batch size entre 4 y 16 en el ajuste.
+Sobre la geometría se aplican dos normalizaciones antes del muestreo. Las coordenadas $x$, $y$ y $z$ se centran en su media, lo que elimina la posición absoluta del árbol dentro de la tesela, y luego se dividen por la distancia máxima al origen, lo que lleva la nube a una escala común. Los canales de color no se modifican en esa etapa: se normalizan al dividirse entre 65535, el valor máximo del formato de 16 bits del vuelo. Con \texttt{use\_rgb} en falso la entrada queda en tres canales y el color se descarta.
+
+El valor 2048 se eligió como compromiso entre resolución geométrica y eficiencia computacional, a partir de la literatura sobre PointNet++ y de la memoria disponible en las placas A30 de 24\,GB. Un número mayor describe mejor la forma de la copa, pero encarece la memoria y reduce el número de copas por lote.
+
+La arquitectura aplicada es un clasificador de nube de puntos con perceptrones multicapa por punto y agrupamiento global. Consta de cuatro bloques secuenciales, cada uno formado por una capa lineal, normalización por capa y activación ReLU, con los mismos pesos para todos los puntos del árbol. La elección de normalización por capa y no por lote responde a la variabilidad del tamaño de lote, que la búsqueda de hiperparámetros dejó entre 4 y 16: la normalización por lote depende del promedio de cada grupo y con lotes chicos esa estimación se vuelve ruidosa. El agrupamiento global toma el máximo por canal sobre los 2048 puntos y entrega un vector de 256 dimensiones. Esa operación es la que confiere invariancia al orden de los puntos, condición necesaria porque el muestreo no impone ninguna secuencia.
+
+La cabeza clasificador reduce el vector agregado a 128 dimensiones, aplica normalización por capa, ReLU y \texttt{dropout} con probabilidad 0,7, y produce logits para dos clases en el nivel de grupo ecológico o para cinco en el nivel de especie.
+
+Conviene precisar qué es y qué no es esta arquitectura, porque el nombre que conserva el módulo induce a confusión. El punto de partida fue la familia PointNet, no su variante jerárquica completa: no se implementan el muestreo de farthest point ni el agrupamiento por vecindad en esfera, que son los dos mecanismos que dan nombre al sufijo doble. La consecuencia es que no se modelan vecindades locales ni escalas múltiples dentro de la nube. A cambio se obtiene una implementación mucho más simple, con cuatro transformaciones en lugar de una jerarquía de niveles de abstracción, lo cual es razonable cuando cada muestra de entrenamiento es una única copa con 38 individuos en total.
 
 \needspace{12\baselineskip}
-La tabla~\ref{tab:pointnet} detalla las capas y los parámetros.
+La tabla~\ref{tab:pointnet} detalla las capas, los canales y los mecanismos de optimización.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
-\caption{Capas y parámetros de PointNet++.}
+\setlength{\tabcolsep}{2pt}
+\caption{Capas y regularización del clasificador de nube cruda. Los anchos de canal son configurables y se muestran los valores declarados en \texttt{params.yaml}.}
 \label{tab:pointnet}
-\begin{tabular}{>{\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}p{4.5cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.9cm} >{\centering\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{6.0cm}}
 \toprule
- \textbf{Etapa} & \textbf{Canales} & \textbf{Notas}  \\
+\textbf{Etapa} & \textbf{Canales} & \textbf{Naturaleza de la transformación} \\
 \midrule
-SA1 & 3$\rightarrow$32$\rightarrow$32$\rightarrow$64 & MLP con LayerNorm. \\
-SA2 & 64$\rightarrow$64$\rightarrow$64$\rightarrow$128 & Segundo bloque SA. \\
-SA3 & 128$\rightarrow$128$\rightarrow$256$\rightarrow$512 & Tercer bloque SA. \\
-Global & 512$\rightarrow$2/5 & Max-pool + lineal, dropout 0,7. \\
-Regularización & LayerNorm, \texttt{dropout} 0,7, \texttt{EarlyStopping} patience 10 & Sobre macro-F1, \texttt{weight\_decay} 0,001. \\
+Bloque 1 & 6$\rightarrow$32 & Lineal, normalización por capa y ReLU, con los mismos pesos para todos los puntos. \\
+Bloque 2 & 32$\rightarrow$64 & Lineal, normalización por capa y ReLU. \\
+Bloque 3 & 64$\rightarrow$128 & Lineal, normalización por capa y ReLU. \\
+Bloque 4 & 128$\rightarrow$256 & Lineal, normalización por capa y ReLU; último bloque antes del agrupamiento. \\
+Agrupamiento global & 2048$\rightarrow$256 & Máximo por canal sobre los 2048 puntos; aporta la invariancia al orden. \\
+Cabeza clasificador & 256$\rightarrow$128$\rightarrow$2/5 & Lineal, normalización por capa, ReLU, \texttt{dropout} 0,7 y lineal de salida. \\
+Optimización & --- & Entropía cruzada ponderada por clase, Adam, \texttt{weight\_decay} 0,001. \\
+Corte temprano & --- & \texttt{EarlyStopping} con paciencia 10 sobre macro-F1. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Los canales ocultos son configurables vía \texttt{hidden\_channels}, con valores por defecto por bloque SA detallados en la tabla~\ref{tab:pointnet} (32, 64, 128 y 256). La entrada es $B\times2048\times6$ y la salida son logits para dos clases (grupo) o cinco clases (especie).
+La función de pérdida es la entropía cruzada con pesos de clase. El peso de cada clase se calcula como el inverso de su frecuencia en el conjunto etiquetado y luego se normaliza para que la suma sea uno, de manera que el resultado no dependa del número total de individuos. Con 23 individuos del grupo dominante y 15 del subdominante, la clase mayoritaria recibe un peso cercano a 0,36 y la minoritaria a 0,64, y con ello cada error sobre un subdominante pesa casi el doble que uno sobre un dominante. Es el mecanismo principal de corrección del desbalance en esta rama, y no un complemento.
 
-La decisión de usar PointNet++ se justifica por: (i) aprender geometría cruda sin rasterización, que evita pérdida de información en la proyección 2D; (ii) operar directamente sobre nubes irregulares mediante torch-geometric, a diferencia de métodos basados en voxels; (iii) arquitectura jerárquica SA que captura estructura local a múltiples escalas, crítica para copas de árboles con geometría variable.
+El optimizador es Adam con decaimiento de pesos de 0,001, que penaliza los pesos grandes y reduce el sobreajuste en un conjunto de entrenamiento de apenas 25 a 26 individuos por fold. El corte temprano vigila el macro-F1 de la validación y detiene el entrenamiento cuando no mejora durante 10 épocas, y conserva los pesos de la mejor época.
 
-El desbalance de clases (23 Dominante vs 15 Subdominante) se maneja con \texttt{weight\_decay} 0,001, \texttt{dropout} 0,7 y \texttt{EarlyStopping} con paciencia 10 sobre macro-F1, ya que class\_weight no está implementado nativamente en torch-geometric para PointNet++. Los valores de \texttt{hidden\_channels}, \texttt{dropout}, \texttt{learning\_rate\allowbreak} y \texttt{weight\_decay} se ajustaron con Optuna y el resultado se presenta en la configuración de la tabla~\ref{tab:pointnet}; el detalle del proceso se describe en la sección~\ref{sec:entrenamiento}.
+La decisión de trabajar sobre la nube cruda en lugar de los rasters se apoya en tres razones. La primera es que evita la proyección a dos dimensiones, que descarta información de altura y de separación vertical entre copas que se superponen en planta. La segunda es que opera sobre nubes irregulares sin necesidad de voxelizar, con lo que no se introduce artefactos de rejilla en los bordes de la copa. La tercera es que la capa de color viaja en los mismos seis canales que la geometría, con lo que el modelo puede decidir por sí mismo cuánto pesa cada punto en la decisión.
+
+Los valores de los anchos de canal, del \texttt{dropout}, de la tasa de aprendizaje y del decaimiento de pesos se ajustaron con Optuna; el procedimiento y los espacios explorados se describen en la sección~\ref{sec:entrenamiento}.
 
 %----------------------------------------------------------------------------------------
 \section{Entrenamiento y optimización}
@@ -208,7 +229,7 @@ El desbalance de clases (23 Dominante vs 15 Subdominante) se maneja con \texttt{
 
 En esta sección se describe el proceso de entrenamiento de los modelos, los hiperparámetros, el optimizador y la estrategia de regularización. El flujo completo, desde las asignaciones de fold hasta el reporte consolidado, se resume en la figura~\ref{fig:flujo_entrenamiento} y corresponde a las etapas de entrenamiento del pipeline de DVC. La rama tabular se ejecuta en CPU y la de PointNet++ en GPU en Mendieta.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.90\textwidth]{Figures/fig3_5_entrenamiento.pdf}
     \caption{Flujo de entrenamiento desde las asignaciones de fold hasta el reporte consolidado.}
@@ -218,7 +239,7 @@ En esta sección se describe el proceso de entrenamiento de los modelos, los hip
 \FloatBarrier
 \subsection{Protocolo de entrenamiento}
 
-El entrenamiento siguió el spatial split de la sección~\ref{sec:pipeline}: validación cruzada en tres folds contiguos en $y$ con semilla 42 y un hold-out externo de 26 individuos para entrenamiento (folds 0 y 1, Sur-Centro) y 12 para prueba (fold 2, Norte), sin fuga de información entre conjuntos. Los modelos tabulares se entrenaron con \texttt{train\_baselines.py} sobre las 111 variables (27 estructurales y 84 espectrales). Las nubes por árbol se entrenaron con \texttt{train.py} de PointNet++ mediante Adam con tasa de aprendizaje 0,001 y \texttt{weight\_decay} 0,001, entropía cruzada ponderada por clase y un máximo de 100 épocas, con early stopping de paciencia 10 sobre macro-F1 y persistencia del mejor checkpoint por fold.
+El entrenamiento siguió el spatial split de la sección~\ref{sec:pipeline}: validación cruzada en tres folds contiguos en $y$ con semilla 42 y un hold-out externo de 26 individuos para entrenamiento (folds 0 y 1, Sur-Centro) y 12 para prueba (fold 2, Norte), sin fuga de información entre conjuntos. Los modelos tabulares se entrenaron con \texttt{train\_baselines.py} sobre las 111 variables (27 estructurales y 84 espectrales). Las nubes por árbol se entrenaron con \texttt{train.py} de PointNet++ mediante Adam con \texttt{weight\_decay} 0,001, entropía cruzada ponderada por clase y un máximo de 60 épocas, con early stopping de paciencia 10 sobre macro-F1 y persistencia del mejor checkpoint por fold. La tasa de aprendizaje y los demás valores Explorados se informan en la sección~\ref{sec:entrenamiento}.
 
 \FloatBarrier
 \subsection{Tasa de aprendizaje fija}
@@ -247,6 +268,8 @@ PointNet++ & learning\_rate\allowbreak, weight\_decay, dropout, batch\_size, n\_
 \end{tabular}
 \end{table}
 
+\FloatBarrier
+
 El ajuste de PointNet++ se realizó con 12 ensayos de 60 épocas en GPU mediante \texttt{tune\_pointnet.slurm} en Mendieta (\texttt{unc/tune\_pointnet.slurm:25}), fuera del pipeline de DVC. La configuración ganadora para grupo ecológico alcanzó macro-F1 de 0,593 en validación cruzada (tasa de aprendizaje 0,00015, 1024 puntos, canales 32 64 128 y sin RGB, \texttt{unc/train\_pointnet.slurm:15}).
 
 \FloatBarrier
@@ -258,7 +281,7 @@ El desbalance se corrige con \texttt{class\_weight} en los modelos tabulares y c
 
 El criterio de selección es el mejor macro-F1 de spatial cross-validation, consolidado en \texttt{consolidated\_report.json}; las métricas completas y la comparación entre modelos se describen en la sección~\ref{sec:evaluacion-modelo}.
 
-El modelo canónico del sistema es Random Forest como mejor macro-F1, mientras que PointNet++ permanece como rama experimental. El desbalance se corrige con class\_weight en los modelos tabulares y con entropía cruzada ponderada en PointNet++, como se describe en la sección~\ref{sec:arquitectura}. El criterio de selección es el mejor macro-F1 de spatial cross-validation, consolidado en \texttt{consolidated\_report.json}; las métricas completas y la comparación entre modelos corresponden al capítulo~\ref{Chapter4}. El modelo canónico del sistema es Random Forest como mejor macro-F1; PointNet++ permanece como rama experimental.
+El modelo canónico del sistema es Random Forest, por su mejor macro-F1; PointNet++ permanece como rama experimental. Las métricas completas y la comparación entre los cuatro modelos se presentan en el capítulo~\ref{Chapter4}.
 
 \FloatBarrier
 \subsection{Infraestructura de ejecución}
@@ -267,6 +290,7 @@ El modelo canónico del sistema es Random Forest como mejor macro-F1, mientras q
 Los modelos tabulares se entrenaron en CPU local. PointNet++ se entrenó en una GPU A30 de Mendieta mediante \texttt{deploy\_pointnet.sh} para sincronización y lanzamiento con \texttt{sbatch}, y \texttt{integrate\_pointnet.sh} para la integración de resultados y la reejecución de las etapas dependientes con DVC.
 
 %----------------------------------------------------------------------------------------
+
 \section{Integración e implementación del sistema}
 \label{sec:integracion}
 %----------------------------------------------------------------------------------------
@@ -277,7 +301,8 @@ En esta sección se describe la integración del modelo en el sistema final y el
 \subsection{Arquitectura del sistema integrado}
 \label{subsec:arquitectura}
 
-La figura~\ref{fig:sistema_completo} presenta la arquitectura del sistema completo, con la rama tabular en CPU y la de PointNet++ en GPU en Mendieta. Integra las siete fases del pipeline. El flujo inicia con la ingesta de la nube cruda y las etiquetas, continúa con clasificación, normalización y rasterización, segmentación de 2442 árboles y extracción de 27 variables estructurales y 84 espectrales, y finaliza con modelado, predicción y exportación. La capa de integración consolida ambos mediante \texttt{organize\_results.py}, que copia métricas y modelos a \texttt{model\_results/} y genera \texttt{comparison.json} con la selección del mejor modelo por macro-F1. La exportación produce entregables para el INTA en formatos abiertos.
+La figura~\ref{fig:sistema_completo} presenta la arquitectura del sistema completo, con la rama tabular en CPU y la de PointNet++ en GPU en Mendieta.
+
 
 \begin{figure}[H]
     \centering
@@ -285,6 +310,8 @@ La figura~\ref{fig:sistema_completo} presenta la arquitectura del sistema comple
     \caption{Arquitectura del sistema completo con siete fases y expansión de la integración.}
     \label{fig:sistema_completo}
 \end{figure}
+
+El flujo inicia con la ingesta de la nube cruda y las etiquetas, continúa con clasificación, normalización y rasterización, segmentación de 2442 árboles y extracción de 27 variables estructurales y 84 espectrales, y finaliza con modelado, predicción y exportación. La capa de integración consolida ambos mediante \texttt{organize\_results.py}, que copia métricas y modelos a \texttt{model\_results/} y genera \texttt{comparison.json} con la selección del mejor modelo por macro-F1. La exportación produce entregables para el INTA en formatos abiertos.
 
 \FloatBarrier
 \subsection{Flujo de inferencia y formatos de exportación}
@@ -340,7 +367,6 @@ El paquete incluye además una prueba de humo que verifica la cadena completa so
     \label{fig:qgis_proyecto}
 \end{figure}
 
-\FloatBarrier
 \subsection{Reproducibilidad y despliegue}
 
 La reproducibilidad se asegura con semilla fija 42, configuración versionada en \texttt{params.yaml} y \texttt{dvc.yaml}, y persistencia de checkpoints y métricas por fold. Cada etapa registra artefactos con sello temporal y permite reejecutar el flujo con \texttt{dvc repro} sin intervención manual, incluidos los comandos de entrenamiento e inferencia descritos en la sección~\ref{subsec:infraestructura}. La inferencia posterior es suficiente en CPU y no requiere GPU.
