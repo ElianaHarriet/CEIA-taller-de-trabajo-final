@@ -32,7 +32,8 @@ En el presente capítulo se describe el diseño y la implementación del pipelin
 
 En esta sección se describe el pipeline de datos desde la recolección hasta la construcción del conjunto de trabajo. Se presentan las transformaciones aplicadas, los parámetros y los productos intermedios.
 
-La figura~\ref{fig:pipeline_datos} presenta el flujo completo implementado en el pipeline de DVC (\textit{Data Version Control}).
+La figura~\ref{fig:pipeline_datos} presenta el flujo completo implementado en el pipeline de DVC (\textit{Data Version Control}). 
+
 
 
 \begin{figure}[H]
@@ -40,6 +41,7 @@ La figura~\ref{fig:pipeline_datos} presenta el flujo completo implementado en el
     \includegraphics[width=0.60\textwidth]{Figures/fig3_1_pipeline_datos.pdf}
     \caption{Pipeline de datos desde nube cruda hasta rasgos por árbol. Las etapas corresponden al pipeline de DVC.}
     \label{fig:pipeline_datos}
+
 \end{figure}
 
 \FloatBarrier
@@ -73,17 +75,17 @@ Empalme & max\_distance\_m 7,0\,m & Óptimo 38/48, barrido 5--15\,m. \\
 
 La clasificación reutilizó las clases de proveedor 0 (vegetación), 2 (suelo) y 7 (ruido), con auditoría de suelo por tile y normalización de alturas con ocho vecinos de suelo para generar altura sobre el suelo, con detección automática de nubes ya normalizadas. Los modelos digitales se generaron con resolución de 2,0\,m mediante interpolador TIN para DTM y binning de máximo para DSM, con relleno de vacíos.
 
+
 La figura~\ref{fig:ejemplo_preproceso} muestra un ejemplo visual del preproceso: tile crudo RGB. 
-
-
 La figura~\ref{fig:chm_segmentado} muestra el CHM segmentado correspondiente, con la delimitación de copas por watershed.
-
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.88\textwidth]{Figures/fig3_2a_tile_crudo.png}
     \caption{Ejemplo de tile crudo RGB (Taller UNJu).}
     \label{fig:ejemplo_preproceso}
 \end{figure}
+
+
 
 
 
@@ -231,7 +233,7 @@ En esta sección se describe el proceso de entrenamiento de los modelos, los hip
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.90\textwidth]{Figures/fig3_5_entrenamiento.pdf}
+    \includegraphics[width=0.72\textwidth]{Figures/fig3_5_entrenamiento.pdf}
     \caption{Flujo de entrenamiento desde las asignaciones de fold hasta el reporte consolidado.}
     \label{fig:flujo_entrenamiento}
 \end{figure}
@@ -299,19 +301,23 @@ En esta sección se describe la integración del modelo en el sistema final y el
 
 \FloatBarrier
 \subsection{Arquitectura del sistema integrado}
-\label{subsec:arquitectura}
 
 La figura~\ref{fig:sistema_completo} presenta la arquitectura del sistema completo, con la rama tabular en CPU y la de PointNet++ en GPU en Mendieta.
 
-
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.6\textwidth]{Figures/fig3_6_sistema.pdf}
+    \includegraphics[width=0.65\textwidth]{Figures/fig3_6_sistema.pdf}
     \caption{Arquitectura del sistema completo con siete fases y expansión de la integración.}
     \label{fig:sistema_completo}
 \end{figure}
-
 El flujo inicia con la ingesta de la nube cruda y las etiquetas, continúa con clasificación, normalización y rasterización, segmentación de 2442 árboles y extracción de 27 variables estructurales y 84 espectrales, y finaliza con modelado, predicción y exportación. La capa de integración consolida ambos mediante \texttt{organize\_results.py}, que copia métricas y modelos a \texttt{model\_results/} y genera \texttt{comparison.json} con la selección del mejor modelo por macro-F1. La exportación produce entregables para el INTA en formatos abiertos.
+
+
+\label{subsec:arquitectura}
+
+
+
+
 
 \FloatBarrier
 \subsection{Flujo de inferencia y formatos de exportación}
@@ -321,7 +327,7 @@ La inferencia tabular es suficiente en CPU. La figura~\ref{fig:flujo_inferencia}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.90\textwidth]{Figures/fig3_7_inferencia.pdf}
+    \includegraphics[width=1.0\textwidth]{Figures/fig3_7_inferencia.pdf}
     \caption{Flujo de inferencia batch desde rasgos y modelo hasta entregables geoespaciales.}
     \label{fig:flujo_inferencia}
 \end{figure}
@@ -362,7 +368,7 @@ El paquete incluye además una prueba de humo que verifica la cadena completa so
 \FloatBarrier
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.88\textwidth]{Figures/qgis_proyecto.png}
+    \includegraphics[width=1.0c\textwidth]{Figures/qgis_proyecto.png}
     \caption{Proyecto QGIS del INTA Yuto con los estilos de las dos categorías ecológicas sobre la ortofoto del predio.}
     \label{fig:qgis_proyecto}
 \end{figure}
