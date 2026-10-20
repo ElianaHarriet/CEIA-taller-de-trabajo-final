@@ -36,12 +36,29 @@ la V6 (59 pág., 15 resaltados). Correcciones pedidas para la primera fecha de e
 | E25 | V6 p56 | "sin coma" | cerrado | "el código, y" → "el código y" |
 | E26 | V6 p56 | "sin coma" | ya cumplido en la V7 | "gobernanza, y" (§4.4.6 eliminada en la V7) |
 
+## Auditoría final (20/10/2026)
+
+Revisión completa del documento después de aplicar los 26 comentarios.
+
+**Corregido en la auditoría:**
+
+| ID | Hallazgo | Corrección |
+|---|---|---|
+| A1 | **Hueco de 331 pt a mitad del Cap. 1** (pág. 18, el mayor del cuerpo): la Tabla 1.1 no entraba y la página quedaba con la mitad inferior vacía. Preexistente en la V7 | Se rebalancean las columnas de la Tabla 1.1 (1,9 / 2,4 / 2,6 / 2,3 / 3,5 cm) para que entre en la página. La tabla queda en la pág. 18 junto a §1.4 |
+| A2 | **Build que terminaba con exit 12** en todos los casos: la cabecera de la Tabla 4.7 había quedado con una llave desbalanceada, lo que rompía el entorno `table` y dejaba cinco labels del Cap. 4 apuntando al número de sección en vez del de su objeto | Caption restaurado. El build desde cero sale **exit 0** |
+| A3 | **Instrumentación de depuración** (`\G@refundefinedtrue` redefinido para imprimir un `@@TRIG`) que había quedado en el preámbulo de `memorianueva.tex` de la ronda anterior | Eliminada |
+
+**Verificado sin cambios:** numeración de figuras y tablas sin huecos (16 figuras, 25 tablas); las 41 se mencionan antes o en la misma página que su leyenda; los índices cuadran con las páginas reales; las 87 referencias internas resuelven; las 15 citas están en el `.bbl`; los datos de la Tabla 4.12 suman las 59 etapas del grafo; los parámetros de la Tabla 3.3 coinciden con `params.yaml`; las ocho herramientas de la Tabla 3.6 existen y sus rutas por defecto coinciden con el código; las rutas citadas (`herramientas/qgis/estilos/`, `make_qgis_project.py`, `inspect_tree.py`) existen; los ocho anchos de figura fuera de la banda documentados en §17.2 coinciden con el documento; texto sin dobles espacios, sin espacios antes de la puntuación y sin anglicismos en la prosa.
+
 ## Pendientes
 
 | ID | Pendiente | Por qué | Acción sugerida |
 |---|---|---|---|
 | P1 | **§4.4.6 "Requisitos de despliegue en el INTA" y su Tabla 4.16** | La V7 las eliminó para bajar el Cap. 4 de 16 a 15 páginas. La cátedra no lo pidió y 3 de sus comentarios de la V6 estaban dentro de esa subsección | Decidir si se recuperan. El Cap. 3 bajó a 16 páginas (de 17), así que hay margen: recuperar §4.4.6 lleva el Cap. 4 a 16, fuera del rango 10-15. Alternativa: recuperar el contenido como prosa dentro de §4.4.5, sin tabla |
+| P6 | **Aviso "There were undefined references" en el log** | No es una referencia rota: verificado que las 87 referencias internas resuelven y las 15 citas están en el `.bbl`. Es `biblatex` pidiendo un rerun de LaTeX (`\blx@rerun@latex` en `biblatex.sty:1614`), que reusa el mecanismo de aviso de LaTeX. Con `backend=bibtex` (forzado por la clase) el control file se escribe como `memorianueva-blx.bib` y la comparación con el `.bbl` no estabiliza | Es una línea cosmética: el PDF no tiene ningún `??` y el build sale exit 0. Se cierra si la clase pasa a `backend=biber` |
 | P2 | **Banda blanca de 126pt al pie de la pág. 28** | Es estructural: las Figs. 3.2 y 3.3 miden 350pt y 280pt y no entran en los 126pt que quedan. La alternativa (dejar que el texto de §3.1.3 fluyera) movía las figuras de subsección, que `check_rendered.py` detecta | Dejarlo, o acceptar que el Cap. 3 tenga una página con el último tercio en blanco |
+| P7 | **Pág. 19 con 365pt en blanco (cierre del Cap. 1)** | Es el cierre de capítulo: la pág. siguiente es el verso en blanco y el Cap. 2 arranca en el recto. Preexistente en la V7 | Ninguna: la alternativa (dejar la Tabla 1.1 en la pág. 19) devolvía un hueco de 331pt a mitad de capítulo, que es lo que la cátedra marcó |
+| P8 | **Banda de 103pt al pie de la pág. 44** | Fin de la subsección 4.2.1, antes de un párrafo largo | Ninguna: 103pt son 3,6 cm |
 | P3 | **Regenerar las Figs. 4.2 y 4.3 con el lienzo angosto** | El generador `memoria/Figures/fig4_error_figures.py` usa `figsize=(6, ...)` a 180 dpi. Angostando el lienzo a 4,2 pulgadas y subiendo la fuente a 10,5, la letra final sube a ~8,4 pt **sin ocupar más página** | Requiere `data/06_reporting/error_analysis/error_report.json` del pipeline y `seaborn`, que no están en el repositorio. Con esos datos, el cambio es de dos números en el generador |
 | P4 | **F1 — Nombres de los jurados** | La portada dice "Jurado 1/2/3 (a definir)" | Completar antes de la entrega |
 | P5 | **F2 — Fecha de la portada** | Dice "diciembre de 2026" | Confirmar con la cátedra |
