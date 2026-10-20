@@ -13,15 +13,15 @@ En este capítulo se presenta la evaluación del sistema implementado. Se descri
 \section{Plan de evaluación}
 \label{sec:plan-evaluacion}
 
-La evaluación se apoya en una métrica primaria, el macro-F1, definido como el promedio no ponderado de la medida F1 calculada de manera independiente para cada clase. Se eligió como métrica primaria, y no la exactitud global, porque la distribución de las 38 etiquetas evaluables es desigual, con 23 individuos del grupo dominante y 15 del subdominante. Con una distribución de ese tipo la exactitud global premia a la clase mayoritaria y oculta el desempeño en la minoritaria, mientras que el macro-F1 da igual peso a las dos clases.
+La evaluación se apoya en una métrica primaria, el macro-F1, definido como el promedio no ponderado de la medida F1 calculada de manera independiente para cada clase. Se eligió y no la exactitud global porque la distribución de las 38 etiquetas evaluables es desigual, con 23 individuos del grupo dominante y 15 del subdominante. Con una distribución de ese tipo la exactitud global premia a la clase mayoritaria y oculta el desempeño en la minoritaria, mientras que el macro-F1 da igual peso a las dos clases.
 
-Como métricas secundarias se reportan la exactitud balanceada, que es el promedio de la exhaustividad por clase; el micro-F1, que es el promedio ponderado por la cantidad de casos de cada clase; el F1 de cada clase por separado; y la matriz de confusión, que registra los cruces entre la clase verdadera y la clase asignada y permite distinguir el error por exceso del error por defecto.
+Como métricas secundarias se reportan la exactitud balanceada, promedio de la exhaustividad por clase; el micro-F1, promedio ponderado por la cantidad de casos de cada clase; el F1 de cada clase por separado; y la matriz de confusión, que registra los cruces entre la clase verdadera y la asignada y permite distinguir el error por exceso del de por defecto.
 
 La partición de los datos no es aleatoria sino espacial. En un bosque los individuos próximos comparten micrositio, especie dominante y estructura de dosel, y generan por ello valores muy próximos en las variables derivadas del punto y de la copa.
 
 Un reparto aleatorio situaría vecinos en el conjunto de prueba y el modelo podría reconocer el micrositio en lugar de la clase, con lo que la estimación del desempeño resultaría inflada.
 
-Por esa razón los 38 individuos con etiqueta se agruparon en tres subconjuntos disjuntos, denominados folds, que la spatial cross-validation utiliza por turnos: en cada ejecución uno de los tres subconjuntos cumple el papel de conjunto de prueba y los otros dos el de conjunto de entrenamiento, y el desempeño final resulta del promedio de las tres ejecuciones. Cada fold es una franja contigua en la coordenada $y$, de modo que el sitio queda dividido en franjas sur, centro y norte. La franja norte se reserva además como \textit{hold-out}, es decir un conjunto que no participa del entrenamiento ni del ajuste de hiperparámetros, y que aporta la única estimación disponible sobre terreno que el modelo no vio. La implementación del reparto y la verificación de la ausencia de fuga de información entre conjuntos se describen en la sección~\ref{sec:entrenamiento}.
+Por esa razón los 38 individuos con etiqueta se agruparon en tres subconjuntos disjuntos, denominados folds, que la spatial cross-validation utiliza por turnos: en cada ejecución uno cumple el papel de conjunto de prueba y los otros dos el de entrenamiento, y el desempeño final resulta del promedio de las tres ejecuciones. Cada fold es una franja contigua en la coordenada $y$, de modo que el sitio queda dividido en franjas sur, centro y norte. La franja norte se reserva además como \textit{hold-out}, es decir un conjunto que no participa del entrenamiento ni del ajuste de hiperparámetros, y que aporta la única estimación disponible sobre terreno que el modelo no vio. La implementación del reparto y la verificación de la ausencia de fuga de información entre conjuntos se describen en la sección~\ref{sec:entrenamiento}.
 
 Los resultados se reportan en dos niveles taxonómicos. El primero es el grupo ecológico, con dos clases, que es el nivel que el sistema entrega. El segundo es la especie, con cinco clases, que se mantiene como resultado en borrador. La distinción es relevante porque en este conjunto la familia botánica es uno a uno con la especie, de modo que agregar el nivel familia no aportaría resolución adicional.
 
@@ -29,7 +29,7 @@ Los umbrales de aceptación adoptados en este trabajo son un macro-F1 mínimo de
 
 Ninguno de los dos niveles se considera alcanzado por el solo hecho de promediar los folds. La spatial cross-validation produce una dispersión entre franjas relevante, y el resultado depende además de la semilla de inicialización. Por esa razón todo valor se acompaña de su desvío entre folds, y el modelo canónico se reentrenó con cuatro semillas para medir la varianza asociada, en cumplimiento del requisito de reporte del Charter.
 
-El tamaño efectivo de la evaluación es de 38 de los 48 individuos del inventario de campo. La diferencia no es un recorte arbitrario sino la consecuencia de los umbrales del segmentador, que no aísla los árboles de menor porte, según se detalla en la sección~\ref{sec:alcance}. Como la limitación afecta al denominador y no al clasificador, las cifras de este capítulo miden el desempeño sobre los árboles que la segmentación efectivamente entrega, y no sobre la población completa del predio.
+El tamaño efectivo de la evaluación es de 38 de los 48 individuos del inventario de campo. La diferencia no es un recorte arbitrario sino la consecuencia de los umbrales del segmentador, que no aísla los árboles de menor porte (sección~\ref{sec:alcance}). Como la limitación afecta al denominador y no al clasificador, estas cifras miden el desempeño sobre los árboles que la segmentación entrega, no sobre la población completa del predio.
 
 %----------------------------------------------------------------------------------------
 %	EVALUACIÓN DEL MODELO
@@ -198,17 +198,17 @@ SCLO & 0 & 1 & 0 & 0 & 7 \\
 \subsection{Aporte de la información espectral}
 \label{subsec:rgb}
 
-Para decidir si la información de color mejoraba la clasificación se comparó un conjunto de 27 variables únicamente estructurales con el conjunto completo de 111 variables, que incorpora los 84 descriptores espectrales. El macro-F1 con solo variables estructurales fue de 0,724 y con el conjunto completo de 0,557, una diferencia de 16,63 puntos porcentuales en contra del color. El Project Charter fijaba como criterio de aporte una mejora de entre dos y tres puntos porcentuales, de manera que la incorporación del color se rechaza como vía de ganancia de desempeño.
+Para decidir si la información de color mejoraba la clasificación se comparó un conjunto de 27 variables estructurales con el conjunto completo de 111, que incorpora los 84 descriptores espectrales. El macro-F1 con solo variables estructurales fue de 0,724 y con el conjunto completo de 0,557, una diferencia de 16,63 puntos porcentuales en contra del color. El Project Charter fijaba como criterio de aporte una mejora de entre dos y tres puntos porcentuales, de manera que la incorporación del color se rechaza como vía de ganancia de desempeño.
 
 La comparación requiere una salvedad. La ablación se ejecutó con validación cruzada estratificada de cinco folds y no con la spatial cross-validation, y además se restringió a las tres especies con más de un individuo. Sus cifras no son por ello directamente comparables con las de la tabla~\ref{tab:grupo-modelos}, que provienen de la partición espacial. La conclusión se limita al criterio de aporte: con este volumen de datos, agregar 84 variables de color no mejora el desempeño del clasificador.
 
 \subsection{Comparación con el estado del arte}
 
-La comparación con los trabajos revisados en la sección~\ref{sec:estado-arte} admite una lectura limitada por la métrica. Quan et al. \citep{quan2023tree} reportan 60,0\,\% de exactitud global solo con LiDAR y 75,7\,\% al fusionar información hiperespectral, y Fan et al. \citep{fan2023pointnet} alcanzan 91,82\,\% con PointNet++ sobre once especies. Ninguno de esos valores es comparable con el macro-F1 reportado aquí, porque la exactitud global no pondera las clases, porque el sitio, el sensor y el número de especies difieren, y porque la clasificación de este trabajo es binaria en lugar de multiclase.
+La comparación con los trabajos revisados en la sección~\ref{sec:estado-arte} admite una lectura limitada por la métrica. Quan et al. \citep{quan2023tree} reportan 60,0\,\% de exactitud global solo con LiDAR y 75,7\,\% al fusionar información hiperespectral, y Fan et al. \citep{fan2023pointnet} alcanzan 91,82\,\% con PointNet++ sobre once especies. Ninguno de esos valores es comparable con el macro-F1 reportado aquí, porque la exactitud global no pondera las clases, el sitio, el sensor y el número de especies difieren, y la clasificación de este trabajo es binaria en lugar de multiclase.
 
 La clasificación multiclase corresponde al nivel de especie, que se mantiene como resultado en borrador por su bajo desempeño, con dos especies representadas por un solo ejemplar.
 
-Sí se transfieren las dos condiciones que ambos estudios identifican como determinantes del desempeño: la dependencia crítica de la calidad de la segmentación y la necesidad de un volumen elevado de etiquetas por clase. Este trabajo opera con 38 individuos y con un problema de dos clases. En ese régimen la clasificación se apoya en variables estructurales de la copa, mientras que el modelo que opera sobre la nube cruda permanece por debajo de los modelos tabulares.
+Sí se transfieren las dos condiciones que ambos estudios identifican como determinantes del desempeño: la dependencia crítica de la calidad de la segmentación y la necesidad de un volumen elevado de etiquetas por clase. Este trabajo opera con 38 individuos y un problema de dos clases; en ese régimen la clasificación se apoya en variables estructurales de la copa, mientras que el modelo que opera sobre la nube cruda permanece por debajo de los modelos tabulares.
 %----------------------------------------------------------------------------------------
 %	ANÁLISIS DE ERRORES
 %----------------------------------------------------------------------------------------
@@ -372,16 +372,16 @@ La tercera es la concentración geográfica. Los cinco errores de la franja nort
 
 El árbol 1525 ilustra el patrón. Con 14,6 m de altura total y 773\,m$^3$ de volumen de copa, es el segundo más bajo de los nueve dominantes mal asignados. Su volumen de copa se sitúa en el percentil 30 de ese grupo y su densidad de puntos, 225 por metro cuadrado, se sitúa en el percentil 74 del conjunto etiquetado.
 
-Ningún rasgo aislado explica el fallo. El modelo opera sobre 111 variables y ninguna de ellas separa al árbol 1525 de los SCLO correctamente asignados. El caso límite de la tabla de predicciones de la sección~\ref{sec:pipeline}, con probabilidades de 0,50 y 0,50 para las dos clases, muestra el otro extremo: allí el modelo no se equivoca, sino que no puede decidir. Ese árbol no figura entre los errores porque su asignación por el máximo de probabilidades resulta correcta, lo que ilustra que la frontera entre una clasificación correcta y un fallo depende del margen de decisión.
+Ningún rasgo aislado explica el fallo. El modelo opera sobre 111 variables y ninguna separa al árbol 1525 de los SCLO correctamente asignados. El caso límite de la tabla de predicciones de la sección~\ref{sec:pipeline}, con probabilidades de 0,50 y 0,50 para las dos clases, muestra el otro extremo: allí el modelo no se equivoca, sino que no puede decidir. Ese árbol no figura entre los errores porque su asignación por máximo de probabilidades resulta correcta, lo que ilustra que la frontera entre una clasificación correcta y un fallo depende del margen de decisión.
 
 \subsection{Límites del análisis}
 \label{subsec:limites-error}
 
-El análisis sostiene una conclusión principal y varias secundarias, con alcances distintos. La conclusión principal es que la franja de altura de $(15,20]$ metros concentra los cinco errores: al reunir la totalidad de los casos, el hallazgo no depende de cómo se reparta el resto de los cortes. Las conclusiones secundarias, la tasa por tesela y la tasa por densidad, se calculan sobre celdas de entre uno y nueve individuos, donde un solo caso altera la tasa de manera sustancial, y por lo tanto se leen como indicativas. Esta asimetría entre un hallazgo firme y varios secundarios es consecuencia directa del volumen de la prueba externa, compuesta de doce individuos.
+El análisis sostiene una conclusión principal y varias secundarias, con alcances distintos. La principal es que la franja de altura de $(15,20]$ metros concentra los cinco errores: al reunir la totalidad de los casos, el hallazgo no depende de cómo se reparta el resto de los cortes. Las secundarias, la tasa por tesela y la tasa por densidad, se calculan sobre celdas de uno a nueve individuos, donde un solo caso altera la tasa de manera sustancial, y se leen como indicativas. Esta asimetría es consecuencia directa del volumen de la prueba externa, de doce individuos.
 
-El umbral de decisión se aplicó sin ajuste post-hoc: la clasificación se obtiene del máximo de las probabilidades del clasificador con un valor fijo de 0,5, sin recalibración por Platt ni por isotónica.
+El umbral de decisión se aplicó sin ajuste post-hoc: la clasificación se obtiene del máximo de las probabilidades del clasificador con un valor fijo de 0,5, sin recalibración por Platt ni isotónica.
 
-A este volumen, esa es además la opción más defendible. Una calibración estimada sobre los mismos 38 individuos no aportaría información que la prueba no aporta, y un umbral optimizado sobre esos mismos datos mejoraría el desempeño a costa de la independencia de la prueba, es decir de manera circular. La ausencia de ajuste responde entonces a una decisión metodológica y no a una simplificación, y es la que el Project Charter contempla para este tipo de corrección.
+A este volumen, esa es la opción más defendible. Una calibración estimada sobre los mismos 38 individuos no aportaría nada que la prueba no aporte, y un umbral optimizado sobre ellos mejoraría el desempeño a costa de la independencia de la prueba, de manera circular. La ausencia de ajuste responde a una decisión metodológica y no a una simplificación, y es la que el Project Charter contempla para este tipo de corrección.
 
 %----------------------------------------------------------------------------------------
 %	VERIFICACIÓN Y REQUISITOS DE DESPLIEGUE
@@ -390,32 +390,32 @@ A este volumen, esa es además la opción más defendible. Una calibración esti
 \section{Ensayos de integración del sistema}
 \label{sec:verificacion-despliegue}
 
-Las secciones anteriores evaluan el desempeño del modelo. Esta sección se ocupa de la otra mitad del problema: qué puede afirmarse sobre el sistema como pieza de software y qué queda fuera de su alcance.
+Las secciones anteriores evaluan el desempeño del modelo. Esta sección trata la otra mitad del problema: qué puede afirmarse sobre el sistema como pieza de software y qué queda fuera de su alcance.
 
-El trabajo entrega código reproducible y verificado, no infraestructura. No se ejecutó el sistema en los servidores del INTA ni se realizó ningún despliegue en producción, de manera que toda afirmación sobre capacidad instalada o sobre recursos de la institución sería una conjetura. Lo que sigue se apoya en evidencia que puede rastrearse hasta el repositorio: la definición de las etapas, la suite de verificación automática, la configuración del entorno, los volúmenes de datos y los entregables presentes en disco.
+El trabajo entrega código reproducible y verificado, no infraestructura. No se ejecutó el sistema en los servidores del INTA ni se realizó ningún despliegue en producción, de manera que toda afirmación sobre capacidad instalada o recursos de la institución sería una conjetura. Lo que sigue se apoya en evidencia rastreable en el repositorio: la definición de las etapas, la suite de verificación, la configuración del entorno, los volúmenes de datos y los entregables en disco.
 
 \subsection{Organización y resolución del pipeline}
 \label{subsec:organizacion}
 
-El pipeline se declara como un grafo de 59 etapas definido en \texttt{dvc.yaml}, cada una con su comando literal y sus dependencias declaradas. El agrupamiento por módulo muestra que la mayor parte del grafo corresponde al modelado, con 30 etapas, y que las fases de ingesta, segmentación y PointNet++ aportan cinco, cinco y nueve respectivamente.
+El pipeline se declara como un grafo de 59 etapas definido en \texttt{dvc.yaml}, cada una con su comando literal y sus dependencias declaradas. La tabla~\ref{tab:etapas} agrupa esas etapas por módulo y muestra que la mayor parte del grafo corresponde al modelado.
 
 \begin{table}[H]
 \centering
 \setlength{\tabcolsep}{2pt}
-\caption{Etapas del pipeline por módulo, con el número declarado en la definición del grafo.}
+\caption{Etapas del pipeline por módulo.}
 \label{tab:etapas}
-\begin{tabular}{>{\raggedright\arraybackslash}p{4.0cm} >{\centering\arraybackslash}p{1.5cm} >{\raggedright\arraybackslash}p{7.4cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.0cm} >{\centering\arraybackslash}p{1.0cm} >{\raggedright\arraybackslash}p{7.9cm}}
 \toprule
 \textbf{Módulo} & \textbf{Etapas} & \textbf{Función} \\
 \midrule
-Ingesta & 5 & Taselado, exploración, filtrado y carga de etiquetas. \\
+Ingesta & 5 & Taselado, exploración y carga de etiquetas. \\
 Clasificación & 1 & Separación de suelo y vegetación. \\
 Normalización & 2 & Referencia altimétrica y modelo de referencia. \\
 Rasterización & 2 & Modelos digitales de terreno y de superficie. \\
 Segmentación & 5 & Watershed, validación y consolidador. \\
 Resumen del sitio & 1 & Agregados del predio. \\
 Extracción de variables & 2 & Variables estructurales y espectrales. \\
-Modelado & 30 & Entrenamiento, ajuste, evaluación y predicción. \\
+Modelado & 30 & Entrenamiento, ajuste y predicción. \\
 PointNet++ & 9 & Entrenamiento y evaluación sobre nube cruda. \\
 Otras & 2 & Limpieza y barrido de parámetros. \\
 \midrule
@@ -454,9 +454,9 @@ La suite emplea marcadores obligatorios, de manera que la Slow suite no puede de
 \subsection{Entorno de ejecución y dependencias}
 \label{subsec:entorno}
 
-El proyecto declara Python 3.11 o superior y se instala con el gestor \texttt{uv}. No requiere ningún servicio externo: no hay contenedores, ni configuración de base de datos, ni servicios de teselado, ni credenciales de API. El acceso geoespacial se resuelve mediante GDAL a través de las bibliotecas \texttt{rasterio} y \texttt{pyogrio}, que operates como librerías locales y no como servicios que deban ser administrados. Esta característica reduce la dependencia de infraestructura y la superficie de despliegue.
+El proyecto declara Python 3.11 o superior y se instala con el gestor \texttt{uv}. No requiere ningún servicio externo: no hay contenedores, configuración de base de datos, servicios de teselado ni credenciales de API. El acceso geoespacial se resuelve mediante GDAL a través de las bibliotecas \texttt{rasterio} y \texttt{pyogrio}, que operan como librerías locales y no como servicios que deban administrarse. Esto reduce la dependencia de infraestructura y la superficie de despliegue.
 
-El sistema operativo de referencia todavía no está declarado como requisito en el repositorio, aunque el desarrollo se realizó sobre macOS y el cálculo de PointNet++ sobre Linux en el clúster Mendieta, de modo que ambos sistemas se han utilizado. El efecto de la omisión es acotado, porque el pipeline y sus dependencias ya se ejecutaron en ambos sistemas sin adaptaciones. El proyecto QGIS que acompaña a los entregables requiere QGIS 3.44 o superior, versión que se declara de manera consistente en la documentación del repositorio.
+El sistema operativo de referencia todavía no está declarado como requisito en el repositorio, aunque el desarrollo se realizó sobre macOS y el cálculo de PointNet++ sobre Linux en el clúster Mendieta. El efecto de la omisión es acotado, porque el pipeline y sus dependencias ya se ejecutaron en ambos sistemas sin adaptaciones. El proyecto QGIS que acompaña a los entregables requiere QGIS 3.44 o superior, versión que se declara de manera consistente en la documentación del repositorio.
 
 \subsection{Volumen de datos y entregables}
 \label{subsec:volumenes}
@@ -466,7 +466,7 @@ El pipeline opera sobre 20 GB de datos, distribuidos entre la nube cruda, los pr
 \begin{table}[H]
 \centering
 \setlength{\tabcolsep}{2pt}
-\caption{Volumen de datos por directorio en una ejecución completa del pipeline.}
+\caption{Volumen de datos por directorio en una ejecución del pipeline.}
 \label{tab:volumenes}
 \begin{tabular}{>{\raggedright\arraybackslash}p{3.6cm} >{\centering\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{5.8cm}}
 \toprule
@@ -482,12 +482,12 @@ Total & 20 GB & \\
 \end{tabular}
 \end{table}
 
-El volumen intermedio de 11 GB en la etapa de variables es el mayor del conjunto y merece atención en el despliegue, porque su escritura es la que domina el costo de disco del proceso. Los entregables, en cambio, resultan órdenes de magnitud menores, lo que es consistente con su propósito: llevan la información al usuario final en lugar de reingresarla al pipeline. La tabla~\ref{tab:entregables} enumera los productos verificados en disco.
+El volumen intermedio de 11 GB en la etapa de variables es el mayor del conjunto y merece atención en el despliegue, porque su escritura domina el costo de disco del proceso. Los entregables, en cambio, resultan órdenes de magnitud menores, lo que es consistente con su propósito: llevan la información al usuario final en lugar de reingresarla al pipeline. La tabla~\ref{tab:entregables} enumera los productos verificados en disco.
 
 \begin{table}[H]
 \centering
 \setlength{\tabcolsep}{2pt}
-\caption{Entregables verificados en disco tras la ejecución completa del pipeline.}
+\caption{Entregables verificados en disco tras la ejecución del pipeline.}
 \label{tab:entregables}
 \begin{tabular}{>{\raggedright\arraybackslash}p{5.4cm} >{\centering\arraybackslash}p{1.8cm} >{\raggedright\arraybackslash}p{4.8cm}}
 \toprule
@@ -502,18 +502,18 @@ Nubes por árbol & 38 & Archivos LAZ, uno por individuo. \\
 \end{tabular}
 \end{table}
 
-El predio contiene 2442 árboles segmentados sobre 48 individuos de inventario de campo, de los cuales 38 alcanzan etiqueta utilizable. La diferencia entre esas dos cifras es una fuente conocida de sesgo de evaluación, ya tratada en la sección~\ref{sec:analisis-errores}, y la razón por la que el desempeño se informa sobre el subconjunto etiquetado y no sobre el total segmentado.
+El predio contiene 2442 árboles segmentados sobre 48 individuos de inventario de campo, de los cuales 38 alcanzan etiqueta utilizable. La diferencia es una fuente conocida de sesgo de evaluación, ya tratada en la sección~\ref{sec:analisis-errores}, y la razón por la que el desempeño se informa sobre el subconjunto etiquetado y no sobre el total segmentado.
 
 
 \subsection{Costo computacional registrado}
 \label{subsec:costeo}
 
-La duración de una ejecución está documentada en el repositorio del proyecto, a partir de la ejecución del 10 de septiembre de 2026 sobre los 131 millones de puntos del vuelo: el pipeline completo demora varias horas con ajuste de hiperparámetros, y la ejecución incremental sin ajuste es de 30 a 90 minutos. Ninguna de las dos cifras es reproducible desde el código, porque dependen del estado de la caché de la herramienta de versionado.
+La duración de una ejecución está documentada en el repositorio del proyecto, a partir de la ejecución del 10 de septiembre de 2026 sobre los 131 millones de puntos del vuelo: el pipeline completo demora varias horas con ajuste de hiperparámetros, y el incremental sin ajuste, de 30 a 90 minutos. Ninguna de las dos cifras es reproducible desde el código, porque dependen del estado de la caché de la herramienta de versionado.
 
-A esa duración se suma una dependencia externa. La rama de PointNet++ se ejecuta en el clúster Mendieta: sus archivos de trabajo solicitan la partición breve del gestor de trabajos con un límite de 55 minutos, y el script de despliegue espera el trabajo, sondea el estado cada minuto y descarga los resultados, hasta tres horas. El entrenamiento completo sobre la partición larga admite un límite de un día. El tiempo de una ejecución completa es, por tanto, una propiedad de la infraestructura disponible y no una propiedad del pipeline.
+A esa duración se suma una dependencia externa. La rama de PointNet++ se ejecuta en el clúster Mendieta: sus archivos solicitan la partición breve del gestor de trabajos con un límite de 55 minutos, y el script de despliegue espera el trabajo, sondea el estado cada minuto y descarga los resultados, hasta tres horas. El entrenamiento completo sobre la partición larga admite un límite de un día. El tiempo de una ejecución completa es, por tanto, propiedad de la infraestructura disponible y no del pipeline.
 
-La medición directa por etapas existe pero es parcial, y se usa aquí solo para la memoria. El registro cronometrado cubre 34 de las 59 etapas: 22 fueron omitidas porque la herramienta de versionado encontró sus salidas ya calculadas y las tres de búsqueda de hiperparámetros quedaron congeladas. De esa medición se conserva el pico de memoria de 6406 MB, alcanzado en la exportación de las nubes por árbol. Las duraciones individuales por etapa no se consignan porque no describen una ejecución y su lectura induce a error.
+La medición directa por etapas es parcial y se usa aquí solo para la memoria. El registro cronometrado cubre 34 de las 59 etapas: 22 fueron omitidas porque la herramienta de versionado encontró sus salidas ya calculadas y las tres de búsqueda de hiperparámetros quedaron congeladas. De esa medición se conserva el pico de memoria de 6406 MB, en la exportación de las nubes por árbol. Las duraciones individuales por etapa no se consignan porque su lectura induce a error.
 
-El entrenamiento de PointNet++ sí cuenta con registros de duración por fold, collected en tres ejecuciones sobre 34 a 38 entradas etiquetadas con early stopping entre la época novena y la decimoséptima. Son tiempos de modelado y no de inferencia, y no incluyen la extracción de variables ni la segmentación. Un cuarto registro del mismo módulo no es utilizable, porque acumula varias ejecuciones intercaladas a lo largo de cuatro días y sus marcas de tiempo no admiten un cálculo de duración por fold.
+El entrenamiento de PointNet++ sí cuenta con registros de duración por fold, recogidos en tres ejecuciones sobre 34 a 38 entradas etiquetadas con early stopping entre la época novena y la decimoséptima. Son tiempos de modelado, no de inferencia, y no incluyen la extracción de variables ni la segmentación. Un cuarto registro no es utilizable: acumula ejecuciones intercaladas a lo largo de cuatro días y sus marcas de tiempo no admiten un cálculo de duración por fold.
 
 \
