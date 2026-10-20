@@ -1135,7 +1135,7 @@ La cátedra devolvió dos annotaciones: la V7 (64 pág., 11 resaltados) y la V6 
 
 | # | Origen | Corrección | Estado |
 |---|---|---|---|
-| E1 | V7 p27 | "no repetir pipeline tan seguido" | 3 apariciones en 3 líneas → 1, en §3.1 |
+| E1 | V7 p27 | "no repetir pipeline tan seguido" | la intro del cap. 3 decía "del pipeline. Se detalla el pipeline de datos...": dos veces en frases seguidas. Ahora es una sola frase |
 | E2 | V7 p30 | "no es necesaria la aclaración" | se quitó "(sección~\ref{sec:pipeline})" |
 | E3 | V7 p31 | "esta oración no se entiende. revisar." | reescrita: "con acuerdo con" → "de acuerdo con"; "familia es uno a uno con especie" → "cada familia corresponde a una especie" |
 | E4 | V7 p32 | "faltan varias tildes: máximo, optimización, entropía" | corregidas en `fig3_4_arquitectura.dot` y regenerada (§17.1) |

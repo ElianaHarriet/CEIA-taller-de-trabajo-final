@@ -9,7 +9,7 @@ la V6 (59 pág., 15 resaltados). Correcciones pedidas para la primera fecha de e
 
 | ID | Origen | Corrección | Estado | Dónde |
 |---|---|---|---|---|
-| E1 | V7 p27 | "no repetir pipeline tan seguido" | cerrado | §3.1: 3 apariciones → 1 |
+| E1 | V7 p27 | "no repetir pipeline tan seguido" | cerrado (20/10, 2ª ronda) | La intro del **capítulo 3** decía "del pipeline. Se detalla el pipeline de datos...": dos veces en frases seguidas. Ahora es una sola frase. También se había quitado una repetición parecida en §3.1 |
 | E2 | V7 p30 | "no es necesaria la aclaración" | cerrado | §3.1.5: se quitó "(sección 3.1)" |
 | E3 | V7 p31 | "esta oración no se entiende. revisar." | cerrado | §3.2.1: reescrita |
 | E4 | V7 p32 | "faltan varias tildes: máximo, optimización, entropía" | cerrado | `fig3_4_arquitectura.dot` regenerada |
