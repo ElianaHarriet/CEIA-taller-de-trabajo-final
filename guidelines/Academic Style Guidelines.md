@@ -320,7 +320,7 @@ Solo para términos técnicos en inglés que aclaran sigla dentro del texto del 
 - Definir términos técnicos la primera vez que se usan
 
 ### Párrafos
-- Mantener párrafos de longitud razonable (no más de 6-8 líneas; ideal 4-6). Párrafo muy largo → separar en dos con ideas distintas (V2 P23 "párrafo muy largo: separar" sobre "Las clases se definen...").
+- Mantener párrafos de longitud razonable: **hasta 10 líneas**; ideal 4-6. Párrafo muy largo → separar en dos con ideas distintas (V2 P23 "párrafo muy largo: separar" sobre "Las clases se definen...").
 - Un párrafo = una idea principal
 - Usar conectores lógicos entre párrafos
 - Evitar párrafos de una sola oración aislada entre tablas/figuras
@@ -418,9 +418,9 @@ Antes de considerar una sección terminada, verificar:
 - [ ] Títulos de sección sin numeración manual
 - [ ] No se usa `\titulo` dentro del contenido del documento
 - [ ] Títulos importantes tienen `\needspace` si es necesario; tablas/figuras no cortan párrafos
-- [ ] Últimas líneas no quedan de 1-2 palabras; párrafos ≤8 líneas
+- [ ] Últimas líneas no quedan de 1-2 palabras; párrafos ≤10 líneas
 - [ ] Prefijos sin guión (intrasitio, no intra-sitio)
-- [ ] Comas revisadas (profundo, y)
+- [ ] Comas revisadas: **coma antes de "y" solo en enumeraciones de tres o más elementos** (§30); sin coma entre sujeto y predicado
 - [ ] Figuras/tablas en misma subsección que su referencia y cerca de ella; figuras no pegadas (párrafo entre medio)
 - [ ] Terminología consistente en toda la sección
 - [ ] Referencias internas usan `\ref`, no números manuales; intros de capítulo sin referencias a tablas/figuras
@@ -430,7 +430,7 @@ Antes de considerar una sección terminada, verificar:
 - [ ] Formatos y extensiones (`.las`, `.laz`, `.shp`, `.gpkg`) siempre con `\texttt{}`, nunca en cursiva (§15)
 - [ ] "de manera" en lugar de "de forma"
 - [ ] **Cada figura, imagen y tabla está en la misma subsección donde se la menciona por primera vez** (§17)
-- [ ] Figuras con caption de 2 líneas, ancho 0.85-0.92\textwidth (excepción en §17.2: `diagBloques` 0,62 y `fig3_1_pipeline_datos` 0,60, para cerrar comentarios de la correctora)
+- [ ] Figuras con caption de 2 líneas, ancho 0.85-0.92\textwidth (excepciones listadas en §17.2, todas con su motivo)
 - [ ] Sigla entre paréntesis inmediata al término (HSI)
 - [ ] Itálica solo para aclarar sigla en inglés, `batch_size` con \texttt{}
 - [ ] Sin conector "En conjunto," de relleno
@@ -568,16 +568,47 @@ Los dos huecos que quedan son p28 (102pt, Fig. 3.2) y p39 (411pt), que es el cie
 
 **Regla: antes de encoger una figura para tapar un hueco, comprobar el especificador de flotación.** Convertir en `[H]` todo sin medir es contraproducente: hacerlo a los 7 flotantes del Cap. 3 subió el total de huecos de 888pt a 991pt. La conversión es quirúrgica, objeto por objeto y midiendo.
 
-**Excepción a la banda de ancho 0,85–0,92.** Dos figuras quedan fuera de la banda a propósito, para cerrar comentarios explícitos de María Carina Roldán:
+**Corregido 2026-10-20: `[H]` tampoco es la respuesta general.** La frase "fijar un flotante con `[H]` es un juego perdido" que encabezaba este apartado era una generalización excesiva. `[H]` garantiza el orden, pero no llena la página: si el objeto no entra en el espacio restante, LaTeX corta la página y **el hueco queda igual**. Peor: si el objeto es grande y el texto posterior se agota antes de la página siguiente, `[H]` produce una **página de flotante sola**, con la tabla centrada entre dos bandas blancas — el peor de los dos mundos y exactamente lo que la cátedra marcó en la V6 ("poner la tabla en la parte superior de la página").
 
-| Figura | Ancho | Comentario que cierra |
+**La técnica que sí funciona: `[!t]`.** Un flotante con `[!t]` se coloca **arriba de una página** y el texto que lo sigue en el fuente fluye **debajo** en esa misma página. Es la receta que la propia cátedra pidió en la V6 para la Tabla 2.1: *"subir esta tabla y, de la página siguiente, traer la sección 2.2 acá, abajo de la tabla"*. Convierte una banda blanca al pie en una página llena.
+
+Medido en esta ronda (V7 → V8):
+
+| | `[H]` | `[!t]` |
 |---|---|---|
-| `diagBloques` (Cap. 1) | 0,62 | #3 — hueco de 353pt bajo la figura |
-| `fig3_1_pipeline_datos` (Cap. 3) | 0,60 | P6 — hueco de 360pt antes de la figura |
+| Tabla 3.3 (`tab:pointnet`) | hueco de 148pt al pie de la pág. 20 | hueco eliminado, el texto fluye |
+| Tabla 4.7 (`tab:especie-confusion`) | hueco de 125pt al pie de la pág. 35 | hueco eliminado |
+| Tabla 4.12 (`tab:etapas`) | hueco de 191pt al pie de la pág. 42 | hueco eliminado |
+| Páginas del Cap. 3 | 17 | 17 |
 
-El criterio es que **un comentario puntual de la correctora le gana a una banda de estilo interna**: la alternativa era dejar un hueco de ~350pt, que es lo que la corrección rechazaba. `fig1_1_CHM` en 0,70 no es excepción: la propia recomendación de esta sección pide CHM angosto. `fig3_6_sistema` en 0,72 es la figura de referencia de estilo y no se modifica.
+**Cuándo usar cada uno:**
 
-**No "normalizar" estos anchos sin releer este apartado.** Subirlos a la banda reabre los dos huecos de ~350pt.
+| Necesidad | Especificador |
+|---|---|
+| El objeto tiene que quedar pegado a su párrafo de referencia | `[H]` |
+| El objeto es alto y deja una banda blanca al pie | `[!t]` (el texto posterior llena la página) |
+| El objeto debe ir al principio de una página y el texto anterior llena la anterior | `[!t]` |
+
+**Y el riesgo que hay que medir:** con `[!t]` el objeto puede desplazarse de subsección. `check_rendered.py` y `check_subseccion.py` lo detectan (la Tabla 3.6 se salió de §3.4.3 a §3.4.2 con `[!t]` y hubo que volver a `[H]`). **Por eso `[!t]` no es un reemplazo de `[H]`: es una herramienta para el caso concreto "objeto alto + banda blanca al pie", y se aplica objeto por objeto, midiendo.**
+
+**Excepción a la banda de ancho 0,85–0,92.** Hay figuras fuera de la banda a propósito. Todas están listadas acá con su motivo, para que la banda no se lea como una regla universal que el propio documento incumple:
+
+| Figura | Ancho | Motivo |
+|---|---|---|
+| `diagBloques` (Cap. 1) | 0,62 | hueco de 353pt bajo la figura que se cerraba al angostarla |
+| `fig3_1_pipeline_datos` (Cap. 3) | 0,60 | hueco de 360pt antes de la figura |
+| `fig1_1_CHM_real` (Cap. 1) | 0,70 | la propia recomendación de la plantilla pide CHM angosto; el detalle del terreno se ve mejor en una figura alta |
+| `fig3_6_sistema` (Cap. 3) | 0,65 | figura de referencia de estilo: no se modifica sin acuerdo |
+| `fig3_5_entrenamiento` (Cap. 3) | 0,72 | es vector (Graphviz) y su jerarquía se lee con el tamaño actual; ensancharla la descentra respecto de la 3.7 |
+| `fig2_2_densidad` (Cap. 2) | 0,75 | el histograma se lee por las barras; el ancho mayor empuja la figura fuera del ancho de página junto al texto |
+
+**El criterio es el que la cátedra aplicó el 15/10/2026:** *"agrandar un poco la figura o la fuente, porque no se alcanza a leer"*, sobre la Fig. 4.3. La causa no era el ancho sino el **lienzo**: las figuras de matplotlib se generaban con `figsize=(6, ...)` a 180 dpi y se insertaban al 0,62 del ancho de texto, con lo que la letra final quedaba en ~5 pt. Las Figs. 4.2 y 4.3 tienen el mismo defecto y el mismo origen.
+
+**Lo que se hizo:** se subió el ancho de inserción de la Fig. 4.3 (0,62 → 0,88) y de la Fig. 4.2 (0,60 → 0,88), sin tocar el `.png`. La letra final pasó de ~5,0 pt a ~7,3 pt. **El artefacto y su generador siguen en sincronía**: el `.png` no se editó, y `fig4_error_figures.py` conserva el mismo `figsize` y los mismos tamaños de fuente, así que una regeneración produce la misma figura.
+
+> **Por qué no se regeneró la figura.** El generador lee `data/06_reporting/error_analysis/error_report.json` del pipeline, que no está en el repositorio. Reconstruir el gráfico desde el texto de la tesis sería repetir exactamente el error que la guía registra en §32: un artefacto armado desde la descripción en lugar del dato de origen. Con los datos a mano, la corrección mayor —angostar el lienzo de 6 pulgadas a 4,2 y subir la fuente a 10,5, con la misma letra final pero sin ocupar más página— es la vía correcta; queda registrada como pendiente en el tracking.
+
+**No "normalizar" estos anchos sin releer este apartado.** Subirlos a la banda reabre los huecos de ~350pt.
 
 **Cómo se corrige:** mover el objeto a la subsección de su mención, o quitar la mención anticipada (no las dos). Las introducciones de capítulo o sección **no** referencian figuras ni tablas (§29): la referencia va en la subsección donde el objeto reside.
 
@@ -687,6 +718,12 @@ La figura~\ref{fig:densidad} muestra la distribución de densidad por tile (medi
 La redacción anterior ("cada oración en celdas finaliza con punto") era demasiado absoluta y llevaba a poner punto en celdas que solo contienen un número, que es exactamente lo que la corrector marcó en la Tabla 3.5 (columna `Prob. Subdominante`: `0,86.`, `0,50.`, `0,77.`). Criterio: si al leer la celda sola no hay una oración, no lleva punto.
 
 **Regla de cabeceras (corrección de María Carina Roldán, 30/09/2026):** las cabeceras van **en negrita y en frase**, con mayúscula solo en la inicial, en la misma fuente y tamaño del cuerpo. **No usar `\textsc{}`.**
+
+**Regla de líneas divisorias (corrección de María Carina Roldán, 15/10/2026, sobre la V6):** las tablas llevan **solo las tres reglas de la plantilla**: `\toprule` arriba, `\midrule` debajo de la cabecera y `\bottomrule` abajo. **Sin `\midrule` entre filas de datos.** La cátedra lo dijo sin ambigüedad: *"No poner líneas divisorias ya que la plantilla no lo contempla. Revisar el resto de las tablas."*
+
+> **Por qué el límite es la plantilla y no la guía.** La plantilla (`Plantilla-para-memoria/Chapters/Chapter2.tex`) lo dice en su propio texto de ejemplo: *"Observar que sólo algunas filas van con líneas visibles"*, y su tabla de referencia tiene exactamente `\toprule` + `\midrule` de cabecera + `\bottomrule`, sin ninguna regla interior. La versión anterior de esta guía decía "usar `\toprule`/`\midrule`/`\bottomrule`" sin distinguir reglas estructurales de reglas que separan grupos de filas; de esa ambigüedad salieron 8 `\midrule` interiores en el Cap. 4, uno por tabla con totales o sub-bloques. La regla corregida es: **estructurales sí, interiores no.**
+>
+> **Consecuencia práctica:** una fila de total ("Total", "Errores") o un sub-bloque (Altura / Densidad) se distinguen por su contenido, no por una línea. Las celdas de continuación con la primera vacía ya agrupan visualmente.
 
 - ✅ `\textbf{Modelo} & \textbf{Librería} & \textbf{Hiperparámetros base}`
 - ❌ `\textsc{Modelo}` (versalitas)
@@ -848,8 +885,9 @@ grep 'Overfull \hbox' memoria/memorianueva.log
 **Regla integrada de tablas:**
 
 1. **Cabecera sin cortar:** No dejar `\toprule` cortado (`oprule`), `extbf-` suelto ni celdas a medio partir entre páginas. Usar `longtable` o `supertabular` si la tabla ocupa >0,6 páginas; de lo contrario, ajustar `p{...}` y `\tabcolsep` sin romper filas. **Nunca reducir el tamaño de la fuente** (ver §22, regla de cátedra 30/09/2026).
-2. **No cortar párrafo:** La tabla no debe insertarse en medio de un párrafo. Estructura obligatoria: párrafo completo → referencia → tabla → párrafo siguiente (nuevo). No: mitad de párrafo → tabla → resto del párrafo (V2 P26 "la tabla no debe cortar un párrafo").
-3. **Ajuste de altura:** Si la tabla roza el margen inferior, moverla completa a la página siguiente con `[htbp]` + `\needspace`.
+2. **Solo las tres reglas de la plantilla:** `\toprule` arriba, `\midrule` debajo de la cabecera, `\bottomrule` abajo. **Ninguna línea divisoria entre filas de datos** (ver §22, regla de cátedra 15/10/2026).
+3. **No cortar párrafo:** La tabla no debe insertarse en el medio de un párrafo. Estructura obligatoria: párrafo completo → referencia → tabla → párrafo siguiente (nuevo). No: mitad de párrafo → tabla → resto del párrafo (V2 P26 "la tabla no debe cortar un párrafo").
+4. **Ajuste de altura:** Si la tabla roza el margen inferior, moverla completa a la página siguiente con `[htbp]` + `\needspace`.
 
 **Ejemplo de corrección:**
 ```latex
@@ -880,7 +918,7 @@ La tabla 2.2 resume la composición por nivel.
 ## 28. Párrafos: longitud, separación y líneas cortas (V2 P23/P25)
 
 **Regla:**
-- **Párrafo muy largo → separar** (V2 P23 sobre "Las clases se definen con base en la taxonomía..."): si un párrafo supera 8-10 líneas o contiene dos ideas (definición taxonómica + distribución + justificación), dividir en dos párrafos por idea (definición vs distribución).
+- **Párrafo muy largo → separar** (V2 P23 sobre "Las clases se definen con base en la taxonomía..."): si un párrafo supera **10 líneas** o contiene dos ideas (definición taxonómica + distribución + justificación), dividir en dos párrafos por idea (definición vs distribución).
 - **Evitar últimas líneas muy cortas / viudas** (V2 P25 "evitar últimas líneas tan cortas"): no dejar una línea final con 1-3 palabras ("3.", "etc."). Reescribir la última oración para alargarla o usar `\looseness=-1` / `\enlargethispage{1\baselineskip}` puntual sin abusar.
 
 **Ejemplos:**
@@ -903,11 +941,17 @@ La tabla 2.2 resume la composición por nivel.
 
 ## 30. Puntuación fina (V2 P3)
 
-**Regla:** Revisar comas en enumeraciones complejas y antes de "y" cuando las cláusulas son largas.
+**Regla:** Revisar comas en enumeraciones complejas y antes de "y" **cuando la cláusula enumerada tiene tres o más elementos**.
+
+**Por qué el límite de tres:** la versión anterior de esta regla no ponía el límite y pedía coma "antes de y cuando las cláusulas son largas". Generalizada así, se dispara en construcciones que no son enumeraciones —sujeto y predicado— y la cátedra las corrigió en contra: *"sin coma"* sobre "el código, y conviene enunciarlos con precisión" y sobre "gobernanza, y esta sección las ratifica". Dos correcciones del mismo tipo, en el mismo documento.
 
 **Ejemplos:**
-- ❌ "el procesamiento de nubes de puntos, el aprendizaje automático y profundo y las técnicas de validación..." → ✅ "el procesamiento de nubes de puntos, el aprendizaje automático y profundo, y las técnicas de validación..."
+- ❌ "el procesamiento de nubes de puntos, el aprendizaje automático y profundo y las técnicas de validación..." → ✅ "el procesamiento de nubes de puntos, el aprendizaje automático y profundo, y las técnicas de validación..." (tres elementos enumerados)
+- ❌ "Ninguno de los dos que queda determinado por el código, y conviene enunciarlos con precisión" → ✅ "Ninguno de los dos que queda determinado por el código y conviene enunciarlos con precisión" (sujeto y predicado: **sin** coma)
+- ❌ "La documentación ya establece estas condiciones en su sección de gobernanza, y esta sección las ratifica" → ✅ "...en su sección de gobernanza y esta sección las ratifica" (sujeto y predicado: **sin** coma)
 - Revisar con corrector ortográfico externo (LanguageTool) cada sección antes de entregar
+
+**Criterio para decidir:** leé la cláusula en voz alta. Si los dos elementos que unen la "y" son **pares del mismo tipo** (tres o más elementos de una enumeración), coma. Si son **sujeto y predicado** o una relación que no es una enumeración, sin coma.
 
 ---
 
@@ -1079,6 +1123,51 @@ bash guidelines/scripts/validate_all.sh && cd memoria && latexmk -pdf memorianue
 
 ---
 
+## 33. Correcciones de la V6 y la V7 (octubre 2026)
+
+La cátedra devolvió dos annotaciones: la V7 (64 pág., 11 resaltados) y la V6 (59 pág., 15 resaltados). Sobre la V7Hay 26 comentarios. La V7 cerraba el Cap. 3 en extensión ("El capítulo 3 quedó bien en extensión") y pedía las correcciones para el fin de semana.
+
+**Los 26 comentarios y su estado:**
+
+| # | Origen | Corrección | Estado |
+|---|---|---|---|
+| 1 | V7 p27 | "no repetir pipeline tan seguido" | 3 apariciones en 3 líneas → 1, en §3.1 |
+| 2 | V7 p30 | "no es necesaria la aclaración" | se quitó "(sección~\ref{sec:pipeline})" |
+| 3 | V7 p31 | "esta oración no se entiende. revisar." | reescrita: "con acuerdo con" → "de acuerdo con"; "familia es uno a uno con especie" → "cada familia corresponde a una especie" |
+| 4 | V7 p32 | "faltan varias tildes: máximo, optimización, entropía" | corregidas en `fig3_4_arquitectura.dot` y regenerada (§17.1) |
+| 5 | V7 p33 | "65 535," | `65535` → `65\,535` |
+| 6 | V7 p34 | "evitar los espacios en blanco" | la banda al pie de la pág. 20 se eliminó con `[!t]` (§17.2) |
+| 7 | V7 p36 | "minúscula" | "valores Explorados" → "valores explorados" |
+| 8 | V7 p38 | "tilde" | "detalle mas adelante" → "más adelante" |
+| 9 | V7 p40 | "revisar para que no quede pegado" | `\texttt{field\_disagreements.py}` desbordaba la columna y pisaba "Cruce": la 1.ª columna pasó de 4,9 a 5,2 cm |
+| 10 | V7 p40 | "punto final (aplica a toda la columna)" | punto final en las 8 celdas de la columna "Propósito" de la Tabla 3.6 |
+| 11 | V7 p45 | "no olvidar que hay correcciones pendientes de la versión V6" | se aplicaron los 15 comentarios de la V6 |
+| 12 | V6 p22 | "no dejar espacios vacíos. subir esta tabla y traer la sección 2.2 acá" | ya cumplido en la V7: la Tabla 2.1 abre la pág. 8 y §2.2 sigue abajo |
+| 13 | V6 p26 | "poner la tabla en la parte superior de la página" | la Tabla 2.3 ya no queda sola en una página centrada |
+| 14 | V6 p28 | "evitar espacios en blanco" | **pendiente**: banda de 126pt al pie de la pág. 14, estructural (dos figuras de 350 y 280pt que no entran) |
+| 15 | V6 p43 | "la tabla debe ir después de que se la menciona" | la Tabla 4.3 se menciona antes de aparecer |
+| 16 | V6 p45 | "No poner líneas divisorias ya que la plantilla no lo contempla" | 8 `\midrule` interiores eliminados; regla nueva en §22 |
+| 17 | V6 p45 | "evitar espacios en blancos" | cerrado con `[!t]` en la Tabla 4.7 |
+| 18 | V6 p50 | "agrandar un poco la figura o la fuente, porque no se alcanza a leer" | Fig. 4.3 de 0,62 a 0,88; se aplicó el mismo criterio a la 4.2 (§17.2) |
+| 19 | V6 p53 | "la tabla tiene que aparecer después de que se la menciona" | ya cumplido en la V7 |
+| 20 | V6 p54 | "bibliotecas" | "librerías" → "bibliotecas" |
+| 21 | V6 p54 | "corregir" | "operates" → "operan" (ya hecho en la V7) |
+| 22 | V6 p54 | "'con las bibliotecas' o 'usando las bibliotecas'" | "a través de las bibliotecas" → "usando las bibliotecas" |
+| 23 | V6 p55 | "corregir" | "co-lectados" → "recogidos" (ya hecho en la V7) |
+| 24 | V6 p56 | "acá hay una fila en blanco que sobra" | era un `\` suelto al final del Cap. 4: eliminado |
+| 25 | V6 p56 | "sin coma" | "el código, y" → "el código y" (§30) |
+| 26 | V6 p56 | "sin coma" | "gobernanza, y" → "gobernanza y" (§30) |
+
+**Dos comentarios de la V6 quedaron sin objeto** porque la V7 eliminó la subsección §4.4.6 "Requisitos de despliegue en el INTA" y su Tabla 4.16, que se llevaron por delante para bajar el Cap. 4 de 16 a 15 páginas. Los tres comentarios de la pág. 56 de la V6 estaban dentro de esa subsección. **La eliminación no fue pedida por la cátedra** y está planteada para decisión.
+
+**Las tres lecciones que quedaron:**
+
+1. **La plantilla manda.** La regla de las líneas divisorias estaba escrita de forma ambigua en la guía y salió mal; el texto de la plantilla ("sólo algunas filas van con líneas visibles") zanjaba el caso. Cuando la guía y la plantilla discrepan, gana la plantilla.
+2. **La especificador de flotación es la variable de layout, no el tamaño de la figura.** Cuatro de los cinco comentarios de "espacios en blanco" se resolvieron cambiando `[H]` por `[!t]`, sin tocar ni una palabra del texto. La guía lo tenía al revés (§17.2, "[H] es un juego perdido").
+3. **Una regla que la cátedra corrigió en contra se generalizó mal.** §30 pedía coma antes de "y" sin distinguir enumeración de relación, y produjo dos errores que la cátedra marcó con "sin coma". La regla ahora tiene el límite explícito y los contraejemplos.
+
+---
+
 ## Notas adicionales
 
 - Este documento debe actualizarse si se identifican nuevos patrones o reglas durante la redacción.
@@ -1087,7 +1176,9 @@ bash guidelines/scripts/validate_all.sh && cd memoria && latexmk -pdf memorianue
 
 ---
 
-**Última actualización:** 4 de octubre de 2026 — v3.3: se cierra la excepción de C3 (figuras pegadas del Cap. 3, resueltas moviendo las Fig. 3.7 y 3.8 a §3.4.1 y §3.4.2); §22 incorpora la regla de encabezado de tabla de un solo nivel; nota sobre Overfull en tablas y sobre artefactos con datos sintéticos; estado de validación tras las correcciones de la V5.
+**Última actualización:** 20 de octubre de 2026 — v3.4: se incorporate las 26 correcciones de la V6 y la V7; §22 y §27 fijan la regla de líneas divisorias (solo las tres de la plantilla); §30 acota la coma antes de "y" a las enumeraciones de tres o más elementos; §17.2 reescribe el criterio de especificador de flotante y documenta `[!t]`; §17.2 lista las ocho figuras fuera de la banda con su motivo; §8, §28 y §11 unifican el límite de párrafo en 10 líneas; §33 registra los 26 comentarios y su estado.
+
+v3.3: 4 de octubre de 2026 — se cierra la excepción de C3 (figuras pegadas del Cap. 3, resueltas moviendo las Fig. 3.7 y 3.8 a §3.4.1 y §3.4.2); §22 incorpora la regla de encabezado de tabla de un solo nivel; nota sobre Overfull en tablas y sobre artefactos con datos sintéticos; estado de validación tras las correcciones de la V5.
 
 v3.2: §32 flujo pre-entrega + Quick Fix 16 errores + --fix en 4 scripts + pre-commit hook; testeo ciego 16/19 → 0 con flujo
 
