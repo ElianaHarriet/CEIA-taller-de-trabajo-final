@@ -42,6 +42,7 @@ run check_monoespaciado.py $CH
 run check_decimales.py $CH
 run check_tablas.py $CH
 run check_figuras.py $CH
+run check_orden_ref.py $CH
 run check_intro_citas.py "$ROOT/memoria/Chapters/Chapter2.tex"
 run check_cap2_cap3.py
 run check_parrafos.py $CH

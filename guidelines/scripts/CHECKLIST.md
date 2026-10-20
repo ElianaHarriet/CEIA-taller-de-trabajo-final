@@ -7,6 +7,7 @@ Marcar antes de `git push` o `latexmk -pdf`:
 - [ ] `bash guidelines/scripts/validate_all.sh` → 0 errores
 - [ ] `python3 guidelines/scripts/check_rendered.py` → figuras y tablas en su subsección
 - [ ] `python3 guidelines/scripts/check_subseccion.py memoria/Chapters/Chapter*.tex` → TODO OK
+- [ ] `python3 guidelines/scripts/check_orden_ref.py memoria/Chapters/Chapter*.tex` → toda figura y tabla se menciona antes de aparecer
 - [ ] `python3 guidelines/scripts/check_caracteres.py` → sin ideogramas ni alfabetos CJK
 - [ ] `python3 guidelines/scripts/parrafos_largos.py` → ningún párrafo de más de 10 líneas
 - [ ] Compila: `cd memoria && latexmk -pdf memorianueva.tex` sin Overfull >10pt y sin `??`
@@ -31,6 +32,7 @@ Marcar antes de `git push` o `latexmk -pdf`:
 ## Figuras y tablas
 
 - [ ] Figs: misma subsección, `\ref` cerca, no pegadas (párrafo entre 2.1/2.2)
+- [ ] Toda figura y tabla se **menciona antes** de aparecer (no solo cerca)
 - [ ] Ancho en la banda 0,85–0,92, salvo las excepciones listadas en §17.2
 - [ ] **Letra legible**: la figura no se inserta tan angosta que el texto interno quede por debajo de ~7 pt (§17.2)
 - [ ] Caption de figura de 2 líneas
