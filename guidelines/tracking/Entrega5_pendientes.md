@@ -884,6 +884,27 @@ labels con prefijo, pero ese prefijo ya no lo usaba nadie.
 |---|---|---|
 | F1 | Jurados de la portada | La portada dice "Jurado 1 (a definir)", "Jurado 2 (a definir)" y "Jurado 3 (a definir)" |
 | F2 | Fecha de la portada | Dice "diciembre de 2026" |
-| F3 | Cap. 4 | Ocupa 16 paginas y el CSV pide 10-15. Es previo a esta sesion, no lo produjo el trabajo de hoy |
+| F3 | Cap. 4 | **Resuelto.** Quedo en 15 paginas de contenido (impresas 31-45), dentro del rango 10-15. Ver la seccion de abajo |
 | F4 | Estilo del nombre de la rama | **Resuelto: no es un pendiente.** La clase se llama `PointNetPlusPlus` porque los nombres de clase en Python no admiten el signo `+`. El nombre PointNet++ de las etapas del pipeline y de los guiones es correcto |
 | F5 | Pagina en blanco | El Cap. 3 termina en pagina impar y la clase inserta un blanco en la 44. El documento ya tenia 8 blancos de ese tipo |
+
+### El capitulo 4 bajo de 16 a 15 paginas
+
+El CSV de la catedra pide 10-15 paginas para el capitulo 4 y el documento ocupaba 16. No se recortó
+contenido: se compactó la presentacion.
+
+La causa del desborde era una sola. La Tabla 4.12 (etapas del pipeline por modulo) media 9,8 cm y no
+entrava en los 6,4 cm libres de la pagina 42, de manera que salia completa en la 43 y arrastraba una
+linea y media a la pagina 46. La tabla se compacto sin perder informacion: el caption paso a una
+linea, las columnas se re repartieron (4,0 / 1,0 / 7,9 cm) y cinco celdas de la columna "Funcion" que
+se partian en dos lineas se acortaron ("Taselado, exploracion y carga de etiquetas", "Entrenamiento,
+ajuste y prediccion"). Con eso la tabla mide 7 cm y entra en la pagina 42, con lo que todo el capitulo
+bajo una pagina.
+
+En paralelo se condensaron 30 parrafos del capitulo, siempre sobre la prosa y nunca sobre los datos:
+se elimino la repeticion de los conteos por modulo que la tabla ya muestra, se unieron frases y se
+quitaron redundancias. Cada cifra del texto se conserva.
+
+De paso se corrigieron dos palabras en ingles que quedaban sin traducir: "collected in tres
+ejecuciones" por "recogidos en tres ejecuciones" y "que operates como librerias" por "que operan
+como librerias". Un barrido de todo el documento no deja mas residuos en ingles.
