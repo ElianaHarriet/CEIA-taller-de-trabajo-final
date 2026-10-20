@@ -59,18 +59,35 @@
 
 
 % Definir comandos requeridos por la clase
-\newcommand{\degreename}{Maestría en Ciencias} % Cambia según tu título
-\newcommand{\univname}{Universidad Nacional de Ejemplo} % Cambia según tu universidad
-\newcommand{\keywordnames}{Palabras clave:}
+\newcommand{\degreename}{Carrera de Especialización en Inteligencia Artificial} % Cambia según tu título
+\newcommand{\univname}{Facultad de Ingeniería de la Universidad de Buenos Aires} % Cambia según tu universidad
+\newcommand{\keywordnames}{LiDAR, segmentación de copas, clasificación de especies arbóreas, point cloud, bosque nativo, Yungas}
 %----------------------------------------------------------------------------------------
 % Documento Principal
 %----------------------------------------------------------------------------------------
 
+\makeatletter
+\let\origGref\G@refundefinedtrue
+\def\G@refundefinedtrue{\typeout{@@TRIG archivo=\@curr@file linea=\the\inputlineno}\origGref}
+\makeatother
+
 \begin{document}
+
+% Metadatos del PDF. Se escriben acá y no en el preámbulo porque la clase los
+% fija en \AtBeginDocument, que corre al abrir el documento y pisa lo que se
+% haya declarado antes.
+\hypersetup{
+    pdftitle={Aplicaciones de inteligencia artificial a la segmentación y clasificación de datos LiDAR para determinar especies en bosque nativo},
+    pdfauthor={Eliana Harriet},
+    pdfsubject={Memoria del Trabajo Final de la Carrera de Especialización en Inteligencia Artificial de la FIUBA},
+    pdfkeywords={LiDAR, segmentación de copas, clasificación de especies arbóreas, point cloud, bosque nativo, Yungas},
+    pdfcreator={Eliana Harriet},
+    pdfproducer={CEIA, Facultad de Ingeniería, Universidad de Buenos Aires}
+}
 
 % Configuración de la portada
 \posgrado{Carrera / Maestría}
-\keywords{Sistemas Embebidos, Internet de las Cosas, Inteligencia Artificial}
+\keywords{LiDAR, segmentación de copas, clasificación de especies arbóreas, point cloud, bosque nativo, Yungas}
 
 % Incluir la portada desde un archivo separado
 \include{portada}
@@ -96,7 +113,7 @@ El trabajo se implementó como un pipeline modular y reproducible y se validó d
 
 \begin{acknowledgements}
 \vspace{1.5cm}
-Esta sección es para agradecimientos personales y es totalmente \textbf{OPCIONAL}.
+% Escribir acá los agradecimientos. La sección es opcional.
 \end{acknowledgements}
 
 %----------------------------------------------------------------------------------------
