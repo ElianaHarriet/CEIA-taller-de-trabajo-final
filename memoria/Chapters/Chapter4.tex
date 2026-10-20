@@ -161,7 +161,6 @@ El nivel de especie se evaluó con las cinco clases del inventario de campo: 22 
 \midrule
 Promedio (macro-F1) & 38 & 0,544 & 0,452 & 0,086 \\
 Desvío entre folds & & 0,059 & 0,152 & 0,122 \\
-\midrule
 SCLO & 22 & 0,86 & 0,82 & 0,26 \\
 CAPA & 9 & 0,65 & 0,64 & 0,00 \\
 ASQU & 5 & 0,30 & 0,13 & 0,00 \\
@@ -234,9 +233,7 @@ La matriz de confusión de la prueba externa muestra un error claramente asimét
 \midrule
 Dominante & 3 & 5 & 8 \\
 Subdominante & 0 & 4 & 4 \\
-\midrule
 Total & 3 & 9 & 12 \\
-\midrule
 Errores & & 5 & \\
 \bottomrule
 \end{tabular}
@@ -259,7 +256,6 @@ Ese sesgo no es una propiedad del modelo sino de la franja evaluada. La tabla~\r
 Sur & 13 & 4 & 0 & 4 & 30,8\,\% \\
 Centro & 13 & 0 & 2 & 2 & 15,4\,\% \\
 Norte & 12 & 5 & 0 & 5 & 41,7\,\% \\
-\midrule
 Total & 38 & 9 & 2 & 11 & 28,9\,\% \\
 \bottomrule
 \end{tabular}
@@ -296,7 +292,6 @@ $(4,4)$ & 6 & 2 \\
 $(5,0)$ & 2 & 2 \\
 $(5,1)$ & 6 & 1 \\
 $(5,2)$ & 4 & 1 \\
-\midrule
 Total & 38 & 11 \\
 \bottomrule
 \end{tabular}
@@ -332,7 +327,6 @@ La tabla~\ref{tab:errores-estratificacion} agrupa los resultados por altura y po
 Altura (m) & $(12,15]$ & 3 & 0 & 0\,\% \\
  & $(15,20]$ & 8 & 5 & 62,5\,\% \\
  & $(20,50]$ & 1 & 0 & 0\,\% \\
-\midrule
 Densidad (pts/m$^2$) & $(150,220]$ & 9 & 4 & 44,4\,\% \\
  & $(220,300]$ & 3 & 1 & 33,3\,\% \\
 \bottomrule
@@ -399,7 +393,7 @@ El trabajo entrega código reproducible y verificado, no infraestructura. No se 
 
 El pipeline se declara como un grafo de 59 etapas definido en \texttt{dvc.yaml}, cada una con su comando literal y sus dependencias declaradas. La tabla~\ref{tab:etapas} agrupa esas etapas por módulo y muestra que la mayor parte del grafo corresponde al modelado.
 
-\begin{table}[H]
+\begin{table}[!t]
 \centering
 \setlength{\tabcolsep}{2pt}
 \caption{Etapas del pipeline por módulo.}
@@ -418,7 +412,6 @@ Extracción de variables & 2 & Variables estructurales y espectrales. \\
 Modelado & 30 & Entrenamiento, ajuste y predicción. \\
 PointNet++ & 9 & Entrenamiento y evaluación sobre nube cruda. \\
 Otras & 2 & Limpieza y barrido de parámetros. \\
-\midrule
 Total & 59 & \\
 \bottomrule
 \end{tabular}
@@ -476,7 +469,6 @@ El pipeline opera sobre 20 GB de datos, distribuidos entre la nube cruda, los pr
 \texttt{02\_external} & 76 KB & Capas de referencia externas. \\
 \texttt{04\_features} & 11 GB & Variables por árbol, etapa más voluminosa. \\
 \texttt{06\_reporting} & 3,3 GB & Métricas, entregables y análisis. \\
-\midrule
 Total & 20 GB & \\
 \bottomrule
 \end{tabular}
