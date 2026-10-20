@@ -75,6 +75,8 @@ Empalme & max\_distance\_m 7,0\,m & Óptimo 38/48, barrido 5--15\,m. \\
 
 La clasificación reutilizó las clases de proveedor 0 (vegetación), 2 (suelo) y 7 (ruido), con auditoría de suelo por tile y normalización de alturas con ocho vecinos de suelo para generar altura sobre el suelo, con detección automática de nubes ya normalizadas. Los modelos digitales se generaron con resolución de 2,0\,m mediante interpolador TIN para DTM y binning de máximo para DSM, con relleno de vacíos.
 
+El criterio de resolución es doble y responde a dos usos distintos. El modelo de altura de dosel se genera a 0,5\,m porque es el insumo de la segmentación por copa: con la copa mínima de 10\,m$^2$ del criterio de aceptación, un píxel de 0,25\,m$^2$ deja esa copa repartida en cuarenta píxeles, mientras que a 2,0\,m la misma copa ocuparía dos y medio y la delimitación resultaría inconsistente. Los modelos digitales de 2,0\,m no sirven para separar copas sino para sostener el suelo: la normalización de alturas y la detección automática de nubes se resuelven sobre el terreno, y a esa escala la superficie sirve de base común para las decisiones que sí se toman a nivel de tesela.
+
 
 La figura~\ref{fig:ejemplo_preproceso} muestra un ejemplo visual del preproceso: tile crudo RGB. 
 La figura~\ref{fig:chm_segmentado} muestra el CHM segmentado correspondiente, con la delimitación de copas por watershed.
