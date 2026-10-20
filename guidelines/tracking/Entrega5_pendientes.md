@@ -827,7 +827,7 @@ El texto final sigue otro orden: el objetivo de la rama (contrastar una arquitec
 contra los modelos de rasgos por arbol, con PointNet++ como arquitectura de referencia), lo que se
 ejecuta (la familia PointNet), por que la variante jerarquica no tiene datos que la respalden (38
 individuos en cinco especies, 60,5 % en dos de ellas, sin aumento de datos por la integridad
-espacial de la particion) y la confirmacion empirica (macro-F1 0,593 en la rama frente al 0,705 de
+espacial de la particion) y la confirmacion empirica (macro-F1 0,567 en la rama frente al 0,705 de
 Random Forest). El nombre PointNet++ queda en una sola frase, como designacion de la rama en el
 codigo y en el pipeline.
 
