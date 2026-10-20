@@ -871,6 +871,9 @@ labels con prefijo, pero ese prefijo ya no lo usaba nadie.
 
 - Se corrigieron dos calcos de "validacion cruzada espacial" por "spatial cross-validation" en el
   Cap. 3.
+- El nombre de la clase del modulo no es una eleccion de estilo: `PointNetPlusPlus` es la forma
+  posible de escribir PointNet++ en un nombre de clase de Python, que no admite el signo `+`. Los
+  nombres de las etapas del pipeline y de los guiones si llevan "PointNet++" y no cambian.
 - Los cuatro parrafos nuevos se partieron para que ninguno pase de 10 lineas, que era el maximo del
   documento.
 - La Cap. 3 paso de 14 a 18 paginas (impresas 13-30), dentro del rango 15-20 de la catedra.
@@ -882,5 +885,5 @@ labels con prefijo, pero ese prefijo ya no lo usaba nadie.
 | F1 | Jurados de la portada | La portada dice "Jurado 1 (a definir)", "Jurado 2 (a definir)" y "Jurado 3 (a definir)" |
 | F2 | Fecha de la portada | Dice "diciembre de 2026" |
 | F3 | Cap. 4 | Ocupa 16 paginas y el CSV pide 10-15. Es previo a esta sesion, no lo produjo el trabajo de hoy |
-| F4 | Estilo del nombre de la rama | La clase se llama `PointNetPlusPlus` y las etapas del pipeline y los guiones dicen "PointNet++". Renombrar tiene radio de impacto amplio (hashes de `dvc.lock`, claves de `params.yaml`, rutas de artefactos) |
+| F4 | Estilo del nombre de la rama | **Resuelto: no es un pendiente.** La clase se llama `PointNetPlusPlus` porque los nombres de clase en Python no admiten el signo `+`. El nombre PointNet++ de las etapas del pipeline y de los guiones es correcto |
 | F5 | Pagina en blanco | El Cap. 3 termina en pagina impar y la clase inserta un blanco en la 44. El documento ya tenia 8 blancos de ese tipo |
