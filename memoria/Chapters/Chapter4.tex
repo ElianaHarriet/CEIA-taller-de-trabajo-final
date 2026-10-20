@@ -174,7 +174,7 @@ El F1 por clase explica la naturaleza del resultado. HAIM y ANCO, con un solo ej
 
 De los 12 individuos de prueba, ocho son SCLO, tres son ASQU y uno es CAPA, y no hay ninguno de HAIM ni de ANCO. Por eso el macro-F1 de 0,611 que arroja esta prueba no es representativo: dos de las cinco clases no aportan ningún caso y las otras tres aportan ocho, tres y uno. El promedio entre semillas refuerza el punto en otro plano, con 0,457 y un desvío de 0,052, y ninguna de las cuatro ejecuciones alcanza el umbral de 0,60. La tabla~\ref{tab:especie-confusion} muestra el conteo del modelo canónico por clase.
 
-\begin{table}[!t]
+\begin{table}[H]
 \centering
 \setlength{\tabcolsep}{2pt}
 \caption{Conteo de individuos en la prueba de la franja norte para el modelo canónico. Las filas indican la especie verdadera y las columnas la asignada.}
@@ -192,6 +192,7 @@ SCLO & 0 & 1 & 0 & 0 & 7 \\
 \end{tabular}
 \end{table}
 
+\FloatBarrier
 \subsection{Aporte de la información espectral}
 \label{subsec:rgb}
 
@@ -391,7 +392,7 @@ El trabajo entrega código reproducible y verificado, no infraestructura. No se 
 
 El pipeline se declara como un grafo de 59 etapas definido en \texttt{dvc.yaml}, cada una con su comando literal y sus dependencias declaradas. La tabla~\ref{tab:etapas} agrupa esas etapas por módulo y muestra que la mayor parte del grafo corresponde al modelado.
 
-\begin{table}[!t]
+\begin{table}[H]
 \centering
 \setlength{\tabcolsep}{2pt}
 \caption{Etapas del pipeline por módulo.}
@@ -417,6 +418,7 @@ Total & 59 & \\
 
 La tabla~\ref{tab:etapas} refleja una propiedad de diseño relevante para la verificación: el modelo se recorre en dos ramas independientes, la tabular en CPU y la de PointNet++ en GPU. La granularidad de 59 etapas permite reejecutar una sola etapa cuando su entrada cambia, porque el grafo resuelve por hash el contenido de cada archivo intermedio. Es la propiedad que hace que la reproducibilidad sea declarativa y no dependa de una secuencia manual de comandos.
 
+\FloatBarrier
 \subsection{Cubierta de verificación automática}
 \label{subsec:cobertura}
 
