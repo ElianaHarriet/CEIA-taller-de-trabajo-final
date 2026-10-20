@@ -1131,32 +1131,32 @@ La cátedra devolvió dos annotaciones: la V7 (64 pág., 11 resaltados) y la V6 
 
 | # | Origen | Corrección | Estado |
 |---|---|---|---|
-| 1 | V7 p27 | "no repetir pipeline tan seguido" | 3 apariciones en 3 líneas → 1, en §3.1 |
-| 2 | V7 p30 | "no es necesaria la aclaración" | se quitó "(sección~\ref{sec:pipeline})" |
-| 3 | V7 p31 | "esta oración no se entiende. revisar." | reescrita: "con acuerdo con" → "de acuerdo con"; "familia es uno a uno con especie" → "cada familia corresponde a una especie" |
-| 4 | V7 p32 | "faltan varias tildes: máximo, optimización, entropía" | corregidas en `fig3_4_arquitectura.dot` y regenerada (§17.1) |
-| 5 | V7 p33 | "65 535," | `65535` → `65\,535` |
-| 6 | V7 p34 | "evitar los espacios en blanco" | la banda al pie de la pág. 20 se eliminó con `[!t]` (§17.2) |
-| 7 | V7 p36 | "minúscula" | "valores Explorados" → "valores explorados" |
-| 8 | V7 p38 | "tilde" | "detalle mas adelante" → "más adelante" |
-| 9 | V7 p40 | "revisar para que no quede pegado" | `\texttt{field\_disagreements.py}` desbordaba la columna y pisaba "Cruce": la 1.ª columna pasó de 4,9 a 5,2 cm |
-| 10 | V7 p40 | "punto final (aplica a toda la columna)" | punto final en las 8 celdas de la columna "Propósito" de la Tabla 3.6 |
-| 11 | V7 p45 | "no olvidar que hay correcciones pendientes de la versión V6" | se aplicaron los 15 comentarios de la V6 |
-| 12 | V6 p22 | "no dejar espacios vacíos. subir esta tabla y traer la sección 2.2 acá" | ya cumplido en la V7: la Tabla 2.1 abre la pág. 8 y §2.2 sigue abajo |
-| 13 | V6 p26 | "poner la tabla en la parte superior de la página" | la Tabla 2.3 ya no queda sola en una página centrada |
-| 14 | V6 p28 | "evitar espacios en blanco" | **pendiente**: banda de 126pt al pie de la pág. 14, estructural (dos figuras de 350 y 280pt que no entran) |
-| 15 | V6 p43 | "la tabla debe ir después de que se la menciona" | la Tabla 4.3 se menciona antes de aparecer |
-| 16 | V6 p45 | "No poner líneas divisorias ya que la plantilla no lo contempla" | 8 `\midrule` interiores eliminados; regla nueva en §22 |
-| 17 | V6 p45 | "evitar espacios en blancos" | cerrado con `[!t]` en la Tabla 4.7 |
-| 18 | V6 p50 | "agrandar un poco la figura o la fuente, porque no se alcanza a leer" | Fig. 4.3 de 0,62 a 0,88; se aplicó el mismo criterio a la 4.2 (§17.2) |
-| 19 | V6 p53 | "la tabla tiene que aparecer después de que se la menciona" | ya cumplido en la V7 |
-| 20 | V6 p54 | "bibliotecas" | "librerías" → "bibliotecas" |
-| 21 | V6 p54 | "corregir" | "operates" → "operan" (ya hecho en la V7) |
-| 22 | V6 p54 | "'con las bibliotecas' o 'usando las bibliotecas'" | "a través de las bibliotecas" → "usando las bibliotecas" |
-| 23 | V6 p55 | "corregir" | "co-lectados" → "recogidos" (ya hecho en la V7) |
-| 24 | V6 p56 | "acá hay una fila en blanco que sobra" | era un `\` suelto al final del Cap. 4: eliminado |
-| 25 | V6 p56 | "sin coma" | "el código, y" → "el código y" (§30) |
-| 26 | V6 p56 | "sin coma" | "gobernanza, y" → "gobernanza y" (§30) |
+| E1 | V7 p27 | "no repetir pipeline tan seguido" | 3 apariciones en 3 líneas → 1, en §3.1 |
+| E2 | V7 p30 | "no es necesaria la aclaración" | se quitó "(sección~\ref{sec:pipeline})" |
+| E3 | V7 p31 | "esta oración no se entiende. revisar." | reescrita: "con acuerdo con" → "de acuerdo con"; "familia es uno a uno con especie" → "cada familia corresponde a una especie" |
+| E4 | V7 p32 | "faltan varias tildes: máximo, optimización, entropía" | corregidas en `fig3_4_arquitectura.dot` y regenerada (§17.1) |
+| E5 | V7 p33 | "65 535," | `65535` → `65\,535` |
+| E6 | V7 p34 | "evitar los espacios en blanco" | la banda al pie de la pág. 20 se eliminó con `[!t]` (§17.2) |
+| E7 | V7 p36 | "minúscula" | "valores Explorados" → "valores explorados" |
+| E8 | V7 p38 | "tilde" | "detalle mas adelante" → "más adelante" |
+| E9 | V7 p40 | "revisar para que no quede pegado" | `\texttt{field\_disagreements.py}` desbordaba la columna y pisaba "Cruce": la 1.ª columna pasó de 4,9 a 5,2 cm |
+| E10 | V7 p40 | "punto final (aplica a toda la columna)" | punto final en las 8 celdas de la columna "Propósito" de la Tabla 3.6 |
+| E11 | V7 p45 | "no olvidar que hay correcciones pendientes de la versión V6" | se aplicaron los 15 comentarios de la V6 |
+| E12 | V6 p22 | "no dejar espacios vacíos. subir esta tabla y traer la sección 2.2 acá" | ya cumplido en la V7: la Tabla 2.1 abre la pág. 8 y §2.2 sigue abajo |
+| E13 | V6 p26 | "poner la tabla en la parte superior de la página" | la Tabla 2.3 ya no queda sola en una página centrada |
+| E14 | V6 p28 | "evitar espacios en blanco" | **pendiente**: banda de 126pt al pie de la pág. 14, estructural (dos figuras de 350 y 280pt que no entran) |
+| E15 | V6 p43 | "la tabla debe ir después de que se la menciona" | la Tabla 4.3 se menciona antes de aparecer |
+| E16 | V6 p45 | "No poner líneas divisorias ya que la plantilla no lo contempla" | 8 `\midrule` interiores eliminados; regla nueva en §22 |
+| E17 | V6 p45 | "evitar espacios en blancos" | cerrado con `[!t]` en la Tabla 4.7 |
+| E18 | V6 p50 | "agrandar un poco la figura o la fuente, porque no se alcanza a leer" | Fig. 4.3 de 0,62 a 0,88; se aplicó el mismo criterio a la 4.2 (§17.2) |
+| E19 | V6 p53 | "la tabla tiene que aparecer después de que se la menciona" | ya cumplido en la V7 |
+| E20 | V6 p54 | "bibliotecas" | "librerías" → "bibliotecas" |
+| E21 | V6 p54 | "corregir" | "operates" → "operan" (ya hecho en la V7) |
+| E22 | V6 p54 | "'con las bibliotecas' o 'usando las bibliotecas'" | "a través de las bibliotecas" → "usando las bibliotecas" |
+| E23 | V6 p55 | "corregir" | "co-lectados" → "recogidos" (ya hecho en la V7) |
+| E24 | V6 p56 | "acá hay una fila en blanco que sobra" | era un `\` suelto al final del Cap. 4: eliminado |
+| E25 | V6 p56 | "sin coma" | "el código, y" → "el código y" (§30) |
+| E26 | V6 p56 | "sin coma" | "gobernanza, y" → "gobernanza y" (§30) |
 
 **Dos comentarios de la V6 quedaron sin objeto** porque la V7 eliminó la subsección §4.4.6 "Requisitos de despliegue en el INTA" y su Tabla 4.16, que se llevaron por delante para bajar el Cap. 4 de 16 a 15 páginas. Los tres comentarios de la pág. 56 de la V6 estaban dentro de esa subsección. **La eliminación no fue pedida por la cátedra** y está planteada para decisión.
 
