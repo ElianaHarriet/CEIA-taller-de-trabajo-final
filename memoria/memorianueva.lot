@@ -24,8 +24,8 @@
 \contentsline {table}{\numberline {4.9}{\ignorespaces Errores de la validación cruzada por franja, con el sentido de la clase verdadera a la asignada y la tasa sobre los individuos de cada franja.}}{38}{table.caption.38}%
 \contentsline {table}{\numberline {4.10}{\ignorespaces Individuos y errores de la validación cruzada por tesela de segmentación, sobre los 38 etiquetados.}}{39}{table.caption.40}%
 \contentsline {table}{\numberline {4.11}{\ignorespaces Errores de la prueba externa agrupados por intervalo de altura y de densidad de la copa.}}{40}{table.caption.42}%
-\contentsline {table}{\numberline {4.12}{\ignorespaces Etapas del pipeline por módulo, con el número declarado en la definición del grafo.}}{43}{table.caption.44}%
+\contentsline {table}{\numberline {4.12}{\ignorespaces Etapas del pipeline por módulo.}}{42}{table.caption.44}%
 \contentsline {table}{\numberline {4.13}{\ignorespaces Ejecución de la suite de verificación automática sobre el repositorio sin datos procesados.}}{43}{table.caption.45}%
-\contentsline {table}{\numberline {4.14}{\ignorespaces Volumen de datos por directorio en una ejecución completa del pipeline.}}{44}{table.caption.46}%
-\contentsline {table}{\numberline {4.15}{\ignorespaces Entregables verificados en disco tras la ejecución completa del pipeline.}}{45}{table.caption.47}%
+\contentsline {table}{\numberline {4.14}{\ignorespaces Volumen de datos por directorio en una ejecución del pipeline.}}{44}{table.caption.46}%
+\contentsline {table}{\numberline {4.15}{\ignorespaces Entregables verificados en disco tras la ejecución del pipeline.}}{44}{table.caption.47}%
 \addvspace {10\p@ }
