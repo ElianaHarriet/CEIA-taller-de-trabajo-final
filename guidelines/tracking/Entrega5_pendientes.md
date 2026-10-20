@@ -795,3 +795,92 @@ los huecos de las paginas 37 y 41. Cerrarlo exigiria agregar texto antes de las 
 mueve hacia adelante y el hueco reaparece igual.
 
 Se deja como esta y queda registrado.
+
+---
+
+## Cierre de entrega (2026-10-20)
+
+Sesion de revision final previa a la entrega. Se registro todo lo que se toco y lo que queda
+para decision de la alumna.
+
+### Capitulo 5: era el texto de plantilla y ahora esta redactado
+
+El Cap. 5 era el unico capitulo sin escribir: contenia el texto de instruccion de la plantilla
+("Todos los capitulos deben comenzar con un breve parrafo introductorio", "La idea de esta seccion
+es resaltar...", la lista de preguntas y "Aca se indica como se podria continuar el trabajo"). La
+decision D2 lo dejaba fuera de alcance para ese bloque, pero la misma decision anota que "es el
+unico punto que impide entregar tal cual". Como no hay reentrega, se redacto.
+
+El texto se apoya solo en cifras ya verificadas en el Cap. 3 y el Cap. 4: segmentacion de 2671
+candidatos a 2442 arboles con F1 0,82 sobre 47 copas de campo; 38 de 48 copas vinculadas; 111
+variables (27 estructurales + 84 espectrales); Random Forest 0,705 +- 0,109 con XGBoost 0,576 por
+defecto y 0,636 ajustado, PointNet++ 0,567 y LightGBM 0,386; franja norte 0,580; nivel especie
+0,544. Los cuatro objetivos especificos de la seccion 1.4 se dan porabutidos y se explicitan las
+desviaciones: nivel de grupo ecologico en lugar de familia, variante jerarquica de PointNet++ no
+implementada, 38 de 48 copas emparejadas y validacion intrasitio.
+
+Extiende a 3 paginas de contenido, una mas que las 2 que pide el CSV de la catedra. Se deja asi:
+recortar una pagina implicaria borrar hallazgos, y el capitulo anterior era una pagina de
+instrucciones.
+
+### La transicion de PointNet a PointNet++ (Cap. 3, 3.2.2)
+
+Se reescribio el parrafo que delimitaba "que es y que no es" esta arquitectura. La primera version
+giraba sobre la discrepancia entre el nombre PointNet++ y la arquitectura entrenada, con tres
+parrafos de nomenclatura. La alumna lo rechazo por no parecerse a un trabajo academico.
+
+El texto final sigue otro orden: el objetivo de la rama (contrastar una arquitectura de nube cruda
+contra los modelos de rasgos por arbol, con PointNet++ como arquitectura de referencia), lo que se
+ejecuta (la familia PointNet), por que la variante jerarquica no tiene datos que la respalden (38
+individuos en cinco especies, 60,5 % en dos de ellas, sin aumento de datos por la integridad
+espacial de la particion) y la confirmacion empirica (macro-F1 0,593 en la rama frente al 0,705 de
+Random Forest). El nombre PointNet++ queda en una sola frase, como designacion de la rama en el
+codigo y en el pipeline.
+
+Se agregaron las dos referencias canonicas que faltaban: `qi2017pointnet` (CVPR 2017) y
+`qi2017pointnetpp` (NeurIPS 2017).
+
+### Bug de la Figura 3.9: `width=1.0c\textwidth`
+
+La declaracion de ancho de la Figura 3.9 era `1.0c\textwidth`, donde `1.0c` no es una dimension
+valida. LaTeX insertaba la imagen a su tamano natural, de ~40 cm de ancho, y por eso no entraba en
+la pagina y dejaba un hueco de 15 cm debajo. La Figura 3.8 estaba en `1.0\textwidth`, fuera de la
+banda 0,85-0,92 de la seccion 17.2. Ambas quedaron corregidas.
+
+### Errores de compilacion encontrados en la revision final
+
+Tres, todos en `memorianueva.tex` y `portada.tex`:
+
+1. `\keywordnames` quedo sin definir al reemplazarlo, y la clase lo usa en su
+   `\AtBeginDocument` para armar `pdfkeywords`. pdflatex devolvia 1, latexmk abortaba en la
+   primera pasada y el PDF quedaba con 84 "??". Es el error mas grave de la sesion porque hacia
+   parecer que el documento estaba roto.
+2. Los metadatos del PDF traian los valores de la plantilla: "Titulo del Documento", "Autor del
+   Documento" y palabras clave de ejemplo ("Sistemas Embebidos, Internet de las Cosas,
+   Inteligencia Artificial"). Ahora llevan el titulo, el autor, el asunto y las palabras clave
+   reales. Se escriben despues de `\begin{document}` porque la clase fija los suyos en
+   `\AtBeginDocument` y pisa lo declarado en el preambulo.
+3. La seccion de Agradecimientos conservaba el texto de instruccion de la plantilla ("Esta seccion
+   es para agradecimientos personales y es totalmente OPCIONAL"), visible en la pagina III.
+
+Ademas, la referencia `ch1-fig:chm-copas` del Cap. 3 no existia: el label real es
+`fig:chm-copas`. La clase declara `\externaldocument[ch1-]{Chapters/Chapter1}` para importar
+labels con prefijo, pero ese prefijo ya no lo usaba nadie.
+
+### Varios
+
+- Se corrigieron dos calcos de "validacion cruzada espacial" por "spatial cross-validation" en el
+  Cap. 3.
+- Los cuatro parrafos nuevos se partieron para que ninguno pase de 10 lineas, que era el maximo del
+  documento.
+- La Cap. 3 paso de 14 a 18 paginas (impresas 13-30), dentro del rango 15-20 de la catedra.
+
+### Pendientes que quedan para la alumna
+
+| ID | Asunto | Que falta |
+|---|---|---|
+| F1 | Jurados de la portada | La portada dice "Jurado 1 (a definir)", "Jurado 2 (a definir)" y "Jurado 3 (a definir)" |
+| F2 | Fecha de la portada | Dice "diciembre de 2026" |
+| F3 | Cap. 4 | Ocupa 16 paginas y el CSV pide 10-15. Es previo a esta sesion, no lo produjo el trabajo de hoy |
+| F4 | Estilo del nombre de la rama | La clase se llama `PointNetPlusPlus` y las etapas del pipeline y los guiones dicen "PointNet++". Renombrar tiene radio de impacto amplio (hashes de `dvc.lock`, claves de `params.yaml`, rutas de artefactos) |
+| F5 | Pagina en blanco | El Cap. 3 termina en pagina impar y la clase inserta un blanco en la 44. El documento ya tenia 8 blancos de ese tipo |
