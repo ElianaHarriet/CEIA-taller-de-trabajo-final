@@ -1,87 +1,37 @@
-%----------------------------------------------------------------------------------------
-\chapter{Conclusiones}
-\label{Chapter5}
+% Chapter Template
+
+\chapter{Conclusiones} % Main chapter title
+
+\label{Chapter5} % Change X to a consecutive number; for referencing this chapter elsewhere, use \ref{ChapterX}
+Todos los capítulos deben comenzar con un breve párrafo introductorio que indique cuál es el contenido que se encontrará al leerlo.  La redacción sobre el contenido de la memoria debe hacerse en presente y todo lo referido al proyecto en pasado, siempre de modo impersonal.
+
 
 %----------------------------------------------------------------------------------------
 
-Este capítulo cierra el trabajo. En la sección~\ref{sec:conclusiones-generales} se recorren los aportes del sistema
-implementado en relación con los objetivos planteados y se explicitan las desviaciones respecto del alcance original.
-En la sección~\ref{sec:proximos-pasos} se delinea el trabajo pendiente y las condiciones que lo harían viable.
+%----------------------------------------------------------------------------------------
+%	SECTION 1
+%----------------------------------------------------------------------------------------
 
-\section{Conclusiones generales}
-\label{sec:conclusiones-generales}
+\section{Conclusiones generales }
 
-El objetivo general del trabajo era desarrollar un pipeline integral basado en inteligencia artificial para segmentar
-árboles individuales y clasificar cada árbol en grupo ecológico, con aspiración a especie, a partir de nubes de puntos
-LiDAR de bosques nativos de las Yungas, evaluado con partición espacial intrasitio. Los cuatro objetivos específicos
-se abordaron, y el aporte principal es un pipeline modular y reproducible que va de la nube cruda a la exportación
-de predicciones, junto con una evaluación espacial que obliga a leer las cifras junto con su contexto.
+La idea de esta sección es resaltar cuáles son los principales aportes del trabajo realizado y cómo se podría continuar. Debe ser especialmente breve y concisa. Es buena idea usar un listado para enumerar los logros obtenidos.
 
-Los aportes se resumen en los siguientes puntos.
+En esta sección no se deben incluir ni tablas ni gráficos.
+
+Algunas preguntas que pueden servir para completar este capítulo:
 
 \begin{itemize}
-\item \textbf{Pipeline modular y reproducible.} Se implementó el flujo completo, desde la adquisición de la nube
-cruda hasta la exportación de entregables, con control de versiones de datos y código, parámetros declarados en un
-único archivo y semilla fija. Cada etapa se reejecuta de forma aislada y su resultado queda trazado.
-
-\item \textbf{Segmentación propia de copas.} El segmentador se desarrolló sobre las nubes del INTA, con independencia
-de las herramientas comerciales del organismo, y se validó contra 47 copas de campo con un F1 de 0,82. De 2671
-candidatos sobre 54 teselas de 100\,m quedaron 2442 árboles definitivos tras la deduplicación de borde.
-
-\item \textbf{Descriptores por árbol.} Se extrajeron 111 variables por árbol, 27 estructurales y 84 espectrales, con un
-diccionario que documenta unidad, rango y origen de cada una. Las estructurales provienen de la segmentación y las
-espectrales de la integración del color en la nube.
-
-\item \textbf{Comparación de cuatro modelos bajo una misma partición.} Random Forest, XGBoost, LightGBM y la familia
-PointNet++ se entrenaron y evaluaron con la misma partición espacial, lo que hace comparables sus cifras: el Random
-Forest alcanzó un macro-F1 de 0,705 con un desvío de 0,109, XGBoost 0,576 por defecto y 0,636 con la configuración
-ajustada, PointNet++ 0,567 y LightGBM 0,386. La prueba externa sobre la franja norte deja al modelo canónico en
-0,580.
-
-\item \textbf{Evidencia sobre el aporte de la nube cruda.} La rama de nube de puntos no superó a los modelos
-tabulares. Con 38 individuos etiquetados, la versión simple de la familia PointNet no extrajo señal que los rasgos
-por árbol no registren ya, y la variante jerárquica, que suma hiperparámetros y no información, no tenía datos que
-la sostuvieran.
-
-\item \textbf{Capa de uso para el INTA.} Se entregaron ocho herramientas de línea de comandos y un proyecto QGIS con
-estilos preconfigurados, de modo que los productos se consumen sin operar sobre los archivos intermedios. Los
-entregables se exportan en formatos abiertos: GeoPackage para los sistemas de información geográfica y
-\texttt{.laz} para las nubes de puntos.
+\item ¿Cuál es el grado de cumplimiento de los requerimientos?
+\item ¿Cuán fielmente se puedo seguir la planificación original (cronograma incluido)?
+\item ¿Se manifestó algunos de los riesgos identificados en la planificación? ¿Fue efectivo el plan de mitigación? ¿Se debió aplicar alguna otra acción no contemplada previamente?
+\item Si se debieron hacer modificaciones a lo planificado ¿Cuáles fueron las causas y los efectos?
+\item ¿Qué técnicas resultaron útiles para el desarrollo del proyecto y cuáles no tanto?
 \end{itemize}
 
-Corresponde explicitar las desviaciones respecto del alcance original, porque acotan lo que los resultados
-demuestran.
 
-La clasificación se implementó en el nivel de grupo ecológico y no en el de familia, que el Project
-Charter fijaba como prioritario, ni en el de especie, que fijaba como aspiracional. En este conjunto la familia
-botánica es uno a uno con la especie, de modo que no habría aportado resolución adicional, y a nivel de especie el
-macro-F1 cae a 0,544, por debajo del umbral de 0,60 que se había fijado como aspiracional. La variante jerárquica de
-PointNet++ no se implementó, por la razón ya expuesta. De las 48 copas del inventario de campo, 38 quedaron
-vinculadas a un árbol segmentado: ocho no tienen ápice y dos no llegaron al archivo de cruce. Y la validación es
-intrasitio, por lo que no dice nada sobre la generalización a otros bosques.
-
+%----------------------------------------------------------------------------------------
+%	SECTION 2
+%----------------------------------------------------------------------------------------
 \section{Próximos pasos}
-\label{sec:proximos-pasos}
 
-El trabajo pendiente se ordena por lo que cada paso habilita.
-
-\begin{itemize}
-\item \textbf{Ampliar el conjunto etiquetado.} Es la restricción que condiciona a todos los demás puntos. El
-director del proyecto ofreció gestionar la incorporación de 20 individuos adicionales, con lo que la muestra
-alcanzaría 58. Con ese volumen la clasificación a nivel de especie vuelve a ser viable y la variante jerárquica de
-PointNet++ tendría muestra para restringir sus hiperparámetros.
-
-\item \textbf{Etiquetar los árboles no evaluables.} Los diez casos excluidos son precisamente los más bajos y finos,
-de modo que la evaluación actual es una cota favorable. Etiquetarlos, junto con sus vecinos inmediatos, permitiría
-dimensionar el sesgo.
-
-\item \textbf{Recuperar las copas que el segmentador pierde.} El umbral de altura mínima de 3,0\,m y el de copa
-mínima de 10\,m$^2$ dejan fuera a los individuos pequeños. Relajarlos, a costa de más falsos positivos, es el camino
-para cerrar la brecha entre las 48 copas del inventario y las 38 evaluables.
-
-\item \textbf{Pasar de la validación intrasitio a la entre sitios.} Con un segundo sitio y una segunda campaña LiDAR
-se puede medir la generalización y habilitar el análisis multitemporal, hoy fuera de alcance.
-
-\item \textbf{Replicar el pipeline en otros predios del INTA.} El diseño modular lo admite con ajuste del sistema de
-referencia, del teselado y de la taxonomía.
-\end{itemize}
+Acá se indica cómo se podría continuar el trabajo más adelante.
