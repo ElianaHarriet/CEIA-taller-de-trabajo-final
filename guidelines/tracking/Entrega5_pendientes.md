@@ -803,25 +803,19 @@ Se deja como esta y queda registrado.
 Sesion de revision final previa a la entrega. Se registro todo lo que se toco y lo que queda
 para decision de la alumna.
 
-### Capitulo 5: era el texto de plantilla y ahora esta redactado
+### Capitulo 5: queda fuera de alcance y se restaura el texto de plantilla
 
-El Cap. 5 era el unico capitulo sin escribir: contenia el texto de instruccion de la plantilla
-("Todos los capitulos deben comenzar con un breve parrafo introductorio", "La idea de esta seccion
-es resaltar...", la lista de preguntas y "Aca se indica como se podria continuar el trabajo"). La
-decision D2 lo dejaba fuera de alcance para ese bloque, pero la misma decision anota que "es el
-unico punto que impide entregar tal cual". Como no hay reentrega, se redacto.
+El Cap. 5 se redacto en esta sesion, pero **es una decision de la alumna que no se cambia**: la
+decision D2 lo deja fuera del alcance de este bloque y para otra entrega. Como no corresponde hacer
+cambios ahi, el capitulo se restauro a su estado previo, con el texto de plantilla.
 
-El texto se apoya solo en cifras ya verificadas en el Cap. 3 y el Cap. 4: segmentacion de 2671
-candidatos a 2442 arboles con F1 0,82 sobre 47 copas de campo; 38 de 48 copas vinculadas; 111
-variables (27 estructurales + 84 espectrales); Random Forest 0,705 +- 0,109 con XGBoost 0,576 por
-defecto y 0,636 ajustado, PointNet++ 0,567 y LightGBM 0,386; franja norte 0,580; nivel especie
-0,544. Los cuatro objetivos especificos de la seccion 1.4 se dan porabutidos y se explicitan las
-desviaciones: nivel de grupo ecologico en lugar de familia, variante jerarquica de PointNet++ no
-implementada, 38 de 48 copas emparejadas y validacion intrasitio.
+Queda registrado, para que no se reabra la discusion, que la redaccion existio pero no forma parte
+de la entrega. La razon por la que se habia escrito era que el propio tracking anota que
+el capitulo "es el unico punto que impide entregar tal cual", y que la alumna habia dicho que no hay
+reentrega. La decision final es la contraria: el capitulo va para otra entrega y en esta no se toca.
 
-Extiende a 3 paginas de contenido, una mas que las 2 que pide el CSV de la catedra. Se deja asi:
-recortar una pagina implicaria borrar hallazgos, y el capitulo anterior era una pagina de
-instrucciones.
+Lo que si queda del trabajo de esta sesion en el resto del capitulo (las correcciones de ancho, el
+typo `1.0c`, los calcos y el recorte de prosa) se conserva, porque no afecta al Cap. 5.
 
 ### La transicion de PointNet a PointNet++ (Cap. 3, 3.2.2)
 
@@ -886,7 +880,8 @@ labels con prefijo, pero ese prefijo ya no lo usaba nadie.
 | F2 | Fecha de la portada | Dice "diciembre de 2026" |
 | F3 | Cap. 4 | **Resuelto.** Quedo en 15 paginas de contenido (impresas 31-45), dentro del rango 10-15. Ver la seccion de abajo |
 | F4 | Estilo del nombre de la rama | **Resuelto: no es un pendiente.** La clase se llama `PointNetPlusPlus` porque los nombres de clase en Python no admiten el signo `+`. El nombre PointNet++ de las etapas del pipeline y de los guiones es correcto |
-| F5 | Pagina en blanco | El Cap. 3 termina en pagina impar y la clase inserta un blanco en la 44. El documento ya tenia 8 blancos de ese tipo |
+| F5 | Capitulo 5 | **Fuera de alcance de esta entrega** por decision D2. Se restauro el texto de plantilla; va para otra entrega |
+| F6 | Pagina en blanco | El Cap. 3 termina en pagina impar y la clase inserta un blanco en la 44. El documento ya tenia 8 blancos de ese tipo |
 
 ### El capitulo 4 bajo de 16 a 15 paginas
 
