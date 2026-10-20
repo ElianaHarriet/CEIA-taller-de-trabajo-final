@@ -361,11 +361,38 @@ Como muestra la figura~\ref{fig:flujo_inferencia}, los formatos de exportación 
 \FloatBarrier
 \subsection{Capa de uso para el usuario final}
 
-Sobre los entregables se construyó una capa de herramientas de línea de comandos que evita operar directamente sobre los archivos intermedios. Un inventario por árbol permite inspeccionar variables y predicciones de un individuo elegido; un filtro por especie, altura o confianza permite seleccionar subconjuntos y exportarlos en los formatos geoespaciales; un resumen por sitio reporta densidad de individuos y cobertura de copa; y una comparación de modelos consolida las métricas de las cuatro alternativas entrenadas.
+Sobre los entregables se construyó una capa de herramientas de línea de comandos que evita operar directamente sobre los archivos intermedios. La tabla~\ref{tab:herramientas} resume los ocho programas que la componen, con el propósito de cada uno y la ruta de entrada por defecto. Un inventario por árbol permite inspeccionar variables y predicciones de un individuo elegido; un filtro por especie, altura o confianza permite seleccionar subconjuntos y exportarlos en los formatos geoespaciales; un resumen por sitio reporta densidad de individuos y cobertura de copa; y una comparación de modelos consolida las métricas de las cuatro alternativas entrenadas.
 
-El paquete incluye además una prueba de humo que verifica la cadena completa sobre un subconjunto reducido y un proyecto QGIS con estilos preconfigurados para las dos categorías ecológicas, de modo que el usuario final pueda consumir los productos sin conocer las herramientas de desarrollo. La figura~\ref{fig:qgis_proyecto} muestra ese proyecto ya configurado, con la ortofoto del predio y los 2442 árboles clasificados, 1062 del grupo dominante y 1380 del subdominante.
+\needspace{8\baselineskip}
+\begin{table}[H]
+\centering
+\caption{Herramientas de línea de comandos para el usuario final, con la ruta de entrada por defecto.}
+\label{tab:herramientas}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.9cm} >{\raggedright\arraybackslash}p{5.4cm} >{\raggedright\arraybackslash}p{2.9cm}}
+\toprule
+ \textbf{Herramienta} & \textbf{Propósito} & \textbf{Entrada}  \\
+\midrule
+ \texttt{inspect\_tree.py} & Variables y predicción de un árbol & \texttt{06\_reporting/} \\
+ \texttt{filter\_trees.py} & Filtro por grupo, altura o confianza & \texttt{06\_reporting/} \\
+ \texttt{site\_summary.py} & Densidad y cobertura de copa por sitio & \texttt{06\_reporting/} \\
+ \texttt{compare\_models.py} & Métricas de las alternativas por nivel & \texttt{06\_reporting/} \\
+ \texttt{export\_subset.py} & Exportación de un subconjunto por bbox & \texttt{06\_reporting/} \\
+ \texttt{render\_productos.py} & Render de CHM y DSM por tesela & \texttt{04\_features/} \\
+ \texttt{build\_orthophoto.py} & Ortofoto desde la nube cruda & \texttt{01\_raw/} \\
+ \texttt{field\_disagreements.py} & Cruce con el inventario de campo & \texttt{02\_external/} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\FloatBarrier
+Cada programa resuelve sus rutas por defecto contra la raíz del repositorio, de modo que se invoca desde cualquier directorio, y ninguno sobreescribe una salida existente sin la marca \texttt{--overwrite}. El formato de la exportación lo decide la extensión del archivo de salida (\texttt{.gpkg}, \texttt{.geojson}, \texttt{.shp} o \texttt{.csv}), y la capa del GeoPackage se llama siempre \texttt{predictions}. El programa \texttt{compare\_models.py} lee el reporte consolidado que la etapa de integración deja en \texttt{06\_reporting/consolidated\_report/}, de modo que el usuario final compara las alternativas sin volver a entrenar. El programa \texttt{field\_disagreements.py} cruza el inventario de campo del INTA (48 árboles) contra la predicción del modelo y reporta dónde y en qué se equivocó, para dirigir la verificación en terreno; la coincidencia que reporta mide memorización y no generalización, porque el modelo se entrenó con esos mismos árboles, y las métricas que sí valen son las de la validación cruzada espacial y del \textit{hold-out} geográfico.
+
+El paquete incluye además una prueba de humo que verifica la cadena completa sobre un subconjunto reducido. Los ensayos funcionales se omiten si faltan los datos del pipeline y los de argumentos, de formato de salida y de errores de usuario corren siempre, de modo que la capa se puede validar sin haber ejecutado \texttt{dvc repro}.
+
+Los dos programas que dependen de la capa vectorial comparten una misma estrategia de degradación: \texttt{export\_subset.py} intenta primero \texttt{ogr2ogr} y, si el ejecutable no está disponible, cae a geopandas, que resuelve la intersección y reproyecta a EPSG:5346 cuando hace falta. \texttt{compare\_models.py} marca el PointNet transitorio de CPU, cuyo macro-F1 es 0,0 por no haber sido evaluado, y lo excluye del ranking para que la comparación no premie un modelo que no se midió. La inspección por árbol tiene una única versión mantenida, \texttt{inspect\_tree.py}; los programas \texttt{inspect\_*.py} del directorio de desarrollo del pipeline son exploraciones sin cablear a DVC y no forman parte de la entrega.
+
+El proyecto QGIS con estilos preconfigurados para las dos categorías ecológicas permite que el usuario final consuma los productos sin conocer las herramientas de desarrollo. La figura~\ref{fig:qgis_proyecto} muestra ese proyecto ya configurado, con la ortofoto del predio y los 2442 árboles clasificados, 1062 del grupo dominante y 1380 del subdominante. El proyecto reúne cinco capas, tres provenientes de \texttt{data/06\_reporting/} y dos propias, la ortofoto del predio y las copas de relevamiento aéreo; los estilos de las dos categorías ecológicas viven en \texttt{herramientas/qgis/estilos/} y el proyecto se regenera desde cero con \texttt{make\_qgis\_project.py}, que requiere el intérprete de QGIS y no el entorno virtual del proyecto.
+
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.9\textwidth]{Figures/qgis_proyecto.png}
