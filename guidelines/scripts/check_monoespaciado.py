@@ -9,7 +9,7 @@ import re, sys, pathlib
 GENERIC_TEXTIT = re.compile(r"\\texttt\{[a-zA-Z ]+\}")  # ej \texttt{batch size} con espacio
 BAD_LAS = re.compile(r"\\texttt\{\.las")
 
-WHITELIST_SUBSTR = ["_", "/", ".parquet", ".yaml", ".shp", ".las", ".laz", "EPSG", "treeID", "params.yaml", "pyproject", "Sampler", "Interpolator", "KDTree", "Loader", "Norm", "Classifier", "Explainer", "dropout", "weight_decay", "EarlyStopping", "sbatch", "uv", "rasterio", "pyogrio", "dvc.yaml", "uv.lock"]
+WHITELIST_SUBSTR = ["_", "/", ".parquet", ".yaml", ".shp", ".las", ".laz", "EPSG", "treeID", "params.yaml", "pyproject", "Sampler", "Interpolator", "KDTree", "Loader", "Norm", "Classifier", "Explainer", "dropout", "weight_decay", "EarlyStopping", "sbatch", "uv", "rasterio", "pyogrio", "dvc.yaml", "uv.lock", "predictions"]
 
 def check_file(path):
     text = pathlib.Path(path).read_text(encoding="utf-8", errors="ignore")

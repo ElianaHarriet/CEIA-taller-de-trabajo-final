@@ -13,13 +13,16 @@ En el presente capítulo se describen las bibliotecas, los datos provistos por e
 
 En esta sección se describen los frameworks y bibliotecas de IA y aprendizaje automático utilizados. La tabla \ref{tab:frameworks} resume las versiones declaradas en pyproject.toml y la función que cumple cada componente en el flujo de trabajo. La elección del stack se realizó con base en la comparación documentada en el trabajo entre R con lidR y Python con PDAL/laspy, y entre PyTorch y TensorFlow/Keras.
 
-\begin{table}[htbp]
+La selección general del stack se basó en tres criterios documentados en el trabajo: integración nativa con aprendizaje automático y geoespacial, grafo dirigido acíclico reproducible con DVC y tiempos de instalación con uv inferiores a Poetry o Conda. La alternativa R con lidR, aunque madura en segmentación forestal, se descartó por menor integración con PyTorch y scikit-learn.
+
+En el plano de aprendizaje automático, PyTorch se adoptó por su soporte para nubes de puntos irregulares mediante DataLoader y LayerNorm, y por la disponibilidad de torch-geometric. Como línea base tabular se mantuvo scikit-learn con RandomForestClassifier, que mostró robustez con 38 individuos y 111 variables y permite corregir el desbalance con class weight. XGBoost y LightGBM se incluyeron para comparación controlada bajo la misma validación espacial. Optuna \citep{akiba2019optuna} con TPESampler reemplazó la búsqueda en grilla por su eficiencia con pocos ensayos, y SHAP \citep{lundberg2017shap} con TreeExplainer se prefirió a la importancia Gini por su carácter insesgado. La limitación muestral, con 38 individuos y clases con $n<15$, condiciona la elección de bibliotecas clásicas como referencia principal.
+
+\begin{table}[H]
 \centering
 \setlength{\tabcolsep}{2pt}
-\renewcommand{\arraystretch}{1.25}
 \caption{Frameworks y bibliotecas de IA/ML utilizados.}
 \label{tab:frameworks}
-\begin{tabular}{>{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{1.7cm} >{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{3.8cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{1.4cm} >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{5.9cm}}
 \toprule
  \textbf{Framework} & \textbf{Versión} & \textbf{Función en el trabajo} & \textbf{Justificación}  \\
 \midrule
@@ -35,13 +38,7 @@ scikit-image & $\geq$0.25.0 & watershed con marcadores & Segmentación con marca
 \bottomrule
 \end{tabular}
 \end{table}
-\renewcommand{\arraystretch}{1}
 
-La selección general del stack se basó en tres criterios documentados en el trabajo: integración nativa con aprendizaje automático y geoespacial, grafo dirigido acíclico reproducible con DVC y tiempos de instalación con uv inferiores a Poetry o Conda. La alternativa R con lidR, aunque madura en segmentación forestal, se descartó por menor integración con PyTorch y scikit-learn.
-
-En el plano de aprendizaje automático, PyTorch se adoptó por su soporte para nubes de puntos irregulares mediante DataLoader y LayerNorm, y por la disponibilidad de torch-geometric. Como línea base tabular se mantuvo scikit-learn con RandomForestClassifier, que mostró robustez con 38 individuos y 111 variables y permite corregir el desbalance con class weight. XGBoost y LightGBM se incluyeron para comparación controlada bajo la misma validación espacial. Optuna \citep{akiba2019optuna} con TPESampler reemplazó la búsqueda en grilla por su eficiencia con pocos ensayos, y SHAP \citep{lundberg2017shap} con TreeExplainer se prefirió a la importancia Gini por su carácter insesgado. La limitación muestral, con 38 individuos y clases con $n<15$, condiciona la elección de bibliotecas clásicas como referencia principal.
-
-\clearpage
 %----------------------------------------------------------------------------------------
 \section{Datasets y datos de entrenamiento}
 \label{sec:datasets}
@@ -53,12 +50,12 @@ Los datos de campo consisten en dos capas vectoriales en formato \texttt{.shp} c
 La tabla \ref{tab:datasets} resume esos mismos datos por nivel. Todo lo referido a la preparación (segmentación, emparejamiento espacial y construcción de rasgos) se detalla en el capítulo \ref{Chapter3} (Diseño e implementación).
 
 \needspace{8\baselineskip}
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \setlength{\tabcolsep}{2.2pt}
 \caption{Composición de los datos por nivel.}
 \label{tab:datasets}
-\begin{tabular}{>{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{3.5cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{4.3cm}}
 \toprule
  \textbf{Nivel} & \textbf{Origen / formato} & \textbf{Tamaño} & \textbf{n / distribución}  \\
 \midrule
@@ -113,17 +110,17 @@ La computadora personal se empleó para la mayor parte del pipeline, desde el te
 El entrenamiento de PointNet++ se realizó exclusivamente en Mendieta Fase 2, único clúster del trabajo con GPU \citep{UNC2026}. Cada nodo cuenta con dos procesadores Intel Xeon E5-2680v2 de diez núcleos, 64\,GB de memoria y dos placas NVIDIA A30 de 24\,GB con arquitectura Ampere, interconectadas por InfiniBand y gestionadas por SLURM con la directiva --gres=gpu:1. El entorno se provisiona con Rocky Linux 8.8, controladores 535.54.03 y CUDA 11.8, y el flujo de despliegue sincroniza código y datos con el clúster y recupera los resultados con scp. La tabla \ref{tab:infra} resume ambos entornos.
 
 \needspace{10\baselineskip}
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \setlength{\tabcolsep}{2pt}
 \caption{Infraestructura de desarrollo por rol.}
 \label{tab:infra}
-\begin{tabular}{>{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{5.5cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}p{5.6cm}}
 \toprule
  \textbf{Rol} & \textbf{Hardware} & \textbf{Software y uso}  \\
 \midrule
 Desarrollo CPU (local) & PC x86-64, 30--90\,min para 131\,M puntos & uv, DVC, Python 3.11, laspy, PDAL, scikit-learn, XGBoost, LightGBM; etapas sin GPU \\
-Entrenamiento GPU (Mendieta, CCAD-UNC) & 2$ imes$ Xeon E5-2680v2 + 2$ imes$ A30 24\,GB por nodo, 64\,GB RAM, CUDA 11.8, SLURM & PointNet++ (2048 puntos), --gres=gpu:1 \\
+Entrenamiento GPU (Mendieta, CCAD-UNC) & 2$\times$ Xeon E5-2680v2 + 2$\times$ A30 24\,GB por nodo, 64\,GB RAM, CUDA 11.8, SLURM & PointNet++ (2048 puntos), --gres=gpu:1 \\
 Producción INTA & Por definir (fuera de alcance) & Entregables \texttt{trees.gpkg}, \texttt{rf\_model.joblib}, \texttt{params.yaml}; inferencia CPU suficiente \\
 \bottomrule
 \end{tabular}
