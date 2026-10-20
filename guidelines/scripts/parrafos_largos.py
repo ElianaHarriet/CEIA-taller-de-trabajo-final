@@ -1,5 +1,7 @@
 """Mide la longitud real de los parrafos renderizados (lineas de PDF, no estimadas).
 
+Umbral por defecto: 10 lineas, el mismo que check_parrafos.py y que §8/§28/§11.
+
 Agrupa lineas en parrafos por salto vertical y cuenta lineas por parrafo.
 Uso: python3 guidelines/scripts/parrafos_largos.py [pagina_ini] [pagina_fin] [max_lineas]
 """
@@ -8,7 +10,7 @@ import pymupdf
 
 INI = int(sys.argv[1]) if len(sys.argv) > 1 else 1
 FIN = int(sys.argv[2]) if len(sys.argv) > 2 else 10**6
-MAXL = int(sys.argv[3]) if len(sys.argv) > 3 else 8
+MAXL = int(sys.argv[3]) if len(sys.argv) > 3 else 10
 
 doc = pymupdf.open("memoria/memorianueva.pdf")
 
