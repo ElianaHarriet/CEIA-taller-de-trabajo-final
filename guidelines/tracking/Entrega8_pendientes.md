@@ -21,7 +21,7 @@ la V6 (59 pág., 15 resaltados). Correcciones pedidas para la primera fecha de e
 | E10 | V7 p40 | "punto final (aplica a toda la columna)" | cerrado | Tabla 3.6: las 8 celdas de "Propósito" |
 | E11 | V7 p45 | "no olvidar las correcciones pendientes de la V6" | cerrado | los 15 de la V6, aplicados |
 | E12 | V6 p22 | "no dejar espacios vacíos; traer la sección 2.2 abajo de la tabla" | ya cumplido en la V7 | — |
-| E13 | V6 p26 | "poner la tabla en la parte superior de la página" | ya cumplido en la V7 | — |
+| E13 | V6 p26 | "poner la tabla en la parte superior de la página" | **cerrado en el fondo, no en la letra** | La Tabla 2.3 ya no queda sola en una página centrada verticalmente: ahora está en el flujo, justo después de su mención, en una página llena. Ponerla literalmente arriba la dejaría **encima del título de §2.4 y antes de su mención**, lo que contradice la regla que la cátedra marcó dos veces ("la tabla debe ir después de que se la menciona") |
 | E14 | V6 p28 | "evitar espacios en blanco" | **pendiente** | banda de 126pt al pie de la pág. 28 |
 | E15 | V6 p43 | "la tabla debe ir después de que se la menciona" | cerrado (20/10, auditoría) | Tabla 4.3: la mención "Las tablas 4.2 y 4.3" estaba **después** de su leyenda. **Estaba abierta y la auditoría la había dado por cerrada** |
 | E16 | V6 p45 | "No poner líneas divisorias ya que la plantilla no lo contempla" | cerrado | 8 `\midrule` interiores eliminados |
