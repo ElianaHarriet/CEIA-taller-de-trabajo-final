@@ -313,7 +313,7 @@ El estrato más informativo es el de la altura. La figura~\ref{fig:error-altura}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.6\textwidth]{Figures/fig4_2_error_altura_area.png}
+    \includegraphics[width=0.88\textwidth]{Figures/fig4_2_error_altura_area.png}
     \caption{Individuos de la prueba externa según altura y área de copa, con los errores señalados.}
     \label{fig:error-altura}
 \end{figure}
@@ -348,7 +348,7 @@ La figura~\ref{fig:error-estratos} resume la tasa de error por intervalo de altu
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.62\textwidth]{Figures/fig4_3_error_estratos.png}
+    \includegraphics[width=0.88\textwidth]{Figures/fig4_3_error_estratos.png}
     \caption{Tasa de error por intervalo de altura, con el tamaño muestral de cada intervalo.}
     \label{fig:error-estratos}
 \end{figure}
@@ -454,7 +454,7 @@ La suite emplea marcadores obligatorios, de manera que la Slow suite no puede de
 \subsection{Entorno de ejecución y dependencias}
 \label{subsec:entorno}
 
-El proyecto declara Python 3.11 o superior y se instala con el gestor \texttt{uv}. No requiere ningún servicio externo: no hay contenedores, configuración de base de datos, servicios de teselado ni credenciales de API. El acceso geoespacial se resuelve mediante GDAL a través de las bibliotecas \texttt{rasterio} y \texttt{pyogrio}, que operan como librerías locales y no como servicios que deban administrarse. Esto reduce la dependencia de infraestructura y la superficie de despliegue.
+El proyecto declara Python 3.11 o superior y se instala con el gestor \texttt{uv}. No requiere ningún servicio externo: no hay contenedores, configuración de base de datos, servicios de teselado ni credenciales de API. El acceso geoespacial se resuelve mediante GDAL usando las bibliotecas \texttt{rasterio} y \texttt{pyogrio}, que operan en local y no como servicios que deban administrarse. Esto reduce la dependencia de infraestructura y la superficie de despliegue.
 
 El sistema operativo de referencia todavía no está declarado como requisito en el repositorio, aunque el desarrollo se realizó sobre macOS y el cálculo de PointNet++ sobre Linux en el clúster Mendieta. El efecto de la omisión es acotado, porque el pipeline y sus dependencias ya se ejecutaron en ambos sistemas sin adaptaciones. El proyecto QGIS que acompaña a los entregables requiere QGIS 3.44 o superior, versión que se declara de manera consistente en la documentación del repositorio.
 
@@ -515,5 +515,3 @@ A esa duración se suma una dependencia externa. La rama de PointNet++ se ejecut
 La medición directa por etapas es parcial y se usa aquí solo para la memoria. El registro cronometrado cubre 34 de las 59 etapas: 22 fueron omitidas porque la herramienta de versionado encontró sus salidas ya calculadas y las tres de búsqueda de hiperparámetros quedaron congeladas. De esa medición se conserva el pico de memoria de 6406 MB, en la exportación de las nubes por árbol. Las duraciones individuales por etapa no se consignan porque su lectura induce a error.
 
 El entrenamiento de PointNet++ sí cuenta con registros de duración por fold, recogidos en tres ejecuciones sobre 34 a 38 entradas etiquetadas con early stopping entre la época novena y la decimoséptima. Son tiempos de modelado, no de inferencia, y no incluyen la extracción de variables ni la segmentación. Un cuarto registro no es utilizable: acumula ejecuciones intercaladas a lo largo de cuatro días y sus marcas de tiempo no admiten un cálculo de duración por fold.
-
-\
