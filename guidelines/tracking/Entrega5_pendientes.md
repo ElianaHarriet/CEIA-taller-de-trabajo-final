@@ -855,7 +855,9 @@ Tres, todos en `memorianueva.tex` y `portada.tex`:
    reales. Se escriben despues de `\begin{document}` porque la clase fija los suyos en
    `\AtBeginDocument` y pisa lo declarado en el preambulo.
 3. La seccion de Agradecimientos conservaba el texto de instruccion de la plantilla ("Esta seccion
-   es para agradecimientos personales y es totalmente OPCIONAL"), visible en la pagina III.
+   es para agradecimientos personales y es totalmente OPCIONAL"), visible en la pagina III. **Se
+   detecto y se reporto, pero no se toca:** la alumna pidio dejar la seccion como estaba. Queda como
+   estaba.
 
 Ademas, la referencia `ch1-fig:chm-copas` del Cap. 3 no existia: el label real es
 `fig:chm-copas`. La clase declara `\externaldocument[ch1-]{Chapters/Chapter1}` para importar
