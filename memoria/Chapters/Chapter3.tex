@@ -78,7 +78,7 @@ La clasificación reutilizó las clases de proveedor 0 (vegetación), 2 (suelo) 
 
 La figura~\ref{fig:ejemplo_preproceso} muestra un ejemplo visual del preproceso: tile crudo RGB. 
 La figura~\ref{fig:chm_segmentado} muestra el CHM segmentado correspondiente, con la delimitación de copas por watershed.
-\begin{figure}[H]
+\begin{figure}[!t]
     \centering
     \includegraphics[width=0.88\textwidth]{Figures/fig3_2a_tile_crudo.png}
     \caption{Ejemplo de tile crudo RGB (Taller UNJu).}
@@ -90,7 +90,7 @@ La figura~\ref{fig:chm_segmentado} muestra el CHM segmentado correspondiente, co
 
 
 
-\begin{figure}[H]
+\begin{figure}[!t]
     \centering
     \includegraphics[width=0.88\textwidth]{Figures/fig3_2b_chm_segmentado.png}
     \caption{CHM segmentado con copas delimitadas (ese tile).}
@@ -186,7 +186,9 @@ Sobre la geometría se aplican dos normalizaciones antes del muestreo. Las coord
 
 El valor 2048 se eligió como compromiso entre resolución geométrica y eficiencia computacional, a partir de la literatura sobre PointNet++ y de la memoria disponible en las placas A30 de 24\,GB. Un número mayor describe mejor la forma de la copa, pero encarece la memoria y reduce el número de copas por lote.
 
-La arquitectura aplicada es un clasificador de nube de puntos con perceptrones multicapa por punto y agrupamiento global. Consta de cuatro bloques secuenciales, cada uno formado por una capa lineal, normalización por capa y activación ReLU, con los mismos pesos para todos los puntos del árbol. La elección de normalización por capa y no por lote responde a la variabilidad del tamaño de lote, que la búsqueda de hiperparámetros dejó entre 4 y 16: la normalización por lote depende del promedio de cada grupo y con lotes chicos esa estimación se vuelve ruidosa. El agrupamiento global toma el máximo por canal sobre los 2048 puntos y entrega un vector de 256 dimensiones. Esa operación es la que confiere invariancia al orden de los puntos, condición necesaria porque el muestreo no impone ninguna secuencia.
+La arquitectura aplicada es un clasificador de nube de puntos con perceptrones multicapa por punto y agrupamiento global. Consta de cuatro bloques secuenciales, cada uno formado por una capa lineal, normalización por capa y activación ReLU, con los mismos pesos para todos los puntos del árbol. La elección de normalización por capa y no por lote responde a la variabilidad del tamaño de lote, que la búsqueda de hiperparámetros dejó entre 4 y 16: la normalización por lote depende del promedio de cada grupo y con lotes chicos esa estimación se vuelve ruidosa.
+
+El agrupamiento global toma el máximo por canal sobre los 2048 puntos y entrega un vector de 256 dimensiones. Esa operación es la que confiere invariancia al orden de los puntos, condición necesaria porque el muestreo no impone ninguna secuencia.
 
 La cabeza clasificador reduce el vector agregado a 128 dimensiones, aplica normalización por capa, ReLU y \texttt{dropout} con probabilidad 0,7, y produce logits para dos clases en el nivel de grupo ecológico o para cinco en el nivel de especie.
 
@@ -206,7 +208,15 @@ El resultado medido en la rama lo confirma. En la misma spatial cross-validation
 La rama de nube de puntos queda por ello como un experimento de la familia PointNet, reportado con su cifra propia y sin pretender competir con los modelos tabulares; la comparación que el plan de evaluación buscaba se cumple igualmente, porque la rama aporta la evidencia de que con 38 individuos etiquetados la nube cruda no contiene señal que los rasgos por árbol no registren ya. Implementar la variante jerárquica completa queda como línea de trabajo futura, condicionada a más individuos etiquetados y a más sitios.
 
 
-\begin{table}[H]
+La función de pérdida es la entropía cruzada con pesos de clase. El peso de cada clase se calcula como el inverso de su frecuencia en el conjunto etiquetado y luego se normaliza para que la suma sea uno, de manera que el resultado no dependa del número total de individuos. Con 23 individuos del grupo dominante y 15 del subdominante, la clase mayoritaria recibe un peso cercano a 0,36 y la minoritaria a 0,64, y con ello cada error sobre un subdominante pesa casi el doble que uno sobre un dominante. Es el mecanismo principal de corrección del desbalance en esta rama, y no un complemento.
+
+El optimizador es Adam con decaimiento de pesos de 0,001, que penaliza los pesos grandes y reduce el sobreajuste en un conjunto de entrenamiento de apenas 25 a 26 individuos por fold. El corte temprano vigila el macro-F1 de la validación y detiene el entrenamiento cuando no mejora durante 10 épocas, y conserva los pesos de la mejor época.
+
+La decisión de trabajar sobre la nube cruda en lugar de los rasters se apoya en tres razones. La primera es que evita la proyección a dos dimensiones, que descarta información de altura y de separación vertical entre copas que se superponen en planta. La segunda es que opera sobre nubes irregulares sin necesidad de voxelizar, con lo que no se introduce artefactos de rejilla en los bordes de la copa. La tercera es que la capa de color viaja en los mismos seis canales que la geometría, con lo que el modelo puede decidir por sí mismo cuánto pesa cada punto en la decisión.
+
+Los valores de los anchos de canal, del \texttt{dropout}, de la tasa de aprendizaje y del decaimiento de pesos se ajustaron con Optuna; el procedimiento y los espacios explorados se describen en la sección~\ref{sec:entrenamiento}. La tabla~\ref{tab:pointnet} detalla las capas, los canales y los mecanismos de optimización.
+
+\begin{table}[!t]
 \centering
 \setlength{\tabcolsep}{2pt}
 \caption{Capas y regularización del clasificador de nube cruda. Los anchos de canal son configurables y se muestran los valores declarados en \texttt{params.yaml}.}
@@ -226,14 +236,6 @@ Corte temprano & --- & \texttt{EarlyStopping} con paciencia 10 sobre macro-F1. \
 \bottomrule
 \end{tabular}
 \end{table}
-
-La función de pérdida es la entropía cruzada con pesos de clase. El peso de cada clase se calcula como el inverso de su frecuencia en el conjunto etiquetado y luego se normaliza para que la suma sea uno, de manera que el resultado no dependa del número total de individuos. Con 23 individuos del grupo dominante y 15 del subdominante, la clase mayoritaria recibe un peso cercano a 0,36 y la minoritaria a 0,64, y con ello cada error sobre un subdominante pesa casi el doble que uno sobre un dominante. Es el mecanismo principal de corrección del desbalance en esta rama, y no un complemento.
-
-El optimizador es Adam con decaimiento de pesos de 0,001, que penaliza los pesos grandes y reduce el sobreajuste en un conjunto de entrenamiento de apenas 25 a 26 individuos por fold. El corte temprano vigila el macro-F1 de la validación y detiene el entrenamiento cuando no mejora durante 10 épocas, y conserva los pesos de la mejor época.
-
-La decisión de trabajar sobre la nube cruda en lugar de los rasters se apoya en tres razones. La primera es que evita la proyección a dos dimensiones, que descarta información de altura y de separación vertical entre copas que se superponen en planta. La segunda es que opera sobre nubes irregulares sin necesidad de voxelizar, con lo que no se introduce artefactos de rejilla en los bordes de la copa. La tercera es que la capa de color viaja en los mismos seis canales que la geometría, con lo que el modelo puede decidir por sí mismo cuánto pesa cada punto en la decisión.
-
-Los valores de los anchos de canal, del \texttt{dropout}, de la tasa de aprendizaje y del decaimiento de pesos se ajustaron con Optuna; el procedimiento y los espacios explorados se describen en la sección~\ref{sec:entrenamiento}.
 
 %----------------------------------------------------------------------------------------
 \section{Entrenamiento y optimización}
@@ -408,14 +410,15 @@ Los dos programas que dependen de la capa vectorial comparten una misma estrateg
 
 El proyecto QGIS con estilos preconfigurados para las dos categorías ecológicas permite que el usuario final consuma los productos sin conocer las herramientas de desarrollo. La figura~\ref{fig:qgis_proyecto} muestra ese proyecto ya configurado, con la ortofoto del predio y los 2442 árboles clasificados, 1062 del grupo dominante y 1380 del subdominante.
 
-El proyecto reúne cinco capas, tres provenientes de \texttt{data/06\_reporting/} y dos propias, la ortofoto del predio y las copas de relevamiento aéreo; los estilos de las dos categorías ecológicas viven en \texttt{herramientas/qgis/estilos/} y el proyecto se regenera desde cero con \texttt{make\_qgis\_project.py}, que requiere el intérprete de QGIS y no el entorno virtual del proyecto.
-
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.9\textwidth]{Figures/qgis_proyecto.png}
     \caption{Proyecto QGIS del INTA Yuto con los estilos de las dos categorías ecológicas sobre la ortofoto del predio.}
     \label{fig:qgis_proyecto}
 \end{figure}
+
+El proyecto reúne cinco capas, tres provenientes de \texttt{data/06\_reporting/} y dos propias, la ortofoto del predio y las copas de relevamiento aéreo; los estilos de las dos categorías ecológicas viven en \texttt{herramientas/qgis/estilos/} y el proyecto se regenera desde cero con \texttt{make\_qgis\_project.py}, que requiere el intérprete de QGIS y no el entorno virtual del proyecto.
+
 
 \subsection{Reproducibilidad y despliegue}
 
