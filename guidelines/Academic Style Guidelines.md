@@ -1153,7 +1153,7 @@ La cátedra devolvió dos annotaciones: la V7 (64 pág., 11 resaltados) y la V6 
 | E16 | V6 p45 | "No poner líneas divisorias ya que la plantilla no lo contempla" | 8 `\midrule` interiores eliminados; regla nueva en §22 |
 | E17 | V6 p45 | "evitar espacios en blancos" | cerrado con `[!t]` en la Tabla 4.7 |
 | E18 | V6 p50 | "agrandar un poco la figura o la fuente, porque no se alcanza a leer" | Fig. 4.3 de 0,62 a 0,88; se aplicó el mismo criterio a la 4.2 (§17.2) |
-| E19 | V6 p53 | "la tabla tiene que aparecer después de que se la menciona" | ya cumplido en la V7 |
+| E19 | V6 p53 | "la tabla tiene que aparecer después de que se la menciona" | cerrado (20/10, auditoría) | Tabla 4.12: la mención estaba antes de la leyenda, pero el `\label` capturaba mal por una llave de más en el caption. Corregido |
 | E20 | V6 p54 | "bibliotecas" | "librerías" → "bibliotecas" |
 | E21 | V6 p54 | "corregir" | "operates" → "operan" (ya hecho en la V7) |
 | E22 | V6 p54 | "'con las bibliotecas' o 'usando las bibliotecas'" | "a través de las bibliotecas" → "usando las bibliotecas" |
