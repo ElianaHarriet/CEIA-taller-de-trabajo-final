@@ -975,7 +975,8 @@ python3 guidelines/scripts/check_italica.py memoria/Chapters/Chapter2.tex
 | 4 | Decimales con coma | `check_decimales.py` | `5.0` en texto (permite `LAS 1.2`, literales `0.001`) |
 | 19 | Monoespaciado | `check_monoespaciado.py` | `\texttt{...}` sin `_` ni ruta, y genéricos con `\texttt{.las}` |
 | 17 | Figuras pegadas/proximidad | `check_figuras.py` | `end{figure}` seguido de `begin{figure}` sin `\ref` entre medio, `\ref` lejos |
-| 17, 26 | Figura o tabla citada después de aparecer | `check_orden_ref.py` | `\label` de figura o tabla cuya primera mención (`\ref`) está en una línea posterior |
+| 17, 26 | Figura o tabla citada después de aparecer | `check_orden_ref.py` | `\label` de figura o tabla cuya primera mención (`\ref`) está en una línea posterior. **También detecta las llaves desbalanceadas** de un entorno `table`/`figure`: una llave de más lo cierra antes de tiempo y el `\label` queda fuera del flotante, con lo que captura el número de la sección en vez del de la tabla |
+| 17, 26 | Lo mismo, sobre el PDF renderizado | `check_orden_render.py` | leyenda que aparece antes de su primera mención. Necesita el PDF compilado |
 | 25 | Cap2 vs Cap3 | `check_cap2_cap3.py` | `tree_features`, `taxonomy.yaml`, `max_distance`, `hold-out`, `pliegue` en `Chapter2.tex` |
 | 27 | Tablas cabecera rota | `check_tablas.py` | `oprule`, `extbf` sin `\`, tabla que corta párrafo |
 | 10/29 | Intro sin citas | `check_intro_citas.py` | `(tabla \ref` en primeros 8 líneas de cada `\chapter` |
