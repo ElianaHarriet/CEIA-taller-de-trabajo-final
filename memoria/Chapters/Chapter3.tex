@@ -32,14 +32,14 @@ En el presente capítulo se describe el diseño y la implementación del pipelin
 
 En esta sección se describe el pipeline de datos desde la recolección hasta la construcción del conjunto de trabajo. Se presentan las transformaciones aplicadas, los parámetros y los productos intermedios.
 
-La figura~\ref{fig:pipeline_datos} presenta el flujo completo implementado en el pipeline de DVC (\textit{Data Version Control}). 
+La figura~\ref{fig:pipeline_datos} presenta el flujo completo implementado en DVC (\textit{Data Version Control}). 
 
 
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.60\textwidth]{Figures/fig3_1_pipeline_datos.pdf}
-    \caption{Pipeline de datos desde nube cruda hasta rasgos por árbol. Las etapas corresponden al pipeline de DVC.}
+    \caption{Pipeline de datos desde nube cruda hasta rasgos por árbol. Las etapas corresponden al grafo de DVC.}
     \label{fig:pipeline_datos}
 
 \end{figure}
@@ -119,7 +119,7 @@ Los ocho primeros son los más bajos y finos del predio, con perímetro medio de
 
 No se aplicó aumento de datos, dada la integridad espacial requerida con 38 individuos. El voxel de 0,1\,m corresponde a la normalización de alturas y el de 0,5\,m a la extracción de rasgos. El control de calidad reportó 0,12\,\% de faltantes. El director ofreció gestionar la incorporación de 20 individuos adicionales, con lo que la muestra alcanzaría 58 individuos y la clasificación a nivel especie resultaría viable.
 
-Los rasgos extraídos en esta sección (sección~\ref{sec:pipeline}) son la entrada directa para los modelos descritos en la sección~\ref{sec:arquitectura}.
+Los rasgos extraídos en esta sección son la entrada directa para los modelos descritos en la sección~\ref{sec:arquitectura}.
 
 Como se observa en la figura~\ref{fig:distribucion_antes_despues}, la distribución antes y después del empalme muestra el desbalance que motiva la agrupación en grupo ecológico.
 
@@ -141,7 +141,7 @@ La distribución tras el empalme es 22 SCLO, nueve CAPA, cinco ASQU, uno HAIM y 
 
 En esta sección se describe la arquitectura de los modelos utilizados y se justifican las decisiones de diseño. La elección de la taxonomía y de los modelos se realizó con base en la limitación muestral de 38 individuos y el desbalance con clases con $n<15$. Los rasgos de entrada (sección~\ref{sec:pipeline}, tabla~\ref{tab:transformaciones}) consisten en 27 variables estructurales y 84 espectrales, que alimentan tanto a los modelos tabulares como a PointNet++.
 
-La agrupación en grupo ecológico se adoptó, con acuerdo con el INTA Yuto, porque familia es uno a uno con especie en este conjunto (cinco especies corresponden a cinco familias), sin ganancia frente al desbalance. La taxonomía mapea ASQU a \textit{Apocynaceae}, ANCO a \textit{Fabaceae}, SCLO a \textit{Anacardiaceae}, HAIM a \textit{Bignoniaceae} y CAPA a \textit{Rubiaceae}, y a grupos Dominante (HAIM, SCLO, 23) y Subdominante (ASQU, ANCO, CAPA, 15). El parámetro \texttt{train.taxonomy.level} permite alternar entre grupo y especie, por lo que la clasificación a nivel familia permanece trazable vía \texttt{config/taxonomy.yaml} y \texttt{--taxonomy-level} familia.
+La agrupación en grupo ecológico se adoptó de acuerdo con el INTA Yuto: en este conjunto cada familia corresponde a una especie, de modo que agrupar por familia no aporta ganancia frente al desbalance. La taxonomía mapea ASQU a \textit{Apocynaceae}, ANCO a \textit{Fabaceae}, SCLO a \textit{Anacardiaceae}, HAIM a \textit{Bignoniaceae} y CAPA a \textit{Rubiaceae}, y a grupos Dominante (HAIM, SCLO, 23) y Subdominante (ASQU, ANCO, CAPA, 15). El parámetro \texttt{train.taxonomy.level} permite alternar entre grupo y especie, por lo que la clasificación a nivel familia permanece trazable vía \texttt{config/taxonomy.yaml} y \texttt{--taxonomy-level} familia.
 
 \needspace{8\baselineskip}
 \FloatBarrier
@@ -182,7 +182,7 @@ La figura~\ref{fig:arquitectura} presenta el flujo completo de la arquitectura, 
 
 Cada nube por árbol se muestrea a 2048 puntos, con los valores declarados en \texttt{params.yaml}. La selección de puntos es determinista: el generador se inicializa con el identificador del árbol, de modo que dos ejecuciones sobre el mismo individuo toman exactamente los mismos puntos. Cuando la nube tiene al menos 2048 puntos la muestra se hace sin reemplazo; cuando tiene menos, se hace con reemplazo para completar el tensor. El registro de salidas por árbol muestra que el muestreo sin reemplazo es el caso habitual: sobre los 2442 individuos segmentados la mediana es de 51\,124 puntos y el percentil 95 alcanza los 123\,822, muy por encima de las 2048 muestras requeridas. El muestreo con reemplazo solo afecta a las copas más pequeñas, cuyo mínimo registrado es de 432 puntos, y en ellas consiste en repetir vértices hasta completar el tensor.
 
-Sobre la geometría se aplican dos normalizaciones antes del muestreo. Las coordenadas $x$, $y$ y $z$ se centran en su media, lo que elimina la posición absoluta del árbol dentro de la tesela, y luego se dividen por la distancia máxima al origen, lo que lleva la nube a una escala común. Los canales de color no se modifican en esa etapa: se normalizan al dividirse entre 65535, el valor máximo del formato de 16 bits del vuelo. Con \texttt{use\_rgb} en falso la entrada queda en tres canales y el color se descarta.
+Sobre la geometría se aplican dos normalizaciones antes del muestreo. Las coordenadas $x$, $y$ y $z$ se centran en su media, lo que elimina la posición absoluta del árbol dentro de la tesela, y luego se dividen por la distancia máxima al origen, lo que lleva la nube a una escala común. Los canales de color no se modifican en esa etapa: se normalizan al dividirse entre 65\,535, el valor máximo del formato de 16 bits del vuelo. Con \texttt{use\_rgb} en falso la entrada queda en tres canales y el color se descarta.
 
 El valor 2048 se eligió como compromiso entre resolución geométrica y eficiencia computacional, a partir de la literatura sobre PointNet++ y de la memoria disponible en las placas A30 de 24\,GB. Un número mayor describe mejor la forma de la copa, pero encarece la memoria y reduce el número de copas por lote.
 
@@ -190,7 +190,8 @@ La arquitectura aplicada es un clasificador de nube de puntos con perceptrones m
 
 La cabeza clasificador reduce el vector agregado a 128 dimensiones, aplica normalización por capa, ReLU y \texttt{dropout} con probabilidad 0,7, y produce logits para dos clases en el nivel de grupo ecológico o para cinco en el nivel de especie.
 
-La arquitectura aplicada es la familia PointNet, con cuatro transformaciones por punto en lugar de una jerarquía de niveles de abstracción, de modo que no se modelan vecindades locales ni escalas múltiples dentro de la nube. Esa simplificación no responde a una limitación de implementación sino al volumen de datos disponible, como se discute a continuación.
+
+Lo que se entrenó es la familia PointNet, con cuatro transformaciones por punto en lugar de una jerarquía de niveles de abstracción, de modo que no se modelan vecindades locales ni escalas múltiples dentro de la nube. Esa simplificación no responde a una limitación de implementación sino al volumen de datos disponible, como se discute a continuación.
 
 La rama de nube de puntos se diseñó alrededor de un objetivo explícito: contrastar, sobre el mismo conjunto de 38 individuos, una arquitectura que opera directamente sobre la nube cruda contra los modelos que trabajan con rasgos por árbol. Para ese contraste, la arquitectura de referencia era PointNet++ \citep{qi2017pointnetpp}, que es la que la literatura reciente aplica a la clasificación de especies arbóreas desde nubes aéreas \citep{fan2023pointnet}. La comparación forma parte del plan de evaluación del capítulo~\ref{Chapter1}, y por eso la rama debía implementarse.
 
@@ -253,7 +254,7 @@ En esta sección se describe el proceso de entrenamiento de los modelos, los hip
 \FloatBarrier
 \subsection{Protocolo de entrenamiento}
 
-El entrenamiento siguió el spatial split de la sección~\ref{sec:pipeline}: validación cruzada en tres folds contiguos en $y$ con semilla 42 y un hold-out externo de 26 individuos para entrenamiento (folds 0 y 1, Sur-Centro) y 12 para prueba (fold 2, Norte), sin fuga de información entre conjuntos. Los modelos tabulares se entrenaron con \texttt{train\_baselines.py} sobre las 111 variables (27 estructurales y 84 espectrales). Las nubes por árbol se entrenaron con \texttt{train.py} de PointNet++ mediante Adam con \texttt{weight\_decay} 0,001, entropía cruzada ponderada por clase y un máximo de 60 épocas, con early stopping de paciencia 10 sobre macro-F1 y persistencia del mejor checkpoint por fold. La tasa de aprendizaje y los demás valores Explorados se informan en la sección~\ref{sec:entrenamiento}.
+El entrenamiento siguió el spatial split de la sección~\ref{sec:pipeline}: validación cruzada en tres folds contiguos en $y$ con semilla 42 y un hold-out externo de 26 individuos para entrenamiento (folds 0 y 1, Sur-Centro) y 12 para prueba (fold 2, Norte), sin fuga de información entre conjuntos. Los modelos tabulares se entrenaron con \texttt{train\_baselines.py} sobre las 111 variables (27 estructurales y 84 espectrales). Las nubes por árbol se entrenaron con \texttt{train.py} de PointNet++ mediante Adam con \texttt{weight\_decay} 0,001, entropía cruzada ponderada por clase y un máximo de 60 épocas, con early stopping de paciencia 10 sobre macro-F1 y persistencia del mejor checkpoint por fold. La tasa de aprendizaje y los demás valores explorados se informan en la sección~\ref{sec:entrenamiento}.
 
 \FloatBarrier
 \subsection{Tasa de aprendizaje fija}
@@ -309,7 +310,7 @@ Los modelos tabulares se entrenaron en CPU local. PointNet++ se entrenó en una 
 \label{sec:integracion}
 %----------------------------------------------------------------------------------------
 
-En esta sección se describe la integración del modelo en el sistema final y el flujo de inferencia en producción. La arquitectura completa y el flujo batch, que se describen en detalle mas adelante, corresponden a las etapas finales del pipeline de DVC y se presentan, respectivamente, en las subsecciones~\ref{subsec:arquitectura} y \ref{subsec:flujo-inferencia}.
+En esta sección se describe la integración del modelo en el sistema final y el flujo de inferencia en producción. La arquitectura completa y el flujo batch, que se describen en detalle más adelante, corresponden a las etapas finales del pipeline de DVC y se presentan, respectivamente, en las subsecciones~\ref{subsec:arquitectura} y \ref{subsec:flujo-inferencia}.
 
 \FloatBarrier
 \subsection{Arquitectura del sistema integrado}
@@ -381,18 +382,18 @@ Sobre los entregables se construyó una capa de herramientas de línea de comand
 \caption{Herramientas de línea de comandos para el usuario final, con la ruta de entrada por defecto.}
 \label{tab:herramientas}
 \setlength{\tabcolsep}{2pt}
-\begin{tabular}{>{\raggedright\arraybackslash}p{4.9cm} >{\raggedright\arraybackslash}p{5.4cm} >{\raggedright\arraybackslash}p{2.9cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{5.25cm} >{\raggedright\arraybackslash}p{4.90cm} >{\raggedright\arraybackslash}p{3.05cm}}
 \toprule
  \textbf{Herramienta} & \textbf{Propósito} & \textbf{Entrada}  \\
 \midrule
- \texttt{inspect\_tree.py} & Variables y predicción de un árbol & \texttt{06\_reporting/} \\
- \texttt{filter\_trees.py} & Filtro por grupo, altura o confianza & \texttt{06\_reporting/} \\
- \texttt{site\_summary.py} & Densidad y cobertura de copa por sitio & \texttt{06\_reporting/} \\
- \texttt{compare\_models.py} & Métricas de las alternativas por nivel & \texttt{06\_reporting/} \\
- \texttt{export\_subset.py} & Exportación de un subconjunto por bbox & \texttt{06\_reporting/} \\
- \texttt{render\_productos.py} & Render de CHM y DSM por tesela & \texttt{04\_features/} \\
- \texttt{build\_orthophoto.py} & Ortofoto desde la nube cruda & \texttt{01\_raw/} \\
- \texttt{field\_disagreements.py} & Cruce con el inventario de campo & \texttt{02\_external/} \\
+ \texttt{inspect\_tree.py} & Variables y predicción de un árbol. & \texttt{06\_reporting/} \\
+ \texttt{filter\_trees.py} & Filtro por grupo, altura o confianza. & \texttt{06\_reporting/} \\
+ \texttt{site\_summary.py} & Densidad y cobertura de copa por sitio. & \texttt{06\_reporting/} \\
+ \texttt{compare\_models.py} & Métricas de las alternativas por nivel. & \texttt{06\_reporting/} \\
+ \texttt{export\_subset.py} & Exportación de un subconjunto por bbox. & \texttt{06\_reporting/} \\
+ \texttt{render\_productos.py} & Render de CHM y DSM por tesela. & \texttt{04\_features/} \\
+ \texttt{build\_orthophoto.py} & Ortofoto desde la nube cruda. & \texttt{01\_raw/} \\
+ \texttt{field\_disagreements.py} & Cruce con el inventario de campo. & \texttt{02\_external/} \\
 \bottomrule
 \end{tabular}
 \end{table}
