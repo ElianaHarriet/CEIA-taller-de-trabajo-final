@@ -11,12 +11,12 @@
 \contentsline {figure}{\numberline {3.3}{\ignorespaces CHM segmentado con copas delimitadas (ese tile).}}{15}{figure.caption.18}%
 \contentsline {figure}{\numberline {3.4}{\ignorespaces Distribución por especie antes (48) y después del empalme (38). Dominante 23 y Subdominante 15.}}{17}{figure.caption.19}%
 \contentsline {figure}{\numberline {3.5}{\ignorespaces Arquitectura del clasificador de nube cruda. Entrada $B\times 2048\times 6$, cuatro bloques lineales con normalización por capa, agrupamiento global y cabeza clasificador; a la derecha, el esquema de ajuste.}}{18}{figure.caption.21}%
-\contentsline {figure}{\numberline {3.6}{\ignorespaces Flujo de entrenamiento desde las asignaciones de fold hasta el reporte consolidado.}}{21}{figure.caption.23}%
-\contentsline {figure}{\numberline {3.7}{\ignorespaces Arquitectura del sistema completo con siete fases y expansión de la integración.}}{23}{figure.caption.25}%
-\contentsline {figure}{\numberline {3.8}{\ignorespaces Flujo de inferencia batch desde rasgos y modelo hasta entregables geoespaciales.}}{24}{figure.caption.26}%
-\contentsline {figure}{\numberline {3.9}{\ignorespaces Proyecto QGIS del INTA Yuto con los estilos de las dos categorías ecológicas sobre la ortofoto del predio.}}{27}{figure.caption.29}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces Flujo de entrenamiento desde las asignaciones de fold hasta el reporte consolidado.}}{22}{figure.caption.23}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces Arquitectura del sistema completo con siete fases y expansión de la integración.}}{24}{figure.caption.25}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces Flujo de inferencia batch desde rasgos y modelo hasta entregables geoespaciales.}}{25}{figure.caption.26}%
+\contentsline {figure}{\numberline {3.9}{\ignorespaces Proyecto QGIS del INTA Yuto con los estilos de las dos categorías ecológicas sobre la ortofoto del predio.}}{28}{figure.caption.29}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {4.1}{\ignorespaces Ubicación de los individuos de la prueba externa, con los cinco errores señalados.}}{36}{figure.caption.39}%
-\contentsline {figure}{\numberline {4.2}{\ignorespaces Individuos de la prueba externa según altura y área de copa, con los errores señalados.}}{37}{figure.caption.41}%
-\contentsline {figure}{\numberline {4.3}{\ignorespaces Tasa de error por intervalo de altura, con el tamaño muestral de cada intervalo.}}{38}{figure.caption.43}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Ubicación de los individuos de la prueba externa, con los cinco errores señalados.}}{38}{figure.caption.39}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Individuos de la prueba externa según altura y área de copa, con los errores señalados.}}{39}{figure.caption.41}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Tasa de error por intervalo de altura, con el tamaño muestral de cada intervalo.}}{40}{figure.caption.43}%
 \addvspace {10\p@ }
