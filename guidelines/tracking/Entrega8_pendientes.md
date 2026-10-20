@@ -23,7 +23,7 @@ la V6 (59 pág., 15 resaltados). Correcciones pedidas para la primera fecha de e
 | E12 | V6 p22 | "no dejar espacios vacíos; traer la sección 2.2 abajo de la tabla" | ya cumplido en la V7 | — |
 | E13 | V6 p26 | "poner la tabla en la parte superior de la página" | ya cumplido en la V7 | — |
 | E14 | V6 p28 | "evitar espacios en blanco" | **pendiente** | banda de 126pt al pie de la pág. 28 |
-| E15 | V6 p43 | "la tabla debe ir después de que se la menciona" | cerrado | Tabla 4.3 |
+| E15 | V6 p43 | "la tabla debe ir después de que se la menciona" | cerrado (20/10, auditoría) | Tabla 4.3: la mención "Las tablas 4.2 y 4.3" estaba **después** de su leyenda. **Estaba abierta y la auditoría la había dado por cerrada** |
 | E16 | V6 p45 | "No poner líneas divisorias ya que la plantilla no lo contempla" | cerrado | 8 `\midrule` interiores eliminados |
 | E17 | V6 p45 | "evitar espacios en blancos" | cerrado | `[!t]` en la Tabla 4.7 |
 | E18 | V6 p50 | "agrandar un poco la figura o la fuente, no se alcanza a leer" | cerrado | Fig. 4.3 de 0,62 a 0,88; **se aplicó el mismo criterio a la Fig. 4.2** (0,60 → 0,88), que tenía el mismo defecto |
@@ -46,7 +46,9 @@ Revisión completa del documento después de aplicar los 26 comentarios.
 |---|---|---|
 | A1 | **Hueco de 331 pt a mitad del Cap. 1** (pág. 18, el mayor del cuerpo): la Tabla 1.1 no entraba y la página quedaba con la mitad inferior vacía. Preexistente en la V7 | Se rebalancean las columnas de la Tabla 1.1 (1,9 / 2,4 / 2,6 / 2,3 / 3,5 cm) para que entre en la página. La tabla queda en la pág. 18 junto a §1.4 |
 | A2 | **Build que terminaba con exit 12** en todos los casos: la cabecera de la Tabla 4.7 había quedado con una llave desbalanceada, lo que rompía el entorno `table` y dejaba cinco labels del Cap. 4 apuntando al número de sección en vez del de su objeto | Caption restaurado. El build desde cero sale **exit 0** |
-| A3 | **Instrumentación de depuración** (`\G@refundefinedtrue` redefinido para imprimir un `@@TRIG`) que había quedado en el preámbulo de `memorianueva.tex` de la ronda anterior | Eliminada |
+| A3 | **La Tabla 4.8 citada después de su leyenda** (mismo defecto que la 4.3) | La mención "La tabla~\ref{tab:errores-confusion} admite una lectura..." estaba después de la tabla. Se mueve la mención al párrafo previo y el cierre pasa a "Esa matriz admite..." |
+| A4 | **El chequeo automático tenía un punto ciego** que dejó pasar las dos tablas: buscar "tabla 4.3" en el texto del PDF no encuentra la mención "Las tablas 4.2 y 4.3", porque la forma plural deja el número a medio camino de "tabla" | Se escribe `check_orden_ref.py`, que verifica sobre el fuente que el primer `\ref` de cada figura y tabla sea anterior a su `\label`. Se integra a `validate_all.sh` y al checklist. Los `\ref` a secciones no se controlan: una referencia cruzada a una sección posterior es normal |
+| A5 | **Instrumentación de depuración** (`\G@refundefinedtrue` redefinido para imprimir un `@@TRIG`) que había quedado en el preámbulo de `memorianueva.tex` de la ronda anterior | Eliminada |
 
 **Verificado sin cambios:** numeración de figuras y tablas sin huecos (16 figuras, 25 tablas); las 41 se mencionan antes o en la misma página que su leyenda; los índices cuadran con las páginas reales; las 87 referencias internas resuelven; las 15 citas están en el `.bbl`; los datos de la Tabla 4.12 suman las 59 etapas del grafo; los parámetros de la Tabla 3.3 coinciden con `params.yaml`; las ocho herramientas de la Tabla 3.6 existen y sus rutas por defecto coinciden con el código; las rutas citadas (`herramientas/qgis/estilos/`, `make_qgis_project.py`, `inspect_tree.py`) existen; los ocho anchos de figura fuera de la banda documentados en §17.2 coinciden con el documento; texto sin dobles espacios, sin espacios antes de la puntuación y sin anglicismos en la prosa.
 

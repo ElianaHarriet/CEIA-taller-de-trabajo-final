@@ -975,6 +975,7 @@ python3 guidelines/scripts/check_italica.py memoria/Chapters/Chapter2.tex
 | 4 | Decimales con coma | `check_decimales.py` | `5.0` en texto (permite `LAS 1.2`, literales `0.001`) |
 | 19 | Monoespaciado | `check_monoespaciado.py` | `\texttt{...}` sin `_` ni ruta, y genéricos con `\texttt{.las}` |
 | 17 | Figuras pegadas/proximidad | `check_figuras.py` | `end{figure}` seguido de `begin{figure}` sin `\ref` entre medio, `\ref` lejos |
+| 17, 26 | Figura o tabla citada después de aparecer | `check_orden_ref.py` | `\label` de figura o tabla cuya primera mención (`\ref`) está en una línea posterior |
 | 25 | Cap2 vs Cap3 | `check_cap2_cap3.py` | `tree_features`, `taxonomy.yaml`, `max_distance`, `hold-out`, `pliegue` en `Chapter2.tex` |
 | 27 | Tablas cabecera rota | `check_tablas.py` | `oprule`, `extbf` sin `\`, tabla que corta párrafo |
 | 10/29 | Intro sin citas | `check_intro_citas.py` | `(tabla \ref` en primeros 8 líneas de cada `\chapter` |
@@ -986,6 +987,8 @@ python3 guidelines/scripts/check_italica.py memoria/Chapters/Chapter2.tex
 | Todas | Caracteres corruptos | `check_caracteres.py` | ideogramas CJK, hiragana, katakana o hangul en el texto versionado. **Es el primer check del flujo**: si hay caracteres corruptos, todo lo demás es ruido. Un trabajo en castellano nunca los lleva; aparecen al pegar texto de otro idioma o al truncar una palabra en una edición automática, y son fáciles de no ver en un diff porque se leen como si fueran parte de la palabra |
 
 **Estos scripts están versionados** en `guidelines/scripts/`. Hasta el 02/10/2026 vivían en `guidelines/.tmp/`, que el patrón `.*/` del `.gitignore` excluía: un clon del repositorio no los contenía y las reglas de §31 y el flujo de §32 dependían de archivos que solo existían en la máquina donde se redactó. `validate_all.sh` se autolocaliza con `${BASH_SOURCE[0]}`, de modo que funciona desde cualquier directorio de trabajo.
+
+**Por qué el orden de la mención se controla sobre el fuente y no sobre el PDF (20/10/2026).** La regla de la cátedra —"la tabla debe ir después de que se la menciona en el texto"— no se puede verificar buscando el número en el texto extraído del PDF. La mención de la Tabla 4.3 era *"Las tablas 4.2 y 4.3 recogen..."*: la forma plural y la lista dejan el 4.3 a medio camino de "tabla", así que ningún patrón del PDF la encuentra. Con ese punto ciego, la Tabla 4.3 y la Tabla 4.8 quedaron citadas **después** de su leyenda y pasaron inadvertidas en una auditoría completa. La única comprobación fiable es sobre el fuente: para cada `\label` de figura o tabla, la posición de su primer `\ref` tiene que ser anterior. Eso es lo que hace `check_orden_ref.py`.
 
 **Alcance de la validación (02/10/2026).** `validate_all.sh` pasó a cubrir los cuatro capítulos del cuerpo. Antes, `check_italica`, `check_monoespaciado`, `check_decimales`, `check_tablas`, `check_figuras` y `check_parrafos` solo recibían `Chapter1.tex` y `Chapter2.tex`, y `check_subseccion` solo llegaba a `Chapter3.tex`: una violación en el Cap. 3 o en el Cap. 4 pasaba inadvertida.
 
@@ -1145,7 +1148,7 @@ La cátedra devolvió dos annotaciones: la V7 (64 pág., 11 resaltados) y la V6 
 | E12 | V6 p22 | "no dejar espacios vacíos. subir esta tabla y traer la sección 2.2 acá" | ya cumplido en la V7: la Tabla 2.1 abre la pág. 8 y §2.2 sigue abajo |
 | E13 | V6 p26 | "poner la tabla en la parte superior de la página" | la Tabla 2.3 ya no queda sola en una página centrada |
 | E14 | V6 p28 | "evitar espacios en blanco" | **pendiente**: banda de 126pt al pie de la pág. 14, estructural (dos figuras de 350 y 280pt que no entran) |
-| E15 | V6 p43 | "la tabla debe ir después de que se la menciona" | la Tabla 4.3 se menciona antes de aparecer |
+| E15 | V6 p43 | "la tabla debe ir después de que se la menciona" | **estaba abierta**: la Tabla 4.3 se citaba después de su leyenda. Corregida el 20/10 |
 | E16 | V6 p45 | "No poner líneas divisorias ya que la plantilla no lo contempla" | 8 `\midrule` interiores eliminados; regla nueva en §22 |
 | E17 | V6 p45 | "evitar espacios en blancos" | cerrado con `[!t]` en la Tabla 4.7 |
 | E18 | V6 p50 | "agrandar un poco la figura o la fuente, porque no se alcanza a leer" | Fig. 4.3 de 0,62 a 0,88; se aplicó el mismo criterio a la 4.2 (§17.2) |
