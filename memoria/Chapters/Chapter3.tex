@@ -200,7 +200,7 @@ La razón por la que la rama quedó en la familia PointNet no es de implementaci
 
 El recurso habitual para compensar la escasez de muestras, el aumento de datos, no estaba disponible por la misma razón: la integridad espacial que exige la partición de validación lo impide (sección~\ref{sec:pipeline}). Sumar capacidad a un conjunto que no crece no compensa.
 
-El resultado medido en la rama lo confirma. El mejor macro-F1 de la familia PointNet en spatial cross-validation es de 0,593, por debajo del 0,705 de Random Forest sobre los mismos rasgos por árbol (capítulo~\ref{Chapter4}). Es decir, en este sitio la versión simple de la familia tampoco supera a los modelos tabulares. Si el punto de partida no alcanza para que la nube cruda aporte señal, la variante más rica, que exige más datos y no aporta más información, es todavía menos justificable.
+El resultado medido en la rama lo confirma. En la misma spatial cross-validation, el macro-F1 de la familia PointNet es de 0,567, por debajo del 0,705 de Random Forest sobre los mismos rasgos por árbol (capítulo~\ref{Chapter4}). Es decir, en este sitio la versión simple de la familia tampoco supera a los modelos tabulares. Si el punto de partida no alcanza para que la nube cruda aporte señal, la variante más rica, que exige más datos y no aporta más información, es todavía menos justificable.
 
 La rama de nube de puntos queda por ello como un experimento de la familia PointNet, reportado con su cifra propia y sin pretender competir con los modelos tabulares; la comparación que el plan de evaluación buscaba se cumple igualmente, porque la rama aporta la evidencia de que con 38 individuos etiquetados la nube cruda no contiene señal que los rasgos por árbol no registren ya. Implementar la variante jerárquica completa queda como línea de trabajo futura, condicionada a más individuos etiquetados y a más sitios.
 
@@ -284,7 +284,7 @@ PointNet++ & learning\_rate\allowbreak, weight\_decay, dropout, batch\_size, n\_
 
 \FloatBarrier
 
-El ajuste de PointNet++ se realizó con 12 ensayos de 60 épocas en GPU mediante \texttt{tune\_pointnet.slurm} en Mendieta (\texttt{unc/tune\_pointnet.slurm:25}), fuera del pipeline de DVC. La configuración ganadora para grupo ecológico alcanzó macro-F1 de 0,593 en validación cruzada (tasa de aprendizaje 0,00015, 1024 puntos, canales 32 64 128 y sin RGB, \texttt{unc/train\_pointnet.slurm:15}).
+El ajuste de PointNet++ se realizó con 12 ensayos de 60 épocas en GPU mediante \texttt{tune\_pointnet.slurm} en Mendieta (\texttt{unc/tune\_pointnet.slurm:25}), fuera del pipeline de DVC. La configuración ganadora para grupo ecológico alcanzó macro-F1 de 0,593 en la validación cruzada del propio ajuste (tasa de aprendizaje 0,00015, 1024 puntos, canales 32 64 128 y sin RGB, \texttt{unc/train\_pointnet.slurm:15}). Esa cifra corresponde al ajuste por búsqueda y no a la evaluación final de la rama, que se reporta en el capítulo~\ref{Chapter4}.
 
 \FloatBarrier
 \subsection{Regularización y criterio de selección}
