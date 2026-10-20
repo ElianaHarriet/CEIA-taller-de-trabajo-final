@@ -44,17 +44,23 @@ def objetos(path):
         limpia = re.sub(r"(?<!\\)%.*$", "", raw)
         lines.append(limpia)
     out = []
+    out_ambos = []
     dentro = False
+    prof = 0
     for i, linea in enumerate(lines, 1):
         m = ENV.search(linea)
         if m:
             dentro = True
+            prof = 0
+        prof += linea.count("{") - linea.count("}")
         lm = LABEL.search(linea)
         if dentro and lm:
             out.append((lm.group(1), i))
         if "\\end{figure}" in linea or "\\end{table}" in linea:
             dentro = False
-    return out, lines
+            out_ambos.append((out[-1][0] if out else "?", i, prof))
+            prof = 0
+    return out, lines, out_ambos
 
 
 def main():
@@ -64,7 +70,7 @@ def main():
         p = pathlib.Path(f)
         if not p.exists():
             continue
-        objs, lines = objetos(f)
+        objs, lines, objs_ambos = objetos(f)
         if not objs:
             continue
         # primer \ref de cada etiqueta, en todo el documento
@@ -76,6 +82,12 @@ def main():
                     if k and k not in refs:
                         refs[k] = i
         issues = []
+        # control de llaves: una llave de mas cierra el entorno antes de tiempo.
+        # Es el bug que rompio la Tabla 4.12 (su \label quedo fuera del flotante
+        # y capture el numero de la subseccion en vez de el de la tabla).
+        for etiqueta, linea_lab, prof in objs_ambos:
+            if prof != 0:
+                issues.append((linea_lab, f"LLAVES DESBALANCEADAS: el entorno de {etiqueta} se cierra con la profundidad {prof} (una llave de mas o de menos)"))
         for etiqueta, linea_lab in objs:
             if etiqueta not in refs:
                 issues.append((linea_lab, f"SIN MENCIÓN §17: no hay ningún \\ref{{{etiqueta}}} en el documento"))

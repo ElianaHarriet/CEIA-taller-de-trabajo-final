@@ -7,7 +7,8 @@ Marcar antes de `git push` o `latexmk -pdf`:
 - [ ] `bash guidelines/scripts/validate_all.sh` → 0 errores
 - [ ] `python3 guidelines/scripts/check_rendered.py` → figuras y tablas en su subsección
 - [ ] `python3 guidelines/scripts/check_subseccion.py memoria/Chapters/Chapter*.tex` → TODO OK
-- [ ] `python3 guidelines/scripts/check_orden_ref.py memoria/Chapters/Chapter*.tex` → toda figura y tabla se menciona antes de aparecer
+- [ ] `python3 guidelines/scripts/check_orden_ref.py memoria/Chapters/Chapter*.tex` → toda figura y tabla se menciona antes de aparecer, sin llaves desbalanceadas
+- [ ] `python3 guidelines/scripts/check_orden_render.py memoria/memorianueva.pdf` → lo mismo, sobre el PDF renderizado (después de compilar)
 - [ ] `python3 guidelines/scripts/check_caracteres.py` → sin ideogramas ni alfabetos CJK
 - [ ] `python3 guidelines/scripts/parrafos_largos.py` → ningún párrafo de más de 10 líneas
 - [ ] Compila: `cd memoria && latexmk -pdf memorianueva.tex` sin Overfull >10pt y sin `??`
