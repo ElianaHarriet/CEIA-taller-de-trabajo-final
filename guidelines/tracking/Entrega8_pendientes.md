@@ -1,0 +1,68 @@
+# Entrega 8 — correcciones de la V6 y la V7
+
+**Origen:** devolución de María Carina Roldán (20/10/2026) sobre la V7 (64 pág., 11 resaltados) y
+la V6 (59 pág., 15 resaltados). Correcciones pedidas para la primera fecha de entrega de TTFB
+(el formulario de TTFB es otro, no el de TTFA). El taller queda aprobado.
+
+**Rama:** `entrega8` (desde `main` en `f195108`).
+**Documento:** 62 páginas (la V7 tenía 64).
+
+| ID | Origen | Corrección | Estado | Dónde |
+|---|---|---|---|---|
+| E1 | V7 p27 | "no repetir pipeline tan seguido" | cerrado | §3.1: 3 apariciones → 1 |
+| E2 | V7 p30 | "no es necesaria la aclaración" | cerrado | §3.1.5: se quitó "(sección 3.1)" |
+| E3 | V7 p31 | "esta oración no se entiende. revisar." | cerrado | §3.2.1: reescrita |
+| E4 | V7 p32 | "faltan varias tildes: máximo, optimización, entropía" | cerrado | `fig3_4_arquitectura.dot` regenerada |
+| E5 | V7 p33 | "65 535," | cerrado | `65\,535` |
+| E6 | V7 p34 | "evitar los espacios en blanco" | cerrado | banda de 148pt eliminada con `[!t]` |
+| E7 | V7 p36 | "minúscula" | cerrado | "valores explorados" |
+| E8 | V7 p38 | "tilde" | cerrado | "más adelante" |
+| E9 | V7 p40 | "revisar para que no quede pegado" | cerrado | Tabla 3.6: columnas 5,25/4,90/3,05 |
+| E10 | V7 p40 | "punto final (aplica a toda la columna)" | cerrado | Tabla 3.6: las 8 celdas de "Propósito" |
+| E11 | V7 p45 | "no olvidar las correcciones pendientes de la V6" | cerrado | los 15 de la V6, aplicados |
+| E12 | V6 p22 | "no dejar espacios vacíos; traer la sección 2.2 abajo de la tabla" | ya cumplido en la V7 | — |
+| E13 | V6 p26 | "poner la tabla en la parte superior de la página" | ya cumplido en la V7 | — |
+| E14 | V6 p28 | "evitar espacios en blanco" | **pendiente** | banda de 126pt al pie de la pág. 28 |
+| E15 | V6 p43 | "la tabla debe ir después de que se la menciona" | cerrado | Tabla 4.3 |
+| E16 | V6 p45 | "No poner líneas divisorias ya que la plantilla no lo contempla" | cerrado | 8 `\midrule` interiores eliminados |
+| E17 | V6 p45 | "evitar espacios en blancos" | cerrado | `[!t]` en la Tabla 4.7 |
+| E18 | V6 p50 | "agrandar un poco la figura o la fuente, no se alcanza a leer" | cerrado | Fig. 4.3 de 0,62 a 0,88; **se aplicó el mismo criterio a la Fig. 4.2** (0,60 → 0,88), que tenía el mismo defecto |
+| E19 | V6 p53 | "la tabla tiene que aparecer después de que se la menciona" | ya cumplido en la V7 | — |
+| E20 | V6 p54 | "bibliotecas" | cerrado | "librerías" → "bibliotecas" |
+| E21 | V6 p54 | "corregir" | ya cumplido en la V7 | "operates" → "operan" |
+| E22 | V6 p54 | "'con las bibliotecas' o 'usando las bibliotecas'" | cerrado | "a través de" → "usando las" |
+| E23 | V6 p55 | "corregir" | ya cumplido en la V7 | "co-lectados" → "recogidos" |
+| E24 | V6 p56 | "acá hay una fila en blanco que sobra" | cerrado | `\` suelto al final del Cap. 4, eliminado |
+| E25 | V6 p56 | "sin coma" | cerrado | "el código, y" → "el código y" |
+| E26 | V6 p56 | "sin coma" | ya cumplido en la V7 | "gobernanza, y" (§4.4.6 eliminada en la V7) |
+
+## Pendientes
+
+| ID | Pendiente | Por qué | Acción sugerida |
+|---|---|---|---|
+| P1 | **§4.4.6 "Requisitos de despliegue en el INTA" y su Tabla 4.16** | La V7 las eliminó para bajar el Cap. 4 de 16 a 15 páginas. La cátedra no lo pidió y 3 de sus comentarios de la V6 estaban dentro de esa subsección | Decidir si se recuperan. El Cap. 3 bajó a 16 páginas (de 17), así que hay margen: recuperar §4.4.6 lleva el Cap. 4 a 16, fuera del rango 10-15. Alternativa: recuperar el contenido como prosa dentro de §4.4.5, sin tabla |
+| P2 | **Banda blanca de 126pt al pie de la pág. 28** | Es estructural: las Figs. 3.2 y 3.3 miden 350pt y 280pt y no entran en los 126pt que quedan. La alternativa (dejar que el texto de §3.1.3 fluyera) movía las figuras de subsección, que `check_rendered.py` detecta | Dejarlo, o acceptar que el Cap. 3 tenga una página con el último tercio en blanco |
+| P3 | **Regenerar las Figs. 4.2 y 4.3 con el lienzo angosto** | El generador `memoria/Figures/fig4_error_figures.py` usa `figsize=(6, ...)` a 180 dpi. Angostando el lienzo a 4,2 pulgadas y subiendo la fuente a 10,5, la letra final sube a ~8,4 pt **sin ocupar más página** | Requiere `data/06_reporting/error_analysis/error_report.json` del pipeline y `seaborn`, que no están en el repositorio. Con esos datos, el cambio es de dos números en el generador |
+| P4 | **F1 — Nombres de los jurados** | La portada dice "Jurado 1/2/3 (a definir)" | Completar antes de la entrega |
+| P5 | **F2 — Fecha de la portada** | Dice "diciembre de 2026" | Confirmar con la cátedra |
+
+## Cambios de guidelines que salieron de esta ronda
+
+- **§22 y §27**: regla nueva de líneas divisorias — solo las tres de la plantilla, ninguna entre filas de datos.
+- **§30**: la coma antes de "y" queda acotada a enumeraciones de tres o más elementos, con los dos contraejemplos de la cátedra.
+- **§17.2**: se reescribe el criterio de especificador de flotante y se documenta `[!t]`. Se listan las ocho figuras fuera de la banda de ancho con su motivo.
+- **§8, §28 y §11**: el límite de párrafo queda unificado en 10 líneas (antes había cuatro números distintos). `parrafos_largos.py` pasa a usar 10.
+- **§33** (nuevo): registro de los 26 comentarios y de las tres lecciones.
+- **`CHECKLIST.md`**: reescrito. Estaba desactualizado en tres cosas (`\textsc{}`, "PDF 33p aprox" y el criterio de párrafos) y no tenía la regla de líneas divisorias.
+
+## Estado de validación
+
+```
+build desde cero   exit 0 · 0 errores · 0 "??" · 0 Overfull en tablas
+validate_all.sh    ✅ VALIDACIÓN OK
+check_rendered.py  ✅
+check_subseccion   ✅ TODO OK
+check_caracteres   ✅
+párrafos >10 líneas: 0
+62 páginas | Cap. 1 = 5 | Cap. 2 = 5 | Cap. 3 = 16 | Cap. 4 = 15
+```
