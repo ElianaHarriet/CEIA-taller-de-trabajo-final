@@ -1,7 +1,7 @@
 // Fig. 3.5 - Arquitectura del clasificador de nube cruda (Capítulo 3.2)
 // Fuentes: steps/09_pointnet/model.py (bloques _MLPBlock, agrupamiento global,
 // cabeza clasificador) y params.yaml (hidden_channels, dropout, weight_decay).
-// El detalle bloque por bloque esta en la Tabla 3.3; aqui solo el flujo.
+// El detalle bloque por bloque está en la Tabla 3.3; aquí solo el flujo.
 // Regenerar: dot -Tpdf fig3_4_arquitectura.dot -o fig3_4_arquitectura.pdf
 //            dot -Tpng fig3_4_arquitectura.dot -o fig3_4_arquitectura.png
 // Estilo tomado de fig3_6_sistema.dot (no modificar ese: es la referencia).
@@ -20,15 +20,15 @@ digraph arquitectura_pointnet {
     ent  [fillcolor="#e6f0fb", color="#1a5fb4",
           label="Entrada\nB x 2048 x 6\nxyz + RGB"];
     bloq [fillcolor="#cfe3fa", color="#1a5fb4",
-          label="Cuatro bloques lineales\n6 -> 32 -> 64 -> 128 -> 256\nlineal + norm. por capa + ReLU"];
+          label="Cuatro bloques lineales\n6 → 32 → 64 → 128 → 256\nlineal + norm. por capa + ReLU"];
     pool [fillcolor="#a9cdf5", color="#1a5fb4",
-          label="Agrupamiento global\nmaximo por canal\n2048 puntos -> 256"];
+          label="Agrupamiento global\nmáximo por canal\n2048 puntos → 256"];
     clf  [fillcolor="#a9cdf5", color="#1a5fb4",
-          label="Cabeza clasificador\n256 -> 128 -> 2/5\ndropout 0,7"];
+          label="Cabeza clasificador\n256 → 128 → 2/5\ndropout 0,7"];
     out  [fillcolor="#7fb3ef", color="#1a5fb4",
           label="Logits\n2 grupos\n5 especies"];
     opt  [fillcolor="#f5e6a3", color="#b5830a",
-          label="Optimizacion\nEntropia cruzada\nponderada por clase"];
+          label="Optimización\nEntropía cruzada\nponderada por clase"];
     corte [fillcolor="#f5e6a3", color="#b5830a",
           label="Corte temprano\nEarlyStopping\npaciencia 10"];
 
@@ -38,7 +38,7 @@ digraph arquitectura_pointnet {
     clf -> out;
 
     // Las dos cajas amarillas no son etapas de la red: encuadran el ajuste del
-    // entrenamiento. Punteeadas, para que no se lean como capas.
+    // entrenamiento. Punteadas, para que no se lean como capas.
     { rank=same; pool; opt; corte; }
     opt  -> clf [style=dashed, color="#b5830a"];
     corte -> clf [style=dashed, color="#b5830a"];

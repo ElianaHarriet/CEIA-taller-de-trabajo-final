@@ -64,7 +64,7 @@ LightGBM & 0,386 & 0,026 & 0,500 & 0,400 \\
 
 El desempeño del XGBoost requiere una precisión, porque el ajuste de hiperparámetros modifica la comparación. El valor de 0,576 de la tabla corresponde a la configuración por defecto; con la configuración seleccionada por la búsqueda descrita en la sección~\ref{sec:entrenamiento}, ese modelo alcanza 0,636. La distancia con Random Forest se reduce de 0,129 a 0,069, y aun así el modelo canónico del sistema es Random Forest.
 
-LightGBM y PointNet++ se comportan de manera distinta en la prueba de la franja norte. Ambos asignan la etiqueta dominante a la totalidad de los 12 individuos de prueba, con lo que su exactitud balanceada cae a 0,500 y el F1 de la clase subdominante se anula. La tabla~\ref{tab:grupo-confusion} muestra el conteo de aciertos y errores del modelo canónico en los dos escenarios evaluados.
+LightGBM y PointNet++ se comportan de manera distinta en la prueba de la franja norte. Ambos asignan la etiqueta dominante a la totalidad de los 12 individuos de prueba, con lo que su exactitud balanceada cae a 0,500 y el F1 de la clase subdominante se anula. Las tablas~\ref{tab:grupo-confusion} y \ref{tab:grupo-confusion-norte} recogen el conteo de aciertos y errores del modelo canónico en los dos escenarios evaluados: la matriz agregada sobre los tres folds y la de la franja norte reservada como hold-out externo.
 
 \begin{table}[H]
 \centering
@@ -95,8 +95,6 @@ Subdominante & 0 & 4 \\
 \bottomrule
 \end{tabular}
 \end{table}
-
-Las tablas~\ref{tab:grupo-confusion} y \ref{tab:grupo-confusion-norte} recogen la matriz de confusión agregada sobre los tres folds y su restricción a la franja norte, respectivamente.
 
 En la validación cruzada, de los 23 individuos dominantes se recuperan 14 y nueve pasan al subdominante, mientras que el error inverso es mucho menor, con 2 de 15 casos. En la prueba de la franja norte el desequilibrio se acentúa: la precisión de la clase dominante es 1,000 pero su exhaustividad baja a 0,375, es decir el modelo recupera tres de ocho individuos y asigna los cinco restantes al subdominante. Ninguno de los cuatro subdominantes fue clasificado como dominante. El modelo resulta por ello conservador con la clase dominante y rechaza de manera sistemática a los individuos que la superan.
 
@@ -161,7 +159,6 @@ El nivel de especie se evaluó con las cinco clases del inventario de campo: 22 
 \midrule
 Promedio (macro-F1) & 38 & 0,544 & 0,452 & 0,086 \\
 Desvío entre folds & & 0,059 & 0,152 & 0,122 \\
-\midrule
 SCLO & 22 & 0,86 & 0,82 & 0,26 \\
 CAPA & 9 & 0,65 & 0,64 & 0,00 \\
 ASQU & 5 & 0,30 & 0,13 & 0,00 \\
@@ -195,6 +192,7 @@ SCLO & 0 & 1 & 0 & 0 & 7 \\
 \end{tabular}
 \end{table}
 
+\FloatBarrier
 \subsection{Aporte de la información espectral}
 \label{subsec:rgb}
 
@@ -221,7 +219,7 @@ El desempeño del modelo canónico no se resume en una cifra. La sección~\ref{s
 \subsection{Dirección del error}
 \label{subsec:direccion-error}
 
-La matriz de confusión de la prueba externa muestra un error claramente asimétrico. De los 12 individuos evaluados, siete reciben la etiqueta correcta y cinco son erróneos. Los cinco errores tienen una sola dirección: los cinco individuos que pertenecen en verdad al grupo dominante son asignados al subdominante. En sentido contrario no ocurre ninguno, porque ningún individuo verdadero del subdominante es clasificado como dominante. La exactitud de la prueba es de 0,583.
+La tabla~\ref{tab:errores-confusion}, con la matriz de confusión de la prueba externa, muestra un error claramente asimétrico. De los 12 individuos evaluados, siete reciben la etiqueta correcta y cinco son erróneos. Los cinco errores tienen una sola dirección: los cinco individuos que pertenecen en verdad al grupo dominante son asignados al subdominante. En sentido contrario no ocurre ninguno, porque ningún individuo verdadero del subdominante es clasificado como dominante. La exactitud de la prueba es de 0,583.
 
 \begin{table}[H]
 \centering
@@ -234,15 +232,13 @@ La matriz de confusión de la prueba externa muestra un error claramente asimét
 \midrule
 Dominante & 3 & 5 & 8 \\
 Subdominante & 0 & 4 & 4 \\
-\midrule
 Total & 3 & 9 & 12 \\
-\midrule
 Errores & & 5 & \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-La tabla~\ref{tab:errores-confusion} admite una lectura en términos de dos tasas de error que son complementarias. Cinco de los ocho individuos verdaderos del grupo dominante se clasifican mal, lo que constituye un falso positivo del subdominante. Ninguno de los cuatro individuos verdaderos del subdominante se clasifica mal. El modelo opera, en esta prueba, con un sesgo hacia el subdominante: reconoce menos de la mitad de los dominantes y conserva la totalidad de los subdominantes.
+Esa matriz admite una lectura en términos de dos tasas de error que son complementarias. Cinco de los ocho individuos verdaderos del grupo dominante se clasifican mal, lo que constituye un falso positivo del subdominante. Ninguno de los cuatro individuos verdaderos del subdominante se clasifica mal. El modelo opera, en esta prueba, con un sesgo hacia el subdominante: reconoce menos de la mitad de los dominantes y conserva la totalidad de los subdominantes.
 
 Ese sesgo no es una propiedad del modelo sino de la franja evaluada. La tabla~\ref{tab:errores-folds} repite el conteo sobre los 38 individuos de la validación cruzada, y allí el error aparece en las dos direcciones: nueve casos de dominante a subdominante y solo dos a la inversa. La asiduidad del error en un solo sentido es propia de las franjas sur y norte, que no registran ningún subdominante clasificado como dominante, mientras que la franja centro se comporta al revés y concentra los dos errores de dirección opuesta.
 
@@ -259,7 +255,6 @@ Ese sesgo no es una propiedad del modelo sino de la franja evaluada. La tabla~\r
 Sur & 13 & 4 & 0 & 4 & 30,8\,\% \\
 Centro & 13 & 0 & 2 & 2 & 15,4\,\% \\
 Norte & 12 & 5 & 0 & 5 & 41,7\,\% \\
-\midrule
 Total & 38 & 9 & 2 & 11 & 28,9\,\% \\
 \bottomrule
 \end{tabular}
@@ -296,7 +291,6 @@ $(4,4)$ & 6 & 2 \\
 $(5,0)$ & 2 & 2 \\
 $(5,1)$ & 6 & 1 \\
 $(5,2)$ & 4 & 1 \\
-\midrule
 Total & 38 & 11 \\
 \bottomrule
 \end{tabular}
@@ -313,7 +307,7 @@ El estrato más informativo es el de la altura. La figura~\ref{fig:error-altura}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.6\textwidth]{Figures/fig4_2_error_altura_area.png}
+    \includegraphics[width=0.88\textwidth]{Figures/fig4_2_error_altura_area.png}
     \caption{Individuos de la prueba externa según altura y área de copa, con los errores señalados.}
     \label{fig:error-altura}
 \end{figure}
@@ -332,7 +326,6 @@ La tabla~\ref{tab:errores-estratificacion} agrupa los resultados por altura y po
 Altura (m) & $(12,15]$ & 3 & 0 & 0\,\% \\
  & $(15,20]$ & 8 & 5 & 62,5\,\% \\
  & $(20,50]$ & 1 & 0 & 0\,\% \\
-\midrule
 Densidad (pts/m$^2$) & $(150,220]$ & 9 & 4 & 44,4\,\% \\
  & $(220,300]$ & 3 & 1 & 33,3\,\% \\
 \bottomrule
@@ -348,7 +341,7 @@ La figura~\ref{fig:error-estratos} resume la tasa de error por intervalo de altu
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.62\textwidth]{Figures/fig4_3_error_estratos.png}
+    \includegraphics[width=0.88\textwidth]{Figures/fig4_3_error_estratos.png}
     \caption{Tasa de error por intervalo de altura, con el tamaño muestral de cada intervalo.}
     \label{fig:error-estratos}
 \end{figure}
@@ -404,7 +397,7 @@ El pipeline se declara como un grafo de 59 etapas definido en \texttt{dvc.yaml},
 \setlength{\tabcolsep}{2pt}
 \caption{Etapas del pipeline por módulo.}
 \label{tab:etapas}
-\begin{tabular}{>{\raggedright\arraybackslash}p{4.0cm} >{\centering\arraybackslash}p{1.0cm} >{\raggedright\arraybackslash}p{7.9cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.0cm} >{\centering\arraybackslash}p{1.3cm} >{\raggedright\arraybackslash}p{7.6cm}}
 \toprule
 \textbf{Módulo} & \textbf{Etapas} & \textbf{Función} \\
 \midrule
@@ -418,7 +411,6 @@ Extracción de variables & 2 & Variables estructurales y espectrales. \\
 Modelado & 30 & Entrenamiento, ajuste y predicción. \\
 PointNet++ & 9 & Entrenamiento y evaluación sobre nube cruda. \\
 Otras & 2 & Limpieza y barrido de parámetros. \\
-\midrule
 Total & 59 & \\
 \bottomrule
 \end{tabular}
@@ -426,6 +418,7 @@ Total & 59 & \\
 
 La tabla~\ref{tab:etapas} refleja una propiedad de diseño relevante para la verificación: el modelo se recorre en dos ramas independientes, la tabular en CPU y la de PointNet++ en GPU. La granularidad de 59 etapas permite reejecutar una sola etapa cuando su entrada cambia, porque el grafo resuelve por hash el contenido de cada archivo intermedio. Es la propiedad que hace que la reproducibilidad sea declarativa y no dependa de una secuencia manual de comandos.
 
+\FloatBarrier
 \subsection{Cubierta de verificación automática}
 \label{subsec:cobertura}
 
@@ -454,7 +447,7 @@ La suite emplea marcadores obligatorios, de manera que la Slow suite no puede de
 \subsection{Entorno de ejecución y dependencias}
 \label{subsec:entorno}
 
-El proyecto declara Python 3.11 o superior y se instala con el gestor \texttt{uv}. No requiere ningún servicio externo: no hay contenedores, configuración de base de datos, servicios de teselado ni credenciales de API. El acceso geoespacial se resuelve mediante GDAL a través de las bibliotecas \texttt{rasterio} y \texttt{pyogrio}, que operan como librerías locales y no como servicios que deban administrarse. Esto reduce la dependencia de infraestructura y la superficie de despliegue.
+El proyecto declara Python 3.11 o superior y se instala con el gestor \texttt{uv}. No requiere ningún servicio externo: no hay contenedores, configuración de base de datos, servicios de teselado ni credenciales de API. El acceso geoespacial se resuelve mediante GDAL usando las bibliotecas \texttt{rasterio} y \texttt{pyogrio}, que operan en local y no como servicios que deban administrarse. Esto reduce la dependencia de infraestructura y la superficie de despliegue.
 
 El sistema operativo de referencia todavía no está declarado como requisito en el repositorio, aunque el desarrollo se realizó sobre macOS y el cálculo de PointNet++ sobre Linux en el clúster Mendieta. El efecto de la omisión es acotado, porque el pipeline y sus dependencias ya se ejecutaron en ambos sistemas sin adaptaciones. El proyecto QGIS que acompaña a los entregables requiere QGIS 3.44 o superior, versión que se declara de manera consistente en la documentación del repositorio.
 
@@ -476,7 +469,6 @@ El pipeline opera sobre 20 GB de datos, distribuidos entre la nube cruda, los pr
 \texttt{02\_external} & 76 KB & Capas de referencia externas. \\
 \texttt{04\_features} & 11 GB & Variables por árbol, etapa más voluminosa. \\
 \texttt{06\_reporting} & 3,3 GB & Métricas, entregables y análisis. \\
-\midrule
 Total & 20 GB & \\
 \bottomrule
 \end{tabular}
@@ -516,4 +508,13 @@ La medición directa por etapas es parcial y se usa aquí solo para la memoria. 
 
 El entrenamiento de PointNet++ sí cuenta con registros de duración por fold, recogidos en tres ejecuciones sobre 34 a 38 entradas etiquetadas con early stopping entre la época novena y la decimoséptima. Son tiempos de modelado, no de inferencia, y no incluyen la extracción de variables ni la segmentación. Un cuarto registro no es utilizable: acumula ejecuciones intercaladas a lo largo de cuatro días y sus marcas de tiempo no admiten un cálculo de duración por fold.
 
-\
+\subsection{Requisitos de despliegue en el INTA}
+\label{subsec:despliegue}
+
+El alcance del trabajo es deliberado: se entrega el sistema como código reproducible y verificado, no su puesta en marcha. Esa frontera tiene dos componentes verificables. El primero es el de los recursos de cómputo que necesitará la institución receptora; el segundo, el de la gestión de los datos del predio. Ninguno de los dos queda determinado por el código y conviene enunciarlos con precisión antes que estimarlos.
+
+El primer componente de la frontera queda establecido. El mínimo medido con el valor documentado es el siguiente: ocho gigabytes de memoria del sistema en el pico de una etapa, veinte gigabytes de espacio en disco para el árbol de datos completo, y un procesador para las ramas tabular y geoespacial. El pico de memoria registrado alcanza 6406 MB en una sola etapa y, como no se midió el consumo acumulado entre etapas, la cifra funciona como suelo y no como techo; los ocho gigabytes son el mínimo que la documentación del proyecto fija para planificar. El tiempo es el recurso menos determinado de los tres: la ejecución incremental documentada en el repositorio es de 30 a 90 minutos, y el ajuste de hiperparámetros con la búsqueda de 50 ensayos lleva el total a varias horas.
+
+El requisito de CPU vale para la ejecución sin PointNet++, es decir para las ramas tabular y geoespacial. La rama de PointNet++ sobre nube cruda es la excepción y requiere una GPU: en este trabajo se entrenó sobre una NVIDIA A30 de 24\,GB, en la infraestructura descrita en la sección~\ref{subsec:infraestructura}. Ese hardware no es un requisito para la institución receptora, que puede resolver esa rama con cualquier GPU con memoria suficiente, o dejarla fuera si acepta el resultado en borrador del nivel de especie.
+
+Lo que sí puede establecerse es el segundo componente de la frontera. El acceso a los datos crudos del predio, su licencia de uso y el permiso de publicación de resultados en formatos abiertos son decisiones de la institución y no del código. La documentación del repositorio ya establece estas condiciones en su sección de gobernanza y esta sección las ratifica como parte del alcance de despliegue.

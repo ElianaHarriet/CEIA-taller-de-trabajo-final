@@ -10,22 +10,22 @@
 \contentsline {table}{\numberline {3.2}{\ignorespaces Modelos tabulares de referencia e hiperparámetros.}}{18}{table.caption.20}%
 \contentsline {table}{\numberline {3.3}{\ignorespaces Capas y regularización del clasificador de nube cruda. Los anchos de canal son configurables y se muestran los valores declarados en \texttt {params.yaml}.}}{21}{table.caption.22}%
 \contentsline {table}{\numberline {3.4}{\ignorespaces Espacios de búsqueda de Optuna para modelos tabulares y PointNet++.}}{23}{table.caption.24}%
-\contentsline {table}{\numberline {3.5}{\ignorespaces Ejemplo de predicciones por árbol con valores ilustrativos redondeados.}}{26}{table.caption.27}%
+\contentsline {table}{\numberline {3.5}{\ignorespaces Ejemplo de predicciones por árbol con valores ilustrativos redondeados.}}{25}{table.caption.27}%
 \contentsline {table}{\numberline {3.6}{\ignorespaces Herramientas de línea de comandos para el usuario final, con la ruta de entrada por defecto.}}{26}{table.caption.28}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {4.1}{\ignorespaces Desempeño en el nivel de grupo ecológico.}}{33}{table.caption.30}%
-\contentsline {table}{\numberline {4.2}{\ignorespaces Matriz de confusión del modelo canónico en el nivel de grupo ecológico, agregada sobre los tres folds.}}{33}{table.caption.31}%
-\contentsline {table}{\numberline {4.3}{\ignorespaces Misma matriz de confusión sobre la franja norte, que fue reservada como hold-out externo.}}{33}{table.caption.32}%
-\contentsline {table}{\numberline {4.4}{\ignorespaces Desempeño por fold del modelo canónico en el nivel de grupo ecológico, con su promedio.}}{34}{table.caption.33}%
-\contentsline {table}{\numberline {4.5}{\ignorespaces macro-F1 del modelo canónico para cuatro semillas de inicialización, con su promedio y su desvío.}}{34}{table.caption.34}%
-\contentsline {table}{\numberline {4.6}{\ignorespaces Desempeño en el nivel de especie: macro-F1 promedio, su desvío entre folds y el F1 de cada clase.}}{35}{table.caption.35}%
-\contentsline {table}{\numberline {4.7}{\ignorespaces Conteo de individuos en la prueba de la franja norte para el modelo canónico. Las filas indican la especie verdadera y las columnas la asignada.}}{36}{table.caption.36}%
-\contentsline {table}{\numberline {4.8}{\ignorespaces Conteo de individuos en la prueba externa del nivel de grupo ecológico. Las filas indican la clase verdadera y las columnas la asignada.}}{37}{table.caption.37}%
-\contentsline {table}{\numberline {4.9}{\ignorespaces Errores de la validación cruzada por franja, con el sentido de la clase verdadera a la asignada y la tasa sobre los individuos de cada franja.}}{38}{table.caption.38}%
-\contentsline {table}{\numberline {4.10}{\ignorespaces Individuos y errores de la validación cruzada por tesela de segmentación, sobre los 38 etiquetados.}}{39}{table.caption.40}%
-\contentsline {table}{\numberline {4.11}{\ignorespaces Errores de la prueba externa agrupados por intervalo de altura y de densidad de la copa.}}{40}{table.caption.42}%
-\contentsline {table}{\numberline {4.12}{\ignorespaces Etapas del pipeline por módulo.}}{42}{table.caption.44}%
-\contentsline {table}{\numberline {4.13}{\ignorespaces Ejecución de la suite de verificación automática sobre el repositorio sin datos procesados.}}{43}{table.caption.45}%
-\contentsline {table}{\numberline {4.14}{\ignorespaces Volumen de datos por directorio en una ejecución del pipeline.}}{44}{table.caption.46}%
-\contentsline {table}{\numberline {4.15}{\ignorespaces Entregables verificados en disco tras la ejecución del pipeline.}}{44}{table.caption.47}%
+\contentsline {table}{\numberline {4.1}{\ignorespaces Desempeño en el nivel de grupo ecológico.}}{31}{table.caption.30}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Matriz de confusión del modelo canónico en el nivel de grupo ecológico, agregada sobre los tres folds.}}{31}{table.caption.31}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Misma matriz de confusión sobre la franja norte, que fue reservada como hold-out externo.}}{31}{table.caption.32}%
+\contentsline {table}{\numberline {4.4}{\ignorespaces Desempeño por fold del modelo canónico en el nivel de grupo ecológico, con su promedio.}}{32}{table.caption.33}%
+\contentsline {table}{\numberline {4.5}{\ignorespaces macro-F1 del modelo canónico para cuatro semillas de inicialización, con su promedio y su desvío.}}{32}{table.caption.34}%
+\contentsline {table}{\numberline {4.6}{\ignorespaces Desempeño en el nivel de especie: macro-F1 promedio, su desvío entre folds y el F1 de cada clase.}}{33}{table.caption.35}%
+\contentsline {table}{\numberline {4.7}{\ignorespaces Conteo de individuos en la prueba de la franja norte para el modelo canónico. Las filas indican la especie verdadera y las columnas la asignada.}}{33}{table.caption.36}%
+\contentsline {table}{\numberline {4.8}{\ignorespaces Conteo de individuos en la prueba externa del nivel de grupo ecológico. Las filas indican la clase verdadera y las columnas la asignada.}}{35}{table.caption.37}%
+\contentsline {table}{\numberline {4.9}{\ignorespaces Errores de la validación cruzada por franja, con el sentido de la clase verdadera a la asignada y la tasa sobre los individuos de cada franja.}}{35}{table.caption.38}%
+\contentsline {table}{\numberline {4.10}{\ignorespaces Individuos y errores de la validación cruzada por tesela de segmentación, sobre los 38 etiquetados.}}{36}{table.caption.40}%
+\contentsline {table}{\numberline {4.11}{\ignorespaces Errores de la prueba externa agrupados por intervalo de altura y de densidad de la copa.}}{37}{table.caption.42}%
+\contentsline {table}{\numberline {4.12}{\ignorespaces Etapas del pipeline por módulo.}}{40}{table.caption.44}%
+\contentsline {table}{\numberline {4.13}{\ignorespaces Ejecución de la suite de verificación automática sobre el repositorio sin datos procesados.}}{41}{table.caption.45}%
+\contentsline {table}{\numberline {4.14}{\ignorespaces Volumen de datos por directorio en una ejecución del pipeline.}}{42}{table.caption.46}%
+\contentsline {table}{\numberline {4.15}{\ignorespaces Entregables verificados en disco tras la ejecución del pipeline.}}{42}{table.caption.47}%
 \addvspace {10\p@ }

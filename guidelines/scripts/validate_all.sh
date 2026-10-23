@@ -42,6 +42,7 @@ run check_monoespaciado.py $CH
 run check_decimales.py $CH
 run check_tablas.py $CH
 run check_figuras.py $CH
+run check_orden_ref.py $CH
 run check_intro_citas.py "$ROOT/memoria/Chapters/Chapter2.tex"
 run check_cap2_cap3.py
 run check_parrafos.py $CH
@@ -51,6 +52,16 @@ run check_subseccion.py $CH
 #   python3 guidelines/scripts/audit_chapter.py memoria/Chapters/ChapterN.tex
 
 echo "=== Extras ==="
+# Orden mencion/leyenda sobre el PDF renderizado. Corre sobre el PDF que haya
+# en memoria/, asi que hay que compilar antes de correrlo.
+if [ -f "$ROOT/memoria/memorianueva.pdf" ]; then
+  if python3 "$TMP/check_orden_render.py" "$ROOT/memoria/memorianueva.pdf"; then
+    echo ""
+  else
+    EXIT=1
+    echo ""
+  fi
+fi
 if grep -rq "textcolor{orange}" "$ROOT/memoria/" 2>/dev/null; then
   echo "❌ Queda \\textcolor{orange} en memoria/ (debe ir a guidelines/tracking/)"
   grep -rn "textcolor{orange}" "$ROOT/memoria/"
