@@ -342,7 +342,7 @@ La figura~\ref{fig:error-estratos} resume la tasa de error por intervalo de altu
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.88\textwidth]{Figures/fig4_3_error_estratos.png}
-    \caption{Tasa de error por intervalo de altura, con el tamaño muestral de cada intervalo.}
+    \caption{Tasa de error de la prueba externa por intervalo de altura. El rótulo de cada barra indica el tamaño muestral del intervalo.}
     \label{fig:error-estratos}
 \end{figure}
 
@@ -416,7 +416,7 @@ Total & 59 & \\
 \end{tabular}
 \end{table}
 
-La tabla~\ref{tab:etapas} refleja una propiedad de diseño relevante para la verificación: el modelo se recorre en dos ramas independientes, la tabular en CPU y la de PointNet++ en GPU. La granularidad de 59 etapas permite reejecutar una sola etapa cuando su entrada cambia, porque el grafo resuelve por hash el contenido de cada archivo intermedio. Es la propiedad que hace que la reproducibilidad sea declarativa y no dependa de una secuencia manual de comandos.
+La tabla refleja una propiedad de diseño relevante para la verificación: el modelo se recorre en dos ramas independientes, la tabular en CPU y la de PointNet++ en GPU. La granularidad de 59 etapas permite reejecutar una sola etapa cuando su entrada cambia, porque el grafo resuelve por hash el contenido de cada archivo intermedio. Es la propiedad que hace que la reproducibilidad sea declarativa y no dependa de una secuencia manual de comandos.
 
 \FloatBarrier
 \subsection{Cubierta de verificación automática}
@@ -517,4 +517,4 @@ El primer componente de la frontera queda establecido. El mínimo medido con el 
 
 El requisito de CPU vale para la ejecución sin PointNet++, es decir para las ramas tabular y geoespacial. La rama de PointNet++ sobre nube cruda es la excepción y requiere una GPU: en este trabajo se entrenó sobre una NVIDIA A30 de 24\,GB, en la infraestructura descrita en la sección~\ref{subsec:infraestructura}. Ese hardware no es un requisito para la institución receptora, que puede resolver esa rama con cualquier GPU con memoria suficiente, o dejarla fuera si acepta el resultado en borrador del nivel de especie.
 
-Lo que sí puede establecerse es el segundo componente de la frontera. El acceso a los datos crudos del predio, su licencia de uso y el permiso de publicación de resultados en formatos abiertos son decisiones de la institución y no del código. La documentación del repositorio ya establece estas condiciones en su sección de gobernanza y esta sección las ratifica como parte del alcance de despliegue.
+Lo que sí puede establecerse es el segundo componente de la frontera. El acceso a los datos crudos del predio, su licencia de uso y el permiso de publicación de resultados en formatos abiertos son decisiones de la institución y no del código.

@@ -53,7 +53,9 @@ La motivación del trabajo es doble. Desde el punto de vista operativo, dotar al
 
 En esta sección se revisan trabajos previos de clasificación de especies arbóreas a partir de datos LiDAR e inteligencia artificial. Se consideran dos familias de enfoques presentes en el pipeline de la figura \ref{fig:diagBloques}: modelos clásicos entrenados sobre rasgos estructurales por árbol y redes profundas que operan directamente sobre la nube de puntos. La tabla \ref{tab:estado-arte} sintetiza la comparación según el esquema obligatorio modelo | dataset | métricas | limitación \citep{quan2023tree,fan2023pointnet}.
 
-Quan et al. \citep{quan2023tree} estudian un bosque secundario natural templado con sistema UAV LiDAR e hiperespectral. Tras seleccionar rasgos por un enfoque híbrido de correlación y eliminación recursiva, evalúan un clasificador Random Forest. Con solo LiDAR obtienen overall accuracy (OA) de 60,0\,\%, con solo hiperespectral 64,8\,\% y con la fusión LiDAR+HSI 75,7\,\%. Los rasgos más influyentes son la intensidad media de retornos simples (LiDAR) y el índice Visible Atmospherically Resistant Index (HSI) en borde rojo, y demuestran robustez con densidades no inferiores a $\sim$5 pts/m$^2$ y resolución hiperespectral $\geq$0,3\,m. La limitación relevante es que solo LiDAR resulta insuficiente en bosque natural complejo y la ganancia depende de la fusión y de una selección de rasgos dependiente de la segmentación de copas, sin validación de transferibilidad entre sitios.
+
+
+Quan et al. \citep{quan2023tree} estudian un bosque secundario natural templado con sistema UAV LiDAR e hiperespectral. Tras seleccionar rasgos por un enfoque híbrido de correlación y eliminación recursiva, evalúan un clasificador Random Forest. Con solo LiDAR obtienen overall accuracy (OA) de 60,0\,\%, con solo hiperespectral 64,8\,\% y con la fusión LiDAR+HSI 75,7\,\%. Los rasgos más influyentes son la intensidad media de retornos simples (LiDAR) y el índice \textit{Visible Atmospherically Resistant Index} (VARI) en borde rojo, y demuestran robustez con densidades no inferiores a $\sim$5 pts/m$^2$ y resolución hiperespectral $\geq$0,3\,m. La limitación relevante es que solo LiDAR resulta insuficiente en bosque natural complejo y la ganancia depende de la fusión y de una selección de rasgos dependiente de la segmentación de copas, sin validación de transferibilidad entre sitios.
 
 Fan et al. \citep{fan2023pointnet} abordan la clasificación con PointNet++ sobre datos aéreos. Seleccionan 11 especies en humedales del estuario del río Minjiang y parque Sanjiangkou (Fuzhou), construyen conjuntos de entrenamiento y prueba tras preproceso y segmentación individual, y comparan remuestreo directo versus remuestreo mejorado. Con el método \textit{multi-scale grouping} (MSG), 2048 puntos tras mejora y batch size 16 alcanzan OA de 91,82\,\%. El remuestreo mejorado supera al directo y el método MSG supera al agrupamiento simple (SSG); el sobremuestreo degrada por sobreajuste.
 
@@ -61,8 +63,9 @@ La limitación es la necesidad de un remuestreo uniforme a cardinalidad fija, la
 
 Los enfoques clásicos muestran buen desempeño con pocos datos pero dependen críticamente de la calidad de la segmentación y de rasgos artesanales, mientras que los profundos sobre nube cruda elevan la OA por encima de 90\,\% cuando se dispone de datasets grandes y densos. Esta brecha motiva la evaluación intrasitio con validación espacial y la agrupación en grupo ecológico propuesta en la sección \ref{sec:objetivos}.
 
+%----------------------------------------------------------------------------------------
 \needspace{10\baselineskip}
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \setlength{\tabcolsep}{2.5pt}
 \caption{Comparativa de enfoques del estado del arte para clasificación de especies con LiDAR.}

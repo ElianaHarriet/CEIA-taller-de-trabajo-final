@@ -149,13 +149,11 @@ def fig_estratos(pipeline: Path, out: Path):
         ax.set_ylim(0, max(max(rate) * 1.45, 0.2))
         ax.set_ylabel("Tasa de error")
         ax.set_xlabel("Intervalo de altura (m)")
-        ax.set_title("Tasa de error por intervalo de altura", loc="left", fontsize=10)
         ax.yaxis.set_major_formatter(coma)
         ax.grid(axis="y", color="0.9", linewidth=0.6)
         ax.set_axisbelow(True)
 
-        fig.suptitle("Errores de la prueba externa por estrato de altura (n = 12)", fontsize=10.5, y=0.99)
-        fig.tight_layout(rect=[0, 0, 1, 0.96])
+        fig.tight_layout()
     fig.savefig(out / "fig4_3_error_estratos.png", dpi=180)
     plt.close(fig)
 
