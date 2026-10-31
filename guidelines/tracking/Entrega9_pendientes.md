@@ -72,3 +72,33 @@ esperaba.
 - `check_orden_ref`, `check_orden_render`, `check_rendered` (41), `check_subseccion`,
   `check_caracteres`, `parrafos_largos` (>10: 0) y `validate_all.sh`: todos OK. 0 `??`.
 - `entregas/versiones/TI_Harriet_Eliana_V9.pdf` regenerada: idéntica al documento, 58 pág.
+
+## Cap. 5 — redacción final (sin borrador)
+
+Estructura del CSV: `\chapter{Conclusiones}` + `\section{Logros alcanzados}` (5.1),
+`\section{Conocimientos aplicados}` (5.2) y `\section{Trabajo futuro}` (5.3). Dos páginas, sin tablas ni gráficos.
+
+- **§5.1** con cifras propias del trabajo: 2671 candidatos → 2442 árboles y F1 0,82 vs 0,48;
+  27 variables estructurales + 84 espectrales con 0,12 % de faltantes; Random Forest 0,705
+  (desvío 0,109, exactitud balanceada 0,774) frente a XGBoost 0,576/0,636, PointNet++ 0,567 y
+  LightGBM 0,386; franja norte 0,580 y 0,400; ablación 0,724 vs 0,557 (16,63 puntos contra el color);
+  comparación con Fan et al. (91,82 %) y Quan et al. (75,7 %) limitada por la métrica;
+  especie sin alcanzar (0,544 con desvío 0,059, umbral 0,60, dos clases con un solo ejemplar);
+  59 etapas de DVC, 20 GB y suite de 55 funciones con 83 casos.
+- **§5.2** mapea asignatura → decisión: aprendizaje profundo (PyTorch, PointNet++, Adam, dropout),
+  aprendizaje de máquina I (ciclo de vida, partición, hiperparámetros, métricas), análisis de datos
+  y estadística (111 variables, QC, matriz de confusión), visión por computadora I (suavizado
+  gaussiano, ventana variable, cuencas), operaciones de aprendizaje automático (DVC, versionado,
+  inferencia en lote) y gestión de proyectos (recorte de alcance).
+- **§5.3** líneas de continuidad: ampliar etiquetas por clase, corregir el sesgo hacia el subdominante,
+  extender a nuevos escenarios de vuelo, y mejorar PointNet++ y la incorporación espectral.
+- **Corrección:** se eliminó la afirmación de que la validación taxonómica con el INTA quedaba pendiente
+  (era falsa). También se quitó la misma frase de `Chapter1.tex` §1.4, que la replicaba.
+- Registro alineado con los capítulos 1 a 4: resultados en presente, sujetos concretos, sin "asimismo"
+  ni frases de anuncio. Build y validaciones en verde; 0 `??`.
+
+## Terminología
+
+- Se reemplazó "Project Charter" por "plan de trabajo" (8 apariciones: cap. 1, 2, 3 ×2, 4 ×3 y 5),
+  para no usar un término en inglés y respetar la regla del taller "trabajo" en lugar de "proyecto" (R16/P3).
+- Se corrigió la lectura de las 23 pruebas omitidas: son opcionales (requieren datos del pipeline) y en la ejecución completa corrieron con éxito; no quedan "por comprobar". Ajustado en `Chapter4.tex` §4.4.2 y en §5.1.
