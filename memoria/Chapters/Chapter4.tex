@@ -25,7 +25,7 @@ Por esa razón los 38 individuos con etiqueta se agruparon en tres subconjuntos 
 
 Los resultados se reportan en dos niveles taxonómicos. El primero es el grupo ecológico, con dos clases, que es el nivel que el sistema entrega. El segundo es la especie, con cinco clases, que se mantiene como resultado en borrador. La distinción es relevante porque en este conjunto la familia botánica es uno a uno con la especie, de modo que agregar el nivel familia no aportaría resolución adicional.
 
-Los umbrales de aceptación adoptados en este trabajo son un macro-F1 mínimo de 0,70 para el nivel de grupo ecológico y de 0,60 para el nivel de especie, este último aspiracional. El Project Charter fija esos mismos dos valores para los niveles de familia y de especie, pero no para el grupo ecológico, que es el nivel que aquí se evalúa y que adopta por extensión el umbral de familia.
+Los umbrales de aceptación adoptados en este trabajo son un macro-F1 mínimo de 0,70 para el nivel de grupo ecológico y de 0,60 para el nivel de especie, este último aspiracional. El plan de trabajo fija esos mismos dos valores para los niveles de familia y de especie, pero no para el grupo ecológico, que es el nivel que aquí se evalúa y que adopta por extensión el umbral de familia.
 
 Ninguno de los dos niveles se considera alcanzado por el solo hecho de promediar los folds. La spatial cross-validation produce una dispersión entre franjas relevante, y el resultado depende además de la semilla de inicialización. Por esa razón todo valor se acompaña de su desvío entre folds, y el modelo canónico se reentrenó con cuatro semillas para medir la varianza asociada, en cumplimiento del requisito de reporte del Charter.
 
@@ -196,7 +196,7 @@ SCLO & 0 & 1 & 0 & 0 & 7 \\
 \subsection{Aporte de la información espectral}
 \label{subsec:rgb}
 
-Para decidir si la información de color mejoraba la clasificación se comparó un conjunto de 27 variables estructurales con el conjunto completo de 111, que incorpora los 84 descriptores espectrales. El macro-F1 con solo variables estructurales fue de 0,724 y con el conjunto completo de 0,557, una diferencia de 16,63 puntos porcentuales en contra del color. El Project Charter fijaba como criterio de aporte una mejora de entre dos y tres puntos porcentuales, de manera que la incorporación del color se rechaza como vía de ganancia de desempeño.
+Para decidir si la información de color mejoraba la clasificación se comparó un conjunto de 27 variables estructurales con el conjunto completo de 111, que incorpora los 84 descriptores espectrales. El macro-F1 con solo variables estructurales fue de 0,724 y con el conjunto completo de 0,557, una diferencia de 16,63 puntos porcentuales en contra del color. El plan de trabajo fijaba como criterio de aporte una mejora de entre dos y tres puntos porcentuales, de manera que la incorporación del color se rechaza como vía de ganancia de desempeño.
 
 La comparación requiere una salvedad. La ablación se ejecutó con validación cruzada estratificada de cinco folds y no con la spatial cross-validation, y además se restringió a las tres especies con más de un individuo. Sus cifras no son por ello directamente comparables con las de la tabla~\ref{tab:grupo-modelos}, que provienen de la partición espacial. La conclusión se limita al criterio de aporte: con este volumen de datos, agregar 84 variables de color no mejora el desempeño del clasificador.
 
@@ -342,7 +342,7 @@ La figura~\ref{fig:error-estratos} resume la tasa de error por intervalo de altu
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.88\textwidth]{Figures/fig4_3_error_estratos.png}
-    \caption{Tasa de error por intervalo de altura, con el tamaño muestral de cada intervalo.}
+    \caption{Tasa de error de la prueba externa por intervalo de altura. El rótulo de cada barra indica el tamaño muestral del intervalo.}
     \label{fig:error-estratos}
 \end{figure}
 
@@ -374,7 +374,7 @@ El análisis sostiene una conclusión principal y varias secundarias, con alcanc
 
 El umbral de decisión se aplicó sin ajuste post-hoc: la clasificación se obtiene del máximo de las probabilidades del clasificador con un valor fijo de 0,5, sin recalibración por Platt ni isotónica.
 
-A este volumen, esa es la opción más defendible. Una calibración estimada sobre los mismos 38 individuos no aportaría nada que la prueba no aporte, y un umbral optimizado sobre ellos mejoraría el desempeño a costa de la independencia de la prueba, de manera circular. La ausencia de ajuste responde a una decisión metodológica y no a una simplificación, y es la que el Project Charter contempla para este tipo de corrección.
+A este volumen, esa es la opción más defendible. Una calibración estimada sobre los mismos 38 individuos no aportaría nada que la prueba no aporte, y un umbral optimizado sobre ellos mejoraría el desempeño a costa de la independencia de la prueba, de manera circular. La ausencia de ajuste responde a una decisión metodológica y no a una simplificación, y es la que el plan de trabajo contempla para este tipo de corrección.
 
 %----------------------------------------------------------------------------------------
 %	VERIFICACIÓN Y REQUISITOS DE DESPLIEGUE
@@ -416,7 +416,7 @@ Total & 59 & \\
 \end{tabular}
 \end{table}
 
-La tabla~\ref{tab:etapas} refleja una propiedad de diseño relevante para la verificación: el modelo se recorre en dos ramas independientes, la tabular en CPU y la de PointNet++ en GPU. La granularidad de 59 etapas permite reejecutar una sola etapa cuando su entrada cambia, porque el grafo resuelve por hash el contenido de cada archivo intermedio. Es la propiedad que hace que la reproducibilidad sea declarativa y no dependa de una secuencia manual de comandos.
+La tabla refleja una propiedad de diseño relevante para la verificación: el modelo se recorre en dos ramas independientes, la tabular en CPU y la de PointNet++ en GPU. La granularidad de 59 etapas permite reejecutar una sola etapa cuando su entrada cambia, porque el grafo resuelve por hash el contenido de cada archivo intermedio. Es la propiedad que hace que la reproducibilidad sea declarativa y no dependa de una secuencia manual de comandos.
 
 \FloatBarrier
 \subsection{Cubierta de verificación automática}
@@ -440,7 +440,7 @@ Total recolectado & 83 & 55 funciones parametrizadas. \\
 \end{tabular}
 \end{table}
 
-Las pruebas omitidas corresponden a las que verifican la cadena de extremo a extremo y fallan con el mensaje de ausencia de datos del pipeline. Esa distinción es informativa y no una deficiencia del código: indica exactamente qué queda por comprobar cuando el pipeline no se ha ejecutado.
+Las pruebas omitidas son las marcadas como opcionales: verifican la cadena de extremo a extremo y requieren los datos del pipeline procesados, de modo que se omiten cuando esos datos no están presentes. Con los datos disponibles corrieron y pasaron, y la distinción es informativa y no una deficiencia del código.
 
 La suite emplea marcadores obligatorios, de manera que la Slow suite no puede degradar en una prueba decorativa sin que la configuración lo advierta. Entre las verificaciones se cuentan la ayuda de la interfaz, el rechazo de extensiones de archivo no soportadas, la coincidencia del sistema de referencia entre productos, el fallo explícito ante especies desconocidas y la correspondencia entre la paleta del proyecto QGIS y la definición común de estilos.
 
@@ -517,4 +517,4 @@ El primer componente de la frontera queda establecido. El mínimo medido con el 
 
 El requisito de CPU vale para la ejecución sin PointNet++, es decir para las ramas tabular y geoespacial. La rama de PointNet++ sobre nube cruda es la excepción y requiere una GPU: en este trabajo se entrenó sobre una NVIDIA A30 de 24\,GB, en la infraestructura descrita en la sección~\ref{subsec:infraestructura}. Ese hardware no es un requisito para la institución receptora, que puede resolver esa rama con cualquier GPU con memoria suficiente, o dejarla fuera si acepta el resultado en borrador del nivel de especie.
 
-Lo que sí puede establecerse es el segundo componente de la frontera. El acceso a los datos crudos del predio, su licencia de uso y el permiso de publicación de resultados en formatos abiertos son decisiones de la institución y no del código. La documentación del repositorio ya establece estas condiciones en su sección de gobernanza y esta sección las ratifica como parte del alcance de despliegue.
+Lo que sí puede establecerse es el segundo componente de la frontera. El acceso a los datos crudos del predio, su licencia de uso y el permiso de publicación de resultados en formatos abiertos son decisiones de la institución y no del código.

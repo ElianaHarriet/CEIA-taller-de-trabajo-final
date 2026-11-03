@@ -3,35 +3,33 @@
 \chapter{Conclusiones} % Main chapter title
 
 \label{Chapter5} % Change X to a consecutive number; for referencing this chapter elsewhere, use \ref{ChapterX}
-Todos los capítulos deben comenzar con un breve párrafo introductorio que indique cuál es el contenido que se encontrará al leerlo.  La redacción sobre el contenido de la memoria debe hacerse en presente y todo lo referido al proyecto en pasado, siempre de modo impersonal.
 
+En el presente capítulo se contrastan los resultados con los objetivos planteados y con el estado del arte, se identifican los conocimientos de la carrera que sostuvieron el desarrollo y se proponen las líneas de trabajo futuro. La primera sección evalúa el cumplimiento de los objetivos a la luz de los ensayos del capítulo~\ref{Chapter4}; la segunda repasa los conocimientos aplicados; la tercera plantea las líneas de continuidad.
 
-%----------------------------------------------------------------------------------------
+\section{Logros alcanzados}
 
-%----------------------------------------------------------------------------------------
-%	SECTION 1
-%----------------------------------------------------------------------------------------
+Los cuatro objetivos específicos de la sección~\ref{sec:objetivos} quedaron cubiertos. El preproceso separa suelo y vegetación, genera los modelos digitales de terreno y de superficie y normaliza las alturas sobre el suelo. La segmentación parte de 2671 candidatos y, tras la deduplicación de borde con umbral de 10\,m, entrega 2442 árboles con un F1 de 0,82 frente a 0,48 del detector de máximos locales. La extracción calcula 27 variables estructurales y 84 espectrales por árbol, con 0,12\,\% de valores faltantes.
 
-\section{Conclusiones generales }
+En el nivel de grupo ecológico el Random Forest alcanza un macro-F1 de 0,705 en la validación espacial de tres folds, con un desvío de 0,109 y una exactitud balanceada de 0,774, y es el único modelo que supera el umbral de 0,70. El XGBoost por defecto queda en 0,576 y sube a 0,636 con hiperparámetros ajustados; PointNet++ alcanza 0,567 y LightGBM 0,386. En la franja norte el modelo canónico desciende a 0,580 y la rama de nube cruda a 0,400.
 
-La idea de esta sección es resaltar cuáles son los principales aportes del trabajo realizado y cómo se podría continuar. Debe ser especialmente breve y concisa. Es buena idea usar un listado para enumerar los logros obtenidos.
+La ablación de 27 variables estructurales contra el conjunto completo de 111 dio 0,724 contra 0,557, una diferencia de 16,63 puntos en contra de los 84 descriptores espectrales. Como el plan de trabajo exigía una mejora de al menos dos puntos para incorporar el color, la evidencia sostiene el rechazo de la información espectral y la elección del conjunto estructural.
 
-En esta sección no se deben incluir ni tablas ni gráficos.
+La comparación con el estado del arte queda condicionada por la métrica. Los 91,82\,\% de Fan et al. sobre once especies y los 75,7\,\% de Quan et al. al fusionar hiperespectral son exactitudes globales, no macro-F1 sobre dos clases. Se confirman, en cambio, las dos condiciones que ambos trabajos señalan como determinantes: la dependencia de la calidad de la segmentación y el volumen de etiquetas por clase.
 
-Algunas preguntas que pueden servir para completar este capítulo:
+El nivel de especie no se alcanzó. Con cinco clases, el Random Forest promedia 0,544 con un desvío de 0,059, por debajo del umbral aspiracional de 0,60, y el 0,611 de la prueba externa no es representativo porque dos de las cinco clases no aportan casos. El F1 por clase ubica el límite en los datos y no en el modelo: HAIM y ANCO, con un solo ejemplar, quedan en cero, mientras que SCLO, con 22 individuos, llega a 0,86.
 
-\begin{itemize}
-\item ¿Cuál es el grado de cumplimiento de los requerimientos?
-\item ¿Cuán fielmente se puedo seguir la planificación original (cronograma incluido)?
-\item ¿Se manifestó algunos de los riesgos identificados en la planificación? ¿Fue efectivo el plan de mitigación? ¿Se debió aplicar alguna otra acción no contemplada previamente?
-\item Si se debieron hacer modificaciones a lo planificado ¿Cuáles fueron las causas y los efectos?
-\item ¿Qué técnicas resultaron útiles para el desarrollo del proyecto y cuáles no tanto?
-\end{itemize}
+El sistema queda declarado como un grafo de 59 etapas reproducibles sobre 20 GB de datos y verificado por una suite de 55 funciones que produce 83 casos: 60 se ejecutan sin datos procesados y los 23 restantes son opcionales, requieren los datos del pipeline y corrieron con éxito.
 
+\section{Conocimientos aplicados}
 
-%----------------------------------------------------------------------------------------
-%	SECTION 2
-%----------------------------------------------------------------------------------------
-\section{Próximos pasos}
+El desarrollo se apoyó en las asignaturas obligatorias de la Carrera de Especialización en Inteligencia Artificial de la FIUBA. La asignatura Aprendizaje Profundo aportó las redes neuronales, la retropropagación y el framework PyTorch con el que se implementó PointNet++, con LayerNorm, dropout, parada temprana y optimizador Adam. Aprendizaje de Máquina I aportó el ciclo de vida del proyecto, la partición entre entrenamiento y prueba, el ajuste de hiperparámetros y las métricas con las que se compararon Random Forest, XGBoost y LightGBM.
 
-Acá se indica cómo se podría continuar el trabajo más adelante.
+Análisis de Datos aportó la ingeniería de las 111 variables y el control de calidad con 0,12\,\% de faltantes. Probabilidad y Estadística aportó el diseño de la prueba externa, la matriz de confusión y el desvío entre folds. Visión por Computadora I aportó el suavizado gaussiano del modelo de altura de dosel, la detección de máximos con ventana variable y la segmentación por cuencas que produjeron los 2442 árboles.
+
+Operaciones de Aprendizaje Automático aportó las 59 etapas de DVC con un único archivo de parámetros, el versionado de los productos y la inferencia en lote que exporta a GeoPackage y GeoJSON. Gestión de Proyectos aportó el recorte de alcance, de familia botánica a grupo ecológico, frente a los 120 individuos previstos y las 48 etiquetas entregadas.
+
+\section{Trabajo futuro}
+
+La continuidad del trabajo depende, antes que de cualquier otra línea, de ampliar las etiquetas por clase: de las cinco especies, dos tienen un solo ejemplar y ninguna puede evaluarse con folds espaciales, de modo que toda mejora de clasificación queda acotada por ese techo. Con más individuos etiquetados se abren dos frentes. El primero es corregir el sesgo hacia el grupo subdominante, que en la prueba externa asigna al subdominante los cinco dominantes mal clasificados y no comete el error inverso. El segundo es extender el pipeline a nuevos escenarios de vuelo, con el ajuste de sistema de referencia, teselado y taxonomía que la arquitectura modular ya prevé.
+
+Las dos mejoras de modelado dependen del mismo requisito. La rama de PointNet++ queda por debajo de la tabular, con 0,567 frente a 0,705, de modo que su puesta a punto requiere más individuos o arquitecturas de mayor capacidad, con el clúster Mendieta como infraestructura disponible. La incorporación de información espectral, hoy rechazada por la caída de 16,63 puntos, podría reconsiderarse con un volumen de datos que sostenga las 84 variables de color.

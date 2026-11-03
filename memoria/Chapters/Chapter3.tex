@@ -143,7 +143,7 @@ La distribución tras el empalme es 22 SCLO, nueve CAPA, cinco ASQU, uno HAIM y 
 
 En esta sección se describe la arquitectura de los modelos utilizados y se justifican las decisiones de diseño. La elección de la taxonomía y de los modelos se realizó con base en la limitación muestral de 38 individuos y el desbalance con clases con $n<15$. Los rasgos de entrada (sección~\ref{sec:pipeline}, tabla~\ref{tab:transformaciones}) consisten en 27 variables estructurales y 84 espectrales, que alimentan tanto a los modelos tabulares como a PointNet++.
 
-El plan de proyecto preveía un nivel intermedio de familia: menos grupos que a nivel de especie y un primer paso más simple. En este conjunto cada especie pertenece a una familia distinta (ASQU/\textit{Apocynaceae}, ANCO/\textit{Fabaceae}, SCLO/\textit{Anacardiaceae}, HAIM/\textit{Bignoniaceae} y CAPA/\textit{Rubiaceae}), así que agrupar por familia da los mismos cinco grupos que clasificar por especie. Se descarta la familia y se adopta el grupo ecológico del INTA Yuto, que reduce la clasificación a dos clases, Dominante (HAIM y SCLO) y Subdominante (ASQU, ANCO y CAPA), y responde al desbalance. El parámetro \texttt{train.taxonomy.level} alterna entre grupo y especie; el nivel de familia sigue disponible en \texttt{config/taxonomy.yaml} con \texttt{--taxonomy-level} familia.
+El plan de trabajo preveía un nivel intermedio de familia: menos grupos que a nivel de especie y un primer paso más simple. En este conjunto cada especie pertenece a una familia distinta (ASQU/\textit{Apocynaceae}, ANCO/\textit{Fabaceae}, SCLO/\textit{Anacardiaceae}, HAIM/\textit{Bignoniaceae} y CAPA/\textit{Rubiaceae}), por lo que agrupar por familia da los mismos cinco grupos que clasificar por especie. Se descarta la familia y se adopta el grupo ecológico del INTA Yuto, que reduce la clasificación a dos clases, Dominante (HAIM y SCLO) y Subdominante (ASQU, ANCO y CAPA), y responde al desbalance. El parámetro \texttt{train.taxonomy.level} alterna entre grupo y especie; el nivel de familia sigue disponible en \texttt{config/taxonomy.yaml} con \texttt{--taxonomy-level} familia.
 
 \needspace{8\baselineskip}
 \FloatBarrier
@@ -171,7 +171,8 @@ LightGBM & lightgbm & n\_estimators 100, max\_depth -1, learning\_rate0,1 & n\_e
 
 \FloatBarrier
 
-\subsection{PointNet++ sobre nube cruda}
+\subsection{Arquitectura de la rama de nube cruda}
+\label{subsec:arquitectura-pointnet}
 
 La figura~\ref{fig:arquitectura} presenta el flujo completo de la arquitectura, desde la nube por árbol hasta los logits.
 
@@ -193,22 +194,6 @@ La arquitectura aplicada es un clasificador de nube de puntos con perceptrones m
 El agrupamiento global toma el máximo por canal sobre los 2048 puntos y entrega un vector de 256 dimensiones. Esa operación es la que confiere invariancia al orden de los puntos, condición necesaria porque el muestreo no impone ninguna secuencia.
 
 La cabeza clasificador reduce el vector agregado a 128 dimensiones, aplica normalización por capa, ReLU y \texttt{dropout} con probabilidad 0,7, y produce logits para dos clases en el nivel de grupo ecológico o para cinco en el nivel de especie.
-
-
-Lo que se entrenó es la familia PointNet, con cuatro transformaciones por punto en lugar de una jerarquía de niveles de abstracción, de modo que no se modelan vecindades locales ni escalas múltiples dentro de la nube. Esa simplificación no responde a una limitación de implementación sino al volumen de datos disponible, como se discute a continuación.
-
-La rama de nube de puntos se diseñó alrededor de un objetivo explícito: contrastar, sobre el mismo conjunto de 38 individuos, una arquitectura que opera directamente sobre la nube cruda contra los modelos que trabajan con rasgos por árbol. Para ese contraste, la arquitectura de referencia era PointNet++ \citep{qi2017pointnetpp}, que es la que la literatura reciente aplica a la clasificación de especies arbóreas desde nubes aéreas \citep{fan2023pointnet}. La comparación forma parte del plan de evaluación del capítulo~\ref{Chapter1}, y por eso la rama debía implementarse.
-
-La variante jerárquica de PointNet++ se aparta de ese esqueleto en un punto: añade una capa de abstracción de conjuntos que agrupa vecindades locales, submuestrea cada grupo y extrae rasgos locales a varias escalas, con lo que modela la estructura local de la copa en lugar de diluirla en una estadística global. La rama se quedó en el esqueleto por punto, con perceptores multicapa aplicados a cada punto con los mismos pesos y un agrupamiento global por máximo sobre el canal, que es la fuente de la invariancia al orden de los puntos \citep{qi2017pointnet}. El nombre PointNet++ con el que se designa la rama en el código y en el pipeline señala el objetivo y la familia de referencia; la arquitectura efectivamente entrenada es la que se describe en esta subsección.
-
-La razón por la que la rama quedó en la familia PointNet no es de implementación sino de datos. El conjunto etiquetado tiene 38 individuos en cinco especies, con menos de quince en la mayoría de los grupos y el 60,5\,\% de los individuos concentrados en dos especies. En esas condiciones la variante jerárquica no es una alternativa cara que se descarte: es una que no tiene datos que la respalden. La abstracción de conjuntos multiplica la capacidad efectiva del modelo, porque cada nivel introduce un número de puntos submuestreados, un radio de vecindad y un número de vecinos, y con 38 muestras esos hiperparámetros no se pueden restringir.
-
-El recurso habitual para compensar la escasez de muestras, el aumento de datos, no estaba disponible por la misma razón: la integridad espacial que exige la partición de validación lo impide (sección~\ref{sec:pipeline}). Sumar capacidad a un conjunto que no crece no compensa.
-
-El resultado medido en la rama lo confirma. En la misma spatial cross-validation, el macro-F1 de la familia PointNet es de 0,567, por debajo del 0,705 de Random Forest sobre los mismos rasgos por árbol (capítulo~\ref{Chapter4}). Es decir, en este sitio la versión simple de la familia tampoco supera a los modelos tabulares. Si el punto de partida no alcanza para que la nube cruda aporte señal, la variante más rica, que exige más datos y no aporta más información, es todavía menos justificable.
-
-La rama de nube de puntos queda por ello como un experimento de la familia PointNet, reportado con su cifra propia y sin pretender competir con los modelos tabulares; la comparación que el plan de evaluación buscaba se cumple igualmente, porque la rama aporta la evidencia de que con 38 individuos etiquetados la nube cruda no contiene señal que los rasgos por árbol no registren ya. Implementar la variante jerárquica completa queda como línea de trabajo futura, condicionada a más individuos etiquetados y a más sitios.
-
 
 La función de pérdida es la entropía cruzada con pesos de clase. El peso de cada clase se calcula como el inverso de su frecuencia en el conjunto etiquetado y luego se normaliza para que la suma sea uno, de manera que el resultado no dependa del número total de individuos. Con 23 individuos del grupo dominante y 15 del subdominante, la clase mayoritaria recibe un peso cercano a 0,36 y la minoritaria a 0,64, y con ello cada error sobre un subdominante pesa casi el doble que uno sobre un dominante. Es el mecanismo principal de corrección del desbalance en esta rama, y no un complemento.
 
@@ -238,6 +223,23 @@ Corte temprano & --- & \texttt{EarlyStopping} con paciencia 10 sobre macro-F1. \
 \bottomrule
 \end{tabular}
 \end{table}
+
+\subsection{Alcance de la rama y variante jerárquica}
+\label{subsec:alcance-pointnet}
+
+Lo que se entrenó es la familia PointNet, con cuatro transformaciones por punto en lugar de una jerarquía de niveles de abstracción, de modo que no se modelan vecindades locales ni escalas múltiples dentro de la nube.
+
+La rama se diseñó para contrastar, sobre los mismos 38 individuos, una arquitectura que opera sobre la nube cruda contra los modelos de rasgos por árbol. La referencia era PointNet++ \citep{qi2017pointnetpp}, la que la literatura reciente aplica a la clasificación de especies arbóreas desde nubes aéreas \citep{fan2023pointnet}, y la comparación forma parte del plan de evaluación del capítulo~\ref{Chapter1}.
+
+La variante jerárquica de PointNet++ se aparta de ese esqueleto en un punto: añade una capa de abstracción de conjuntos que agrupa vecindades locales, submuestrea cada grupo y extrae rasgos locales a varias escalas, con lo que modela la estructura local de la copa en lugar de diluirla en una estadística global. La rama se quedó en el esqueleto por punto, con perceptores multicapa aplicados a cada punto con los mismos pesos y un agrupamiento global por máximo sobre el canal, que es la fuente de la invariancia al orden de los puntos \citep{qi2017pointnet}. El nombre PointNet++ con el que se designa la rama en el código y en el pipeline señala el objetivo y la familia de referencia; la arquitectura efectivamente entrenada es la que se describe en la subsección~\ref{subsec:arquitectura-pointnet}.
+
+La razón por la que la rama quedó en la familia PointNet no es de implementación sino de datos. El conjunto etiquetado tiene 38 individuos en cinco especies, con menos de quince en la mayoría de los grupos y el 60,5\,\% de los individuos concentrados en dos especies. En esas condiciones la variante jerárquica no es una alternativa cara que se descarte: es una que no tiene datos que la respalden. La abstracción de conjuntos multiplica la capacidad efectiva del modelo, porque cada nivel introduce un número de puntos submuestreados, un radio de vecindad y un número de vecinos, y con 38 muestras esos hiperparámetros no se pueden restringir.
+
+El recurso habitual para compensar la escasez de muestras, el aumento de datos, no estaba disponible por la misma razón: la integridad espacial que exige la partición de validación lo impide (sección~\ref{sec:pipeline}). Sumar capacidad a un conjunto que no crece no compensa.
+
+El resultado medido en la rama lo confirma. En la misma spatial cross-validation, el macro-F1 de la familia PointNet es de 0,567, por debajo del 0,705 de Random Forest sobre los mismos rasgos por árbol (capítulo~\ref{Chapter4}). Es decir, en este sitio la versión simple de la familia tampoco supera a los modelos tabulares. Si el punto de partida no alcanza para que la nube cruda aporte señal, la variante más rica, que exige más datos y no aporta más información, es todavía menos justificable.
+
+La rama de nube de puntos queda por ello como un experimento de la familia PointNet, reportado con su cifra propia y sin pretender competir con los modelos tabulares; la comparación que el plan de evaluación buscaba se cumple igualmente, porque la rama aporta la evidencia de que con 38 individuos etiquetados la nube cruda no contiene señal que los rasgos por árbol no registren ya. Implementar la variante jerárquica completa queda como línea de trabajo futura, condicionada a más individuos etiquetados y a más sitios.
 
 %----------------------------------------------------------------------------------------
 \section{Entrenamiento y optimización}
@@ -430,7 +432,7 @@ La reproducibilidad se asegura con semilla fija 42, configuración versionada en
 \subsection{Alcance y limitaciones}
 \label{sec:alcance}
 
-El sistema entrega un pipeline modular y reproducible que cubre desde la nube cruda hasta la clasificación y exportación, sin aspirar a despliegue en producción en infraestructura del INTA ni a interfaz gráfica, ambos fuera de alcance según el Project Charter. Tampoco se aborda análisis multitemporal, estimación de biomasa ni monitoreo de series, que requieren datos adicionales. La validación es intrasitio con hold-out 26/12 y validación cruzada de tres folds, por lo que la generalización a otros bosques queda como trabajo futuro con datos de nuevos sitios.
+El sistema entrega un pipeline modular y reproducible que cubre desde la nube cruda hasta la clasificación y exportación, sin aspirar a despliegue en producción en infraestructura del INTA ni a interfaz gráfica, ambos fuera de alcance según el plan de trabajo. Tampoco se aborda análisis multitemporal, estimación de biomasa ni monitoreo de series, que requieren datos adicionales. La validación es intrasitio con hold-out 26/12 y validación cruzada de tres folds, por lo que la generalización a otros bosques queda como trabajo futuro con datos de nuevos sitios.
 
 A ello se suma un sesgo conocido en la evaluación: de los 48 árboles del inventario de campo solo 38 son evaluables porque el segmentador no aísla los más bajos y finos, de modo que el desempeño reportado es una cota favorable y no una medición representativa del predio completo. El efecto tiene dirección conocida, los casos excluidos son precisamente los más difíciles, y dimensionarlo con precisión exigiría etiquetar en campo los diez árboles omitidos y sus vecinos inmediatos, información con la que no se cuenta en esta versión.
 
