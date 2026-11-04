@@ -80,7 +80,9 @@ def fig_2_1(out: Path) -> None:
 
 
 def fig_3_3(out: Path) -> None:
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4))
+    # 11 x 4,8: proporción más alta que la de la figura 2.1 para que la figura
+    # ocupe el ancho de caja sin dejar un blanco al pie de la página (cap. 3).
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.8))
     x = np.arange(len(ESPECIES))
 
     b1 = ax1.bar(x, CAMPO, 0.6, color=AZUL)

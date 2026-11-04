@@ -38,7 +38,7 @@ La figura~\ref{fig:pipeline_datos} presenta el flujo completo implementado en DV
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.60\textwidth]{Figures/fig3_1_pipeline_datos.pdf}
+    \includegraphics[width=0.66\textwidth]{Figures/fig3_1_pipeline_datos.pdf}
     \caption{Pipeline de datos desde nube cruda hasta rasgos por árbol. Las etapas corresponden al grafo de DVC.}
     \label{fig:pipeline_datos}
 
@@ -127,7 +127,7 @@ Como se observa en la figura~\ref{fig:distribucion_antes_despues}, la distribuci
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.92\textwidth]{Figures/fig3_3_distribucion_antes_despues.png}
+    \includegraphics[width=\textwidth]{Figures/fig3_3_distribucion_antes_despues.png}
     \caption{Distribución por especie antes (48) y después del empalme (38). Dominante 23 y Subdominante 15.}
     \label{fig:distribucion_antes_despues}
 \end{figure}
@@ -178,12 +178,14 @@ La figura~\ref{fig:arquitectura} presenta el flujo completo de la arquitectura, 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.88\textwidth]{Figures/fig3_4_arquitectura.pdf}
+    \includegraphics[width=\textwidth]{Figures/fig3_4_arquitectura.pdf}
     \caption{Arquitectura del clasificador de nube cruda. Entrada $B\times2048\times6$, cuatro bloques lineales con normalización por capa, agrupamiento global y cabeza clasificador; a la derecha, el esquema de ajuste.}
     \label{fig:arquitectura}
 \end{figure}
 
-Cada nube por árbol se muestrea a 2048 puntos, con los valores declarados en \texttt{params.yaml}. La selección de puntos es determinista: el generador se inicializa con el identificador del árbol, de modo que dos ejecuciones sobre el mismo individuo toman exactamente los mismos puntos. Cuando la nube tiene al menos 2048 puntos la muestra se hace sin reemplazo; cuando tiene menos, se hace con reemplazo para completar el tensor. El registro de salidas por árbol muestra que el muestreo sin reemplazo es el caso habitual: sobre los 2442 individuos segmentados la mediana es de 51\,124 puntos y el percentil 95 alcanza los 123\,822, muy por encima de las 2048 muestras requeridas. El muestreo con reemplazo solo afecta a las copas más pequeñas, cuyo mínimo registrado es de 432 puntos, y en ellas consiste en repetir vértices hasta completar el tensor.
+Cada nube por árbol se muestrea a 2048 puntos, con los valores declarados en \texttt{params.yaml}. La selección de puntos es determinista: el generador se inicializa con el identificador del árbol, de modo que dos ejecuciones sobre el mismo individuo toman exactamente los mismos puntos. Cuando la nube tiene al menos 2048 puntos la muestra se hace sin reemplazo; cuando tiene menos, se hace con reemplazo para completar el tensor.
+
+El registro de salidas por árbol muestra que el muestreo sin reemplazo es el caso habitual: sobre los 2442 individuos segmentados la mediana es de 51\,124 puntos y el percentil 95 alcanza los 123\,822, muy por encima de las 2048 muestras requeridas. El muestreo con reemplazo solo afecta a las copas más pequeñas, cuyo mínimo registrado es de 432 puntos, y en ellas consiste en repetir vértices hasta completar el tensor.
 
 Sobre la geometría se aplican dos normalizaciones antes del muestreo. Las coordenadas $x$, $y$ y $z$ se centran en su media, lo que elimina la posición absoluta del árbol dentro de la tesela, y luego se dividen por la distancia máxima al origen, lo que lleva la nube a una escala común. Los canales de color no se modifican en esa etapa: se normalizan al dividirse entre 65\,535, el valor máximo del formato de 16 bits del vuelo. Con \texttt{use\_rgb} en falso la entrada queda en tres canales y el color se descarta.
 

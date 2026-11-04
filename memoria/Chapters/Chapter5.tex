@@ -18,7 +18,7 @@ La comparación con el estado del arte queda condicionada por la métrica. Los 9
 
 El nivel de especie no se alcanzó. Con cinco clases, el Random Forest promedia 0,544 con un desvío de 0,059, por debajo del umbral aspiracional de 0,60, y el 0,611 de la prueba externa no es representativo porque dos de las cinco clases no aportan casos. El F1 por clase ubica el límite en los datos y no en el modelo: HAIM y ANCO, con un solo ejemplar, quedan en cero, mientras que SCLO, con 22 individuos, llega a 0,86.
 
-El sistema queda declarado como un grafo de 59 etapas reproducibles sobre 20 GB de datos y verificado por una suite de 55 funciones que produce 83 casos: 60 se ejecutan sin datos procesados y los 23 restantes son opcionales, requieren los datos del pipeline y corrieron con éxito.
+El sistema queda declarado como un grafo de 59 etapas reproducibles sobre 20 GB de datos y verificado por una suite de 55 funciones que produce 83 casos. De ellos, 60 se ejecutan sin datos procesados. Los 23 restantes son opcionales: requieren los datos del pipeline y, en la ejecución completa, corrieron con éxito.
 
 \section{Conocimientos aplicados}
 
@@ -30,6 +30,6 @@ Operaciones de Aprendizaje Automático aportó las 59 etapas de DVC con un únic
 
 \section{Trabajo futuro}
 
-La continuidad del trabajo depende, antes que de cualquier otra línea, de ampliar las etiquetas por clase: de las cinco especies, dos tienen un solo ejemplar y ninguna puede evaluarse con folds espaciales, de modo que toda mejora de clasificación queda acotada por ese techo. Con más individuos etiquetados se abren dos frentes. El primero es corregir el sesgo hacia el grupo subdominante, que en la prueba externa asigna al subdominante los cinco dominantes mal clasificados y no comete el error inverso. El segundo es extender el pipeline a nuevos escenarios de vuelo, con el ajuste de sistema de referencia, teselado y taxonomía que la arquitectura modular ya prevé.
+La continuidad del trabajo depende, antes que de cualquier otra línea, de ampliar las etiquetas por clase: de las cinco especies, dos tienen un solo ejemplar y ninguna puede evaluarse con folds espaciales, de modo que toda mejora de clasificación queda acotada por ese techo. Con más individuos etiquetados se abren dos frentes. El primero es corregir el sesgo hacia el grupo subdominante: en la prueba externa, los cinco dominantes mal clasificados se asignan al subdominante y ningún subdominante se clasifica como dominante. El segundo es extender el pipeline a nuevos escenarios de vuelo, con el ajuste de sistema de referencia, teselado y taxonomía que la arquitectura modular ya prevé.
 
 Las dos mejoras de modelado dependen del mismo requisito. La rama de PointNet++ queda por debajo de la tabular, con 0,567 frente a 0,705, de modo que su puesta a punto requiere más individuos o arquitecturas de mayor capacidad, con el clúster Mendieta como infraestructura disponible. La incorporación de información espectral, hoy rechazada por la caída de 16,63 puntos, podría reconsiderarse con un volumen de datos que sostenga las 84 variables de color.
