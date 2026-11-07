@@ -45,6 +45,11 @@ Los resultados se presentan primero en el nivel de grupo ecológico y luego en e
 
 La tabla~\ref{tab:grupo-modelos} resume el desempeño de los cuatro modelos evaluados en el nivel de grupo ecológico. El Random Forest alcanza un macro-F1 de 0,705 en la spatial cross-validation, con un desvío de 0,109 entre folds y una exactitud balanceada de 0,774. Es el único modelo que supera el umbral de 0,70 en la media de los folds.
 
+
+El desempeño del XGBoost requiere una precisión: el valor de 0,576 corresponde a la configuración por defecto y, con la configuración elegida en la búsqueda de la sección~\ref{sec:entrenamiento}, ese modelo alcanza 0,636. La distancia con Random Forest se reduce de 0,129 a 0,069, y aun así el modelo canónico es Random Forest.
+
+LightGBM y PointNet++ se comportan de manera distinta en la prueba de la franja norte. Ambos asignan la etiqueta dominante a los 12 individuos de prueba, con lo que su exactitud balanceada cae a 0,500 y el F1 de la clase subdominante se anula.
+
 \begin{table}[!t]
 \centering
 \setlength{\tabcolsep}{2pt}
@@ -62,9 +67,7 @@ LightGBM & 0,386 & 0,026 & 0,500 & 0,400 \\
 \end{tabular}
 \end{table}
 
-El desempeño del XGBoost requiere una precisión, porque el ajuste de hiperparámetros modifica la comparación. El valor de 0,576 de la tabla corresponde a la configuración por defecto; con la configuración seleccionada por la búsqueda descrita en la sección~\ref{sec:entrenamiento}, ese modelo alcanza 0,636. La distancia con Random Forest se reduce de 0,129 a 0,069, y aun así el modelo canónico del sistema es Random Forest.
-
-LightGBM y PointNet++ se comportan de manera distinta en la prueba de la franja norte. Ambos asignan la etiqueta dominante a la totalidad de los 12 individuos de prueba, con lo que su exactitud balanceada cae a 0,500 y el F1 de la clase subdominante se anula. Las tablas~\ref{tab:grupo-confusion} y \ref{tab:grupo-confusion-norte} recogen el conteo de aciertos y errores del modelo canónico en los dos escenarios evaluados: la matriz agregada sobre los tres folds y la de la franja norte reservada como hold-out externo.
+Las tablas~\ref{tab:grupo-confusion} y \ref{tab:grupo-confusion-norte} recogen el conteo de aciertos y errores del modelo canónico en los dos escenarios evaluados: la matriz agregada sobre los tres folds y la de la franja norte reservada como hold-out externo.
 
 \begin{table}[H]
 \centering
@@ -495,7 +498,6 @@ Nubes por árbol & 38 & Archivos LAZ, uno por individuo. \\
 \end{table}
 
 El predio contiene 2442 árboles segmentados sobre 48 individuos de inventario de campo, de los cuales 38 alcanzan etiqueta utilizable. La diferencia es una fuente conocida de sesgo de evaluación, ya tratada en la sección~\ref{sec:analisis-errores}, y la razón por la que el desempeño se informa sobre el subconjunto etiquetado y no sobre el total segmentado.
-
 
 \subsection{Costo computacional registrado}
 \label{subsec:costeo}
