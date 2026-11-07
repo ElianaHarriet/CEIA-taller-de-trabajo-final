@@ -22,6 +22,8 @@ El sistema queda declarado como un grafo de 59 etapas reproducibles sobre 20 GB 
 
 \section{Conocimientos aplicados}
 
+En este trabajo conviven dos estrategias de modelado: los modelos clásicos de aprendizaje automático (Random Forest, XGBoost y LightGBM) que utilizan variables descriptivas extraídas del árbol individual, y las redes neuronales (PointNet++) que procesan directamente la nube de puntos correspondiente a cada individuo.
+
 El desarrollo se apoyó en las asignaturas obligatorias de la Carrera de Especialización en Inteligencia Artificial de la FIUBA. La asignatura Aprendizaje Profundo aportó las redes neuronales, la retropropagación y el framework PyTorch con el que se implementó PointNet++, con LayerNorm, dropout, parada temprana y optimizador Adam. Aprendizaje de Máquina I aportó el ciclo de vida del proyecto, la partición entre entrenamiento y prueba, el ajuste de hiperparámetros y las métricas con las que se compararon Random Forest, XGBoost y LightGBM.
 
 Análisis de Datos aportó la ingeniería de las 111 variables y el control de calidad con 0,12\,\% de faltantes. Probabilidad y Estadística aportó el diseño de la prueba externa, la matriz de confusión y el desvío entre folds. Visión por Computadora I aportó el suavizado gaussiano del modelo de altura de dosel, la detección de máximos con ventana variable y la segmentación por cuencas que produjeron los 2442 árboles.
