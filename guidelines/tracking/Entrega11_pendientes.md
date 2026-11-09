@@ -4,7 +4,7 @@
 del director (Martín Galarza, INTA EEA Yuto).
 
 **Rama:** `entrega11` (desde `main` en `6cb08fa`, que incluye el PR #10 de `entrega10`).
-**Documento:** 60 páginas (la V10 era 58).
+**Documento:** 58 páginas (igual que la V10).
 
 ## Anotaciones de la cátedra (ronda V9→V10)
 
@@ -38,5 +38,10 @@ del director (Martín Galarza, INTA EEA Yuto).
 
 ## Notas técnicas
 
-- La última ronda (bloque B) empujó la paginación a **60 páginas** y dejó **Cap. 5 = 3 pág con contenido**
-  (p55–57), por encima del rango del CSV (2 pág). Pendiente si se recorta o si el CSV se re-aplica.
+- **Paginación: 58 páginas.** Cap. 1 = 5, Cap. 2 = 5, Cap. 3 = 16, Cap. 4 = 15, Cap. 5 = 2 → todo dentro
+  de `Estructuras Memoria Tecnica.csv`.
+- **Huecos blancos eliminados.** Fig. 1.2 (`diagBloques`) se mantiene en `[H]` al final de §1.1. Para que
+  entre en la p12 sin cortar párrafos ni dejar blanco, la Fig. 1.1 bajó de 0,70 a 0,60 de `\textwidth` y
+  la Fig. 1.2 subió de 0,62 a 0,66 (+10 %). Tabla 2.1 pasó de `[H]` a `[!t]`: se llenan la p17 y la p19.
+- **Cap. 5 recortado a 2 páginas.** Se quitaron ~2 líneas de §5.3 (redundancias), lo que eliminó la p57,
+  que tenía una sola línea y 661 pt en blanco.

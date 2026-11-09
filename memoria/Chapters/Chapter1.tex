@@ -12,7 +12,7 @@ En el presente capítulo se introduce el contexto general en el que se enmarca e
 \section{LiDAR e inteligencia artificial para segmentación y clasificación arbórea en Yungas}
 \label{sec:intro-tema}
 
-Los bosques nativos de la región de las Yungas, en el noroeste argentino, constituyen ecosistemas de alta biodiversidad que proveen servicios ecosistémicos esenciales como la regulación hídrica, la conservación de suelos y la captura de carbono. Su monitoreo resulta clave para las políticas de conservación y para la participación en mercados de carbono, que requieren estimaciones precisas de la estructura, la composición y la dinámica forestal.
+Los bosques nativos de la región de las Yungas, en el noroeste argentino, constituyen ecosistemas de alta biodiversidad que proveen servicios ecosistémicos esenciales como la regulación hídrica, la conservación de suelos y la captura de carbono. Su monitoreo resulta clave para las políticas de conservación y para la participación en mercados de carbono, que requieren estimaciones precisas de la estructura, la composición y la dinámica forestal. El trabajo se realizó sobre el bosque Umbral al Chaco, un bosque de transición entre el pedemonte de Yungas y el Chaco semiárido.
 
 En los últimos años, la fotogrametría con drones y la tecnología LiDAR (\textit{Light Detection and Ranging}) se consolidaron como herramientas para caracterizar estos ecosistemas en tres dimensiones y con alta resolución espacial. Un sensor LiDAR emite pulsos láser y registra el tiempo de vuelo y la intensidad de cada retorno. El conjunto de retornos se organiza como una nube de puntos, en la que cada punto posee coordenadas tridimensionales $(x, y, z)$ y atributos como intensidad, número de retorno y, eventualmente, información espectral RGB. En términos operativos, un vuelo sobre aproximadamente 30 hectáreas genera entre 2 y 9 gigabytes de datos en formato \texttt{.las}/\texttt{.laz} (LAS/LAZ), lo que ilustra la escala y la densidad de información con la que se trabaja.
 
@@ -22,7 +22,7 @@ La figura \ref{fig:chm-copas} ilustra el tipo de producto que se deriva de una n
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.70\textwidth]{Figures/fig1_1_CHM_real.png}
+    \includegraphics[width=0.60\textwidth]{Figures/fig1_1_CHM_real.png}
     \caption{CHM con copas derivado de nube preliminar Taller UNJu (4,2 GB).}
     \label{fig:chm-copas}
 \end{figure}
@@ -31,14 +31,12 @@ La figura \ref{fig:diagBloques} presenta el diagrama en bloques del sistema prop
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.62\textwidth]{Figures/diagBloques.pdf}
+    \includegraphics[width=0.66\textwidth]{Figures/diagBloques.pdf}
     \caption{Pipeline integral propuesto. Líneas sólidas: flujo principal; punteadas: usos opcionales.}
     \label{fig:diagBloques}
 \end{figure}
 
 %----------------------------------------------------------------------------------------
-El trabajo se realizó sobre el bosque Umbral al Chaco, un bosque de transición entre el pedemonte de Yungas y el Chaco semiárido.
-
 \section{Contexto y motivación}
 \label{sec:contexto-motivacion}
 
@@ -58,7 +56,7 @@ En esta sección se revisan trabajos previos de clasificación de especies arbó
 
 
 
-Quan et al. \citep{quan2023tree} estudian un bosque secundario natural templado con sistema UAV LiDAR e hiperespectral. Tras seleccionar rasgos por un enfoque híbrido de correlación y eliminación recursiva, evalúan un clasificador Random Forest. Con solo LiDAR obtienen overall accuracy (OA) de 60,0\,\%, con solo hiperespectral 64,8\,\% y con la fusión LiDAR+HSI 75,7\,\%. Los rasgos más influyentes son la intensidad media de retornos simples (LiDAR) y el índice \textit{Visible Atmospherically Resistant Index} (VARI) en borde rojo, y demuestran robustez con densidades no inferiores a $\sim$5 pts/m$^2$ y resolución hiperespectral $\geq$0,3\,m. La limitación relevante es que solo LiDAR resulta insuficiente en bosque natural complejo y la ganancia depende de la fusión y de una selección de rasgos dependiente de la segmentación de copas, sin validación de transferibilidad entre sitios.
+Quan et al. \citep{quan2023tree} estudian un bosque secundario natural templado con sistema UAV LiDAR e hiperespectral. Tras seleccionar rasgos por un enfoque híbrido de correlación y eliminación recursiva, evalúan un clasificador Random Forest. Con solo LiDAR obtienen overall accuracy (OA) de 60,0\,\%, con solo hiperespectral 64,8\,\% y con la fusión LiDAR+HSI 75,7\,\%. Los rasgos más influyentes son la intensidad media de retornos simples (LiDAR) y el índice \textit{Visible Atmospherically Resistant Index} (VARI) en borde rojo, con robustez para densidades no inferiores a $\sim$5 pts/m$^2$. La limitación relevante es que solo LiDAR resulta insuficiente en bosque natural complejo y la ganancia depende de la fusión y de una selección de rasgos dependiente de la segmentación de copas, sin validación externa de transferibilidad.
 
 Fan et al. \citep{fan2023pointnet} abordan la clasificación con PointNet++ sobre datos aéreos. Seleccionan 11 especies en humedales del estuario del río Minjiang y parque Sanjiangkou (Fuzhou), construyen conjuntos de entrenamiento y prueba tras preproceso y segmentación individual, y comparan remuestreo directo versus remuestreo mejorado. Con el método \textit{multi-scale grouping} (MSG), 2048 puntos tras mejora y batch size 16 alcanzan OA de 91,82\,\%. El remuestreo mejorado supera al directo y el método MSG supera al agrupamiento simple (SSG); el sobremuestreo degrada por sobreajuste.
 
