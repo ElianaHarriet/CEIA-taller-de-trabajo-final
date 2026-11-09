@@ -17,7 +17,7 @@ La selección general del stack se basó en tres criterios documentados en el tr
 
 En el plano de aprendizaje automático, PyTorch se adoptó por su soporte para nubes de puntos irregulares mediante DataLoader y LayerNorm, y por la disponibilidad de torch-geometric. Como línea base tabular se mantuvo scikit-learn con RandomForestClassifier, que mostró robustez con 38 individuos y 111 variables y permite corregir el desbalance con class weight. XGBoost y LightGBM se incluyeron para comparación controlada bajo la misma validación espacial. Optuna \citep{akiba2019optuna} con TPESampler reemplazó la búsqueda en grilla por su eficiencia con pocos ensayos, y SHAP \citep{lundberg2017shap} con TreeExplainer se prefirió a la importancia Gini por su carácter insesgado. La limitación muestral, con 38 individuos y clases con $n<15$, condiciona la elección de bibliotecas clásicas como referencia principal.
 
-\begin{table}[H]
+\begin{table}[!t]
 \centering
 \setlength{\tabcolsep}{2pt}
 \caption{Frameworks y bibliotecas de IA/ML utilizados.}
