@@ -9,10 +9,10 @@
 En el presente capítulo se introduce el contexto general en el que se enmarca el trabajo. Se presenta el bosque nativo del noroeste argentino como dominio de aplicación, se describe el problema de inventario de especies y la oportunidad que ofrece la tecnología LiDAR, y se justifica el uso de inteligencia artificial. Finalmente, se presenta el estado del arte y se enuncian los objetivos del trabajo.
 
 %----------------------------------------------------------------------------------------
-\section{LiDAR e inteligencia artificial para segmentación y clasificación arbórea en Yungas}
+\section{LiDAR e inteligencia artificial para segmentación y clasificación arbórea en el bosque Umbral al Chaco}
 \label{sec:intro-tema}
 
-Los bosques nativos de la región de las Yungas, en el noroeste argentino, constituyen ecosistemas de alta biodiversidad que proveen servicios ecosistémicos esenciales como la regulación hídrica, la conservación de suelos y la captura de carbono. Su monitoreo resulta clave para las políticas de conservación y para la participación en mercados de carbono, que requieren estimaciones precisas de la estructura, la composición y la dinámica forestal. El trabajo se realizó sobre el bosque Umbral al Chaco, un bosque de transición entre el pedemonte de Yungas y el Chaco semiárido.
+Los bosques nativos del noroeste argentino constituyen ecosistemas de alta biodiversidad que proveen servicios ecosistémicos esenciales como la regulación hídrica, la conservación de suelos y la captura de carbono. Su monitoreo resulta clave para las políticas de conservación y para la participación en mercados de carbono, que requieren estimaciones precisas de la estructura, la composición y la dinámica forestal. El trabajo se realizó sobre el bosque Umbral al Chaco, un bosque nativo de transición hacia el Chaco semiárido.
 
 En los últimos años, la fotogrametría con drones y la tecnología LiDAR (\textit{Light Detection and Ranging}) se consolidaron como herramientas para caracterizar estos ecosistemas en tres dimensiones y con alta resolución espacial. Un sensor LiDAR emite pulsos láser y registra el tiempo de vuelo y la intensidad de cada retorno. El conjunto de retornos se organiza como una nube de puntos, en la que cada punto posee coordenadas tridimensionales $(x, y, z)$ y atributos como intensidad, número de retorno y, eventualmente, información espectral RGB. En términos operativos, un vuelo sobre aproximadamente 30 hectáreas genera entre 2 y 9 gigabytes de datos en formato \texttt{.las}/\texttt{.laz} (LAS/LAZ), lo que ilustra la escala y la densidad de información con la que se trabaja.
 
@@ -85,7 +85,7 @@ Fan et al. (2023) \citep{fan2023pointnet} & PointNet++ MSG, 2048 pts, remuestreo
 \section{Objetivos del trabajo}
 \label{sec:objetivos}
 
-El objetivo general es desarrollar un pipeline integral basado en inteligencia artificial para segmentar árboles individuales y clasificar cada árbol en grupo ecológico, con aspiración a especie, a partir de nubes de puntos LiDAR adquiridas sobre bosques nativos de las Yungas, evaluado con validación espacial intrasitio.
+El objetivo general es desarrollar un pipeline integral basado en inteligencia artificial para segmentar árboles individuales y clasificar cada árbol en grupo ecológico, con aspiración a especie, a partir de nubes de puntos LiDAR adquiridas sobre bosques nativos del Umbral al Chaco, evaluado con validación espacial intrasitio.
 
 Los objetivos específicos son: (i) implementar el preproceso que clasifique puntos de suelo y vegetación, genere DTM/DSM/nDSM y normalice alturas; (ii) segmentar árboles individuales y extraer rasgos estructurales por árbol (altura, área y volumen de copa, densidad y descriptores geométricos); (iii) entrenar y comparar clasificadores clásicos (Random Forest, XGBoost, LightGBM) sobre rasgos y modelos profundos sobre nube cruda (PointNet++) para grupo ecológico ($\leq$6 clases); (iv) validar con partición espacial por bloques (hold-out espacial / k-fold espacial) y reportar macro-F1 y balanced accuracy, comparando con el estado del arte de la tabla \ref{tab:estado-arte}.
 

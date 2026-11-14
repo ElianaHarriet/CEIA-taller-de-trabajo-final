@@ -43,9 +43,9 @@ import seaborn as sns  # noqa: E402
 from matplotlib.ticker import FuncFormatter  # noqa: E402
 
 # Paleta: la del pipeline (error_analysis.py) para que las figuras casen entre sí
-PAL = {"Correcto": "#2ca02c", "Dominante a Subdominante": "#d62728"}
-MARK = {"Correcto": "o", "Dominante a Subdominante": "X"}
-TRAD = {"correct": "Correcto", "Dominante→Subdominante": "Dominante a Subdominante"}
+PAL = {"Correcto": "#2ca02c", "Dominante a Codominante": "#d62728"}
+MARK = {"Correcto": "o", "Dominante a Codominante": "X"}
+TRAD = {"correct": "Correcto", "Dominante→Subdominante": "Dominante a Codominante"}
 
 BAR_BASE, BAR_WARN = "#4c72b0", "#c44e52"
 

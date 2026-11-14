@@ -10,7 +10,7 @@ Generadores conformes a §17.1 de la guía: los PNG son artefactos y se corrigen
 Ambas se construyen con los conteos reales, que coinciden con los declarados en
 el texto: 24 SCLO, 14 CAPA, 6 ASQU, 3 ANCO y 1 HAIM en campo (48 individuos);
 22 SCLO, 9 CAPA, 5 ASQU, 1 ANCO y 1 HAIM tras el empalme de 7,0 m (38), con
-23 Dominante y 15 Subdominante.
+23 Dominante y 15 Codominante.
 
 Regenerar:
     python3 fig2_figuras_distribucion.py
@@ -32,11 +32,11 @@ CAMPO = [24, 14, 6, 3, 1]
 # Empalme de máximo 7,0 m: 38 de 48. Cada especie mapea a un grupo.
 EMPA = [22, 9, 5, 1, 1]
 # Mapeo según config/taxonomy.yaml (species_to_group) del pipeline:
-# HAIM y SCLO son emergentes -> Dominante; ASQU, ANCO y CAPA -> Subdominante.
-# Da 23 Dominante y 15 Subdominante, que es lo que declara el texto.
-GRUPO = {"HAIM": "Dominante", "SCLO": "Dominante", "ASQU": "Subdominante",
-         "ANCO": "Subdominante", "CAPA": "Subdominante"}
-GRUPOS = ["Dominante", "Subdominante"]
+# HAIM y SCLO son emergentes -> Dominante; ASQU, ANCO y CAPA -> Codominante (dosel general).
+# Da 23 Dominante y 15 Codominante, que es lo que declara el texto.
+GRUPO = {"HAIM": "Dominante", "SCLO": "Dominante", "ASQU": "Codominante",
+         "ANCO": "Codominante", "CAPA": "Codominante"}
+GRUPOS = ["Dominante", "Codominante"]
 
 AZUL, AZUL_CLARO = "#1f77b4", "#aec7e8"
 VERDE, VERDE_CLARO = "#2ca02c", "#66c2a5"
@@ -61,7 +61,7 @@ def fig_2_1(out: Path) -> None:
     ax1.set_axisbelow(True)
 
     dom = sum(n for e, n in zip(ESPECIES, EMPA) if GRUPO[e] == "Dominante")
-    sub = sum(n for e, n in zip(ESPECIES, EMPA) if GRUPO[e] == "Subdominante")
+    sub = sum(n for e, n in zip(ESPECIES, EMPA) if GRUPO[e] == "Codominante")
     xg = np.arange(len(GRUPOS))
     bg = ax2.bar(xg, [dom, sub], 0.5,
                  color=[VERDE, VERDE_CLARO])
@@ -105,7 +105,7 @@ def fig_3_3(out: Path) -> None:
         ax.set_axisbelow(True)
 
     fig.suptitle("Distribución por especie — antes/después del empalme "
-                 "(Dominante 23 / Subdominante 15)", fontsize=11.5)
+                 "(Dominante 23 / Codominante 15)", fontsize=11.5)
     fig.tight_layout(rect=[0, 0, 1, 0.94])
     fig.savefig(out / "fig3_3_distribucion_antes_despues.png", dpi=180)
     plt.close(fig)
@@ -119,7 +119,7 @@ def main() -> None:
     fig_2_1(args.out)
     fig_3_3(args.out)
     print(f"  generadas fig2_1_distribucion.png y fig3_3_distribucion_antes_despues.png en {args.out}")
-    print(f"  campo {sum(CAMPO)} | empalme {sum(EMPA)} | Dominante 23 / Subdominante 15")
+    print(f"  campo {sum(CAMPO)} | empalme {sum(EMPA)} | Dominante 23 / Codominante 15")
 
 
 if __name__ == "__main__":

@@ -47,7 +47,7 @@ La figura~\ref{fig:pipeline_datos} presenta el flujo completo implementado en DV
 \FloatBarrier
 \subsection{Adquisición y teselado}
 
-La nube cruda proviene del vuelo Yungas con 131 millones de puntos y 4,5\,GB en formato \texttt{.las} punto tipo 3, en EPSG:5346 (POSGAR 2007 / Argentina 4). El teselado dividió la nube en 54 tiles de 100\,m con 15\,m de solape, con conversión a \texttt{.laz} y corrección de CRS. La tabla~\ref{tab:transformaciones} resume los parámetros principales de cada etapa del pipeline.
+La nube cruda proviene del vuelo Umbral al Chaco con 131 millones de puntos y 4,5\,GB en formato \texttt{.las} punto tipo 3, en EPSG:5346 (POSGAR 2007 / Argentina 4). El teselado dividió la nube en 54 tiles de 100\,m con 15\,m de solape, con conversión a \texttt{.laz} y corrección de CRS. La tabla~\ref{tab:transformaciones} resume los parámetros principales de cada etapa del pipeline.
 
 \needspace{8\baselineskip}
 \begin{table}[H]
@@ -128,13 +128,13 @@ Como se observa en la figura~\ref{fig:distribucion_antes_despues}, la distribuci
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{Figures/fig3_3_distribucion_antes_despues.png}
-    \caption{Distribución por especie antes (48) y después del empalme (38). Dominante 23 y Subdominante 15.}
+    \caption{Distribución por especie antes (48) y después del empalme (38). Dominante 23 y Codominante 15.}
     \label{fig:distribucion_antes_despues}
 \end{figure}
 
-Las clases se definen con base en la taxonomía, que mapea cinco especies a cinco familias en relación uno a uno y a dos grupos ecológicos: dominante (dosel emergente, \textit{Handroanthus impetiginosus} y \textit{Schinopsis lorentzii}) y subdominante (estrato intermedio, \textit{Aspidosperma quebracho-blanco}, \textit{Anadenanthera colubrina} y \textit{Calycophyllum multiflorum}).
+Las clases se definen con base en la taxonomía, que mapea cinco especies a cuatro familias y a dos grupos ecológicos: dominante (dosel emergente, \textit{Handroanthus impetiginosus} y \textit{Schinopsis lorentzii}) y codominante (dosel general, \textit{Aspidosperma quebracho-blanco}, \textit{Anadenanthera colubrina} y \textit{Caesalpinia paraguariensis}).
 
-La distribución tras el empalme es 22 SCLO, nueve CAPA, cinco ASQU, uno HAIM y uno ANCO, lo que resulta en 23 Dominante (60,5\,\%) y 15 Subdominante (39,5\,\%). La partición para validación es espacial y contigua en $y$ con tres folds (13, 13 y 12 individuos) y un hold-out de 26 para entrenamiento y 12 para prueba.
+La distribución tras el empalme es 22 SCLO, nueve CAPA, cinco ASQU, uno HAIM y uno ANCO, lo que resulta en 23 Dominante (60,5\,\%) y 15 Codominante (39,5\,\%). La partición para validación es espacial y contigua en $y$ con tres folds (13, 13 y 12 individuos) y un hold-out de 26 para entrenamiento y 12 para prueba.
 
 %----------------------------------------------------------------------------------------
 \section{Arquitectura del modelo}
@@ -143,7 +143,7 @@ La distribución tras el empalme es 22 SCLO, nueve CAPA, cinco ASQU, uno HAIM y 
 
 En esta sección se describe la arquitectura de los modelos utilizados y se justifican las decisiones de diseño. La elección de la taxonomía y de los modelos se realizó con base en la limitación muestral de 38 individuos y el desbalance con clases con $n<15$. Los rasgos de entrada (sección~\ref{sec:pipeline}, tabla~\ref{tab:transformaciones}) consisten en 27 variables estructurales y 84 espectrales, que alimentan tanto a los modelos tabulares como a PointNet++.
 
-El plan de trabajo preveía un nivel intermedio de familia: menos grupos que a nivel de especie y un primer paso más simple. En este conjunto cada especie pertenece a una familia distinta (ASQU/\textit{Apocynaceae}, ANCO/\textit{Fabaceae}, SCLO/\textit{Anacardiaceae}, HAIM/\textit{Bignoniaceae} y CAPA/\textit{Rubiaceae}), por lo que agrupar por familia da los mismos cinco grupos que clasificar por especie. Se descarta la familia y se adopta el grupo ecológico del INTA Yuto, que reduce la clasificación a dos clases, Dominante (HAIM y SCLO) y Subdominante (ASQU, ANCO y CAPA), y responde al desbalance. El parámetro \texttt{train.taxonomy.level} alterna entre grupo y especie; el nivel de familia sigue disponible en \texttt{config/taxonomy.yaml} con \texttt{--taxonomy-level} familia.
+El plan de trabajo preveía un nivel intermedio de familia: menos grupos que a nivel de especie y un primer paso más simple. En este conjunto las cinco especies se reparten en cuatro familias (ASQU/\textit{Apocynaceae}, ANCO y CAPA/\textit{Fabaceae}, SCLO/\textit{Anacardiaceae} y HAIM/\textit{Bignoniaceae}), por lo que agrupar por familia apenas reduce una clase respecto de la especie. Se descarta la familia y se adopta el grupo ecológico del INTA Yuto, que reduce la clasificación a dos clases, Dominante (HAIM y SCLO) y Codominante (ASQU, ANCO y CAPA), y responde al desbalance. El parámetro \texttt{train.taxonomy.level} alterna entre grupo y especie; el nivel de familia sigue disponible en \texttt{config/taxonomy.yaml} con \texttt{--taxonomy-level} familia.
 
 \needspace{8\baselineskip}
 \FloatBarrier
@@ -197,7 +197,7 @@ El agrupamiento global toma el máximo por canal sobre los 2048 puntos y entrega
 
 La cabeza clasificador reduce el vector agregado a 128 dimensiones, aplica normalización por capa, ReLU y \texttt{dropout} con probabilidad 0,7, y produce logits para dos clases en el nivel de grupo ecológico o para cinco en el nivel de especie.
 
-La función de pérdida es la entropía cruzada con pesos de clase. El peso de cada clase se calcula como el inverso de su frecuencia en el conjunto etiquetado y luego se normaliza para que la suma sea uno, de manera que el resultado no dependa del número total de individuos. Con 23 individuos del grupo dominante y 15 del subdominante, la clase mayoritaria recibe un peso cercano a 0,36 y la minoritaria a 0,64, y con ello cada error sobre un subdominante pesa casi el doble que uno sobre un dominante. Es el mecanismo principal de corrección del desbalance en esta rama, y no un complemento.
+La función de pérdida es la entropía cruzada con pesos de clase. El peso de cada clase se calcula como el inverso de su frecuencia en el conjunto etiquetado y luego se normaliza para que la suma sea uno, de manera que el resultado no dependa del número total de individuos. Con 23 individuos del grupo dominante y 15 del codominante, la clase mayoritaria recibe un peso cercano a 0,36 y la minoritaria a 0,64, y con ello cada error sobre un codominante pesa casi el doble que uno sobre un dominante. Es el mecanismo principal de corrección del desbalance en esta rama, y no un complemento.
 
 El optimizador es Adam con decaimiento de pesos de 0,001, que penaliza los pesos grandes y reduce el sobreajuste en un conjunto de entrenamiento de apenas 25 a 26 individuos por fold. El corte temprano vigila el macro-F1 de la validación y detiene el entrenamiento cuando no mejora durante 10 épocas, y conserva los pesos de la mejor época.
 
@@ -363,11 +363,11 @@ La tabla~\ref{tab:ejemplo_predicciones} muestra cinco filas reales de \texttt{pr
 \label{tab:ejemplo_predicciones}
 \begin{tabular}{>{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{3.0cm}}
 \toprule
- \textbf{treeID} & \textbf{Especie predicha} & \textbf{Prob. Dominante} & \textbf{Prob. Subdominante}  \\
+ \textbf{treeID} & \textbf{Especie predicha} & \textbf{Prob. Dominante} & \textbf{Prob. Codominante}  \\
 \midrule
-3 & Subdominante & 0,14 & 0,86 \\
+3 & Codominante & 0,14 & 0,86 \\
 6 & Dominante & 0,50 & 0,50 \\
-7 & Subdominante & 0,23 & 0,77 \\
+7 & Codominante & 0,23 & 0,77 \\
 219 & Dominante & 0,81 & 0,19 \\
 263 & Dominante & 0,81 & 0,19 \\
 \bottomrule
@@ -414,7 +414,7 @@ El paquete incluye además una prueba de humo que verifica la cadena completa so
 
 Los dos programas que dependen de la capa vectorial comparten una misma estrategia de degradación: \texttt{export\_subset.py} intenta primero \texttt{ogr2ogr} y, si el ejecutable no está disponible, cae a geopandas, que resuelve la intersección y reproyecta a EPSG:5346 cuando hace falta. \texttt{compare\_models.py} marca el PointNet transitorio de CPU, cuyo macro-F1 es 0,0 por no haber sido evaluado, y lo excluye del ranking para que la comparación no premie un modelo que no se midió. La inspección por árbol tiene una única versión mantenida, \texttt{inspect\_tree.py}; los programas \texttt{inspect\_*.py} del directorio de desarrollo del pipeline son exploraciones sin cablear a DVC y no forman parte de la entrega.
 
-El proyecto QGIS con estilos preconfigurados para las dos categorías ecológicas permite que el usuario final consuma los productos sin conocer las herramientas de desarrollo. La figura~\ref{fig:qgis_proyecto} muestra ese proyecto ya configurado, con la ortofoto del predio y los 2442 árboles clasificados, 1062 del grupo dominante y 1380 del subdominante.
+El proyecto QGIS con estilos preconfigurados para las dos categorías ecológicas permite que el usuario final consuma los productos sin conocer las herramientas de desarrollo. La figura~\ref{fig:qgis_proyecto} muestra ese proyecto ya configurado, con la ortofoto del predio y los 2442 árboles clasificados, 1062 del grupo dominante y 1380 del codominante.
 
 \begin{figure}[H]
     \centering
