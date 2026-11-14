@@ -14,9 +14,9 @@
 \contentsline {figure}{\numberline {3.6}{\ignorespaces Flujo de entrenamiento desde las asignaciones de fold hasta el reporte consolidado.}}{22}{figure.caption.21}%
 \contentsline {figure}{\numberline {3.7}{\ignorespaces Arquitectura del sistema completo con siete fases y expansión de la integración.}}{24}{figure.caption.23}%
 \contentsline {figure}{\numberline {3.8}{\ignorespaces Flujo de inferencia batch desde rasgos y modelo hasta entregables geoespaciales.}}{25}{figure.caption.24}%
-\contentsline {figure}{\numberline {3.9}{\ignorespaces Proyecto QGIS del INTA Yuto con los estilos de las dos categorías ecológicas sobre la ortofoto del predio.}}{27}{figure.caption.27}%
+\contentsline {figure}{\numberline {3.9}{\ignorespaces Proyecto QGIS del INTA Yuto con los estilos de las dos categorías ecológicas sobre la ortofoto del predio. Los puntos verdes corresponden a individuos del grupo dominante y los naranjas a individuos del grupo codominante.}}{28}{figure.caption.27}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {4.1}{\ignorespaces Ubicación de los individuos de la prueba externa, con los cinco errores señalados.}}{36}{figure.caption.37}%
-\contentsline {figure}{\numberline {4.2}{\ignorespaces Individuos de la prueba externa según altura y área de copa, con los errores señalados.}}{37}{figure.caption.39}%
-\contentsline {figure}{\numberline {4.3}{\ignorespaces Tasa de error de la prueba externa por intervalo de altura. El rótulo de cada barra indica el tamaño muestral del intervalo.}}{38}{figure.caption.41}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Ubicación de los individuos de la prueba externa, con los cinco errores señalados.}}{38}{figure.caption.37}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Individuos de la prueba externa según altura y área de copa, con los errores señalados.}}{39}{figure.caption.39}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Tasa de error de la prueba externa por intervalo de altura. El rótulo de cada barra indica el tamaño muestral del intervalo.}}{40}{figure.caption.41}%
 \addvspace {10\p@ }
