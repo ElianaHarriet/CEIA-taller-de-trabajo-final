@@ -60,7 +60,7 @@ Quan et al. \citep{quan2023tree} estudian un bosque secundario natural templado 
 
 Fan et al. \citep{fan2023pointnet} abordan la clasificación con PointNet++ sobre datos aéreos. Seleccionan 11 especies en humedales del estuario del río Minjiang y parque Sanjiangkou (Fuzhou), construyen conjuntos de entrenamiento y prueba tras preproceso y segmentación individual, y comparan remuestreo directo versus remuestreo mejorado. Con el método \textit{multi-scale grouping} (MSG), 2048 puntos tras mejora y batch size 16 alcanzan OA de 91,82\,\%. El remuestreo mejorado supera al directo y el método MSG supera al agrupamiento simple (SSG); el sobremuestreo degrada por sobreajuste.
 
-La limitación es la necesidad de un remuestreo uniforme a cardinalidad fija, la sensibilidad a la heterogeneidad de densidad entre ALS y TLS, y el requerimiento de cientos de individuos por clase para sostener esa performance, condición no comparable al escenario con clases con $n<15$.
+La limitación es la necesidad de un remuestreo uniforme a cardinalidad fija, la sensibilidad a la heterogeneidad de densidad entre ALS y TLS, y el requerimiento de cientos de individuos por clase para sostener ese desempeño, condición no comparable al escenario con clases con $n<15$.
 
 Los enfoques clásicos muestran buen desempeño con pocos datos pero dependen críticamente de la calidad de la segmentación y de rasgos artesanales, mientras que los profundos sobre nube cruda elevan la OA por encima de 90\,\% cuando se dispone de datasets grandes y densos. Esta brecha motiva la evaluación intrasitio con validación espacial y la agrupación en grupo ecológico propuesta en la sección \ref{sec:objetivos}.
 

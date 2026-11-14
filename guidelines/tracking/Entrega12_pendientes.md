@@ -46,10 +46,39 @@
   (p15, p21, p38) y fin de bibliografía (p58).
 - Figuras regeneradas sin cambios de dimensiones, por lo que la paginación se mantiene.
 
+## Ronda del 14-nov-2026 (auditoría y jurados)
+
+**Origen:** auditoría completa del PDF contra `Estructuras Memoria Tecnica.csv`, el
+`CHECKLIST.md` y los lineamientos de estilo, más los nombres de los jurados.
+
+### Jurados
+
+Portada, p1: Esp. Ing. María Gabriela Bohórquez Hernández, Esp. Ing. Juan Miguel Chunga
+Chunga y Mg. Ing. Bryan Leandro Quiroga Gavilán.
+
+### Correcciones de la auditoría
+
+| # | Hallazgo | Corrección |
+|---|---|---|
+| A1 | “Charter” en §4.1 | “plan de trabajo” |
+| A2 | “performance” en §1.3 | “desempeño” |
+| A3 | §2.2 no declaraba la condición de uso de los datos | Párrafo nuevo: titularidad del INTA Yuto, datos crudos restringidos, derivados CC BY 4.0, código MIT y autorización previa del INTA |
+| A4 | GeoPackage, GeoJSON y pandas aparecían en Cap. 3 sin presentarse en Cap. 2 | Oración en §2.1 sobre pandas, NumPy y formatos de exportación |
+
+### Hallazgos que no se corrigieron
+
+| # | Hallazgo | Por qué queda |
+|---|---|---|
+| B1 | §2.3 se titula “Modelos de inteligencia artificial” y el CSV pide “Modelos preentrenados y transfer learning” | El contenido cubre los modelos sin entrenamiento previo; renombrar el título reabre el índice y no cambia el fondo |
+| B2 | §4.2 no remite explícitamente a la tabla 1.1 al comparar con el estado del arte | Menciona el estado del arte dos veces; la remisión explícita es una mejora de redacción, no un faltante de contenido |
+| B3 | La Fig. 3.1 (imagen) dice “Extracción de features” y “vars estructurales” | Requiere regenerar el diagrama; el término está dentro del artefacto, no en el texto |
+| B4 | La guía §17.2 lista anchos viejos (`fig1_1` 0,70, `diagBloques` 0,62, `fig3_1` 0,60) y no incluye `fig3_3` ni `fig3_4` en `\textwidth` | Es documentación de la guía, no del PDF; conviene actualizarla antes de la próxima ronda |
+
 ## Pendientes
 
 | ID | Pendiente | Por qué | Acción sugerida |
 |---|---|---|---|
-| P1 | **`config/taxonomy.yaml` del pipeline** | Sigue diciendo `Subdominante` y `CAPA: Rubiaceae / palo blanco`; el subrepo `CEIA-trabajo_final` es independiente | Actualizar en un commit del pipeline, con sus tests, si se quiere consistencia código–memoria |
-| P2 | **Nombres de los jurados** | Portada: “Jurado 1/2/3 (a definir)” | Completar cuando la cátedra designe |
-| P3 | **Fecha de portada** | “diciembre de 2026” | Confirmar |
+| P1 | **Merge de la rama del pipeline** | La taxonomía ya está renombrada en `feat/taxonomia-codominante` del subrepo `CEIA-trabajo_final` (3 commits, 137 + 60 tests en verde), pero falta mergearla a `main` | Al mergear, actualizar el puntero del submódulo con un `pull` en este repo |
+| P2 | **Artefactos del pipeline desfasados** | `species_predictions/predictions.csv` dice 728 dominante / 1714 codominante, mientras que `species_predictions.gpkg` dice 1062 / 1380 (lo que declara la memoria) | Tarea del dev: reejecutar `predict_species` y `export_predictions` con el modelo final y verificar que el CSV y el GPKG coincidan |
+| P3 | **Regenerar figuras y tablas del pipeline** | Las figuras de la memoria se generaron traduciendo el rótulo; el pipeline ya emite `Codominante` y `ordenar_clases()` fija el orden | Tarea del dev: `dvc repro` de las etapas de reporte y comparar contra la V12 |
+| P4 | **Fecha de portada** | “diciembre de 2026” | Confirmar |
