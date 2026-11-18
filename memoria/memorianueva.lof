@@ -6,14 +6,14 @@
 \contentsline {figure}{\numberline {2.1}{\ignorespaces Distribución por especie y por grupo ecológico.}}{9}{figure.caption.10}%
 \contentsline {figure}{\numberline {2.2}{\ignorespaces Distribución de densidad de puntos por tile (54 tiles, media 270,7 puntos/m$^2$).}}{10}{figure.caption.11}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {3.1}{\ignorespaces Pipeline de datos desde nube cruda hasta rasgos por árbol. Las etapas corresponden al grafo de DVC.}}{13}{figure.caption.13}%
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Pipeline de datos desde nube cruda hasta features por árbol. Las etapas corresponden al grafo de DVC.}}{13}{figure.caption.13}%
 \contentsline {figure}{\numberline {3.2}{\ignorespaces Ejemplo de tile crudo RGB (Taller UNJu).}}{15}{figure.caption.15}%
 \contentsline {figure}{\numberline {3.3}{\ignorespaces CHM segmentado con copas delimitadas (ese tile).}}{15}{figure.caption.16}%
 \contentsline {figure}{\numberline {3.4}{\ignorespaces Distribución por especie antes (48) y después del empalme (38). Dominante 23 y Codominante 15.}}{16}{figure.caption.17}%
 \contentsline {figure}{\numberline {3.5}{\ignorespaces Arquitectura del clasificador de nube cruda. Entrada $B\times 2048\times 6$, cuatro bloques lineales con normalización por capa, agrupamiento global y cabeza clasificador; a la derecha, el esquema de ajuste.}}{18}{figure.caption.19}%
 \contentsline {figure}{\numberline {3.6}{\ignorespaces Flujo de entrenamiento desde las asignaciones de fold hasta el reporte consolidado.}}{22}{figure.caption.21}%
 \contentsline {figure}{\numberline {3.7}{\ignorespaces Arquitectura del sistema completo con siete fases y expansión de la integración.}}{24}{figure.caption.23}%
-\contentsline {figure}{\numberline {3.8}{\ignorespaces Flujo de inferencia batch desde rasgos y modelo hasta entregables geoespaciales.}}{25}{figure.caption.24}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces Flujo de inferencia batch desde features y modelo hasta entregables geoespaciales.}}{25}{figure.caption.24}%
 \contentsline {figure}{\numberline {3.9}{\ignorespaces Proyecto QGIS del INTA Yuto con los estilos de las dos categorías ecológicas sobre la ortofoto del predio. Los puntos verdes corresponden a individuos del grupo dominante y los naranjas a individuos del grupo codominante.}}{28}{figure.caption.27}%
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {4.1}{\ignorespaces Ubicación de los individuos de la prueba externa, con los cinco errores señalados.}}{38}{figure.caption.37}%
