@@ -30,7 +30,7 @@ digraph pipeline_datos {
     ded  [fillcolor="#cfe3fa", color="#1a5fb4",
           label="Dedup borde\n10m\n2442 árboles"];
     ext  [fillcolor="#a9cdf5", color="#1a5fb4",
-          label="Extracción\n27 estruct. + 84 RGB\n= 111 vars\nvoxel 0,5m"];
+          label="Extracción de features\n27 estructurales\n+ 84 espectrales\n= 111 features\nvoxel 0,5m"];
     emp  [fillcolor="#f5e6a3", color="#b5830a",
           label="Empalme\n7,0m\n38 etiquetados\n23 Dom / 15 Cod"];
 
