@@ -17,7 +17,7 @@ La selección general del stack se basó en tres criterios documentados en el tr
 
 En el plano de aprendizaje automático, PyTorch se adoptó por su soporte para nubes de puntos irregulares mediante DataLoader y LayerNorm, y por la disponibilidad de torch-geometric. Como línea base tabular se mantuvo scikit-learn con RandomForestClassifier, que mostró robustez con 38 individuos y 111 variables y permite corregir el desbalance con class weight. XGBoost y LightGBM se incluyeron para comparación controlada bajo la misma validación espacial. Optuna \citep{akiba2019optuna} con TPESampler reemplazó la búsqueda en grilla por su eficiencia con pocos ensayos, y SHAP \citep{lundberg2017shap} con TreeExplainer se prefirió a la importancia Gini por su carácter insesgado.
 
-NumPy y pandas sostienen el manejo tabular de los rasgos y de las predicciones, y la exportación vectorial se resuelve en GeoPackage, GeoJSON, shapefile o CSV según la extensión del archivo de salida. La limitación muestral, con 38 individuos y clases con $n<15$, condiciona la elección de bibliotecas clásicas como referencia principal.
+NumPy y pandas sostienen el manejo tabular de las features y de las predicciones, y la exportación vectorial se resuelve en GeoPackage, GeoJSON, shapefile o CSV según la extensión del archivo de salida. La limitación muestral, con 38 individuos y clases con $n<15$, condiciona la elección de bibliotecas clásicas como referencia principal.
 
 \begin{table}[!t]
 \centering
@@ -51,7 +51,7 @@ Los datos de campo consisten en dos capas vectoriales en formato \texttt{.shp} c
 
 La titularidad de los datos LiDAR y de campo corresponde al INTA Yuto. Los datos crudos se conservan con acceso restringido y los productos derivados se comparten bajo licencia CC BY 4.0, con el código bajo licencia MIT y con autorización previa del INTA para su publicación abierta.
 
-La tabla \ref{tab:datasets} resume esos mismos datos por nivel. Todo lo referido a la preparación (segmentación, emparejamiento espacial y construcción de rasgos) se detalla en el capítulo \ref{Chapter3} (Diseño e implementación).
+La tabla \ref{tab:datasets} resume esos mismos datos por nivel. Todo lo referido a la preparación (segmentación, emparejamiento espacial y construcción de features) se detalla en el capítulo \ref{Chapter3} (Diseño e implementación).
 
 \needspace{8\baselineskip}
 \begin{table}[H]

@@ -2,7 +2,7 @@
 
 \label{Chapter3}
 
-En el presente capítulo se describe el diseño y la implementación del pipeline de datos, desde la nube cruda hasta los rasgos por árbol, la arquitectura de los modelos tabulares y de PointNet++, y los criterios que sustentan las decisiones de diseño. La preparación aquí descrita corresponde a operaciones propias del trabajo sobre los datos del capítulo~\ref{Chapter2}.
+En el presente capítulo se describe el diseño y la implementación del pipeline de datos, desde la nube cruda hasta las features por árbol, la arquitectura de los modelos tabulares y de PointNet++, y los criterios que sustentan las decisiones de diseño. La preparación aquí descrita corresponde a operaciones propias del trabajo sobre los datos del capítulo~\ref{Chapter2}.
 
 \definecolor{mygreen}{rgb}{0,0.6,0}
 \definecolor{mygray}{rgb}{0.5,0.5,0.5}
@@ -39,7 +39,7 @@ La figura~\ref{fig:pipeline_datos} presenta el flujo completo implementado en DV
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.66\textwidth]{Figures/fig3_1_pipeline_datos.pdf}
-    \caption{Pipeline de datos desde nube cruda hasta rasgos por árbol. Las etapas corresponden al grafo de DVC.}
+    \caption{Pipeline de datos desde nube cruda hasta features por árbol. Las etapas corresponden al grafo de DVC.}
     \label{fig:pipeline_datos}
 
 \end{figure}
@@ -63,7 +63,7 @@ Teselado & tiling 100\,m / 15\,m solape & 54 tiles, balance entre memoria y sola
 Normalización & hag\_neighbors8, voxel 0,1\,m & HAG con 8 vecinos, detección automática de nube ya normalizada. \\
 Raster & \textit{Triangulated Irregular Network} (TIN) 2,0\,m, CHM 0,5\,m sigma 3,0 & \textit{Digital Terrain Model} (DTM) y \textit{Digital Surface Model} (DSM) a 2,0\,m, CHM 0,5\,m con suavizado 1,5\,m. \\
 Segmentación & $w(h)$, supresión de no máximos (NMS) 0,8\,m, compactness 0,1 & Ventana variable por altura, copa mínima 10\,m$^2$, F1 0,82 vs LMF 0,48. \\
-Rasgos & voxel 0,5\,m, percentiles [10..95] & 27 estructurales + 84 RGB, QC 0,12\% missing. \\
+Features & voxel 0,5\,m, percentiles [10..95] & 27 estructurales + 84 RGB, QC 0,12\% missing. \\
 Empalme & max\_distance\_m 7,0\,m & Óptimo 38/48, barrido 5--15\,m. \\
 \bottomrule
 \end{tabular}
@@ -111,7 +111,7 @@ El modelo de altura de dosel (CHM) se construyó con resolución de 0,5\,m y sua
 La segmentación generó 2671 candidatos; la deduplicación de borde con umbral de 10\,m eliminó duplicados en teselas adyacentes, lo que resultó en 2442 árboles finales. Este paso es crítico porque el solape de 15\,m entre tiles de 100\,m genera detecciones duplicadas en los bordes.
 
 \FloatBarrier
-\subsection{Extracción de rasgos y construcción del conjunto de trabajo}
+\subsection{Extracción de features y construcción del conjunto de trabajo}
 
 Cada árbol etiquetado cuenta con 27 variables estructurales y 84 variables espectrales (111 en total con RGB). El tamaño se resume en tres niveles: nube cruda con 131 millones de puntos (217 millones con solape), 2671 candidatos y 2442 árboles tras deduplicación, y 38 individuos etiquetados de los 48 del inventario de campo.
 
@@ -119,9 +119,9 @@ La pérdida se produce en dos motivos distintos: ocho árboles sin ápice segmen
 
 Los ocho primeros son los más bajos y finos del predio, con perímetro medio de 1,2 a 1,3\,m contra 1,7\,m de los evaluados y altura media de 3,0 a 3,8\,m contra 5,0\,m, por lo que quedan por debajo de la altura mínima de 3,0\,m o de la copa mínima de 10\,m$^2$; que la extensión de la búsqueda no los recupere lo confirma el barrido de empalme, donde 15\,m empareja menos que 7,0\,m. El empalme espacial se fijó en 7,0\,m tras ese barrido de 5 a 15\,m, que maximiza el número de emparejados sin colisiones, con cuatro individuos adicionales respecto a 5,0\,m.
 
-No se aplicó aumento de datos, dada la integridad espacial requerida con 38 individuos. El voxel de 0,1\,m corresponde a la normalización de alturas y el de 0,5\,m a la extracción de rasgos. El control de calidad reportó 0,12\,\% de faltantes. El director ofreció gestionar la incorporación de 20 individuos adicionales, con lo que la muestra alcanzaría 58 individuos y la clasificación a nivel especie resultaría viable.
+No se aplicó aumento de datos, dada la integridad espacial requerida con 38 individuos. El voxel de 0,1\,m corresponde a la normalización de alturas y el de 0,5\,m a la extracción de features. El control de calidad reportó 0,12\,\% de faltantes. El director ofreció gestionar la incorporación de 20 individuos adicionales, con lo que la muestra alcanzaría 58 individuos y la clasificación a nivel especie resultaría viable.
 
-Los rasgos extraídos en esta sección son la entrada directa para los modelos descritos en la sección~\ref{sec:arquitectura}.
+Las features extraídas en esta sección son la entrada directa para los modelos descritos en la sección~\ref{sec:arquitectura}.
 
 Como se observa en la figura~\ref{fig:distribucion_antes_despues}, la distribución antes y después del empalme muestra el desbalance que motiva la agrupación en grupo ecológico.
 
@@ -141,7 +141,7 @@ La distribución tras el empalme es 22 SCLO, nueve CAPA, cinco ASQU, uno HAIM y 
 \label{sec:arquitectura}
 %----------------------------------------------------------------------------------------
 
-En esta sección se describe la arquitectura de los modelos utilizados y se justifican las decisiones de diseño. La elección de la taxonomía y de los modelos se realizó con base en la limitación muestral de 38 individuos y el desbalance con clases con $n<15$. Los rasgos de entrada (sección~\ref{sec:pipeline}, tabla~\ref{tab:transformaciones}) consisten en 27 variables estructurales y 84 espectrales, que alimentan tanto a los modelos tabulares como a PointNet++.
+En esta sección se describe la arquitectura de los modelos utilizados y se justifican las decisiones de diseño. La elección de la taxonomía y de los modelos se realizó con base en la limitación muestral de 38 individuos y el desbalance con clases con $n<15$. Las features de entrada (sección~\ref{sec:pipeline}, tabla~\ref{tab:transformaciones}) consisten en 27 variables estructurales y 84 espectrales, que alimentan tanto a los modelos tabulares como a PointNet++.
 
 El plan de trabajo preveía un nivel intermedio de familia: menos grupos que a nivel de especie y un primer paso más simple. En este conjunto las cinco especies se reparten en cuatro familias (ASQU/\textit{Apocynaceae}, ANCO y CAPA/\textit{Fabaceae}, SCLO/\textit{Anacardiaceae} y HAIM/\textit{Bignoniaceae}), por lo que agrupar por familia apenas reduce una clase respecto de la especie. Se descarta la familia y se adopta el grupo ecológico del INTA Yuto, que reduce la clasificación a dos clases, Dominante (HAIM y SCLO) y Codominante (ASQU, ANCO y CAPA), y responde al desbalance. El parámetro \texttt{train.taxonomy.level} alterna entre grupo y especie; el nivel de familia sigue disponible en \texttt{config/taxonomy.yaml} con \texttt{--taxonomy-level} familia.
 
@@ -231,17 +231,17 @@ Corte temprano & --- & \texttt{EarlyStopping} con paciencia 10 sobre macro-F1. \
 
 Lo que se entrenó es la familia PointNet, con cuatro transformaciones por punto en lugar de una jerarquía de niveles de abstracción, de modo que no se modelan vecindades locales ni escalas múltiples dentro de la nube.
 
-La rama se diseñó para contrastar, sobre los mismos 38 individuos, una arquitectura que opera sobre la nube cruda contra los modelos de rasgos por árbol. La referencia era PointNet++ \citep{qi2017pointnetpp}, la que la literatura reciente aplica a la clasificación de especies arbóreas desde nubes aéreas \citep{fan2023pointnet}, y la comparación forma parte del plan de evaluación del capítulo~\ref{Chapter1}.
+La rama se diseñó para contrastar, sobre los mismos 38 individuos, una arquitectura que opera sobre la nube cruda contra los modelos de features por árbol. La referencia era PointNet++ \citep{qi2017pointnetpp}, la que la literatura reciente aplica a la clasificación de especies arbóreas desde nubes aéreas \citep{fan2023pointnet}, y la comparación forma parte del plan de evaluación del capítulo~\ref{Chapter1}.
 
-La variante jerárquica de PointNet++ se aparta de ese esqueleto en un punto: añade una capa de abstracción de conjuntos que agrupa vecindades locales, submuestrea cada grupo y extrae rasgos locales a varias escalas, con lo que modela la estructura local de la copa en lugar de diluirla en una estadística global. La rama se quedó en el esqueleto por punto, con perceptores multicapa aplicados a cada punto con los mismos pesos y un agrupamiento global por máximo sobre el canal, que es la fuente de la invariancia al orden de los puntos \citep{qi2017pointnet}. El nombre PointNet++ con el que se designa la rama en el código y en el pipeline señala el objetivo y la familia de referencia; la arquitectura efectivamente entrenada es la que se describe en la subsección~\ref{subsec:arquitectura-pointnet}.
+La variante jerárquica de PointNet++ se aparta de ese esqueleto en un punto: añade una capa de abstracción de conjuntos que agrupa vecindades locales, submuestrea cada grupo y extrae features locales a varias escalas, con lo que modela la estructura local de la copa en lugar de diluirla en una estadística global. La rama se quedó en el esqueleto por punto, con perceptores multicapa aplicados a cada punto con los mismos pesos y un agrupamiento global por máximo sobre el canal, que es la fuente de la invariancia al orden de los puntos \citep{qi2017pointnet}. El nombre PointNet++ con el que se designa la rama en el código y en el pipeline señala el objetivo y la familia de referencia; la arquitectura efectivamente entrenada es la que se describe en la subsección~\ref{subsec:arquitectura-pointnet}.
 
 La razón por la que la rama quedó en la familia PointNet no es de implementación sino de datos. El conjunto etiquetado tiene 38 individuos en cinco especies, con menos de quince en la mayoría de los grupos y el 60,5\,\% de los individuos concentrados en dos especies. En esas condiciones la variante jerárquica no es una alternativa cara que se descarte: es una que no tiene datos que la respalden. La abstracción de conjuntos multiplica la capacidad efectiva del modelo, porque cada nivel introduce un número de puntos submuestreados, un radio de vecindad y un número de vecinos, y con 38 muestras esos hiperparámetros no se pueden restringir.
 
 El recurso habitual para compensar la escasez de muestras, el aumento de datos, no estaba disponible por la misma razón: la integridad espacial que exige la partición de validación lo impide (sección~\ref{sec:pipeline}). Sumar capacidad a un conjunto que no crece no compensa.
 
-El resultado medido en la rama lo confirma. En la misma spatial cross-validation, el macro-F1 de la familia PointNet es de 0,567, por debajo del 0,705 de Random Forest sobre los mismos rasgos por árbol (capítulo~\ref{Chapter4}). Es decir, en este sitio la versión simple de la familia tampoco supera a los modelos tabulares. Si el punto de partida no alcanza para que la nube cruda aporte señal, la variante más rica, que exige más datos y no aporta más información, es todavía menos justificable.
+El resultado medido en la rama lo confirma. En la misma spatial cross-validation, el macro-F1 de la familia PointNet es de 0,567, por debajo del 0,705 de Random Forest sobre las mismas features por árbol (capítulo~\ref{Chapter4}). Es decir, en este sitio la versión simple de la familia tampoco supera a los modelos tabulares. Si el punto de partida no alcanza para que la nube cruda aporte señal, la variante más rica, que exige más datos y no aporta más información, es todavía menos justificable.
 
-La rama de nube de puntos queda por ello como un experimento de la familia PointNet, reportado con su cifra propia y sin pretender competir con los modelos tabulares; la comparación que el plan de evaluación buscaba se cumple igualmente, porque la rama aporta la evidencia de que con 38 individuos etiquetados la nube cruda no contiene señal que los rasgos por árbol no registren ya. Implementar la variante jerárquica completa queda como línea de trabajo futura, condicionada a más individuos etiquetados y a más sitios.
+La rama de nube de puntos queda por ello como un experimento de la familia PointNet, reportado con su cifra propia y sin pretender competir con los modelos tabulares; la comparación que el plan de evaluación buscaba se cumple igualmente, porque la rama aporta la evidencia de que con 38 individuos etiquetados la nube cruda no contiene señal que las features por árbol no registren ya. Implementar la variante jerárquica completa queda como línea de trabajo futura, condicionada a más individuos etiquetados y a más sitios.
 
 %----------------------------------------------------------------------------------------
 \section{Entrenamiento y optimización}
@@ -347,7 +347,7 @@ La inferencia tabular es suficiente en CPU. La figura~\ref{fig:flujo_inferencia}
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.90\textwidth]{Figures/fig3_7_inferencia.pdf}
-    \caption{Flujo de inferencia batch desde rasgos y modelo hasta entregables geoespaciales.}
+    \caption{Flujo de inferencia batch desde features y modelo hasta entregables geoespaciales.}
     \label{fig:flujo_inferencia}
 \end{figure}
 
