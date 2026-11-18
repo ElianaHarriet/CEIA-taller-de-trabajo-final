@@ -9,10 +9,10 @@
 En el presente capítulo se introduce el contexto general en el que se enmarca el trabajo. Se presenta el bosque nativo del noroeste argentino como dominio de aplicación, se describe el problema de inventario de especies y la oportunidad que ofrece la tecnología LiDAR, y se justifica el uso de inteligencia artificial. Finalmente, se presenta el estado del arte y se enuncian los objetivos del trabajo.
 
 %----------------------------------------------------------------------------------------
-\section{LiDAR e inteligencia artificial para segmentación y clasificación arbórea en Yungas}
+\section{LiDAR e inteligencia artificial para segmentación y clasificación arbórea en el bosque Umbral al Chaco}
 \label{sec:intro-tema}
 
-Los bosques nativos de la región de las Yungas, en el noroeste argentino, constituyen ecosistemas de alta biodiversidad que proveen servicios ecosistémicos esenciales como la regulación hídrica, la conservación de suelos y la captura de carbono. Su monitoreo resulta clave para las políticas de conservación y para la participación en mercados de carbono, que requieren estimaciones precisas de la estructura, la composición y la dinámica forestal. El trabajo se realizó sobre el bosque Umbral al Chaco, un bosque de transición entre el pedemonte de Yungas y el Chaco semiárido.
+Los bosques nativos del noroeste argentino constituyen ecosistemas de alta biodiversidad que proveen servicios ecosistémicos esenciales como la regulación hídrica, la conservación de suelos y la captura de carbono. Su monitoreo resulta clave para las políticas de conservación y para la participación en mercados de carbono, que requieren estimaciones precisas de la estructura, la composición y la dinámica forestal. El trabajo se realizó sobre el bosque Umbral al Chaco, un bosque nativo de transición hacia el Chaco semiárido.
 
 En los últimos años, la fotogrametría con drones y la tecnología LiDAR (\textit{Light Detection and Ranging}) se consolidaron como herramientas para caracterizar estos ecosistemas en tres dimensiones y con alta resolución espacial. Un sensor LiDAR emite pulsos láser y registra el tiempo de vuelo y la intensidad de cada retorno. El conjunto de retornos se organiza como una nube de puntos, en la que cada punto posee coordenadas tridimensionales $(x, y, z)$ y atributos como intensidad, número de retorno y, eventualmente, información espectral RGB. En términos operativos, un vuelo sobre aproximadamente 30 hectáreas genera entre 2 y 9 gigabytes de datos en formato \texttt{.las}/\texttt{.laz} (LAS/LAZ), lo que ilustra la escala y la densidad de información con la que se trabaja.
 
@@ -60,7 +60,7 @@ Quan et al. \citep{quan2023tree} estudian un bosque secundario natural templado 
 
 Fan et al. \citep{fan2023pointnet} abordan la clasificación con PointNet++ sobre datos aéreos. Seleccionan 11 especies en humedales del estuario del río Minjiang y parque Sanjiangkou (Fuzhou), construyen conjuntos de entrenamiento y prueba tras preproceso y segmentación individual, y comparan remuestreo directo versus remuestreo mejorado. Con el método \textit{multi-scale grouping} (MSG), 2048 puntos tras mejora y batch size 16 alcanzan OA de 91,82\,\%. El remuestreo mejorado supera al directo y el método MSG supera al agrupamiento simple (SSG); el sobremuestreo degrada por sobreajuste.
 
-La limitación es la necesidad de un remuestreo uniforme a cardinalidad fija, la sensibilidad a la heterogeneidad de densidad entre ALS y TLS, y el requerimiento de cientos de individuos por clase para sostener esa performance, condición no comparable al escenario con clases con $n<15$.
+La limitación es la necesidad de un remuestreo uniforme a cardinalidad fija, la sensibilidad a la heterogeneidad de densidad entre ALS y TLS, y el requerimiento de cientos de individuos por clase para sostener ese desempeño, condición no comparable al escenario con clases con $n<15$.
 
 Los enfoques clásicos muestran buen desempeño con pocos datos pero dependen críticamente de la calidad de la segmentación y de rasgos artesanales, mientras que los profundos sobre nube cruda elevan la OA por encima de 90\,\% cuando se dispone de datasets grandes y densos. Esta brecha motiva la evaluación intrasitio con validación espacial y la agrupación en grupo ecológico propuesta en la sección \ref{sec:objetivos}.
 
@@ -85,7 +85,7 @@ Fan et al. (2023) \citep{fan2023pointnet} & PointNet++ MSG, 2048 pts, remuestreo
 \section{Objetivos del trabajo}
 \label{sec:objetivos}
 
-El objetivo general es desarrollar un pipeline integral basado en inteligencia artificial para segmentar árboles individuales y clasificar cada árbol en grupo ecológico, con aspiración a especie, a partir de nubes de puntos LiDAR adquiridas sobre bosques nativos de las Yungas, evaluado con validación espacial intrasitio.
+El objetivo general es desarrollar un pipeline integral basado en inteligencia artificial para segmentar árboles individuales y clasificar cada árbol en grupo ecológico, con aspiración a especie, a partir de nubes de puntos LiDAR adquiridas sobre bosques nativos del Umbral al Chaco, evaluado con validación espacial intrasitio.
 
 Los objetivos específicos son: (i) implementar el preproceso que clasifique puntos de suelo y vegetación, genere DTM/DSM/nDSM y normalice alturas; (ii) segmentar árboles individuales y extraer rasgos estructurales por árbol (altura, área y volumen de copa, densidad y descriptores geométricos); (iii) entrenar y comparar clasificadores clásicos (Random Forest, XGBoost, LightGBM) sobre rasgos y modelos profundos sobre nube cruda (PointNet++) para grupo ecológico ($\leq$6 clases); (iv) validar con partición espacial por bloques (hold-out espacial / k-fold espacial) y reportar macro-F1 y balanced accuracy, comparando con el estado del arte de la tabla \ref{tab:estado-arte}.
 

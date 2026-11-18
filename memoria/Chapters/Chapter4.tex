@@ -13,7 +13,7 @@ En este capítulo se presenta la evaluación del sistema implementado. Se descri
 \section{Plan de evaluación}
 \label{sec:plan-evaluacion}
 
-La evaluación se apoya en una métrica primaria, el macro-F1, definido como el promedio no ponderado de la medida F1 calculada de manera independiente para cada clase. Se eligió y no la exactitud global porque la distribución de las 38 etiquetas evaluables es desigual, con 23 individuos del grupo dominante y 15 del subdominante. Con una distribución de ese tipo la exactitud global premia a la clase mayoritaria y oculta el desempeño en la minoritaria, mientras que el macro-F1 da igual peso a las dos clases.
+La evaluación se apoya en una métrica primaria, el macro-F1, definido como el promedio no ponderado de la medida F1 calculada de manera independiente para cada clase. Se eligió y no la exactitud global porque la distribución de las 38 etiquetas evaluables es desigual, con 23 individuos del grupo dominante y 15 del codominante. Con una distribución de ese tipo la exactitud global premia a la clase mayoritaria y oculta el desempeño en la minoritaria, mientras que el macro-F1 da igual peso a las dos clases.
 
 Como métricas secundarias se reportan la exactitud balanceada, promedio de la exhaustividad por clase; el micro-F1, promedio ponderado por la cantidad de casos de cada clase; el F1 de cada clase por separado; y la matriz de confusión, que registra los cruces entre la clase verdadera y la asignada y permite distinguir el error por exceso del de por defecto.
 
@@ -27,7 +27,7 @@ Los resultados se reportan en dos niveles taxonómicos. El primero es el grupo e
 
 Los umbrales de aceptación adoptados en este trabajo son un macro-F1 mínimo de 0,70 para el nivel de grupo ecológico y de 0,60 para el nivel de especie, este último aspiracional. El plan de trabajo fija esos mismos dos valores para los niveles de familia y de especie, pero no para el grupo ecológico, que es el nivel que aquí se evalúa y que adopta por extensión el umbral de familia.
 
-Ninguno de los dos niveles se considera alcanzado por el solo hecho de promediar los folds. La spatial cross-validation produce una dispersión entre franjas relevante, y el resultado depende además de la semilla de inicialización. Por esa razón todo valor se acompaña de su desvío entre folds, y el modelo canónico se reentrenó con cuatro semillas para medir la varianza asociada, en cumplimiento del requisito de reporte del Charter.
+Ninguno de los dos niveles se considera alcanzado por el solo hecho de promediar los folds. La spatial cross-validation produce una dispersión entre franjas relevante, y el resultado depende además de la semilla de inicialización. Por esa razón todo valor se acompaña de su desvío entre folds, y el modelo canónico se reentrenó con cuatro semillas para medir la varianza asociada, en cumplimiento del requisito de reporte del plan de trabajo.
 
 El tamaño efectivo de la evaluación es de 38 de los 48 individuos del inventario de campo. La diferencia no es un recorte arbitrario sino la consecuencia de los umbrales del segmentador, que no aísla los árboles de menor porte (sección~\ref{sec:alcance}). Como la limitación afecta al denominador y no al clasificador, estas cifras miden el desempeño sobre los árboles que la segmentación entrega, no sobre la población completa del predio.
 
@@ -48,7 +48,7 @@ La tabla~\ref{tab:grupo-modelos} resume el desempeño de los cuatro modelos eval
 
 El desempeño del XGBoost requiere una precisión: el valor de 0,576 corresponde a la configuración por defecto y, con la configuración elegida en la búsqueda de la sección~\ref{sec:entrenamiento}, ese modelo alcanza 0,636. La distancia con Random Forest se reduce de 0,129 a 0,069, y aun así el modelo canónico es Random Forest.
 
-LightGBM y PointNet++ se comportan de manera distinta en la prueba de la franja norte. Ambos asignan la etiqueta dominante a los 12 individuos de prueba, con lo que su exactitud balanceada cae a 0,500 y el F1 de la clase subdominante se anula.
+LightGBM y PointNet++ se comportan de manera distinta en la prueba de la franja norte. Ambos asignan la etiqueta dominante a los 12 individuos de prueba, con lo que su exactitud balanceada cae a 0,500 y el F1 de la clase codominante se anula.
 
 \begin{table}[!t]
 \centering
@@ -76,10 +76,10 @@ Las tablas~\ref{tab:grupo-confusion} y \ref{tab:grupo-confusion-norte} recogen e
 \label{tab:grupo-confusion}
 \begin{tabular}{>{\raggedright\arraybackslash}p{3.9cm} >{\centering\arraybackslash}p{2.9cm} >{\centering\arraybackslash}p{2.9cm}}
 \toprule
-\textbf{Verdadera / Asignada} & \textbf{Dominante} & \textbf{Subdominante} \\
+\textbf{Verdadera / Asignada} & \textbf{Dominante} & \textbf{Codominante} \\
 \midrule
 Dominante & 14 & 9 \\
-Subdominante & 2 & 13 \\
+Codominante & 2 & 13 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -91,17 +91,17 @@ Subdominante & 2 & 13 \\
 \label{tab:grupo-confusion-norte}
 \begin{tabular}{>{\raggedright\arraybackslash}p{3.4cm} >{\centering\arraybackslash}p{3.2cm} >{\centering\arraybackslash}p{3.2cm}}
 \toprule
-\textbf{Verdadera / Asignada} & \textbf{Dominante} & \textbf{Subdominante} \\
+\textbf{Verdadera / Asignada} & \textbf{Dominante} & \textbf{Codominante} \\
 \midrule
 Dominante & 3 & 5 \\
-Subdominante & 0 & 4 \\
+Codominante & 0 & 4 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-En la validación cruzada, de los 23 individuos dominantes se recuperan 14 y nueve pasan al subdominante, mientras que el error inverso es mucho menor, con 2 de 15 casos. En la prueba de la franja norte el desequilibrio se acentúa: la precisión de la clase dominante es 1,000 pero su exhaustividad baja a 0,375, es decir el modelo recupera tres de ocho individuos y asigna los cinco restantes al subdominante. Ninguno de los cuatro subdominantes fue clasificado como dominante. El modelo resulta por ello conservador con la clase dominante y rechaza de manera sistemática a los individuos que la superan.
+En la validación cruzada, de los 23 individuos dominantes se recuperan 14 y nueve pasan al codominante, mientras que el error inverso es mucho menor, con 2 de 15 casos. En la prueba de la franja norte el desequilibrio se acentúa: la precisión de la clase dominante es 1,000 pero su exhaustividad baja a 0,375, es decir el modelo recupera tres de ocho individuos y asigna los cinco restantes al codominante. Ninguno de los cuatro codominantes fue clasificado como dominante. El modelo resulta por ello conservador con la clase dominante y rechaza de manera sistemática a los individuos que la superan.
 
-El entrenamiento sobre los 38 individuos arroja un macro-F1 de 0,972, con los 23 dominantes correctamente asignados y un único error entre los subdominantes. Esa cifra no constituye un resultado de desempeño sino una referencia de sobreajuste: la diferencia de 0,392 respecto del valor del hold-out es la magnitud de la brecha de generalización que el tamaño de la muestra disponible impide cerrar.
+El entrenamiento sobre los 38 individuos arroja un macro-F1 de 0,972, con los 23 dominantes correctamente asignados y un único error entre los codominantes. Esa cifra no constituye un resultado de desempeño sino una referencia de sobreajuste: la diferencia de 0,392 respecto del valor del hold-out es la magnitud de la brecha de generalización que el tamaño de la muestra disponible impide cerrar.
 
 \subsection{Variabilidad entre folds y entre semillas}
 \label{subsec:variabilidad}
@@ -115,7 +115,7 @@ El promedio de 0,705 no describe por igual a las tres franjas del sitio. La tabl
 \label{tab:grupo-folds}
 \begin{tabular}{>{\raggedright\arraybackslash}p{1.3cm} >{\centering\arraybackslash}p{2.2cm} >{\centering\arraybackslash}p{2.8cm} >{\centering\arraybackslash}p{1.8cm} >{\centering\arraybackslash}p{2.1cm} >{\centering\arraybackslash}p{2.6cm}}
 \toprule
-\textbf{Fold} & \textbf{Dominantes} & \textbf{Subdominantes} & \textbf{macro-F1} & \textbf{F1 dominante} & \textbf{F1 subdominante} \\
+\textbf{Fold} & \textbf{Dominantes} & \textbf{Codominantes} & \textbf{macro-F1} & \textbf{F1 dominante} & \textbf{F1 codominante} \\
 \midrule
 Sur & 9 & 4 & 0,690 & 0,714 & 0,667 \\
 Centro & 6 & 7 & 0,845 & 0,857 & 0,833 \\
@@ -125,7 +125,7 @@ Media & 23 & 15 & 0,705 & 0,706 & 0,705 \\
 \end{tabular}
 \end{table}
 
-El fold central es el de mejor desempeño, con 0,845, y es también el único de composición equilibrada, con seis individuos dominantes y siete subdominantes. La franja sur alcanza 0,690 y la norte se queda en 0,580. La dificultad del fold norte no proviene del desbalance de clases, sino de la dirección del error, ya que concentra el patrón asimétrico observado en la prueba externa. El umbral de 0,70 se supera en el fold central y en ninguno de los otros dos.
+El fold central es el de mejor desempeño, con 0,845, y es también el único de composición equilibrada, con seis individuos dominantes y siete codominantes. La franja sur alcanza 0,690 y la norte se queda en 0,580. La dificultad del fold norte no proviene del desbalance de clases, sino de la dirección del error, ya que concentra el patrón asimétrico observado en la prueba externa. El umbral de 0,70 se supera en el fold central y en ninguno de los otros dos.
 
 La varianza por semillas matiza el resultado del promedio. Con cuatro semillas el macro-F1 del modelo canónico en el nivel de grupo ecológico promedia 0,682 con un desvío de 0,037, y solo dos de las cuatro ejecuciones superan el umbral de 0,70. La semilla de referencia es la 42, fijada de antemano en la configuración del pipeline y utilizada en todas las etapas descritas en los capítulos anteriores, de modo que el valor informado no resulta de elegir la ejecución más favorable.
 
@@ -222,7 +222,7 @@ El desempeño del modelo canónico no se resume en una cifra. La sección~\ref{s
 \subsection{Dirección del error}
 \label{subsec:direccion-error}
 
-La tabla~\ref{tab:errores-confusion}, con la matriz de confusión de la prueba externa, muestra un error claramente asimétrico. De los 12 individuos evaluados, siete reciben la etiqueta correcta y cinco son erróneos. Los cinco errores tienen una sola dirección: los cinco individuos que pertenecen en verdad al grupo dominante son asignados al subdominante. En sentido contrario no ocurre ninguno, porque ningún individuo verdadero del subdominante es clasificado como dominante. La exactitud de la prueba es de 0,583.
+La tabla~\ref{tab:errores-confusion}, con la matriz de confusión de la prueba externa, muestra un error claramente asimétrico. De los 12 individuos evaluados, siete reciben la etiqueta correcta y cinco son erróneos. Los cinco errores tienen una sola dirección: los cinco individuos que pertenecen en verdad al grupo dominante son asignados al codominante. En sentido contrario no ocurre ninguno, porque ningún individuo verdadero del codominante es clasificado como dominante. La exactitud de la prueba es de 0,583.
 
 \begin{table}[H]
 \centering
@@ -231,19 +231,19 @@ La tabla~\ref{tab:errores-confusion}, con la matriz de confusión de la prueba e
 \label{tab:errores-confusion}
 \begin{tabular}{>{\raggedright\arraybackslash}p{3.9cm} >{\centering\arraybackslash}p{2.7cm} >{\centering\arraybackslash}p{2.7cm} >{\centering\arraybackslash}p{2.4cm}}
 \toprule
-\textbf{Verdadera / Asignada} & \textbf{Dominante} & \textbf{Subdominante} & \textbf{Total} \\
+\textbf{Verdadera / Asignada} & \textbf{Dominante} & \textbf{Codominante} & \textbf{Total} \\
 \midrule
 Dominante & 3 & 5 & 8 \\
-Subdominante & 0 & 4 & 4 \\
+Codominante & 0 & 4 & 4 \\
 Total & 3 & 9 & 12 \\
 Errores & & 5 & \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Esa matriz admite una lectura en términos de dos tasas de error que son complementarias. Cinco de los ocho individuos verdaderos del grupo dominante se clasifican mal, lo que constituye un falso positivo del subdominante. Ninguno de los cuatro individuos verdaderos del subdominante se clasifica mal. El modelo opera, en esta prueba, con un sesgo hacia el subdominante: reconoce menos de la mitad de los dominantes y conserva la totalidad de los subdominantes.
+Esa matriz admite una lectura en términos de dos tasas de error que son complementarias. Cinco de los ocho individuos verdaderos del grupo dominante se clasifican mal, lo que constituye un falso positivo del codominante. Ninguno de los cuatro individuos verdaderos del codominante se clasifica mal. El modelo opera, en esta prueba, con un sesgo hacia el codominante: reconoce menos de la mitad de los dominantes y conserva la totalidad de los codominantes.
 
-Ese sesgo no es una propiedad del modelo sino de la franja evaluada. La tabla~\ref{tab:errores-folds} repite el conteo sobre los 38 individuos de la validación cruzada, y allí el error aparece en las dos direcciones: nueve casos de dominante a subdominante y solo dos a la inversa. La asiduidad del error en un solo sentido es propia de las franjas sur y norte, que no registran ningún subdominante clasificado como dominante, mientras que la franja centro se comporta al revés y concentra los dos errores de dirección opuesta.
+Ese sesgo no es una propiedad del modelo sino de la franja evaluada. La tabla~\ref{tab:errores-folds} repite el conteo sobre los 38 individuos de la validación cruzada, y allí el error aparece en las dos direcciones: nueve casos de dominante a codominante y solo dos a la inversa. La asiduidad del error en un solo sentido es propia de las franjas sur y norte, que no registran ningún codominante clasificado como dominante, mientras que la franja centro se comporta al revés y concentra los dos errores de dirección opuesta.
 
 \begin{table}[H]
 \centering
@@ -251,9 +251,9 @@ Ese sesgo no es una propiedad del modelo sino de la franja evaluada. La tabla~\r
 \caption{Errores de la validación cruzada por franja, con el sentido de la clase verdadera a la asignada y la tasa sobre los individuos de cada franja.}
 \label{tab:errores-folds}
 \setlength{\tabcolsep}{2pt}
-\begin{tabular}{>{\raggedright\arraybackslash}p{2.0cm} >{\centering\arraybackslash}p{1.8cm} >{\centering\arraybackslash}p{2.2cm} >{\centering\arraybackslash}p{2.2cm} >{\centering\arraybackslash}p{1.8cm} >{\centering\arraybackslash}p{2.2cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{1.8cm} >{\centering\arraybackslash}p{1.6cm} >{\centering\arraybackslash}p{2.5cm} >{\centering\arraybackslash}p{2.5cm} >{\centering\arraybackslash}p{1.8cm} >{\centering\arraybackslash}p{2.1cm}}
 \toprule
-\textbf{Franja} & \textbf{n} & \textbf{Dom. a Sub.} & \textbf{Sub. a Dom.} & \textbf{Errores} & \textbf{Tasa} \\
+\textbf{Franja} & \textbf{n} & {\footnotesize\textbf{Dom.$\rightarrow$Codom.}} & {\footnotesize\textbf{Codom.$\rightarrow$Dom.}} & \textbf{Errores} & \textbf{Tasa} \\
 \midrule
 Sur & 13 & 4 & 0 & 4 & 30,8\,\% \\
 Centro & 13 & 0 & 2 & 2 & 15,4\,\% \\
@@ -360,7 +360,7 @@ Lo que la prueba externa sí aporta es el detalle de las confusiones. Los tres e
 
 La tabla~\ref{tab:errores-folds} agrega los errores de la validación cruzada por franja. Identificar cuáles son los árboles concretos permite observar qué tienen en común.
 
-Once de los 38 individuos se clasifican mal en alguna de las tres ejecuciones. Los nueve casos de dominante a subdominante corresponden a ocho SCLO (quebracho colorado) y un HAIM (lapacho rosado), y los dos de dirección opuesta a un CAPA (palo blanco) y un ASQU (quebracho blanco). Ninguno de los dos casos de dirección opuesta pertenece a la clase dominante, de modo que la lectura de la tabla~\ref{tab:errores-folds} se confirma instancia por instancia.
+Once de los 38 individuos se clasifican mal en alguna de las tres ejecuciones. Los nueve casos de dominante a codominante corresponden a ocho SCLO (quebracho colorado) y un HAIM (lapacho rosado), y los dos de dirección opuesta a un CAPA (guayacán) y un ASQU (quebracho blanco). Ninguno de los dos casos de dirección opuesta pertenece a la clase dominante, de modo que la lectura de la tabla~\ref{tab:errores-folds} se confirma instancia por instancia.
 
 Tres características distinguen a los nueve árboles clasificados como dominantes. La primera es la especie: ocho de los once casos del conjunto completo son SCLO, la más numerosa del inventario. La segunda es la altura: sus alturas totales van de 13,3 a 19,2 m, y cuatro de los once quedan por debajo de los 15 m.
 

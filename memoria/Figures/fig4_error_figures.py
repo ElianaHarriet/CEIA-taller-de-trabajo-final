@@ -43,9 +43,15 @@ import seaborn as sns  # noqa: E402
 from matplotlib.ticker import FuncFormatter  # noqa: E402
 
 # Paleta: la del pipeline (error_analysis.py) para que las figuras casen entre sí
-PAL = {"Correcto": "#2ca02c", "Dominante a Subdominante": "#d62728"}
-MARK = {"Correcto": "o", "Dominante a Subdominante": "X"}
-TRAD = {"correct": "Correcto", "Dominante→Subdominante": "Dominante a Subdominante"}
+PAL = {"Correcto": "#2ca02c", "Dominante a Codominante": "#d62728"}
+MARK = {"Correcto": "o", "Dominante a Codominante": "X"}
+# La clave sale de los rótulos del pipeline. Se aceptan las dos variantes: la
+# vieja (Subdominante) y la que usa el pipeline desde el rename a Codominante.
+TRAD = {
+    "correct": "Correcto",
+    "Dominante→Subdominante": "Dominante a Codominante",
+    "Dominante→Codominante": "Dominante a Codominante",
+}
 
 BAR_BASE, BAR_WARN = "#4c72b0", "#c44e52"
 
@@ -70,7 +76,7 @@ def cargar_prueba_externa(pipeline: Path):
     test["correct"] = test["y_true"] == test["y_pred"]
     test["error_type"] = test["y_true"] + "→" + test["y_pred"]
     test.loc[test["correct"], "error_type"] = "correct"
-    test["et"] = test["error_type"].map(TRAD)
+    test["et"] = test["error_type"].map(lambda v: TRAD.get(v, v))
     return test
 
 
