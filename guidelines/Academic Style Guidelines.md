@@ -595,12 +595,16 @@ Medido en esta ronda (V7 → V8):
 
 | Figura | Ancho | Motivo |
 |---|---|---|
-| `diagBloques` (Cap. 1) | 0,62 | hueco de 353pt bajo la figura que se cerraba al angostarla |
-| `fig3_1_pipeline_datos` (Cap. 3) | 0,60 | hueco de 360pt antes de la figura |
-| `fig1_1_CHM_real` (Cap. 1) | 0,70 | la propia recomendación de la plantilla pide CHM angosto; el detalle del terreno se ve mejor en una figura alta |
-| `fig3_6_sistema` (Cap. 3) | 0,65 | figura de referencia de estilo: no se modifica sin acuerdo |
-| `fig3_5_entrenamiento` (Cap. 3) | 0,72 | es vector (Graphviz) y su jerarquía se lee con el tamaño actual; ensancharla la descentra respecto de la 3.7 |
+| `fig1_1_CHM_real` (Cap. 1) | 0,60 | figura alta; a 0,70 empujaba la Fig. 1.2 fuera de la página (ronda del commit `3493515`) |
+| `diagBloques` (Cap. 1) | 0,66 | se subió de 0,62 para que la Fig. 1.2 entrara en la página sin cortar párrafos |
 | `fig2_2_densidad` (Cap. 2) | 0,75 | el histograma se lee por las barras; el ancho mayor empuja la figura fuera del ancho de página junto al texto |
+| `fig3_1_pipeline_datos` (Cap. 3) | 0,66 | diagrama de dos columnas: llevarlo a la banda ensancha el lienzo y achica la letra de todas las cajas |
+| `fig3_3_distribucion_antes_despues` (Cap. 3) | 1,00 | lienzo de 11 × 4,8 in con dos paneles; ya a ancho completo los rótulos de 9 pt quedan en ~4,4 pt, y a 0,88 bajarían a ~3,9 pt |
+| `fig3_4_arquitectura` (Cap. 3) | 1,00 | regenerada con proporción 11 × 4,8; a 0,92 dejaba blancos al pie |
+| `fig3_5_entrenamiento` (Cap. 3) | 0,72 | es vector (Graphviz) y su jerarquía se lee con el tamaño actual; ensancharla la descentra respecto de la 3.7 |
+| `fig3_6_sistema` (Cap. 3) | 0,65 | figura de referencia de estilo: no se modifica sin acuerdo |
+
+**Esta tabla se verificó contra los `\includegraphics` vigentes al 14/11/2026 (V12).** Las cifras anteriores (0,62 / 0,60 / 0,70) quedaron desactualizadas al reajustar `diagBloques`, `fig3_1_pipeline_datos` y `fig1_1_CHM_real`, y faltaban las dos figuras insertadas a ancho completo. Si se cambia un ancho, actualizar esta tabla en el mismo commit: una lista de excepciones que no coincide con el PDF es peor que no tenerla.
 
 **El criterio es el que la cátedra aplicó el 15/10/2026:** *"agrandar un poco la figura o la fuente, porque no se alcanza a leer"*, sobre la Fig. 4.3. La causa no era el ancho sino el **lienzo**: las figuras de matplotlib se generaban con `figsize=(6, ...)` a 180 dpi y se insertaban al 0,62 del ancho de texto, con lo que la letra final quedaba en ~5 pt. Las Figs. 4.2 y 4.3 tienen el mismo defecto y el mismo origen.
 

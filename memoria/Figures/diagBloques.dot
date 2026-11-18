@@ -1,0 +1,57 @@
+// Fig. 1.2 - Diagrama de bloques del pipeline (Cap. 1, §1.1)
+// Copia del diagrama del plan de trabajo
+// (gestion_de_proyectos/plan_proyecto/Figuras/diagBloques.dot). Se mantiene aca
+// porque la guia §17.1 exige versionar el generador junto al artefacto, y el
+// repositorio del plan de trabajo es independiente de esta memoria.
+//
+// Unicos cambios respecto del original: terminologia en castellano ("rasgos"
+// en lugar de "features"/"vars", "intersitio" en lugar de "cross-site").
+// El resto de los atributos se conserva para no alterar el diseno ni el tamano.
+//
+// Regenerar: dot -Tpdf diagBloques.dot -o diagBloques.pdf
+digraph pipeline {
+    // Graph styling
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fontname="Arial", fontsize=20];
+    edge [fontname="Arial", fontsize=18];
+
+    // Color scheme (pastel)
+    bgcolor="white";
+
+    // Main nodes
+    datos [label="Datos LiDAR/RGB\n(>1000 ha)", fillcolor="#E8F4F8"];
+    campo [label="Etiquetas\nde campo", fillcolor="#E8F4F8"];
+    preproceso [label="Preprocesamiento\n(filtrado, normalización,\nclasificación ground)", fillcolor="#FFF4E6"];
+    segmentacion [label="Segmentación\nárboles individuales", fillcolor="#FFF4E6"];
+    rasgos [label="Extracción\nde rasgos\n(altura, copa, forma)", fillcolor="#F0E6FF"];
+    clasificacion [label="Clasificación\nfamilia/especie\n(ML/DL)", fillcolor="#E6F3E6"];
+    qa [label="QA/Validación\n(métricas, intersitio)", fillcolor="#FFE6E6"];
+
+    // Output nodes
+    salida1 [label="Nubes clasificadas\npor árbol", fillcolor="#E6F7FF", shape=note];
+    salida2 [label="Base de datos\ncon especie + rasgos", fillcolor="#E6F7FF", shape=note];
+    salida3 [label="Análisis de biomasa\n(opcional)", fillcolor="#F5F5F5", shape=note, style="rounded,dashed"];
+    salida4 [label="Monitoreo temporal\n(opcional)", fillcolor="#F5F5F5", shape=note, style="dashed"];
+
+    // Main pipeline flow
+    datos -> preproceso [label="  nubes .las"];
+    preproceso -> segmentacion [label="  nube normalizada"];
+    segmentacion -> rasgos [label="  árboles segmentados"];
+    rasgos -> clasificacion [label="  vector de rasgos"];
+    clasificacion -> qa [label="  predicciones"];
+
+    // Etiquetas de campo feed into both segmentation (validation/refinement) and classification (training)
+    campo -> segmentacion [label="  validación/ajuste", style=dashed, color="#666666"];
+    campo -> clasificacion [label="  training"];
+
+    // Outputs
+    qa -> salida1 [label="  validado"];
+    qa -> salida2 [label="  validado"];
+
+    // Optional branches
+    rasgos -> salida3 [style=dashed, label="  rasgos estructurales", color="#999999"];
+    rasgos -> salida4 [style=dashed, label="  series temporales", color="#999999"];
+
+    // Feedback loop
+    qa -> preproceso [label="  ajustes", style=dashed, color="#999999"];
+}

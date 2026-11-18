@@ -65,20 +65,55 @@ Chunga y Mg. Ing. Bryan Leandro Quiroga Gavilán.
 | A3 | §2.2 no declaraba la condición de uso de los datos | Párrafo nuevo: titularidad del INTA Yuto, datos crudos restringidos, derivados CC BY 4.0, código MIT y autorización previa del INTA |
 | A4 | GeoPackage, GeoJSON y pandas aparecían en Cap. 3 sin presentarse en Cap. 2 | Oración en §2.1 sobre pandas, NumPy y formatos de exportación |
 
-### Hallazgos que no se corrigieron
+### Decisiones sobre los hallazgos B1–B4
 
-| # | Hallazgo | Por qué queda |
+| # | Hallazgo | Decisión |
 |---|---|---|
-| B1 | §2.3 se titula “Modelos de inteligencia artificial” y el CSV pide “Modelos preentrenados y transfer learning” | El contenido cubre los modelos sin entrenamiento previo; renombrar el título reabre el índice y no cambia el fondo |
-| B2 | §4.2 no remite explícitamente a la tabla 1.1 al comparar con el estado del arte | Menciona el estado del arte dos veces; la remisión explícita es una mejora de redacción, no un faltante de contenido |
-| B3 | La Fig. 3.1 (imagen) dice “Extracción de features” y “vars estructurales” | Requiere regenerar el diagrama; el término está dentro del artefacto, no en el texto |
-| B4 | La guía §17.2 lista anchos viejos (`fig1_1` 0,70, `diagBloques` 0,62, `fig3_1` 0,60) y no incluye `fig3_3` ni `fig3_4` en `\textwidth` | Es documentación de la guía, no del PDF; conviene actualizarla antes de la próxima ronda |
+| B1 | §2.3 se titula “Modelos de inteligencia artificial” y el CSV pide “Modelos preentrenados y transfer learning” | **Se mantiene** como está (decisión de la autora del 14-nov): el contenido cubre los modelos sin entrenamiento previo y renombrar el título reabre el índice |
+| B2 | §4.2 no remitía a la tabla 1.1 | **Corregido**: §4.2 abre con “La tabla 1.1 del capítulo 1 resume los trabajos revisados en la sección 1.3, y la comparación con ellos admite una lectura limitada por la métrica” (p44) |
+| B3 | La Fig. 3.1 decía “features” y “vars estructurales” | **Corregido**: ver el detalle abajo. La observación apuntaba a la figura y afectaba a **dos** diagramas, no a uno |
+| B4 | La guía §17.2 listaba anchos viejos | **Corregido**: tabla de excepciones verificada contra los `\includegraphics` de la V12, con las dos figuras a `\textwidth` que faltaban |
+
+### B3 — terminología dentro de las figuras (detalle)
+
+La auditoría atribuyó el hallazgo a la Fig. 3.1, pero los términos en inglés estaban en la
+**Fig. 1.2** (`diagBloques`) y la Fig. 3.1 solo los abreviaba. Se corrigieron los dos diagramas:
+
+| Figura | Antes | Después |
+|---|---|---|
+| Fig. 1.2 (`diagBloques`, p12) | “Extracción de features”, “vector features”, “vars estructurales”, “con especie + vars”, “(métricas, cross-site)” | “Extracción de rasgos”, “vector de rasgos”, “rasgos estructurales”, “con especie + rasgos”, “(métricas, intersitio)” |
+| Fig. 3.1 (`fig3_1_pipeline_datos`, p23) | “27 estruct. + 84 RGB”, “= 111 vars” | “27 estructurales”, “+ 84 espectrales”, “= 111 rasgos” |
+
+- `diagBloques` no tenía generador en este repositorio: el `.dot` vivía solo en el plan de trabajo
+  (`CEIA-trabajo_final/gestion_de_proyectos/…`). Se agregó `memoria/Figures/diagBloques.dot` como
+  copia con la terminología corregida y el PDF se regeneró con `dot`, sin tocar el submódulo
+  (guía §17.1: el generador se versiona junto al artefacto).
+- El lienzo pasó de 751 × 873 pt a 770 × 873 pt y la Fig. 3.1 de 464 × 498 pt a 464 × 515 pt, por
+  el reacomodo de las líneas. La paginación no cambió: siguen 58 páginas y los capítulos arrancan
+  en p11 / p17 / p23 / p39 / p55.
+
+### Dos residuos de D2 que la verificación anterior no capturó
+
+La búsqueda de “subdominante” daba 0 porque los restos estaban **abreviados**:
+
+| Dónde | Antes | Después |
+|---|---|---|
+| Tabla 4.9 (cabecera, p45) | `Dom. a Sub.` / `Sub. a Dom.` | `Dom.→Codom.` / `Codom.→Dom.` |
+| Fig. 3.1 (caja Empalme, p23) | “23 Dom / 15 Sub” | “23 Dom / 15 Codom” |
+
+Verificación final: 0 apariciones de “Sub”, “subdominante”, “features” (fuera de nombres de archivo
+como `tree_features_with_rgb.parquet`) y “cross-site” en todo el PDF.
+
+La cabecera de la tabla 4.9 se resolvió con flecha y `\footnotesize` en esas dos celdas: con el texto
+completo (“Dom. a Codom.”) la cabecera ocupaba dos líneas y, al ganar altura, la tabla desplazaba las
+tablas 4.11 y 4.12 y abría huecos de 143 y 229 pt en p47 y p50. Con la flecha entra en una línea y la
+paginación del capítulo 4 vuelve a la de la V12 (huecos > 120 pt: los mismos que antes).
 
 ## Pendientes
 
 | ID | Pendiente | Por qué | Acción sugerida |
 |---|---|---|---|
-| P1 | **Merge de la rama del pipeline** | La taxonomía ya está renombrada en `feat/taxonomia-codominante` del subrepo `CEIA-trabajo_final` (3 commits, 137 + 60 tests en verde), pero falta mergearla a `main` | Al mergear, actualizar el puntero del submódulo con un `pull` en este repo |
-| P2 | **Artefactos del pipeline desfasados** | `species_predictions/predictions.csv` dice 728 dominante / 1714 codominante, mientras que `species_predictions.gpkg` dice 1062 / 1380 (lo que declara la memoria) | Tarea del dev: reejecutar `predict_species` y `export_predictions` con el modelo final y verificar que el CSV y el GPKG coincidan |
-| P3 | **Regenerar figuras y tablas del pipeline** | Las figuras de la memoria se generaron traduciendo el rótulo; el pipeline ya emite `Codominante` y `ordenar_clases()` fija el orden | Tarea del dev: `dvc repro` de las etapas de reporte y comparar contra la V12 |
-| P4 | **Fecha de portada** | “diciembre de 2026” | Confirmar |
+| P1 | **Merge de la rama del pipeline** | La taxonomía ya está renombrada en `feat/taxonomia-codominante` del subrepo `CEIA-trabajo_final` (3 commits, 137 + 60 tests en verde), pero falta mergearla a `main` | **Sin acción de nuestra parte** (14-nov): queda a cargo de la autora del subrepo. Al mergear, actualizar el puntero del submódulo con un `pull` |
+| P2 | **`predictions.csv` desfasado** | `species_predictions/predictions.csv` dice 728 dominante / 1714 codominante; `species_predictions.gpkg`, del que sale el 1062 / 1380 de la memoria, dice otra cosa | Tarea del dev: reejecutar `predict_species` y `export_predictions` con el modelo final y verificar que el CSV y el GPKG coincidan |
+| P3 | **Regenerar figuras y tablas del pipeline** | Las figuras de la memoria se generaron traduciendo el rótulo; el pipeline ya emite `Codominante` y `ordenar_clases()` fija el orden | **Sin acción** (14-nov): no afecta a la memoria |
+| P4 | **Fecha de portada** | Hoy dice “diciembre de 2026” | La cátedra todavía no fijó fecha; se confirma antes del envío |
