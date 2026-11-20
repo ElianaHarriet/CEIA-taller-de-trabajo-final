@@ -35,5 +35,8 @@ Thumbs.db
 
 # Temp
 .tmp/
+
+# Derivados de pdftotext (los PDF fuente viven en guidelines/)
+guidelines/scripts/pdftotext/
 # Hidden folders/files (dotfiles)
 .*/

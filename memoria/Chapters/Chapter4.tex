@@ -29,7 +29,7 @@ Los umbrales de aceptación adoptados en este trabajo son un macro-F1 mínimo de
 
 Ninguno de los dos niveles se considera alcanzado por el solo hecho de promediar los folds. La spatial cross-validation produce una dispersión entre franjas relevante, y el resultado depende además de la semilla de inicialización. Por esa razón todo valor se acompaña de su desvío entre folds, y el modelo canónico se reentrenó con cuatro semillas para medir la varianza asociada, en cumplimiento del requisito de reporte del plan de trabajo.
 
-El tamaño efectivo de la evaluación es de 38 de los 48 individuos del inventario de campo. La diferencia no es un recorte arbitrario sino la consecuencia de los umbrales del segmentador, que no aísla los árboles de menor porte (sección~\ref{sec:alcance}). Como la limitación afecta al denominador y no al clasificador, estas cifras miden el desempeño sobre los árboles que la segmentación entrega, no sobre la población completa del predio.
+El tamaño efectivo de la evaluación es de 38 de los 48 individuos del inventario de campo. La diferencia no es un recorte arbitrario sino la consecuencia de los umbrales del segmentador, que no aísla los árboles de menor porte (subsección~\ref{sec:alcance}). Como la limitación afecta al denominador y no al clasificador, estas cifras miden el desempeño sobre los árboles que la segmentación entrega, no sobre la población completa del predio.
 
 %----------------------------------------------------------------------------------------
 %	EVALUACIÓN DEL MODELO
@@ -103,6 +103,8 @@ En la validación cruzada, de los 23 individuos dominantes se recuperan 14 y nue
 
 El entrenamiento sobre los 38 individuos arroja un macro-F1 de 0,972, con los 23 dominantes correctamente asignados y un único error entre los codominantes. Esa cifra no constituye un resultado de desempeño sino una referencia de sobreajuste: la diferencia de 0,392 respecto del valor del hold-out es la magnitud de la brecha de generalización que el tamaño de la muestra disponible impide cerrar.
 
+El fold central es el de mejor desempeño, con 0,845, y es también el único de composición equilibrada, con seis individuos dominantes y siete codominantes. La franja sur alcanza 0,690 y la norte se queda en 0,580. La dificultad del fold norte no proviene del desbalance de clases, sino de la dirección del error, ya que concentra el patrón asimétrico observado en la prueba externa. El umbral de 0,70 se supera en el fold central y en ninguno de los otros dos.
+
 \subsection{Variabilidad entre folds y entre semillas}
 \label{subsec:variabilidad}
 
@@ -125,11 +127,7 @@ Media & 23 & 15 & 0,705 & 0,706 & 0,705 \\
 \end{tabular}
 \end{table}
 
-El fold central es el de mejor desempeño, con 0,845, y es también el único de composición equilibrada, con seis individuos dominantes y siete codominantes. La franja sur alcanza 0,690 y la norte se queda en 0,580. La dificultad del fold norte no proviene del desbalance de clases, sino de la dirección del error, ya que concentra el patrón asimétrico observado en la prueba externa. El umbral de 0,70 se supera en el fold central y en ninguno de los otros dos.
-
-La varianza por semillas matiza el resultado del promedio. Con cuatro semillas el macro-F1 del modelo canónico en el nivel de grupo ecológico promedia 0,682 con un desvío de 0,037, y solo dos de las cuatro ejecuciones superan el umbral de 0,70. La semilla de referencia es la 42, fijada de antemano en la configuración del pipeline y utilizada en todas las etapas descritas en los capítulos anteriores, de modo que el valor informado no resulta de elegir la ejecución más favorable.
-
-El cumplimiento del umbral queda ligado a la semilla usada y no es una propiedad estable del modelo, por lo que el promedio entre semillas es la estimación más prudente del desempeño esperado. La tabla~\ref{tab:grupo-semillas} muestra el detalle por semilla para los dos niveles taxonómicos.
+La varianza por semillas matiza el resultado del promedio. Con cuatro semillas el macro-F1 del modelo canónico en el nivel de grupo ecológico promedia 0,682 con un desvío de 0,037, y solo dos de las cuatro ejecuciones superan el umbral de 0,70. La semilla de referencia es la 42, fijada de antemano en la configuración del pipeline y utilizada en todas las etapas descritas en los capítulos anteriores, de modo que el valor informado no resulta de elegir la ejecución más favorable. La tabla~\ref{tab:grupo-semillas} muestra el detalle por semilla para los dos niveles taxonómicos.
 
 \begin{table}[H]
 \centering
@@ -146,10 +144,16 @@ Especie, cinco clases & 0,544 & 0,441 & 0,403 & 0,441 & 0,457 & 0,052 \\
 \end{tabular}
 \end{table}
 
+El cumplimiento del umbral queda ligado a la semilla usada y no es una propiedad estable del modelo, por lo que el promedio entre semillas es la estimación más prudente del desempeño esperado.
+
 \subsection{Nivel de especie}
 \label{subsec:especie}
 
 El nivel de especie se evaluó con las cinco clases del inventario de campo: 22 individuos de SCLO, nueve de CAPA, cinco de ASQU y uno de cada una de las dos especies restantes, HAIM y ANCO. La tabla~\ref{tab:especie-f1} reporta el macro-F1 y el F1 de cada clase.
+
+El mejor promedio corresponde a Random Forest con 0,544 y un desvío de 0,059, por debajo del umbral aspiracional de 0,60. XGBoost alcanza 0,452 y LightGBM 0,086 con la configuración por defecto; con la configuración ajustada, XGBoost sube a 0,524 y LightGBM a 0,226. PointNet++ se queda en 0,137.
+
+El F1 por clase explica la naturaleza del resultado. HAIM y ANCO, con un solo ejemplar cada una, presentan F1 igual a cero en los tres modelos, porque ningún fold de validación puede contener un caso de entrenamiento de esas clases. El error no es un defecto del clasificador sino una consecuencia inevitable del tamaño muestral. ASQU, con cinco individuos, alcanza 0,30 en el mejor modelo, mientras que SCLO, con 22, llega a 0,86. El contraste entre las clases con muestra suficiente y las que carecen de ella indica que el límite actual es de datos y no de modelo. La tabla~\ref{tab:especie-confusion} muestra el conteo del modelo canónico por clase.
 
 \begin{table}[H]
 \centering
@@ -171,12 +175,6 @@ ANCO & 1 & 0,00 & 0,00 & 0,00 \\
 \end{tabular}
 \end{table}
 
-El mejor promedio corresponde a Random Forest con 0,544 y un desvío de 0,059, por debajo del umbral aspiracional de 0,60. XGBoost alcanza 0,452 y LightGBM 0,086 con la configuración por defecto; con la configuración ajustada, XGBoost sube a 0,524 y LightGBM a 0,226. PointNet++ se queda en 0,137.
-
-El F1 por clase explica la naturaleza del resultado. HAIM y ANCO, con un solo ejemplar cada una, presentan F1 igual a cero en los tres modelos, porque ningún fold de validación puede contener un caso de entrenamiento de esas clases. El error no es un defecto del clasificador sino una consecuencia inevitable del tamaño muestral. ASQU, con cinco individuos, alcanza 0,30 en el mejor modelo, mientras que SCLO, con 22, llega a 0,86. El contraste entre las clases con muestra suficiente y las que carecen de ella indica que el límite actual es de datos y no de modelo.
-
-De los 12 individuos de prueba, ocho son SCLO, tres son ASQU y uno es CAPA, y no hay ninguno de HAIM ni de ANCO. Por eso el macro-F1 de 0,611 que arroja esta prueba no es representativo: dos de las cinco clases no aportan ningún caso y las otras tres aportan ocho, tres y uno. El promedio entre semillas refuerza el punto en otro plano, con 0,457 y un desvío de 0,052, y ninguna de las cuatro ejecuciones alcanza el umbral de 0,60. La tabla~\ref{tab:especie-confusion} muestra el conteo del modelo canónico por clase.
-
 \begin{table}[H]
 \centering
 \setlength{\tabcolsep}{2pt}
@@ -194,6 +192,8 @@ SCLO & 0 & 1 & 0 & 0 & 7 \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+De los 12 individuos de prueba, ocho son SCLO, tres son ASQU y uno es CAPA, y no hay ninguno de HAIM ni de ANCO. Por eso el macro-F1 de 0,611 que arroja esta prueba no es representativo: dos de las cinco clases no aportan ningún caso y las otras tres aportan ocho, tres y uno. El promedio entre semillas refuerza el punto en otro plano, con 0,457 y un desvío de 0,052, y ninguna de las cuatro ejecuciones alcanza el umbral de 0,60.
 
 \FloatBarrier
 \subsection{Aporte de la información espectral}
@@ -217,14 +217,14 @@ Sí se transfieren las dos condiciones que ambos estudios identifican como deter
 \section{Análisis de errores}
 \label{sec:analisis-errores}
 
-El desempeño del modelo canónico no se resume en una cifra. La sección~\ref{subsec:variabilidad} anticipó que la dificultad de la franja norte no proviene del desbalance de clases sino de la dirección del error, y esta sección desarrolla esa afirmación. El análisis se realiza sobre los 38 individuos con etiqueta del sitio, de los cuales 12 reservan su papel de prueba externa y los otros 26 participan en la validación cruzada. Los recortes por variable y por ubicación se calculan sobre la prueba externa de esos 12 individuos, por ser el conjunto sobre el que el modelo no ajustó ningún parámetro.
+El desempeño del modelo canónico no se resume en una cifra. La subsección~\ref{subsec:variabilidad} anticipó que la dificultad de la franja norte no proviene del desbalance de clases sino de la dirección del error, y esta sección desarrolla esa afirmación. El análisis se realiza sobre los 38 individuos con etiqueta del sitio, de los cuales 12 reservan su papel de prueba externa y los otros 26 participan en la validación cruzada. Los recortes por variable y por ubicación se calculan sobre la prueba externa de esos 12 individuos, por ser el conjunto sobre el que el modelo no ajustó ningún parámetro.
 
 \subsection{Dirección del error}
 \label{subsec:direccion-error}
 
 La tabla~\ref{tab:errores-confusion}, con la matriz de confusión de la prueba externa, muestra un error claramente asimétrico. De los 12 individuos evaluados, siete reciben la etiqueta correcta y cinco son erróneos. Los cinco errores tienen una sola dirección: los cinco individuos que pertenecen en verdad al grupo dominante son asignados al codominante. En sentido contrario no ocurre ninguno, porque ningún individuo verdadero del codominante es clasificado como dominante. La exactitud de la prueba es de 0,583.
 
-\begin{table}[H]
+\begin{table}[hbtp]
 \centering
 \setlength{\tabcolsep}{2pt}
 \caption{Conteo de individuos en la prueba externa del nivel de grupo ecológico. Las filas indican la clase verdadera y las columnas la asignada.}
@@ -268,14 +268,12 @@ Total & 38 & 9 & 2 & 11 & 28,9\,\% \\
 
 La figura~\ref{fig:error-mapa} ubica los doce individuos de la prueba externa dentro del predio y marca los cinco que se clasifican mal. Su distribución es la que corresponde a la franja norte, que fue reservada como hold-out y ocupa la parte superior del terreno.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.85\textwidth]{Figures/fig4_1_error_map.png}
-    \caption{Ubicación de los individuos de la prueba externa, con los cinco errores señalados.}
-    \label{fig:error-mapa}
-\end{figure}
-
 La resolución espacial no permite sostener una afirmación sobre la distribución del error. La tabla~\ref{tab:errores-tesela} reparte los 38 individuos etiquetados y sus 11 errores entre las ocho teselas de segmentación que los contienen.
+
+Ninguna tesela reúne volumen suficiente para estimar una tasa de error interpretable: la más poblada contiene ocho individuos y la menos poblada dos. Una tesela con dos individuos y dos errores arroja una tasa del 100\,\%, y otra con dos individuos y ninguno, una del 0\,\%; ambas cifras son artefactos del tamaño de la muestra y no describen el comportamiento del modelo en ese sector. Por esa razón la tabla reporta conteos y no tasas.
+
+Lo que sí puede afirmarse es que la tesela $(4,3)$ concentra tres de los once errores y es, a la vez, la mejor poblada, con ocho individuos. El contraste entre la tasa observada y el tamaño muestral es el motivo por el que el corte por franja resulta más informativo. La tabla~\ref{tab:errores-folds} muestra que con trece, trece y doce individuos las tres franjas sí permiten comparar su comportamiento: la franja norte acumula una tasa de 41,7\,\%, la sur 30,8\,\% y la centro 15,4\,\%. Esta última es además la única que concentra errores en las dos direcciones.
+
 
 \begin{table}[H]
 \centering
@@ -299,14 +297,20 @@ Total & 38 & 11 \\
 \end{tabular}
 \end{table}
 
-Ninguna tesela reúne volumen suficiente para estimar una tasa de error interpretable: la más poblada contiene ocho individuos y la menos poblada dos. Una tesela con dos individuos y dos errores arroja una tasa del 100\,\%, y otra con dos individuos y ninguno, una del 0\,\%; ambas cifras son artefactos del tamaño de la muestra y no describen el comportamiento del modelo en ese sector. Por esa razón la tabla reporta conteos y no tasas.
 
-Lo que sí puede afirmarse es que la tesela $(4,3)$ concentra tres de los once errores y es, a la vez, la mejor poblada, con ocho individuos. El contraste entre la tasa observada y el tamaño muestral es el motivo por el que el corte por franja resulta más informativo. La tabla~\ref{tab:errores-folds} muestra que con trece, trece y doce individuos las tres franjas sí permiten comparar su comportamiento: la franja norte acumula una tasa de 41,7\,\%, la sur 30,8\,\% y la centro 15,4\,\%. Esta última es además la única que concentra errores en las dos direcciones.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Figures/fig4_1_error_map.png}
+    \caption{Ubicación de los individuos de la prueba externa, con los cinco errores señalados.}
+    \label{fig:error-mapa}
+\end{figure}
 
 \subsection{Estratificación del error por variables de la copa}
 \label{subsec:error-altura}
 
 El estrato más informativo es el de la altura. La figura~\ref{fig:error-altura} representa los 12 individuos de la prueba en el plano que cruza altura y área de copa, y distingue los correctamente clasificados de los que resultaron en error.
+
+La tabla~\ref{tab:errores-estratificacion} agrupa los resultados por altura y por densidad de la copa. La distribución por altura es la más nítida de las tres: los cinco errores se concentran íntegramente en el intervalo de $(15,20]$ metros, que reúne ocho de los doce individuos y donde la tasa de error alcanza 62,5\,\%. Los intervalos de $(12,15]$ y $(20,50]$ metros no presentan ningún error, sobre tres y un individuo respectivamente.
 
 \begin{figure}[H]
     \centering
@@ -315,7 +319,6 @@ El estrato más informativo es el de la altura. La figura~\ref{fig:error-altura}
     \label{fig:error-altura}
 \end{figure}
 
-La tabla~\ref{tab:errores-estratificacion} agrupa los resultados por altura y por densidad de la copa. La distribución por altura es la más nítida de las tres: los cinco errores se concentran íntegramente en el intervalo de $(15,20]$ metros, que reúne ocho de los doce individuos y donde la tasa de error alcanza 62,5\,\%. Los intervalos de $(12,15]$ y $(20,50]$ metros no presentan ningún error, sobre tres y un individuo respectivamente.
 
 \begin{table}[H]
 \centering
@@ -342,6 +345,9 @@ El comportamiento de la densidad es más débil y menos concluyente que el de la
 
 La figura~\ref{fig:error-estratos} resume la tasa de error por intervalo de altura e indica el número de individuos de cada celda.
 
+El recuento de errores, sin embargo, no equivale a una comparación entre los dos niveles. Los 12 individuos de la prueba externa incluyen solo tres de las cinco especies, con ocho SCLO, tres ASQU y un CAPA, y ninguno de HAIM ni de ANCO. La exactitud de 0,75 queda determinada por el desempeño sobre SCLO, que la validación cruzada ya identifica como la clase más fácil, mientras que las dos especies ausentes no aportan ningún error porque no son evaluadas.
+
+
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.88\textwidth]{Figures/fig4_3_error_estratos.png}
@@ -349,7 +355,6 @@ La figura~\ref{fig:error-estratos} resume la tasa de error por intervalo de altu
     \label{fig:error-estratos}
 \end{figure}
 
-El recuento de errores, sin embargo, no equivale a una comparación entre los dos niveles. Los 12 individuos de la prueba externa incluyen solo tres de las cinco especies, con ocho SCLO, tres ASQU y un CAPA, y ninguno de HAIM ni de ANCO. La exactitud de 0,75 queda determinada por el desempenho sobre SCLO, que la validación cruzada ya identifica como la clase más fácil, mientras que las dos especies ausentes no aportan ningún error porque no son evaluadas.
 
 La magnitud comparable es el macro-F1 de spatial cross-validation en tres folds sobre los 38 individuos, con el mismo modelo y el mismo conjunto de variables en los dos niveles. El grupo ecológico alcanza 0,705 con un desvío de 0,109, frente a 0,544 de la especie con un desvío de 0,059, de modo que el nivel de especie rinde peor y no mejor. La ventaja aparente de la prueba externa es un efecto de la composición de clases del conjunto reservado.
 
@@ -386,7 +391,7 @@ A este volumen, esa es la opción más defendible. Una calibración estimada sob
 \section{Ensayos de integración del sistema}
 \label{sec:verificacion-despliegue}
 
-Las secciones anteriores evaluan el desempeño del modelo. Esta sección trata la otra mitad del problema: qué puede afirmarse sobre el sistema como pieza de software y qué queda fuera de su alcance.
+Las secciones anteriores evalúan el desempeño del modelo. Esta sección trata la otra mitad del problema: qué puede afirmarse sobre el sistema como pieza de software y qué queda fuera de su alcance.
 
 El trabajo entrega código reproducible y verificado, no infraestructura. No se ejecutó el sistema en los servidores del INTA ni se realizó ningún despliegue en producción, de manera que toda afirmación sobre capacidad instalada o recursos de la institución sería una conjetura. Lo que sigue se apoya en evidencia rastreable en el repositorio: la definición de las etapas, la suite de verificación, la configuración del entorno, los volúmenes de datos y los entregables en disco.
 
@@ -404,7 +409,7 @@ El pipeline se declara como un grafo de 59 etapas definido en \texttt{dvc.yaml},
 \toprule
 \textbf{Módulo} & \textbf{Etapas} & \textbf{Función} \\
 \midrule
-Ingesta & 5 & Taselado, exploración y carga de etiquetas. \\
+Ingesta & 5 & Teselado, exploración y carga de etiquetas. \\
 Clasificación & 1 & Separación de suelo y vegetación. \\
 Normalización & 2 & Referencia altimétrica y modelo de referencia. \\
 Rasterización & 2 & Modelos digitales de terreno y de superficie. \\
@@ -427,6 +432,11 @@ La tabla refleja una propiedad de diseño relevante para la verificación: el mo
 
 El repositorio incorpora una suite de verificación que se ejecuta sobre el código de línea de comandos. La suite contiene 55 funciones de prueba que, por parametrización, producen 83 casos. Al ejecutarla sobre una copia del código sin los datos del pipeline procesados, 60 casos pasan y 23 se omiten, según la tabla~\ref{tab:suite}.
 
+Las pruebas omitidas son las marcadas como opcionales: verifican la cadena de extremo a extremo y requieren los datos del pipeline procesados, de modo que se omiten cuando esos datos no están presentes. Con los datos disponibles corrieron y pasaron, y la distinción es informativa y no una deficiencia del código.
+
+La suite emplea marcadores obligatorios, de manera que la Slow suite no puede degradar en una prueba decorativa sin que la configuración lo advierta. Entre las verificaciones se cuentan la ayuda de la interfaz, el rechazo de extensiones de archivo no soportadas, la coincidencia del sistema de referencia entre productos, el fallo explícito ante especies desconocidas y la correspondencia entre la paleta del proyecto QGIS y la definición común de estilos.
+
+
 \begin{table}[H]
 \centering
 \setlength{\tabcolsep}{2pt}
@@ -443,9 +453,6 @@ Total recolectado & 83 & 55 funciones parametrizadas. \\
 \end{tabular}
 \end{table}
 
-Las pruebas omitidas son las marcadas como opcionales: verifican la cadena de extremo a extremo y requieren los datos del pipeline procesados, de modo que se omiten cuando esos datos no están presentes. Con los datos disponibles corrieron y pasaron, y la distinción es informativa y no una deficiencia del código.
-
-La suite emplea marcadores obligatorios, de manera que la Slow suite no puede degradar en una prueba decorativa sin que la configuración lo advierta. Entre las verificaciones se cuentan la ayuda de la interfaz, el rechazo de extensiones de archivo no soportadas, la coincidencia del sistema de referencia entre productos, el fallo explícito ante especies desconocidas y la correspondencia entre la paleta del proyecto QGIS y la definición común de estilos.
 
 \subsection{Entorno de ejecución y dependencias}
 \label{subsec:entorno}
@@ -458,6 +465,10 @@ El sistema operativo de referencia todavía no está declarado como requisito en
 \label{subsec:volumenes}
 
 El pipeline opera sobre 20 GB de datos, distribuidos entre la nube cruda, los productos intermedios y los resultados. La tabla~\ref{tab:volumenes} detalla el volumen de cada directorio.
+
+El volumen intermedio de 11 GB en la etapa de variables es el mayor del conjunto y merece atención en el despliegue, porque su escritura domina el costo de disco del proceso. Los entregables, en cambio, resultan órdenes de magnitud menores, lo que es consistente con su propósito: llevan la información al usuario final en lugar de reingresarla al pipeline. La tabla~\ref{tab:entregables} enumera los productos verificados en disco.
+
+El predio contiene 2442 árboles segmentados sobre 48 individuos de inventario de campo, de los cuales 38 alcanzan etiqueta utilizable. La diferencia es una fuente conocida de sesgo de evaluación, ya tratada en la sección~\ref{sec:analisis-errores}, y la razón por la que el desempeño se informa sobre el subconjunto etiquetado y no sobre el total segmentado.
 
 \begin{table}[H]
 \centering
@@ -477,7 +488,6 @@ Total & 20 GB & \\
 \end{tabular}
 \end{table}
 
-El volumen intermedio de 11 GB en la etapa de variables es el mayor del conjunto y merece atención en el despliegue, porque su escritura domina el costo de disco del proceso. Los entregables, en cambio, resultan órdenes de magnitud menores, lo que es consistente con su propósito: llevan la información al usuario final en lugar de reingresarla al pipeline. La tabla~\ref{tab:entregables} enumera los productos verificados en disco.
 
 \begin{table}[H]
 \centering
@@ -497,7 +507,6 @@ Nubes por árbol & 38 & Archivos LAZ, uno por individuo. \\
 \end{tabular}
 \end{table}
 
-El predio contiene 2442 árboles segmentados sobre 48 individuos de inventario de campo, de los cuales 38 alcanzan etiqueta utilizable. La diferencia es una fuente conocida de sesgo de evaluación, ya tratada en la sección~\ref{sec:analisis-errores}, y la razón por la que el desempeño se informa sobre el subconjunto etiquetado y no sobre el total segmentado.
 
 \subsection{Costo computacional registrado}
 \label{subsec:costeo}
@@ -517,6 +526,6 @@ El alcance del trabajo es deliberado: se entrega el sistema como código reprodu
 
 El primer componente de la frontera queda establecido. El mínimo medido con el valor documentado es el siguiente: ocho gigabytes de memoria del sistema en el pico de una etapa, veinte gigabytes de espacio en disco para el árbol de datos completo, y un procesador para las ramas tabular y geoespacial. El pico de memoria registrado alcanza 6406 MB en una sola etapa y, como no se midió el consumo acumulado entre etapas, la cifra funciona como suelo y no como techo; los ocho gigabytes son el mínimo que la documentación del proyecto fija para planificar. El tiempo es el recurso menos determinado de los tres: la ejecución incremental documentada en el repositorio es de 30 a 90 minutos, y el ajuste de hiperparámetros con la búsqueda de 50 ensayos lleva el total a varias horas.
 
-El requisito de CPU vale para la ejecución sin PointNet++, es decir para las ramas tabular y geoespacial. La rama de PointNet++ sobre nube cruda es la excepción y requiere una GPU: en este trabajo se entrenó sobre una NVIDIA A30 de 24\,GB, en la infraestructura descrita en la sección~\ref{subsec:infraestructura}. Ese hardware no es un requisito para la institución receptora, que puede resolver esa rama con cualquier GPU con memoria suficiente, o dejarla fuera si acepta el resultado en borrador del nivel de especie.
+El requisito de CPU vale para la ejecución sin PointNet++, es decir para las ramas tabular y geoespacial. La rama de PointNet++ sobre nube cruda es la excepción y requiere una GPU: en este trabajo se entrenó sobre una NVIDIA A30 de 24\,GB, en la infraestructura descrita en la subsección~\ref{subsec:infraestructura}. Ese hardware no es un requisito para la institución receptora, que puede resolver esa rama con cualquier GPU con memoria suficiente, o dejarla fuera si acepta el resultado en borrador del nivel de especie.
 
 Lo que sí puede establecerse es el segundo componente de la frontera. El acceso a los datos crudos del predio, su licencia de uso y el permiso de publicación de resultados en formatos abiertos son decisiones de la institución y no del código.

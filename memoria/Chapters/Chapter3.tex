@@ -115,7 +115,7 @@ La segmentación generó 2671 candidatos; la deduplicación de borde con umbral 
 
 Cada árbol etiquetado cuenta con 27 variables estructurales y 84 variables espectrales (111 en total con RGB). El tamaño se resume en tres niveles: nube cruda con 131 millones de puntos (217 millones con solape), 2671 candidatos y 2442 árboles tras deduplicación, y 38 individuos etiquetados de los 48 del inventario de campo.
 
-La pérdida se produce en dos motivos distintos: ocho árboles sin ápice segmentado que emparejar y dos (el 25 y el 34) que no llegaron al archivo de cruce.
+La pérdida responde a dos motivos distintos: ocho árboles sin ápice segmentado que emparejar y dos (el 25 y el 34) que no llegaron al archivo de cruce.
 
 Los ocho primeros son los más bajos y finos del predio, con perímetro medio de 1,2 a 1,3\,m contra 1,7\,m de los evaluados y altura media de 3,0 a 3,8\,m contra 5,0\,m, por lo que quedan por debajo de la altura mínima de 3,0\,m o de la copa mínima de 10\,m$^2$; que la extensión de la búsqueda no los recupere lo confirma el barrido de empalme, donde 15\,m empareja menos que 7,0\,m. El empalme espacial se fijó en 7,0\,m tras ese barrido de 5 a 15\,m, que maximiza el número de emparejados sin colisiones, con cuatro individuos adicionales respecto a 5,0\,m.
 
@@ -151,8 +151,6 @@ El plan de trabajo preveía un nivel intermedio de familia: menos grupos que a n
 
 La tabla~\ref{tab:baselines} resume los tres modelos tabulares entrenados sobre 111 variables (27 estructurales + 84 RGB) con validación espacial de tres folds contiguos en $y$.
 
-La elección de Random Forest como referencia principal se justifica por su robustez con $n\ll p$ (38 individuos y 111 variables) y la corrección de desbalance con class\_weight balanced\_subsample, sin requerir GPU. La optimización bayesiana con Optuna (50 ensayos, TPE sampler, seed 42) favoreció a Random Forest (macro-F1 0,705 $\pm$ 0,109) sobre XGBoost (0,576 $\pm$ 0,188) y LightGBM (0,386 $\pm$ 0,026) en validación espacial de tres folds contiguos en $y$. LightGBM mostró sobreajuste severo con num\_leaves 31 y min\_child\_samples 5, mientras que XGBoost mostró mayor varianza entre folds. Estos resultados, reportados en \texttt{consolidated\_report.json}, motivan la elección de Random Forest como baseline principal.
-
 \begin{table}[!htbp]
 \centering
 \caption{Modelos tabulares de referencia e hiperparámetros.}
@@ -168,6 +166,8 @@ LightGBM & lightgbm & n\_estimators 100, max\_depth -1, learning\_rate0,1 & n\_e
 \bottomrule
 \end{tabular}
 \end{table}
+
+La elección de Random Forest como referencia principal se justifica por su robustez con $n\ll p$ (38 individuos y 111 variables) y la corrección de desbalance con class\_weight balanced\_subsample, sin requerir GPU. La optimización bayesiana con Optuna (50 ensayos, TPE sampler, seed 42) favoreció a Random Forest (macro-F1 0,705 $\pm$ 0,109) sobre XGBoost (0,576 $\pm$ 0,188) y LightGBM (0,386 $\pm$ 0,026) en validación espacial de tres folds contiguos en $y$. LightGBM mostró sobreajuste severo con num\_leaves 31 y min\_child\_samples 5, mientras que XGBoost mostró mayor varianza entre folds. Estos resultados, reportados en \texttt{consolidated\_report.json}, motivan la elección de Random Forest como baseline principal.
 
 \FloatBarrier
 
@@ -201,7 +201,7 @@ La función de pérdida es la entropía cruzada con pesos de clase. El peso de c
 
 El optimizador es Adam con decaimiento de pesos de 0,001, que penaliza los pesos grandes y reduce el sobreajuste en un conjunto de entrenamiento de apenas 25 a 26 individuos por fold. El corte temprano vigila el macro-F1 de la validación y detiene el entrenamiento cuando no mejora durante 10 épocas, y conserva los pesos de la mejor época.
 
-La decisión de trabajar sobre la nube cruda en lugar de los rasters se apoya en tres razones. La primera es que evita la proyección a dos dimensiones, que descarta información de altura y de separación vertical entre copas que se superponen en planta. La segunda es que opera sobre nubes irregulares sin necesidad de voxelizar, con lo que no se introduce artefactos de rejilla en los bordes de la copa. La tercera es que la capa de color viaja en los mismos seis canales que la geometría, con lo que el modelo puede decidir por sí mismo cuánto pesa cada punto en la decisión.
+La decisión de trabajar sobre la nube cruda en lugar de los rasters se apoya en tres razones. La primera es que evita la proyección a dos dimensiones, que descarta información de altura y de separación vertical entre copas que se superponen en planta. La segunda es que opera sobre nubes irregulares sin necesidad de voxelizar, con lo que no se introducen artefactos de rejilla en los bordes de la copa. La tercera es que la capa de color viaja en los mismos seis canales que la geometría, con lo que el modelo puede decidir por sí mismo cuánto pesa cada punto en la decisión.
 
 Los valores de los anchos de canal, del \texttt{dropout}, de la tasa de aprendizaje y del decaimiento de pesos se ajustaron con Optuna; el procedimiento y los espacios explorados se describen en la sección~\ref{sec:entrenamiento}. La tabla~\ref{tab:pointnet} detalla las capas, los canales y los mecanismos de optimización.
 
@@ -252,7 +252,7 @@ En esta sección se describe el proceso de entrenamiento de los modelos, los hip
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.72\textwidth]{Figures/fig3_5_entrenamiento.pdf}
+    \includegraphics[width=0.72\textwidth, trim=20 20 20.25 19.85, clip]{Figures/fig3_5_entrenamiento.pdf}
     \caption{Flujo de entrenamiento desde las asignaciones de fold hasta el reporte consolidado.}
     \label{fig:flujo_entrenamiento}
 \end{figure}
@@ -382,6 +382,8 @@ Como muestra la figura~\ref{fig:flujo_inferencia}, los formatos de exportación 
 
 Sobre los entregables se construyó una capa de herramientas de línea de comandos que evita operar directamente sobre los archivos intermedios. La tabla~\ref{tab:herramientas} resume los ocho programas que la componen, con el propósito de cada uno y la ruta de entrada por defecto. Un inventario por árbol permite inspeccionar variables y predicciones de un individuo elegido; un filtro por especie, altura o confianza permite seleccionar subconjuntos y exportarlos en los formatos geoespaciales; un resumen por sitio reporta densidad de individuos y cobertura de copa; y una comparación de modelos consolida las métricas de las cuatro alternativas entrenadas.
 
+Cada programa resuelve sus rutas por defecto contra la raíz del repositorio, de modo que se invoca desde cualquier directorio, y ninguno sobreescribe una salida existente sin la marca \texttt{--overwrite}.
+
 \needspace{8\baselineskip}
 \begin{table}[H]
 \centering
@@ -404,15 +406,11 @@ Sobre los entregables se construyó una capa de herramientas de línea de comand
 \end{tabular}
 \end{table}
 
-Cada programa resuelve sus rutas por defecto contra la raíz del repositorio, de modo que se invoca desde cualquier directorio, y ninguno sobreescribe una salida existente sin la marca \texttt{--overwrite}.
-
 El formato de la exportación lo decide la extensión del archivo de salida (\texttt{.gpkg}, \texttt{.geojson}, \texttt{.shp} o \texttt{.csv}), y la capa del GeoPackage se llama siempre \texttt{predictions}. El programa \texttt{compare\_models.py} lee el reporte consolidado que la etapa de integración deja en \texttt{06\_reporting/consolidated\_report/}, de modo que el usuario final compara las alternativas sin volver a entrenar.
 
 El programa \texttt{field\_disagreements.py} cruza el inventario de campo del INTA (48 árboles) contra la predicción del modelo y reporta dónde y en qué se equivocó, para dirigir la verificación en terreno; la coincidencia que reporta mide memorización y no generalización, porque el modelo se entrenó con esos mismos árboles, y las métricas que sí valen son las de la spatial cross-validation y del \textit{hold-out} geográfico.
 
 El paquete incluye además una prueba de humo que verifica la cadena completa sobre un subconjunto reducido. Los ensayos funcionales se omiten si faltan los datos del pipeline y los de argumentos, de formato de salida y de errores de usuario corren siempre, de modo que la capa se puede validar sin haber ejecutado \texttt{dvc repro}.
-
-Los dos programas que dependen de la capa vectorial comparten una misma estrategia de degradación: \texttt{export\_subset.py} intenta primero \texttt{ogr2ogr} y, si el ejecutable no está disponible, cae a geopandas, que resuelve la intersección y reproyecta a EPSG:5346 cuando hace falta. \texttt{compare\_models.py} marca el PointNet transitorio de CPU, cuyo macro-F1 es 0,0 por no haber sido evaluado, y lo excluye del ranking para que la comparación no premie un modelo que no se midió. La inspección por árbol tiene una única versión mantenida, \texttt{inspect\_tree.py}; los programas \texttt{inspect\_*.py} del directorio de desarrollo del pipeline son exploraciones sin cablear a DVC y no forman parte de la entrega.
 
 El proyecto QGIS con estilos preconfigurados para las dos categorías ecológicas permite que el usuario final consuma los productos sin conocer las herramientas de desarrollo. La figura~\ref{fig:qgis_proyecto} muestra ese proyecto ya configurado, con la ortofoto del predio y los 2442 árboles clasificados, 1062 del grupo dominante y 1380 del codominante.
 
@@ -425,10 +423,11 @@ El proyecto QGIS con estilos preconfigurados para las dos categorías ecológica
 
 El proyecto reúne cinco capas, tres provenientes de \texttt{data/06\_reporting/} y dos propias, la ortofoto del predio y las copas de relevamiento aéreo; los estilos de las dos categorías ecológicas viven en \texttt{herramientas/qgis/estilos/} y el proyecto se regenera desde cero con \texttt{make\_qgis\_project.py}, que requiere el intérprete de QGIS y no el entorno virtual del proyecto.
 
+Los dos programas que dependen de la capa vectorial comparten una misma estrategia de degradación: \texttt{export\_subset.py} intenta primero \texttt{ogr2ogr} y, si el ejecutable no está disponible, cae a geopandas, que resuelve la intersección y reproyecta a EPSG:5346 cuando hace falta. \texttt{compare\_models.py} marca el PointNet transitorio de CPU, cuyo macro-F1 es 0,0 por no haber sido evaluado, y lo excluye del ranking para que la comparación no premie un modelo que no se midió. La inspección por árbol tiene una única versión mantenida, \texttt{inspect\_tree.py}; los programas \texttt{inspect\_*.py} del directorio de desarrollo del pipeline son exploraciones sin cablear a DVC y no forman parte de la entrega.
 
 \subsection{Reproducibilidad y despliegue}
 
-La reproducibilidad se asegura con semilla fija 42, configuración versionada en \texttt{params.yaml} y \texttt{dvc.yaml}, y persistencia de checkpoints y métricas por fold. Cada etapa registra artefactos con sello temporal y permite reejecutar el flujo con \texttt{dvc repro} sin intervención manual, incluidos los comandos de entrenamiento e inferencia descritos en la sección~\ref{subsec:infraestructura}. La inferencia posterior es suficiente en CPU y no requiere GPU.
+La reproducibilidad se asegura con semilla fija 42, configuración versionada en \texttt{params.yaml} y \texttt{dvc.yaml}, y persistencia de checkpoints y métricas por fold. Cada etapa registra artefactos con sello temporal y permite reejecutar el flujo con \texttt{dvc repro} sin intervención manual, incluidos los comandos de entrenamiento e inferencia descritos en la subsección~\ref{subsec:infraestructura}. La inferencia posterior es suficiente en CPU y no requiere GPU.
 
 \FloatBarrier
 \subsection{Alcance y limitaciones}

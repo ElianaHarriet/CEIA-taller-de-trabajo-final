@@ -13,12 +13,6 @@ En el presente capítulo se describen las bibliotecas, los datos provistos por e
 
 En esta sección se describen los frameworks y bibliotecas de IA y aprendizaje automático utilizados. La tabla \ref{tab:frameworks} resume las versiones declaradas en pyproject.toml y la función que cumple cada componente en el flujo de trabajo. La elección del stack se realizó con base en la comparación documentada en el trabajo entre R con lidR y Python con PDAL/laspy, y entre PyTorch y TensorFlow/Keras.
 
-La selección general del stack se basó en tres criterios documentados en el trabajo: integración nativa con aprendizaje automático y geoespacial, grafo dirigido acíclico reproducible con DVC y tiempos de instalación con uv inferiores a Poetry o Conda. La alternativa R con lidR, aunque madura en segmentación forestal, se descartó por menor integración con PyTorch y scikit-learn.
-
-En el plano de aprendizaje automático, PyTorch se adoptó por su soporte para nubes de puntos irregulares mediante DataLoader y LayerNorm, y por la disponibilidad de torch-geometric. Como línea base tabular se mantuvo scikit-learn con RandomForestClassifier, que mostró robustez con 38 individuos y 111 variables y permite corregir el desbalance con class weight. XGBoost y LightGBM se incluyeron para comparación controlada bajo la misma validación espacial. Optuna \citep{akiba2019optuna} con TPESampler reemplazó la búsqueda en grilla por su eficiencia con pocos ensayos, y SHAP \citep{lundberg2017shap} con TreeExplainer se prefirió a la importancia Gini por su carácter insesgado.
-
-NumPy y pandas sostienen el manejo tabular de las features y de las predicciones, y la exportación vectorial se resuelve en GeoPackage, GeoJSON, shapefile o CSV según la extensión del archivo de salida. La limitación muestral, con 38 individuos y clases con $n<15$, condiciona la elección de bibliotecas clásicas como referencia principal.
-
 \begin{table}[!t]
 \centering
 \setlength{\tabcolsep}{2pt}
@@ -41,6 +35,12 @@ scikit-image & $\geq$0.25.0 & watershed con marcadores & Segmentación con marca
 \end{tabular}
 \end{table}
 
+La selección general del stack se basó en tres criterios documentados en el trabajo: integración nativa con aprendizaje automático y geoespacial, grafo dirigido acíclico reproducible con DVC y tiempos de instalación con uv inferiores a Poetry o Conda. La alternativa R con lidR, aunque madura en segmentación forestal, se descartó por menor integración con PyTorch y scikit-learn.
+
+En el plano de aprendizaje automático, PyTorch se adoptó por su soporte para nubes de puntos irregulares mediante DataLoader y LayerNorm, y por la disponibilidad de torch-geometric. Como línea base tabular se mantuvo scikit-learn con RandomForestClassifier, que mostró robustez con 38 individuos y 111 variables y permite corregir el desbalance con class weight. XGBoost y LightGBM se incluyeron para comparación controlada bajo la misma validación espacial. Optuna \citep{akiba2019optuna} con TPESampler reemplazó la búsqueda en grilla por su eficiencia con pocos ensayos, y SHAP \citep{lundberg2017shap} con TreeExplainer se prefirió a la importancia Gini por su carácter insesgado.
+
+NumPy y pandas sostienen el manejo tabular de las features y de las predicciones, y la exportación vectorial se resuelve en GeoPackage, GeoJSON, shapefile o CSV según la extensión del archivo de salida. La limitación muestral, con 38 individuos y clases con $n<15$, condiciona la elección de bibliotecas clásicas como referencia principal.
+
 %----------------------------------------------------------------------------------------
 \section{Datasets y datos de entrenamiento}
 \label{sec:datasets}
@@ -53,8 +53,8 @@ La titularidad de los datos LiDAR y de campo corresponde al INTA Yuto. Los datos
 
 La tabla \ref{tab:datasets} resume esos mismos datos por nivel. Todo lo referido a la preparación (segmentación, emparejamiento espacial y construcción de features) se detalla en el capítulo \ref{Chapter3} (Diseño e implementación).
 
-\needspace{8\baselineskip}
-\begin{table}[H]
+% \needspace{8\baselineskip}
+\begin{table}[hbtp]
 \centering
 \setlength{\tabcolsep}{2.2pt}
 \caption{Composición de los datos por nivel.}
@@ -74,7 +74,7 @@ Como se observa en la figura \ref{fig:distribucion}, la distribución de campo m
 \needspace{8\baselineskip}
 \begin{figure}[htbp]
  \centering
- \includegraphics[width=0.88\textwidth]{Figures/fig2_1_distribucion.png}
+ \includegraphics[width=1\textwidth]{Figures/fig2_1_distribucion.png}
  \caption{Distribución por especie y por grupo ecológico.}
  \label{fig:distribucion}
 \end{figure}
@@ -83,15 +83,15 @@ La figura \ref{fig:densidad} muestra la distribución de densidad de puntos por 
 
 La distribución es bimodal. La mitad de los tiles se concentra entre 290 y 347 puntos/m$^2$, mientras que una cola baja llega hasta los 8 puntos/m$^2$. Esa dispersión señala heterogeneidad espacial en la densidad del vuelo LiDAR, y conviene tenerla presente al interpretar los resultados por tesela del capítulo~\ref{Chapter4}.
 
+Los datos son propiedad exclusiva del INTA, de uso académico autorizado, no redistribuibles y sin DOI, como se resume en la tabla \ref{tab:datasets}. Esta condición, junto con el carácter de una sola campaña y un solo sitio sin análisis multitemporal, delimita el alcance ajustado descrito en el capítulo \ref{Chapter1}.
+
 \needspace{8\baselineskip}
 \begin{figure}[htbp]
  \centering
- \includegraphics[width=0.75\textwidth]{Figures/fig2_2_densidad.png}
+ \includegraphics[width=0.9\textwidth]{Figures/fig2_2_densidad.png}
  \caption{Distribución de densidad de puntos por tile (54 tiles, media 270,7 puntos/m$^2$).}
  \label{fig:densidad}
 \end{figure}
-
-Los datos son propiedad exclusiva del INTA, de uso académico autorizado, no redistribuibles y sin DOI, como se resume en la tabla \ref{tab:datasets}. Esta condición, junto con el carácter de una sola campaña y un solo sitio sin análisis multitemporal, delimita el alcance ajustado descrito en el capítulo \ref{Chapter1}.
 
 
 %----------------------------------------------------------------------------------------
