@@ -33,6 +33,11 @@ git clone --recurse-submodules git@github.com:ElianaHarriet/CEIA-taller-de-traba
 git submodule update --init --recursive
 ```
 
+## Versión final
+
+- **PDF final (versión 13):** [entregas/versiones/TI_Harriet_Eliana_V13.pdf](entregas/versiones/TI_Harriet_Eliana_V13.pdf)
+- **Presentación:** https://canva.link/zzqq9tq5lny5t5a
+
 ## Licencia
 
 Este proyecto está licenciado bajo Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License.
