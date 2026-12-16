@@ -370,6 +370,18 @@ Mantener consistencia en el uso de:
 - ✅ "como se detalla en la Sección~\ref{sec:gobernanza}"
 - ❌ "como se detalla en la Sección 12"
 
+**Regla: el nombre en el texto debe coincidir con el nivel del destino.** Si el `\label` está en un `\subsection`, se escribe `subsección~\ref{...}`; `sección~\ref{...}` solo cuando el destino es un `\section`.
+
+**Ejemplos:**
+- ❌ "en la sección~\ref{subsec:infraestructura}" (3.3.5 es `\subsection`)
+- ✅ "en la subsección~\ref{subsec:infraestructura}"
+
+**Verificación (debe dar 0 resultados):**
+```bash
+grep -rnE '(^|[^a-záéíóú])sección~\\ref\{subsec:' memoria/Chapters/
+```
+Barrido del 19/11/2026: las 4 ocurrencias del documento apuntaban a un `\subsection` con "sección"; todas corregidas. Es un barrido **cerrado**: si vuelve a aparecer una, es una regresión.
+
 ### Captions de figuras y tablas
 **Regla:** Todas las captions de figuras y tablas deben finalizar con punto. Captions de figuras: máximo dos líneas (ver §17).
 
@@ -439,6 +451,8 @@ Antes de considerar una sección terminada, verificar:
 - [ ] **Tablas con la fuente principal** (sin `\small`/`\footnotesize`/`\scriptsize`); log de LaTeX sin `Overfull \hbox` de tabla (§22)
 - [ ] Cap. 2 solo fuentes originales; preparación de datos (segmentación, emparejamiento, etiquetado) en Cap. 3
 - [ ] Cap. 2 sin hiperparámetros (reservados para Cap. 3)
+- [ ] Sin baches: ningún pie de página con banda blanca grande; si lo hay, se cierra con la vía de §17.3
+- [ ] "subsección~\ref{...}" cuando el destino es un `\subsection`; nunca "sección~\ref{subsec:...}" (§10)
 - [ ] Sin spoilers de resultados en Cap. 2 (comparaciones reservadas para Cap. 4)
 
 ---
@@ -645,6 +659,23 @@ La figura~\ref{fig:densidad} muestra la distribución de densidad por tile (medi
   \label{fig:densidad}
 \end{figure}
 ```
+
+---
+
+### 17.3 Baches: política de cero espacios muertos (ronda del 19/11/2026)
+
+**Regla (crítica):** **No pueden quedar baches en el documento.** Un bache es una banda blanca entre el final del contenido y el margen inferior de la página. Se corrige siempre, sin excepción. Medición sobre el PDF: el margen inferior mediano del documento es 94 pt; cualquier banda claramente mayor es un bache (las anotaciones de esa ronda llegaron a 126, 166 y 353 pt).
+
+**Cómo se cierra un bache, en este orden:**
+
+1. **Adelantar la referencia en el texto** (opción 2 de `guidelines/Guía para evitar espacios muertos.pdf`): reescribir para introducir el objeto antes de forma natural y que el contenido siguiente fluya por debajo. Es la única vía que cierra el bache sin chocar con la regla "la tabla se menciona antes de presentarla" (§5) ni con la de mención en la misma subsección (§17).
+2. Si no se puede reescribir, **cambiar el especificador objeto por objeto y midiendo** (§17.2): `[!t]` cuando el objeto es alto y deja banda al pie; `[H]` solo si tiene que quedar pegado a su párrafo de referencia.
+
+**Prohibido a ciegas:** convertir en bloque `[!t]`/`[H]` todas las tablas de una zona para "tapar" los huecos, o colocar una tabla **por encima** del párrafo que la menciona. El commit `366ebdd` (20/10/2026) revirtió a `[H]` tres tablas justamente porque con flotante diferido se perdía la leyenda antes del párrafo y el número de tabla correcto; ese requisito de la cátedra sigue vigente y tiene prioridad sobre el atajo de paginación.
+
+**Cada corrección desplaza todo lo que viene después** (§10 de la guía de espacios muertos): tras *cada* cambio que pueda mover la paginación —no al final de la ronda— recompilar y recorrer el PDF completo página por página. Checklist en `guidelines/scripts/pdftotext/guia_espacios_muertos.txt` (derivado de la guía en PDF, no versionado; regenerarlo con `pdftotext`).
+
+**Páginas en blanco aceptadas:** las páginas sin contenido que separan capítulos salen de `\cleardoublepage` (`MastersDoctoralThesis.cls:257`, convención "capítulo en página impar") y **no** se corrigen. No confundirlas con un bache.
 
 ---
 
