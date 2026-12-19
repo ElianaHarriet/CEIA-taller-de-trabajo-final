@@ -1,6 +1,6 @@
 [submodule "CEIA-trabajo_final"]
 	path = CEIA-trabajo_final
-	url = git@github.com:ElianaHarriet/CEIA-lidar-tree-detection.git
+	url = https://github.com/ElianaHarriet/CEIA-lidar-tree-detection.git
 	branch = main
 [submodule "Plantilla-para-memoria"]
 	path = Plantilla-para-memoria
