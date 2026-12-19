@@ -40,3 +40,7 @@ Thumbs.db
 guidelines/scripts/pdftotext/
 # Hidden folders/files (dotfiles)
 .*/
+
+# Limpieza
+.env
+*.zip
