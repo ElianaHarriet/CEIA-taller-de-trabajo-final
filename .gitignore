@@ -44,3 +44,4 @@ guidelines/scripts/pdftotext/
 # Limpieza
 .env
 *.zip
+entregas/diff/
