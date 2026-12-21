@@ -6,12 +6,18 @@
 
 Repositorio para el Taller de Trabajo Final de la Carrera de Especialización en Inteligencia Artificial (CEIA) - FIUBA. Centraliza la memoria, planificación, avances y demás entregables del Trabajo Final.
 
+## Trabajo Final
+
+- **Planificación:** [CEIA-gestion_de_proyectos](https://github.com/ElianaHarriet/CEIA-gestion_de_proyectos)
+- **Proyecto (pipeline LiDAR):** [CEIA-lidar-tree-detection](https://github.com/ElianaHarriet/CEIA-lidar-tree-detection)
+- **Memoria y presentación final:** este repositorio
+
 ## Estructura
 
 ```
 CEIA-taller-de-trabajo-final/
 ├── CEIA-trabajo_final/  (submódulo)
-│   └─ https://github.com/ElianaHarriet/CEIA-trabajo_final
+│   └─ https://github.com/ElianaHarriet/CEIA-lidar-tree-detection
 ├── docs/                (memoria, planificación, presentaciones)
 └── README.md
 ```
@@ -21,8 +27,8 @@ CEIA-taller-de-trabajo-final/
 El repositorio incluye un submódulo con el contenido del Trabajo Final:
 
 ```
-CEIA-trabajo_final/  (rama: main)
-└─ https://github.com/ElianaHarriet/CEIA-trabajo_final
+CEIA-trabajo_final/  (rama: main → CEIA-lidar-tree-detection)
+└─ https://github.com/ElianaHarriet/CEIA-lidar-tree-detection
 ```
 
 Para inicializar y descargar el submódulo después de clonar el repositorio:
